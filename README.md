@@ -60,6 +60,8 @@ chmod +x reolink-native-linux-x86_64.AppImage
 ./reolink-native-linux-x86_64.AppImage
 ```
 
+The AppImage needs a 2024-or-newer distribution (glibc 2.38 or later): Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 39 or newer. On older ones, such as Ubuntu 22.04, Mint 21 or Debian 12, it stops with `GLIBC_2.38 not found`; use the Flatpak instead.
+
 ### Flatpak
 
 Download the `.flatpak` bundle from [Releases](../../releases) and:
