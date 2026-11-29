@@ -72,6 +72,9 @@ set(APP_QML_FILES
     src/ui/qml/components/Timeline.qml
     src/ui/qml/components/MonthCalendar.qml
     src/ui/qml/components/SettingRow.qml
+    src/ui/qml/components/SettingsCard.qml
+    src/ui/qml/components/SettingsItem.qml
+    src/ui/qml/components/ToggleSwitch.qml
     src/ui/qml/components/CameraComboBox.qml
     src/ui/qml/components/DoorbellOverlay.qml
     src/ui/qml/components/PoppedWindow.qml

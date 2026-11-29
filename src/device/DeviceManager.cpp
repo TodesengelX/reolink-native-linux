@@ -2560,6 +2560,95 @@ void DeviceManager::setLightBrightness(int row, int brightness)
         }));
 }
 
+namespace {
+const QStringList kPortServices = {QStringLiteral("http"), QStringLiteral("https"),
+                                   QStringLiteral("rtsp"), QStringLiteral("rtmp"),
+                                   QStringLiteral("onvif")};
+
+// cmd 37 reply: <HttpsPort><httpsPort>443</httpsPort><enable>1</enable></HttpsPort>…
+QVariantMap readPorts(BaichuanControl &bc)
+{
+    const QVariantMap flat = bc.getConfigFlat(37, -1);
+    QVariantMap out;
+    for (const QString &svc : kPortServices) {
+        const QString el = svc.left(1).toUpper() + svc.mid(1) + QStringLiteral("Port");
+        const QVariant enable = flat.value(el + QStringLiteral("/enable"));
+        if (!enable.isValid())
+            continue;
+        out.insert(svc, QVariantMap{{QStringLiteral("enable"), enable.toInt() == 1},
+                                    {QStringLiteral("port"),
+                                     flat.value(el + u'/' + svc + QStringLiteral("Port")).toInt()}});
+    }
+    return out;
+}
+} // namespace
+
+void DeviceManager::fetchPorts(int row)
+{
+    if (row < 0 || row >= m_entries.size() || !m_entries.at(row).primed
+        || m_entries.at(row).rec.kind == QLatin1String("stream")) {
+        emit portsLoaded(row, {});
+        return;
+    }
+    const Entry &e = m_entries.at(row);
+    const BaichuanControl::Params p{e.rec.addr, 9000, e.rec.username, e.password};
+    m_pending.addFuture(QtConcurrent::run([this, row, p] {
+        QVariantMap ports;
+        BaichuanControl bc(p);
+        if (bc.open()) {
+            ports = readPorts(bc);
+            bc.close();
+        }
+        QMetaObject::invokeMethod(
+            this, [this, row, ports] { emit portsLoaded(row, ports); }, Qt::QueuedConnection);
+    }));
+}
+
+void DeviceManager::setPortEnabled(int row, const QString &service, bool enable)
+{
+    const QString cmd = QStringLiteral("SetNetPort");
+    if (row < 0 || row >= m_entries.size() || !m_entries.at(row).primed
+        || !kPortServices.contains(service)) {
+        emit settingApplied(row, cmd, false, tr("device not ready"));
+        return;
+    }
+    if (!m_entries.at(row).isAdmin) {
+        emit settingApplied(row, cmd, false, tr("requires an administrator account"));
+        return;
+    }
+    const Entry &e = m_entries.at(row);
+    const BaichuanControl::Params p{e.rec.addr, 9000, e.rec.username, e.password};
+    emit settingStarted(row, cmd);
+    m_pending.addFuture(QtConcurrent::run([this, row, p, service, enable, cmd] {
+        // reolink_aio's form: one service per request, only its <enable>.
+        const QByteArray el = (service.left(1).toUpper() + service.mid(1)).toUtf8() + "Port";
+        const QByteArray xml = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<body>\n<" + el
+                               + " version=\"1.1\">\n<enable>" + (enable ? "1" : "0")
+                               + "</enable>\n</" + el + ">\n</body>\n";
+        quint16 status = 0;
+        QVariantMap ports;
+        bool opened = false;
+        BaichuanControl bc(p);
+        if (bc.open()) {
+            opened = true;
+            bc.transact(36, -1, xml, &status);
+            ports = readPorts(bc);
+            bc.close();
+        }
+        const bool ok = status == 200;
+        const QString error = !opened ? tr("couldn't connect to the device")
+                              : ok ? QString() : tr("the device refused the change (%1)").arg(status);
+        qCInfo(lcProto) << p.host << "SetNetPort" << service << enable << "status" << status;
+        QMetaObject::invokeMethod(
+            this,
+            [this, row, cmd, ok, error, ports] {
+                emit settingApplied(row, cmd, ok, error);
+                emit portsLoaded(row, ports);
+            },
+            Qt::QueuedConnection);
+    }));
+}
+
 void DeviceManager::reboot(int row)
 {
     applySetting(row, QStringLiteral("Reboot"), {});

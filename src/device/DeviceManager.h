@@ -292,6 +292,14 @@ public:
     // writeRecSchedule RMWs one type's table (emits settingApplied).
     Q_INVOKABLE void fetchRecSchedule(int row);
     Q_INVOKABLE void writeRecSchedule(int row, const QString &type, const QString &table);
+    // The host's network services (HTTP, HTTPS, RTSP, RTMP, ONVIF) over
+    // Baichuan cmd 37, which every device answers, HTTP turned off or not.
+    // Emits portsLoaded(row, { http: {enable, port}, https: …, … }).
+    Q_INVOKABLE void fetchPorts(int row);
+    // Switch one service on or off (cmd 36, host-level). service is http,
+    // https, rtsp, rtmp or onvif. Emits settingApplied(row, "SetNetPort", …)
+    // and then portsLoaded with the device's new state.
+    Q_INVOKABLE void setPortEnabled(int row, const QString &service, bool enable);
     Q_INVOKABLE void writeBcConfig(int row, int getCmd, int setCmd, const QVariantMap &changes,
                                    const QString &reqBody = QString());
 
@@ -336,6 +344,7 @@ signals:
     void connectivityChanged(qint64 hostId, int channel, const QString &name, bool online);
     // Once per host, ever: an NVR was reached with HTTP/RTSP turned off.
     void limitedNvrNotice(const QString &nvrName);
+    void portsLoaded(int row, const QVariantMap &ports);
     // Once per run: a password couldn't be saved to, or read from, the system
     // keyring (issue #49). reason is the keyring's own message.
     void keyringProblem(const QString &reason);

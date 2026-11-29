@@ -21,6 +21,12 @@ Dialog {
 
     title: qsTr("Are you sure?")
     background: Rectangle { color: Theme.surface; border.color: Theme.border; radius: Theme.radius }
+    header: Text {
+        text: dialog.title
+        color: Theme.text; font.pixelSize: 14; font.bold: true
+        wrapMode: Text.WordWrap
+        topPadding: 16; leftPadding: 16; rightPadding: 16
+    }
 
     ColumnLayout {
         anchors.fill: parent

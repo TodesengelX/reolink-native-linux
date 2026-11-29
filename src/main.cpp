@@ -194,6 +194,9 @@ int main(int argc, char *argv[])
     // Lets tests/screenshots open a specific page (0=Live,1=Playback,2=Events,3=Settings).
     engine.rootContext()->setContextProperty(
         QStringLiteral("initialPage"), qEnvironmentVariableIntValue("RL_INITIAL_PAGE"));
+    // ...and a specific Settings section (image, network, storage, app, ...).
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("initialSettingsSection"), qEnvironmentVariable("RL_SETTINGS_SECTION"));
     engine.rootContext()->setContextProperty(
         QStringLiteral("mockRecordings"), qEnvironmentVariableIsSet("RL_MOCK_RECORDINGS"));
     engine.rootContext()->setContextProperty(
