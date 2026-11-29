@@ -125,7 +125,32 @@ Item {
         page.fetch();
     }
 
+    // Whether the shown section has its data. A read can be lost: at start-up
+    // the page loads before the device is ready, and that first reply never
+    // arrived for the camera picked by default, so Picture sat on "Loading…"
+    // until another camera was chosen (issue #54). Re-read when the tab is
+    // opened, and retry a section that's still loading.
+    readonly property bool sectionLoaded: {
+        if (page.category === "app" || page.deviceRow < 0 || page.isStream)
+            return true;
+        if (page.category === "image") return page.imgReady;
+        if (page.category === "recording") return page.recReady;
+        if (page.category === "network") return page.portsReady && page.fetched;
+        if (page.category === "detection" || page.category === "light")
+            return page.fetched || Devices.transportAt(page.deviceRow) === "baichuan";
+        return page.fetched;
+    }
+    property int retries: 0
+    onVisibleChanged: if (visible && !sectionLoaded) { retries = 0; fetch(); }
+    Timer {
+        id: retryTimer
+        interval: 6000
+        running: page.visible && !page.sectionLoaded && page.retries < 2
+        onTriggered: { page.retries++; page.fetch(); }
+    }
+
     function fetch() {
+        retryTimer.restart();
         page.settings = ({});
         page.fetched = false;
         page.saveState = "";
@@ -330,6 +355,7 @@ Item {
                             Layout.fillWidth: true
                             implicitHeight: 66
                             onCurrentIndexChanged: {
+                                page.retries = 0;
                                 page.deviceRow = currentIndex;
                                 page.syncAdmin();
                                 page.refreshCamera();
