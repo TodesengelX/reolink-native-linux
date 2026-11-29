@@ -6,7 +6,45 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
-## [Unreleased]
+## [0.3.0] — 2026-11-28
+
+Clip export rebuilt, playback speed, Russian, and support for NVRs with their
+web ports turned off. Thanks to wswes1972, greenfanDev and ddprog for their
+pull requests, and to everyone who reported issues.
+
+### Added
+
+- **Clip export, rebuilt.** Exports now come over the native Baichuan
+  connection, the same path HD playback uses, and are stream-copied into an
+  MP4 without re-encoding, at about 30–45× real time. One clip can cross
+  recording files and cover any range up to a day. New 5 and 10 minute
+  presets, and **Select range…**: drag across the timeline to mark the clip,
+  adjust either edge, choose HD or SD, and pick the folder it saves to. A
+  progress window shows how far it has got; close it and the export carries
+  on, or wait for Open file / Open folder. Cancelling keeps what was saved.
+  Exports keep the camera's orientation. By wswes1972 ([#43]).
+- **Playback speed**: 1×, 2×, 4×, 8×, 10× or 16×, next to the Sound button.
+  By wswes1972 ([#42]).
+- **Russian translation.** By ddprog ([#47]).
+- **Hardware video decoding switch** in Device Settings → System, for when
+  the graphics card is busy with games or other apps ([#44]).
+- **The camera you were listening to is remembered** and its sound comes back
+  on at the next start ([#45]).
+- A one-time notice when an NVR is reached with HTTPS or RTSP turned off: PTZ
+  controls and audio won't work, with short steps to turn the ports on and
+  re-add the NVR.
+
+### Changed
+
+- **New toolbar icons.** The live-view toolbar used emoji and text symbols
+  whose size and color depended on the system's fonts; it now uses Material
+  Symbols, tinted to match the theme.
+- **Battery cameras sleep until you click them.** A battery doorbell bridged
+  by an NVR drained in about two hours while its grid tile streamed. A battery
+  camera's pane now shows a Click to view button, streams for three minutes,
+  then sleeps again ([#39]).
+- The playback calendar's weekday letters and first day of the week follow
+  the system language ([#46]).
 
 ### Fixed
 
@@ -15,12 +53,36 @@ While the project is pre-1.0, minor versions may still change behaviour.
   RTSP turned off, leaving only the native port 9000. Such an NVR was added as
   a single camera with nothing under it. The app now reads the NVR's camera
   list, names and model over the native connection.
+- **Passwords that couldn't be saved are no longer forgotten silently.** When
+  the system keyring refuses a password, the app says so and how to fix it;
+  when it can't read one at start-up, it no longer tries to sign in with an
+  empty password. A device whose password was rejected is no longer retried
+  by live view and polling, which used to count toward the lockout ([#49]).
+- **Recordings and exports were saved sideways** for cameras that send their
+  HD stream turned (the Duo 3), and ignored the per-camera Rotate view
+  setting. They now play the way the camera is shown.
+- **HD recordings played back several times too fast**: the native stream
+  carries no timing, and the file got placeholder timestamps. Frames are now
+  stamped with their real arrival time.
+- **Floodlight cameras that refuse the light switch** ("param error", seen on
+  a Solar Floodlight Cam behind an NVR) are switched over Baichuan instead
+  ([#39]).
+- **Older cameras that only speak BCEncrypt** (an RLC-410S) refused every
+  Baichuan stream request, because the app always encrypted with AES. It now
+  uses the cipher the device chooses. By greenfanDev ([#40]).
+- **SD playback on NVRs whose web stream drops** (an RLN16-410) now falls back
+  to Baichuan in single-camera view. By wswes1972 ([#41]).
 
-### Added
-
-- A one-time notice when an NVR is reached with HTTPS or RTSP turned off: PTZ
-  controls and audio won't work, with short steps to turn the ports on and
-  re-add the NVR.
+[#39]: https://github.com/TodesengelX/reolink-native-linux/issues/39
+[#40]: https://github.com/TodesengelX/reolink-native-linux/pull/40
+[#41]: https://github.com/TodesengelX/reolink-native-linux/pull/41
+[#42]: https://github.com/TodesengelX/reolink-native-linux/pull/42
+[#43]: https://github.com/TodesengelX/reolink-native-linux/pull/43
+[#44]: https://github.com/TodesengelX/reolink-native-linux/issues/44
+[#45]: https://github.com/TodesengelX/reolink-native-linux/issues/45
+[#46]: https://github.com/TodesengelX/reolink-native-linux/issues/46
+[#47]: https://github.com/TodesengelX/reolink-native-linux/pull/47
+[#49]: https://github.com/TodesengelX/reolink-native-linux/issues/49
 
 ## [0.2.1] — 2026-11-19
 

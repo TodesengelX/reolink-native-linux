@@ -28,6 +28,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.3.0" date="2026-11-28">
+      <description><p>Clip export rebuilt: any range up to a day, picked by dragging on the timeline, in HD or SD, to a folder you choose, with a progress window and Open file / Open folder at the end. Playback speed from 1x to 16x. A Russian translation. NVRs with their web ports turned off now list their cameras. Battery cameras sleep until clicked, so an open grid no longer drains them. Recordings and exports keep the camera's orientation, and HD recordings play at the right speed. New toolbar icons, a switch for hardware video decoding, the listened-to camera remembered across restarts, and a warning when the system keyring can't save passwords.</p></description>
+    </release>
     <release version="0.2.1" date="2026-11-19">
       <description><p>Jumping around in HD playback is near-instant: the new spot starts in about a third of a second instead of playing the old one for several seconds, and playback no longer freezes at the next recording file after a jump. The network scan takes a couple of seconds again instead of about 40. The playback timeline's time readout no longer covers the detection markers, and a paused picture no longer shows the "click a recording" hint.</p></description>
     </release>
