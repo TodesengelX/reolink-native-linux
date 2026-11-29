@@ -66,6 +66,18 @@ private slots:
                      .isNvr);
     }
 
+    void baichuanFloodlightManualXml()
+    {
+        const QByteArray on = BaichuanControl::floodlightManualXml(3, true);
+        QVERIFY(on.contains("<FloodlightManual version=\"1.1\">"));
+        QVERIFY(on.contains("<channelId>3</channelId>"));
+        QVERIFY(on.contains("<status>1</status>"));
+        QVERIFY(on.contains("<duration>180</duration>"));
+        QVERIFY(BaichuanControl::floodlightManualXml(0, false).contains("<status>0</status>"));
+        // State only: never rewrites the light's automation.
+        QVERIFY(!on.contains("mode") && !on.contains("bright"));
+    }
+
     void baichuanChannelInfoList()
     {
         // Shape of the cmd-145 push from an RLN8-410 (UIDs shortened).

@@ -2364,7 +2364,10 @@ void DeviceManager::toggleLight(int row)
     }
     const int ch = m_entries.at(row).channel;
     const qint64 hostId = m_entries.at(row).rec.id;
-    m_pending.addFuture(QtConcurrent::run([this, client, row, ch, hostId, cmd] {
+    const BaichuanControl::Params bcParams{m_entries.at(row).rec.addr, 9000,
+                                           m_entries.at(row).rec.username,
+                                           m_entries.at(row).password};
+    m_pending.addFuture(QtConcurrent::run([this, client, row, ch, hostId, cmd, bcParams] {
         // Read the actual state at click time (another client may have changed it).
         const api::BatchResult getResult = client->call(Json::array({api::getWhiteLed(ch)}));
         const api::CommandResult got = getResult.results.isEmpty()
@@ -2389,6 +2392,25 @@ void DeviceManager::toggleLight(int row)
                            : (!put.detail.isEmpty() ? put.detail
                                                     : (!setResult.error.isEmpty() ? setResult.error
                                                                                   : tr("failed")));
+                if (!ok && setResult.transportOk) {
+                    // Some floodlight cameras refuse HTTP SetWhiteLed ("param
+                    // error", issue #39, a Solar Floodlight Cam behind an
+                    // RLN8-410). Switch it natively, as reolink_aio does:
+                    // Baichuan cmd 288 FloodlightManual.
+                    quint16 status = 0;
+                    BaichuanControl bc(bcParams);
+                    if (bc.open()) {
+                        bc.transact(288, ch, BaichuanControl::floodlightManualXml(ch, newState == 1),
+                                    &status);
+                        bc.close();
+                    }
+                    qCInfo(lcProto) << "SetWhiteLed refused (" << error
+                                    << "); Baichuan cmd 288 status" << status;
+                    if (status == 200) {
+                        ok = true;
+                        error.clear();
+                    }
+                }
             }
         } else {
             error = got.detail.isEmpty() ? tr("light not supported") : got.detail;
