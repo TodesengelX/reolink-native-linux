@@ -317,12 +317,13 @@ int ClipExporter::rotationCw(QSize coded, QSize declared, int overrideCw)
     int autoCw = 0;
     const int w = coded.width();
     const int h = coded.height();
-    if (declared.isValid()) {
-        if (w > 0 && h > w && declared.width() == h && declared.height() == w)
-            autoCw = 270;
-    } else if (w > 0 && h > w * 2) {
+    const bool matches = declared.isValid() && w == declared.width() && h == declared.height();
+    const bool transposed = declared.isValid() && w > 0 && h > w
+                            && declared.width() == h && declared.height() == w;
+    if (transposed)
         autoCw = 270;
-    }
+    else if (!matches && w > 0 && h > w * 2) // no usable declared size (issue #57)
+        autoCw = 270;
     // Qt 6 VideoOutput.orientation turns the picture clockwise on screen, on
     // top of the frame's own turn.
     return (((autoCw + overrideCw) % 360) + 360) % 360;

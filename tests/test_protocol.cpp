@@ -52,6 +52,22 @@ private slots:
         QCOMPARE(info.subSize, QSize(640, 360));
     }
 
+    void baichuanDeviceInfoFirstStreamProfile()
+    {
+        // A Duo 3's login reply lists two HD profiles (issue #57): the first
+        // is the camera's real size, the second a smaller alternative.
+        const QByteArray xml = R"(<body><DeviceInfo><type>ipc</type><channelNum>1</channelNum></DeviceInfo>
+            <StreamInfoList>
+            <StreamInfo><encodeTable><type>mainStream</type><resolution><width>7680</width><height>2160</height></resolution></encodeTable>
+              <encodeTable><type>subStream</type><resolution><width>1536</width><height>432</height></resolution></encodeTable></StreamInfo>
+            <StreamInfo><encodeTable><type>mainStream</type><resolution><width>4096</width><height>1152</height></resolution></encodeTable>
+              <encodeTable><type>subStream</type><resolution><width>1536</width><height>432</height></resolution></encodeTable></StreamInfo>
+            </StreamInfoList></body>)";
+        const BaichuanSession::DeviceInfo info = BaichuanSession::parseDeviceInfo(xml);
+        QCOMPARE(info.mainSize, QSize(7680, 2160));
+        QCOMPARE(info.subSize, QSize(1536, 432));
+    }
+
     void baichuanDeviceInfoNvr()
     {
         // RLN8-410 v3.6.5 login reply (HTTP disabled): no <name>, type "nvr".
@@ -968,6 +984,11 @@ private slots:
         // No declared size: extreme portrait counts as transposed.
         QCOMPARE(ClipExporter::rotationCw({2160, 7680}, {}, 0), 270);
         QCOMPARE(ClipExporter::rotationCw({1080, 1920}, {}, 0), 0);
+        // A declared size matching neither orientation is ignored (issue #57):
+        // a transposed Duo 3 HD frame against its smaller second profile.
+        QCOMPARE(ClipExporter::rotationCw({2160, 7680}, {4096, 1152}, 0), 270);
+        // ...but a landscape frame is never turned for it (issue #3 doorbells).
+        QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1080, 1920}, 0), 0);
         // Manual rotation is clockwise (Qt 6 VideoOutput.orientation) and adds.
         QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 90), 90);
         QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 270), 270);

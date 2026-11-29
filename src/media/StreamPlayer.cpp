@@ -228,7 +228,11 @@ QtVideo::Rotation streamRotation(const AVStream *stream, QSize expected)
     if (expected.isValid()) {
         if (w > 0 && h > w && expected.width() == h && expected.height() == w)
             return QtVideo::Rotation::Clockwise270;
-        return QtVideo::Rotation::None;
+        // A declared size that matches neither orientation tells us nothing
+        // (a native-only Duo 3 declared a second HD profile, issue #57): fall
+        // through to the extreme-portrait check instead of trusting it.
+        if (w == expected.width() && h == expected.height())
+            return QtVideo::Rotation::None;
     }
 
     // No declared size: fall back to the extreme-portrait signature. The 2x

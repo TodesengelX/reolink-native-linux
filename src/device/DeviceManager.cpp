@@ -920,9 +920,22 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
                 v.online = true;
                 v.status = tr("online");
                 v.problem = Problem::None;
+                // Some cameras' login reply has no name (a Duo 3 left the row
+                // named by its IP, issue #57); cmd 80 has the name and model.
+                if (result.device.name.isEmpty()) {
+                    BaichuanControl bc({rec.addr, rec.port, rec.username, password});
+                    if (bc.open()) {
+                        const QVariantMap info = bc.getConfigFlat(80, -1);
+                        bc.close();
+                        if (!info.value(QStringLiteral("name")).toString().isEmpty())
+                            v.hostName = info.value(QStringLiteral("name")).toString();
+                        if (!info.value(QStringLiteral("type")).toString().isEmpty())
+                            v.model = info.value(QStringLiteral("type")).toString();
+                    }
+                }
                 ChannelResult ch;
                 ch.channel = 0;
-                ch.name = result.device.name;
+                ch.name = v.hostName;
                 ch.online = true;
                 ch.codec = normalizeCodec(result.device.mainCodec);
                 ch.mainSize = result.device.mainSize;

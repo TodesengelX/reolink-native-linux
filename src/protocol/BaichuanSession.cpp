@@ -200,15 +200,22 @@ BaichuanSession::DeviceInfo parseLoginDeviceInfoImpl(const QByteArray &xml)
                 if (tag == QLatin1String("type"))
                     encodeType = text;
                 else if (tag == QLatin1String("width")) {
-                    if (encodeType == QLatin1String("mainStream"))
-                        mainW = text.toInt();
-                    else if (encodeType == QLatin1String("subStream"))
-                        subW = text.toInt();
+                    // Keep the first profile: a Duo 3 lists a smaller HD after it.
+                    if (encodeType == QLatin1String("mainStream")) {
+                        if (mainW == 0)
+                            mainW = text.toInt();
+                    } else if (encodeType == QLatin1String("subStream")) {
+                        if (subW == 0)
+                            subW = text.toInt();
+                    }
                 } else if (tag == QLatin1String("height")) {
-                    if (encodeType == QLatin1String("mainStream"))
-                        mainH = text.toInt();
-                    else if (encodeType == QLatin1String("subStream"))
-                        subH = text.toInt();
+                    if (encodeType == QLatin1String("mainStream")) {
+                        if (mainH == 0)
+                            mainH = text.toInt();
+                    } else if (encodeType == QLatin1String("subStream")) {
+                        if (subH == 0)
+                            subH = text.toInt();
+                    }
                 }
             }
         } else if (token == QXmlStreamReader::EndElement) {
