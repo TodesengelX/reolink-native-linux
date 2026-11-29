@@ -15,8 +15,12 @@ Column {
 
     signal dateSelected(int year, int month, int day)
 
+    // Weekday letters and the first day of the week follow the system locale
+    // (Monday-first in most of Europe; issue #46). 0 = Sunday, as getDay().
+    readonly property int weekStart: Qt.locale().firstDayOfWeek % 7
     function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
-    function firstWeekday(y, m) { return new Date(y, m - 1, 1).getDay(); } // 0=Sun
+    // Column of the 1st in the grid, counted from weekStart.
+    function firstWeekday(y, m) { return (new Date(y, m - 1, 1).getDay() - weekStart + 7) % 7; }
 
     RowLayout {
         width: parent.width
@@ -54,12 +58,12 @@ Column {
         columns: 7
         spacing: 2
         Repeater {
-            model: ["S", "M", "T", "W", "T", "F", "S"]
+            model: 7
             Text {
-                required property string modelData
+                required property int index
                 width: 30; height: 18
                 horizontalAlignment: Text.AlignHCenter
-                text: modelData
+                text: Qt.locale().dayName((root.weekStart + index) % 7, Locale.NarrowFormat)
                 color: Theme.textMuted
                 font.pixelSize: 10
             }
