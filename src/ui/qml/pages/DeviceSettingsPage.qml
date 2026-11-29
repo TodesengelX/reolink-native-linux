@@ -252,6 +252,8 @@ Item {
             }
             if (ok && (command === "AddUser" || command === "DelUser" || command === "ModifyUser"))
                 page.fetch();
+            if (command === "SetEnc" && page.category === "encoding")
+                page.fetch();  // show what the camera actually kept
             if (command === "push" || command === "email" || command === "ftp")
                 Devices.fetchAlerts(page.deviceRow);
             if (command === "Set25")
@@ -1144,28 +1146,124 @@ Item {
     }
 
     // ---- Video & audio (HTTP GetEnc/SetEnc) ----
+    // GetEnc's range lists the resolutions the camera offers, each with its own
+    // frame rates and bit rates (a Duo 3: 7680×2160 or 4096×1152), so a
+    // resolution change also moves frame rate and bit rate to that profile's
+    // defaults. Saving sends the whole Enc object with one change, as
+    // reolink_aio does (issue #55).
+    function sizeLabel(sz) { return String(sz || "").replace("*", " × "); }
+    function rateLabel(kbps) {
+        var v = parseInt(kbps);
+        return v >= 1024 ? qsTr("%1 Mbps").arg(Math.round(v / 1024 * 10) / 10) : qsTr("%1 kbps").arg(v);
+    }
+    function saveEnc(stream, changes) {
+        var enc = JSON.parse(JSON.stringify(page.val("GetEnc","Enc") || {}));
+        if (!enc[stream])
+            return;
+        for (var k in changes)
+            enc[stream][k] = changes[k];
+        if (changes.size !== undefined) {
+            var wh = String(changes.size).split("*");
+            enc[stream].width = parseInt(wh[0]);
+            enc[stream].height = parseInt(wh[1]);
+        }
+        enc.channel = Devices.channelOf(page.deviceRow);
+        Devices.applySetting(page.deviceRow, "SetEnc", { "Enc": enc });
+    }
     Component {
         id: encodingPanel
         ColumnLayout {
+            id: enc
             spacing: 16
+            readonly property var cur: page.val("GetEnc","Enc") || ({})
+            readonly property var profiles: page.val("GetEnc","_range","Enc") || []
+            readonly property bool editable: profiles.length > 0 && page.isAdmin
+            // The profile matching the current HD resolution.
+            readonly property var profile: {
+                var main = cur.mainStream ? cur.mainStream.size : "";
+                for (var i = 0; i < profiles.length; i++)
+                    if (profiles[i].mainStream && profiles[i].mainStream.size === main)
+                        return profiles[i];
+                return profiles.length > 0 ? profiles[0] : ({});
+            }
+            function list(stream, key) {
+                var p = enc.profile[stream];
+                return p && p[key] ? p[key].map(function (v) { return String(v); }) : [];
+            }
+            function curOf(stream, key) {
+                return cur[stream] && cur[stream][key] !== undefined ? String(cur[stream][key]) : "";
+            }
+
             SettingsCard {
                 title: qsTr("Clear (HD)")
-                description: qsTr("Full quality: used when a camera is maximized, for recordings and HD playback.")
-                InfoRow { label: qsTr("Resolution"); value: String(page.val("GetEnc","Enc","mainStream","size") || "").replace("*", " × ") }
-                InfoRow { label: qsTr("Frame rate"); value: page.val("GetEnc","Enc","mainStream","frameRate") !== undefined
-                          ? qsTr("%1 fps").arg(page.val("GetEnc","Enc","mainStream","frameRate")) : "" }
-                InfoRow { label: qsTr("Bit rate"); value: page.val("GetEnc","Enc","mainStream","bitRate") !== undefined
-                          ? qsTr("%1 kbps").arg(page.val("GetEnc","Enc","mainStream","bitRate")) : "" }
-                InfoRow { label: qsTr("Codec"); value: String(page.val("GetEnc","Enc","mainStream","vType") || "").toUpperCase() }
+                description: qsTr("Full quality: used when a camera is maximized, for recordings and HD playback. Changing these restarts the camera's video for a few seconds.")
+                EnumRow {
+                    visible: enc.profiles.length > 0
+                    label: qsTr("Resolution"); enabledCtl: enc.editable
+                    options: enc.profiles.map(function (p) { return p.mainStream ? p.mainStream.size : ""; })
+                    labels: enc.profiles.map(function (p) { return page.sizeLabel(p.mainStream ? p.mainStream.size : ""); })
+                    value: enc.curOf("mainStream", "size")
+                    onCommit: (v) => {
+                        for (var i = 0; i < enc.profiles.length; i++) {
+                            var m = enc.profiles[i].mainStream;
+                            if (m && m.size === v) {
+                                var d = m["default"] || {};
+                                page.saveEnc("mainStream", { size: v,
+                                    frameRate: d.frameRate !== undefined ? d.frameRate : m.frameRate[0],
+                                    bitRate: d.bitRate !== undefined ? d.bitRate : m.bitRate[m.bitRate.length - 1] });
+                                return;
+                            }
+                        }
+                    }
+                }
+                EnumRow {
+                    visible: enc.profiles.length > 0
+                    label: qsTr("Frame rate"); enabledCtl: enc.editable
+                    options: enc.list("mainStream", "frameRate")
+                    labels: options.map(function (v) { return qsTr("%1 fps").arg(v); })
+                    value: enc.curOf("mainStream", "frameRate")
+                    onCommit: (v) => page.saveEnc("mainStream", { frameRate: parseInt(v) })
+                }
+                EnumRow {
+                    visible: enc.profiles.length > 0
+                    label: qsTr("Bit rate"); hint: qsTr("Higher is sharper, and uses more storage and network.")
+                    enabledCtl: enc.editable
+                    options: enc.list("mainStream", "bitRate")
+                    labels: options.map(function (v) { return page.rateLabel(v); })
+                    value: enc.curOf("mainStream", "bitRate")
+                    onCommit: (v) => page.saveEnc("mainStream", { bitRate: parseInt(v) })
+                }
+                InfoRow { visible: enc.profiles.length === 0; label: qsTr("Resolution"); value: page.sizeLabel(enc.curOf("mainStream", "size")) }
+                InfoRow { visible: enc.profiles.length === 0; label: qsTr("Frame rate")
+                          value: enc.curOf("mainStream", "frameRate") ? qsTr("%1 fps").arg(enc.curOf("mainStream", "frameRate")) : "" }
+                InfoRow { visible: enc.profiles.length === 0; label: qsTr("Bit rate")
+                          value: enc.curOf("mainStream", "bitRate") ? page.rateLabel(enc.curOf("mainStream", "bitRate")) : "" }
+                InfoRow { label: qsTr("Codec"); value: enc.curOf("mainStream", "vType").toUpperCase() }
             }
             SettingsCard {
                 title: qsTr("Fluent (SD)")
                 description: qsTr("Light: used for the live grid.")
-                InfoRow { label: qsTr("Resolution"); value: String(page.val("GetEnc","Enc","subStream","size") || "").replace("*", " × ") }
-                InfoRow { label: qsTr("Frame rate"); value: page.val("GetEnc","Enc","subStream","frameRate") !== undefined
-                          ? qsTr("%1 fps").arg(page.val("GetEnc","Enc","subStream","frameRate")) : "" }
-                InfoRow { label: qsTr("Bit rate"); value: page.val("GetEnc","Enc","subStream","bitRate") !== undefined
-                          ? qsTr("%1 kbps").arg(page.val("GetEnc","Enc","subStream","bitRate")) : "" }
+                InfoRow { label: qsTr("Resolution"); value: page.sizeLabel(enc.curOf("subStream", "size")) }
+                EnumRow {
+                    visible: enc.profiles.length > 0
+                    label: qsTr("Frame rate"); enabledCtl: enc.editable
+                    options: enc.list("subStream", "frameRate")
+                    labels: options.map(function (v) { return qsTr("%1 fps").arg(v); })
+                    value: enc.curOf("subStream", "frameRate")
+                    onCommit: (v) => page.saveEnc("subStream", { frameRate: parseInt(v) })
+                }
+                EnumRow {
+                    visible: enc.profiles.length > 0
+                    label: qsTr("Bit rate"); enabledCtl: enc.editable
+                    options: enc.list("subStream", "bitRate")
+                    labels: options.map(function (v) { return page.rateLabel(v); })
+                    value: enc.curOf("subStream", "bitRate")
+                    onCommit: (v) => page.saveEnc("subStream", { bitRate: parseInt(v) })
+                }
+                InfoRow { visible: enc.profiles.length === 0; label: qsTr("Frame rate")
+                          value: enc.curOf("subStream", "frameRate") ? qsTr("%1 fps").arg(enc.curOf("subStream", "frameRate")) : "" }
+                InfoRow { visible: enc.profiles.length === 0; label: qsTr("Bit rate")
+                          value: enc.curOf("subStream", "bitRate") ? page.rateLabel(enc.curOf("subStream", "bitRate")) : "" }
             }
             SettingsCard {
                 title: qsTr("Audio")
