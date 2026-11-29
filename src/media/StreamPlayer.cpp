@@ -439,15 +439,25 @@ struct Recorder {
     AVRational inTb{};
     bool waitingKey = true;
     qint64 startTs = AV_NOPTS_VALUE;
+    // A raw elementary stream (native Baichuan) carries no timing: the demuxer
+    // makes up near-zero timestamps and the file played back many times too
+    // fast (10 s of Duo 3 HD came out as 0.001 s). Live packets arrive in real
+    // time, so their arrival time is their timestamp.
+    bool wallClock = false;
+    qint64 startWallUs = 0;
+    qint64 lastWallTs = AV_NOPTS_VALUE;
     QString path;
 
     bool active() const { return oc != nullptr; }
 
     // displayCw: clockwise turn that shows the picture upright (0 = none),
     // written as the file's display matrix so players turn it the same way.
-    bool open(const QString &outPath, const AVStream *in, int displayCw = 0)
+    bool open(const QString &outPath, const AVStream *in, int displayCw = 0,
+              bool useWallClock = false)
     {
         path = outPath;
+        wallClock = useWallClock;
+        lastWallTs = AV_NOPTS_VALUE;
         inIndex = in->index;
         inTb = in->time_base;
         const QByteArray p = outPath.toUtf8();
@@ -482,12 +492,26 @@ struct Recorder {
                 return; // start on a keyframe so the file is decodable
             waitingKey = false;
             startTs = src->pts != AV_NOPTS_VALUE ? src->pts : src->dts;
+            startWallUs = av_gettime_relative();
         }
         AVPacket *pkt = av_packet_clone(src); // original continues to the decoder
         if (!pkt)
             return;
         pkt->stream_index = outIndex;
         const AVRational outTb = oc->streams[outIndex]->time_base;
+        if (wallClock) {
+            qint64 ts = av_rescale_q(av_gettime_relative() - startWallUs, AVRational{1, 1000000},
+                                     outTb);
+            if (lastWallTs != AV_NOPTS_VALUE && ts <= lastWallTs)
+                ts = lastWallTs + 1; // keep dts strictly increasing
+            lastWallTs = ts;
+            pkt->pts = pkt->dts = ts; // no B-frames on these streams
+            pkt->duration = 0;
+            pkt->pos = -1;
+            av_interleaved_write_frame(oc, pkt);
+            av_packet_free(&pkt);
+            return;
+        }
         const qint64 off = startTs == AV_NOPTS_VALUE ? 0 : startTs;
         const auto rnd = static_cast<AVRounding>(AV_ROUND_NEAR_INF | AV_ROUND_PASS_MINMAX);
         if (pkt->pts != AV_NOPTS_VALUE)
@@ -965,7 +989,7 @@ bool runSession(const std::shared_ptr<Session> &s)
                              : rotation == QtVideo::Rotation::Clockwise180 ? 180
                              : rotation == QtVideo::Rotation::Clockwise270 ? 270 : 0;
             const int cw = (((autoCw + s->viewRotation.load()) % 360) + 360) % 360;
-            if (recorder.open(path, stream, cw)) {
+            if (recorder.open(path, stream, cw, /*useWallClock=*/!s->forcedFormat.isEmpty())) {
                 s->recording.store(true);
                 postRecording(s, true, path, QString());
                 qCInfo(lcMedia) << redacted(source) << "recording to" << path
