@@ -166,16 +166,45 @@ Item {
             qualityStore.setValue(k, main);
     }
 
+    // The arrangement the user made, one "hostId:channel" (or "-") per pane. It
+    // is the source of truth: rows are rebuilt at start-up (an NVR first shows
+    // as one placeholder row, then its real camera list) and whenever an NVR
+    // reconnects, so the panes are re-derived from it on every row change
+    // instead of being shifted along. Only a user rearrangement changes and
+    // saves it; saving on row changes used to store the half-built grid and
+    // wipe the layout at every start.
+    property var wantedKeys: []
+    function keyOfRow(r) {
+        var c = r >= 0 ? Devices.cameraInfo(r) : null;
+        return c && c.hostId !== undefined ? c.hostId + ":" + c.channel : "-";
+    }
+    function applyWanted() {
+        var byKey = ({});
+        for (var r = 0; r < Devices.count; ++r) {
+            var k = keyOfRow(r);
+            if (k !== "-")
+                byKey[k] = r;
+        }
+        var s = [];
+        var used = ({});
+        for (var i = 0; i < maxPanes; ++i) {
+            var key = i < wantedKeys.length ? wantedKeys[i] : "-";
+            var row = (key !== "-" && byKey[key] !== undefined) ? byKey[key] : -1;
+            if (row >= 0 && used[row]) row = -1;
+            if (row >= 0) used[row] = true;
+            s.push(row);
+        }
+        paneSlots = s;
+        syncSlots();   // place any camera the saved layout didn't cover
+    }
+
     function saveLayout() {
         if (!layoutRestored)
             return;
         var out = [];
-        for (var i = 0; i < maxPanes; ++i) {
-            var r = rowAt(i);
-            if (r < 0) { out.push("-"); continue; }
-            var c = Devices.cameraInfo(r);
-            out.push(c && c.hostId !== undefined ? c.hostId + ":" + c.channel : "-");
-        }
+        for (var i = 0; i < maxPanes; ++i)
+            out.push(keyOfRow(rowAt(i)));
+        wantedKeys = out;
         layoutStore.arrangement = out.join(",");
     }
 
@@ -185,27 +214,8 @@ Item {
         layoutRestored = true;
         pendingAudio = layoutStore.audioCamera;
         var saved = layoutStore.arrangement;
-        if (saved.length > 0) {
-            // Build "hostId:channel" -> row once, then place each saved pane.
-            var byKey = ({});
-            for (var r = 0; r < Devices.count; ++r) {
-                var c = Devices.cameraInfo(r);
-                if (c && c.hostId !== undefined)
-                    byKey[c.hostId + ":" + c.channel] = r;
-            }
-            var parts = saved.split(",");
-            var s = [];
-            var used = ({});
-            for (var i = 0; i < maxPanes; ++i) {
-                var key = i < parts.length ? parts[i] : "-";
-                var row = (key !== "-" && byKey[key] !== undefined) ? byKey[key] : -1;
-                if (row >= 0 && used[row]) row = -1;
-                if (row >= 0) used[row] = true;
-                s.push(row);
-            }
-            paneSlots = s;
-        }
-        syncSlots();   // place any camera the saved layout didn't cover
+        wantedKeys = saved.length > 0 ? saved.split(",") : [];
+        applyWanted();
         applyPendingAudio();
     }
 
@@ -231,29 +241,20 @@ Item {
                 page.audioIndex = -1;
                 page.pendingAudio = layoutStore.audioCamera;
             }
-            // Slots hold row indices, which shift the same way.
-            var s = page.paneSlots.slice();
-            for (var i = 0; i < s.length; ++i) {
-                if (s[i] > last) s[i] -= removed;
-                else if (s[i] >= first) s[i] = -1;
-            }
-            page.paneSlots = s;
-            page.syncSlots();
-            page.saveLayout();
+            // Re-derive the panes from the user's arrangement. Not saved: the
+            // rows may be mid-rebuild, and their cameras come back.
+            page.applyWanted();
         }
         function onRowsInserted(parent, first, last) {
             const added = last - first + 1;
-            var s = page.paneSlots.slice();
-            for (var i = 0; i < s.length; ++i)
-                if (s[i] >= first) s[i] += added;
-            page.paneSlots = s;
-            // First devices to arrive are the cue to apply the saved layout.
             if (page.audioIndex >= first)
                 page.audioIndex += added;
+            // First devices to arrive are the cue to apply the saved layout;
+            // later ones (an NVR's real camera list) re-apply it.
             if (!page.layoutRestored)
                 page.restoreLayout();
             else
-                page.syncSlots();
+                page.applyWanted();
             page.applyPendingAudio();
         }
         function onModelReset() {
