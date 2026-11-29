@@ -26,6 +26,11 @@ public:
         qint64 startEpoch = 0;         // requested range, wall-clock seconds
         qint64 endEpoch = 0;
         QString path;                  // output .mp4
+        // Seconds actually recorded inside [startEpoch, endEpoch), from the
+        // device's recording list (0 = unknown). When the frames' wall-clock
+        // field is unusable, the stream clock closes gaps up, so the range
+        // is measured in recorded seconds instead of wall time.
+        qint64 recordedSecs = 0;
         QSize declaredSize;            // fallback if the bitstream doesn't say
         int rotationOverride = 0;      // the camera's manual view rotation (degrees clockwise, as VideoOutput)
     };

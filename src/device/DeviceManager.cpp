@@ -2026,7 +2026,7 @@ QString DeviceManager::defaultExportFolder() const
 }
 
 bool DeviceManager::exportRange(int row, qint64 startEpoch, qint64 endEpoch, bool mainStream,
-                                const QString &folder)
+                                const QString &folder, int recordedSecs)
 {
     if (row < 0 || row >= m_entries.size() || startEpoch <= 0 || endEpoch <= startEpoch) {
         emit clipExportFailed(row, tr("nothing to export"));
@@ -2054,6 +2054,7 @@ bool DeviceManager::exportRange(int row, qint64 startEpoch, qint64 endEpoch, boo
     req.endEpoch = endEpoch;
     req.declaredSize = mainStream ? e.mainSize : e.subSize;
     req.rotationOverride = e.rotationOverride;
+    req.recordedSecs = recordedSecs;
 
     const QString safe = QString(e.chanName.isEmpty() ? e.rec.name : e.chanName)
                              .replace(QRegularExpression(QStringLiteral("[^\\w-]")),

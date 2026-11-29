@@ -217,8 +217,10 @@ public:
     // location (empty = ~/Videos/Reolink). One export at a time; emits
     // clipExportProgress while running, then clipExported or clipExportFailed.
     // Returns false, emitting nothing, when an export is already running.
+    // recordedSecs: seconds recorded inside the range, from the recording
+    // list (0 = unknown); startEpoch should be the first recorded moment.
     Q_INVOKABLE bool exportRange(int row, qint64 startEpoch, qint64 endEpoch, bool mainStream,
-                                 const QString &folder = QString());
+                                 const QString &folder = QString(), int recordedSecs = 0);
     // Where exports go when no folder is chosen.
     Q_INVOKABLE QString defaultExportFolder() const;
     // Stop the running export; what was saved so far is kept.

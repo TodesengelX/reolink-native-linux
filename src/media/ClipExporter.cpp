@@ -251,8 +251,12 @@ struct ExportState {
         }
 
         const qint64 us = nextTimeUs(f);
+        // Without a usable wall clock, count recorded seconds when the caller
+        // knows them: gaps between recordings are closed up in stream time,
+        // so start + stream time ran past the end of a range with gaps.
+        const bool byRecorded = wall < 0 && req->recordedSecs > 0;
         const double covered = wall >= 0 ? wall : req->startEpoch + us / 1e6;
-        if (covered >= req->endEpoch) {
+        if (byRecorded ? us / 1e6 >= double(req->recordedSecs) : covered >= req->endEpoch) {
             done.store(true);
             return;
         }
@@ -283,7 +287,8 @@ struct ExportState {
         if (now - lastProgressMs >= 250) {
             lastProgressMs = now;
             const double span = double(req->endEpoch - req->startEpoch);
-            const double frac = qBound(0.0, (covered - req->startEpoch) / span, 1.0);
+            const double frac = byRecorded ? qBound(0.0, us / 1e6 / double(req->recordedSecs), 1.0)
+                                           : qBound(0.0, (covered - req->startEpoch) / span, 1.0);
             if (*progress)
                 (*progress)(frac);
             if (now - lastLogMs >= 10000) {

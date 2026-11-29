@@ -561,6 +561,26 @@ Item {
             statusText.text = qsTr("An export is already running");
             return;
         }
+        // Clip to what was actually recorded. The exporter takes the first
+        // frame as the start of the range, so a range opening in a gap saved
+        // the next recording under the requested time; and with no usable
+        // frame clock a gap inside the range ran the clip past its end.
+        var recorded = 0;
+        var firstRec = -1;
+        var segs = timeline.segments || [];
+        for (var i = 0; i < segs.length; i++) {
+            var a = Math.max(fromSec, segs[i].start), b = Math.min(toSec, segs[i].end);
+            if (b > a) {
+                recorded += b - a;
+                if (firstRec < 0 || a < firstRec) firstRec = a;
+            }
+        }
+        if (segs.length > 0 && recorded <= 0) {
+            statusText.text = qsTr("Nothing was recorded between %1 and %2.").arg(page.hms(fromSec)).arg(page.hms(toSec));
+            return;
+        }
+        if (firstRec > fromSec)
+            fromSec = firstRec;
         var day = new Date(page.selYear, page.selMonth - 1, page.selDay).getTime() / 1000;
         page._suppressResume = true;
         player.stop();
@@ -575,7 +595,7 @@ Item {
                                .arg(mainStream ? "HD" : "SD"),
                            page.exportFolderShown);
         if (!Devices.exportRange(page.deviceRow, day + Math.floor(fromSec), day + Math.ceil(toSec),
-                                 mainStream, pbStore.exportFolder)) {
+                                 mainStream, pbStore.exportFolder, Math.round(recorded))) {
             statusText.text = qsTr("An export is already running");
             exportDialog.close();
             return;
