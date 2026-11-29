@@ -2886,7 +2886,7 @@
     <message>
         <location filename="../src/ui/qml/components/SideBar.qml" line="508"/>
         <source>Rotate view 90° (now %1°)</source>
-        <translation type="unfinished">Поворот на 90° (%1°)</translation>
+        <translation>Поворот на 90° (%1°)</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/components/SideBar.qml" line="509"/>
