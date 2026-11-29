@@ -1355,11 +1355,12 @@ Item {
                     tip: page.playSpeed === 1 ? qsTr("Playback speed")
                                               : qsTr("Playback speed (sound off above 1\u00D7)")
                     onActivated: speedMenu.popup(speedCtl, 0, -speedMenu.implicitHeight)
-                    Menu {
+                    ThemedMenu {
                         id: speedMenu
                         Instantiator {
                             model: page.playSpeeds
-                            delegate: MenuItem {
+                            delegate: ThemedMenuItem {
+                                implicitWidth: 120
                                 required property var modelData
                                 text: modelData + "\u00D7"
                                 checkable: true

@@ -960,6 +960,10 @@ private slots:
         QCOMPARE(bc::cipherFromNonceStatus(0xDD00), bc::Cipher::None);
         QCOMPARE(bc::cipherFromNonceStatus(0xDD01), bc::Cipher::Xor);
         QCOMPARE(bc::cipherFromNonceStatus(0xDD02), bc::Cipher::Aes);
+        // Not a 0xDDxx status: no cipher choice, so AES as before.
+        QCOMPARE(bc::cipherFromNonceStatus(0x0000), bc::Cipher::Aes);
+        QCOMPARE(bc::cipherFromNonceStatus(0x0001), bc::Cipher::Aes);
+        QCOMPARE(bc::cipherFromNonceStatus(200), bc::Cipher::Aes);
 
         const QByteArray key = bc::aesKey(QStringLiteral("9E6D1FCB9E69846D"),
                                           QStringLiteral("123456"));

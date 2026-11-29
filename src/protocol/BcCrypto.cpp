@@ -77,6 +77,11 @@ QByteArray aesCfb(const QByteArray &in, const QByteArray &key, bool decrypt)
 
 Cipher cipherFromNonceStatus(quint16 status)
 {
+    // The choice rides in the low byte of a 0xDDxx status. Anything else is
+    // not a cipher choice at all: keep the long-standing AES default rather
+    // than reading 0x0000 as "no encryption".
+    if ((status >> 8) != 0xDD)
+        return Cipher::Aes;
     switch (status & 0xFF) {
     case 0x00:
         return Cipher::None;
