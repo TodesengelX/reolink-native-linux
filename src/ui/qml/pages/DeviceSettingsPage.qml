@@ -968,6 +968,7 @@ Item {
     Component {
         id: imagePanel
         ColumnLayout {
+            id: imgCol
             spacing: 16
             readonly property bool noData: page.imgReady && Object.keys(page.img).length === 0
             EmptyCard { visible: parent.noData; text: qsTr("The camera didn't send its picture settings. Try again in a moment.") }
@@ -990,12 +991,49 @@ Item {
                     onCommit: (v) => Devices.writeBcConfig(page.deviceRow, 26, 25, { "sharpen": v }) }
             }
             SettingsCard {
-                visible: page.imgReady && !parent.noData
                 title: qsTr("Orientation")
-                SwitchRow { label: qsTr("Mirror"); hint: qsTr("Flips the picture left to right.")
+                // Reolink Client's own view rotation (also on the sidebar's
+                // right-click menu). Stored on this computer, never on the camera.
+                SettingsItem {
+                    label: qsTr("Rotation")
+                    tag: qsTr("This computer")
+                    hint: qsTr("Turns the picture clockwise in Reolink Client only: live view, playback, recordings and exports. The camera isn't changed.")
+                    Repeater {
+                        model: [0, 90, 180, 270]
+                        Rectangle {
+                            required property int modelData
+                            readonly property bool on: (page.camera.rotationOverride || 0) === modelData
+                            implicitWidth: 52; implicitHeight: 32; radius: 8
+                            color: on ? Theme.accentDim : rotHover.hovered ? Theme.navActive : Theme.surfaceAlt
+                            border.color: on ? Theme.accent : Theme.border
+                            activeFocusOnTab: true
+                            Accessible.role: Accessible.RadioButton
+                            Accessible.name: qsTr("Rotate %1 degrees").arg(modelData)
+                            Accessible.checked: on
+                            Text { anchors.centerIn: parent; text: modelData + "°"
+                                   color: parent.on ? Theme.text : Theme.textSoft; font.pixelSize: 13 }
+                            Rectangle { anchors.fill: parent; radius: parent.radius; color: "transparent"
+                                        border.width: parent.activeFocus ? 2 : 0; border.color: Theme.accent }
+                            HoverHandler { id: rotHover; cursorShape: Qt.PointingHandCursor }
+                            TapHandler { onTapped: page.setRotation(modelData) }
+                            Keys.onSpacePressed: page.setRotation(modelData)
+                            Keys.onReturnPressed: page.setRotation(modelData)
+                        }
+                    }
+                }
+                SwitchRow {
+                    visible: page.imgReady && parseInt(page.img.corridorAbility || "0") > 0
+                    label: qsTr("Corridor mode")
+                    hint: qsTr("The camera turns its own picture 90°, for tall spaces like hallways. Applies everywhere, including the NVR's recordings and the phone app.")
+                    enabledCtl: page.isAdmin
+                    checked: page.img.corridorMode === "open"
+                    onCommit: (v) => Devices.writeBcConfig(page.deviceRow, 26, 25, { "corridorMode": v ? "open" : "close" }) }
+                SwitchRow { visible: page.imgReady && !imgCol.noData
+                    label: qsTr("Mirror"); hint: qsTr("Flips the picture left to right.")
                     enabledCtl: page.isAdmin; checked: parseInt(page.img.mirror || "0") === 1
                     onCommit: (v) => Devices.writeBcConfig(page.deviceRow, 26, 25, { "mirror": v ? 1 : 0 }) }
-                SwitchRow { label: qsTr("Upside down"); hint: qsTr("For a camera mounted on a ceiling.")
+                SwitchRow { visible: page.imgReady && !imgCol.noData
+                    label: qsTr("Upside down"); hint: qsTr("For a camera mounted on a ceiling.")
                     enabledCtl: page.isAdmin; checked: parseInt(page.img.flip || "0") === 1
                     onCommit: (v) => Devices.writeBcConfig(page.deviceRow, 26, 25, { "flip": v ? 1 : 0 }) }
             }
@@ -1347,6 +1385,10 @@ Item {
     function cameraCount() {
         var n = page.host.channelCount || 0;
         return n === 1 ? qsTr("1 camera") : qsTr("%1 cameras").arg(n);
+    }
+    function setRotation(deg) {
+        Devices.setRotationOverride(page.deviceRow, deg);
+        page.refreshCamera();
     }
     function sizeText(gb) {
         return gb >= 1000 ? qsTr("%1 TB").arg((gb / 1000).toFixed(1)) : qsTr("%1 GB").arg(Math.round(gb));

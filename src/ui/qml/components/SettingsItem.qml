@@ -9,6 +9,7 @@ Item {
     property string label: ""
     property string hint: ""
     property bool hintIsWarning: false
+    property string tag: ""   // a small chip after the label, e.g. "This computer"
     property int controlWidth: 0
     default property alias control: ctl.data
 
@@ -29,13 +30,29 @@ Item {
             Layout.fillWidth: true
             Layout.minimumWidth: 160
             spacing: 3
-            Text {
+            RowLayout {
                 Layout.fillWidth: true
-                text: item.label
-                color: Theme.text
-                font.pixelSize: 14
-                font.weight: Font.Medium
-                wrapMode: Text.WordWrap
+                spacing: 8
+                Text {
+                    Layout.maximumWidth: implicitWidth + 1
+                    Layout.fillWidth: true
+                    text: item.label
+                    color: Theme.text
+                    font.pixelSize: 14
+                    font.weight: Font.Medium
+                    wrapMode: Text.WordWrap
+                }
+                Rectangle {
+                    visible: item.tag.length > 0
+                    implicitWidth: tagText.implicitWidth + 14
+                    implicitHeight: 20
+                    radius: 10
+                    color: Qt.rgba(Theme.scopeApp.r, Theme.scopeApp.g, Theme.scopeApp.b, 0.14)
+                    border.color: Qt.rgba(Theme.scopeApp.r, Theme.scopeApp.g, Theme.scopeApp.b, 0.4)
+                    Text { id: tagText; anchors.centerIn: parent; text: item.tag
+                           color: Theme.scopeApp; font.pixelSize: 11; font.weight: Font.DemiBold }
+                }
+                Item { Layout.fillWidth: true }
             }
             Text {
                 visible: item.hint.length > 0

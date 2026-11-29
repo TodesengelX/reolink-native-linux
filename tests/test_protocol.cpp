@@ -129,6 +129,12 @@ private slots:
         QVERIFY(!result.protocol);
         QCOMPARE(result.fields.value("bright").toString(), QStringLiteral("120"));
         QCOMPARE(result.unknownFields.value("newFirmwareLeaf").toString(), QStringLiteral("x"));
+        // Corridor fields are kept (a Duo 3's reply, trimmed).
+        const auto corridor = rl::bcsettings::parse(
+            R"(<body><Image><corridorAbility>0</corridorAbility><corridorMode>close</corridorMode></Image></body>)",
+            200, *schema);
+        QCOMPARE(corridor.fields.value("corridorAbility").toString(), QStringLiteral("0"));
+        QCOMPARE(corridor.fields.value("corridorMode").toString(), QStringLiteral("close"));
     }
 
     void baichuanSettingsSchemaRejectsMalformedReply()
@@ -147,6 +153,10 @@ private slots:
         QVERIFY(rl::bcsettings::validateChanges(26, {{"bright", 255}}, &error));
         QVERIFY(!rl::bcsettings::validateChanges(26, {{"bright", 256}}, &error));
         QVERIFY(error.contains(QStringLiteral("bright")));
+        QVERIFY(rl::bcsettings::validateChanges(26, {{"corridorMode", QStringLiteral("open")}}, &error));
+        QVERIFY(rl::bcsettings::validateChanges(26, {{"corridorMode", QStringLiteral("close")}}, &error));
+        QVERIFY(!rl::bcsettings::validateChanges(26, {{"corridorMode", QStringLiteral("90")}}, &error));
+        QVERIFY(!rl::bcsettings::validateChanges(26, {{"corridorAbility", 1}}, &error));
         QVERIFY(rl::bcsettings::validateChanges(
             46, {{"valueTable", QStringLiteral("AA==")}}, &error));
         QVERIFY(rl::bcsettings::validateChanges(

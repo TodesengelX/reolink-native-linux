@@ -12,7 +12,10 @@ const QList<Schema> kSchemas = {
     {26, 25, QStringLiteral("image"), {}, ChannelScope::Channel,
      {QStringLiteral("bright"), QStringLiteral("contrast"), QStringLiteral("saturation"),
       QStringLiteral("sharpen"), QStringLiteral("mirror"), QStringLiteral("flip"),
-      QStringLiteral("DayNight/mode"), QStringLiteral("DayNight/Threshold")}, true},
+      QStringLiteral("DayNight/mode"), QStringLiteral("DayNight/Threshold"),
+      // Corridor mode: the camera turns its own picture 90° (open/close).
+      // corridorAbility 0 = the model can't (a Duo 3 reports 0).
+      QStringLiteral("corridorAbility"), QStringLiteral("corridorMode")}, true},
     {46, 47, QStringLiteral("motion"), {}, ChannelScope::Channel,
      {QStringLiteral("enable"), QStringLiteral("sensitivity"), QStringLiteral("valueTable")},
      true},
@@ -107,6 +110,12 @@ bool validateChanges(quint32 getCommand, const QVariantMap &changes, QString *er
                     && value.toString() != QLatin1String("color")
                     && value.toString() != QLatin1String("blackAndWhite"))
                     return fail(QStringLiteral("invalid day/night mode"));
+            } else if (key == QLatin1String("corridorMode")) {
+                if (value.toString() != QLatin1String("open")
+                    && value.toString() != QLatin1String("close"))
+                    return fail(QStringLiteral("invalid corridor mode"));
+            } else if (key == QLatin1String("corridorAbility")) {
+                return fail(QStringLiteral("corridorAbility is read-only"));
             } else if (key == QLatin1String("DayNight/Threshold")) {
                 if (value.toString() != QLatin1String("low")
                     && value.toString() != QLatin1String("medium")
