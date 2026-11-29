@@ -596,8 +596,9 @@ void DeviceManager::addStreamUrl(const QString &name, const QString &url)
         emit deviceError(url, m_db->lastError());
         return;
     }
-    if (!pass.isEmpty() && !m_credentials->store(rec.id, pass))
-        qCWarning(lcCore) << "Keyring unavailable; stream credentials not saved";
+    QString keyringError;
+    if (!pass.isEmpty() && !m_credentials->store(rec.id, pass, &keyringError))
+        postKeyringProblem(keyringError);
 
     beginInsertRows({}, m_entries.size(), m_entries.size());
     Entry e;
@@ -657,13 +658,19 @@ void DeviceManager::applyValidation(qint64 hostId, const Validation &v)
         // every backoff interval, and repeating it would spam any listener.
         const bool changed = m_entries.at(first).status != v.status
                              || m_entries.at(first).problem != v.problem;
-        // Failed/offline: keep the existing rows, just mark them.
+        // Failed/offline: keep the existing rows, just mark them. With the
+        // credentials rejected (or unreadable) nothing else may log in with
+        // them: live view, polling and settings would each burn an attempt
+        // off the device's lockout counter. Update credentials re-primes.
+        const bool badCredentials = v.problem == Problem::Auth || v.problem == Problem::Locked;
         for (int i = first; i < first + oldCount; ++i) {
             m_entries[i].online = false;
             m_entries[i].status = v.status;
             m_entries[i].problem = v.problem;
-            m_entries[i].primed = true;
+            m_entries[i].primed = !badCredentials;
             m_entries[i].password = v.password;
+            if (badCredentials)
+                m_entries[i].client.reset();
         }
         emit dataChanged(index(first), index(first + oldCount - 1));
         if (changed)
@@ -751,6 +758,20 @@ void DeviceManager::applyValidation(qint64 hostId, const Validation &v)
     emit countChanged();
 }
 
+void DeviceManager::postKeyringProblem(const QString &reason)
+{
+    QMetaObject::invokeMethod(
+        this,
+        [this, reason] {
+            // Once per run: every device would otherwise raise its own.
+            if (m_keyringProblemShown)
+                return;
+            m_keyringProblemShown = true;
+            emit keyringProblem(reason);
+        },
+        Qt::QueuedConnection);
+}
+
 void DeviceManager::postValidation(qint64 hostId, const Validation &v)
 {
     QMetaObject::invokeMethod(
@@ -773,15 +794,33 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
     const bool isBaichuan = rec.transport == QLatin1String("baichuan");
     m_pending.addFuture(QtConcurrent::run([this, rec, newPassword, storeNew, isStream,
                                             isBaichuan, hostId] {
-        if (storeNew && !newPassword.isEmpty())
-            m_credentials->store(hostId, newPassword);
+        // A failed save used to go unnoticed: the session ran on the typed
+        // password and only the next start found nothing saved (issue #49).
+        if (storeNew && !newPassword.isEmpty()) {
+            QString err;
+            if (!m_credentials->store(hostId, newPassword, &err))
+                postKeyringProblem(err);
+        }
 
         bool havePassword = false;
+        bool keyringDown = false;
+        QString keyringError;
         QString password = newPassword;
         if (password.isEmpty())
-            password = m_credentials->lookup(hostId, &havePassword);
+            password = m_credentials->lookup(hostId, &havePassword, &keyringDown, &keyringError);
         else
             havePassword = true;
+
+        if (keyringDown && !isStream) {
+            // Can't read the saved password: don't log in with an empty one
+            // (every rejected login counts toward the device's lockout).
+            postKeyringProblem(keyringError);
+            Validation v;
+            v.status = tr("can't read the saved password — keyring unavailable");
+            v.problem = Problem::Auth; // needs the user, not a retry loop
+            postValidation(hostId, v);
+            return;
+        }
 
         if (isStream) {
             const QString pw = password;
@@ -796,14 +835,6 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
                     m_validating.remove(hostId);
                 },
                 Qt::QueuedConnection);
-            return;
-        }
-
-        if (!havePassword && storeNew) {
-            Validation v;
-            v.status = tr("keyring unavailable — password not saved");
-            v.problem = Problem::Auth; // needs the user, not a retry loop
-            postValidation(hostId, v);
             return;
         }
 

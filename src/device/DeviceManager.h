@@ -323,6 +323,9 @@ signals:
     void connectivityChanged(qint64 hostId, int channel, const QString &name, bool online);
     // Once per host, ever: an NVR was reached with HTTP/RTSP turned off.
     void limitedNvrNotice(const QString &nvrName);
+    // Once per run: a password couldn't be saved to, or read from, the system
+    // keyring (issue #49). reason is the keyring's own message.
+    void keyringProblem(const QString &reason);
 
 private slots:
     void pollDetections();
@@ -414,6 +417,8 @@ private:
     qint64 baichuanPlaybackEpoch(int row, qint64 epoch) const;
     void applyValidation(qint64 hostId, const Validation &v);
     void postValidation(qint64 hostId, const Validation &v); // marshals to GUI thread
+    void postKeyringProblem(const QString &reason);           // marshals to GUI thread
+    bool m_keyringProblemShown = false;
     std::shared_ptr<ReolinkHttpClient> clientFor(int row);
     // Send one PTZ Set*/PtzCtrl command off the GUI thread; reports ptzCommandDone.
     void runPtzCommand(int row, const QString &label, const Json &command);

@@ -409,8 +409,20 @@ ApplicationWindow {
             qsTr("Back here, right-click the NVR, choose Remove NVR, then add it again with the + button so it connects over HTTPS.")
         ]
     }
+    NoticeDialog {
+        id: keyringDialog
+        title: qsTr("Passwords can't be saved")
+        steps: [
+            qsTr("Make sure a keyring service is running and unlocked: GNOME Keyring on most desktops, or KDE Wallet on KDE Plasma (turn it on in System Settings → KDE Wallet)."),
+            qsTr("Restart Reolink Client, then right-click each device and choose Update credentials… to save its password again.")
+        ]
+    }
     Connections {
         target: Devices
+        function onKeyringProblem(reason) {
+            keyringDialog.message = qsTr("Reolink Client stores device passwords in your system keyring, and the keyring isn't working (%1). Devices work for now, but you'll have to enter their passwords again after a restart.").arg(reason);
+            keyringDialog.open();
+        }
         function onLimitedNvrNotice(nvrName) {
             limitedNvrDialog.message = qsTr("%1 has its HTTPS and/or RTSP ports turned off, so PTZ controls and audio won't work for its cameras. Live view and playback still work.").arg(nvrName);
             limitedNvrDialog.open();

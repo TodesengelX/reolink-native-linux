@@ -25,29 +25,40 @@ static const SecretSchema *schema()
     return &s;
 }
 
-bool CredentialStore::store(qint64 hostId, const QString &password)
+bool CredentialStore::store(qint64 hostId, const QString &password, QString *errorOut)
 {
     GError *error = nullptr;
     const bool ok = secret_password_store_sync(
         schema(), SECRET_COLLECTION_DEFAULT, "Reolink device password",
         password.toUtf8().constData(), nullptr, &error,
         "host_id", QString::number(hostId).toUtf8().constData(), nullptr);
-    if (!ok && error) {
-        m_lastError = QString::fromUtf8(error->message);
-        qCWarning(lcCore) << "Keyring store failed:" << m_lastError;
-        g_error_free(error);
+    if (!ok) {
+        const QString reason = error ? QString::fromUtf8(error->message)
+                                     : QStringLiteral("the keyring refused the password");
+        m_lastError = reason;
+        if (errorOut)
+            *errorOut = reason;
+        qCWarning(lcCore) << "Keyring store failed:" << reason;
+        if (error)
+            g_error_free(error);
     }
     return ok;
 }
 
-QString CredentialStore::lookup(qint64 hostId, bool *ok)
+QString CredentialStore::lookup(qint64 hostId, bool *ok, bool *unavailable, QString *errorOut)
 {
+    if (unavailable)
+        *unavailable = false;
     GError *error = nullptr;
     gchar *secret = secret_password_lookup_sync(schema(), nullptr, &error,
                                                 "host_id", QString::number(hostId).toUtf8().constData(), nullptr);
     if (error) {
         m_lastError = QString::fromUtf8(error->message);
         qCWarning(lcCore) << "Keyring lookup failed:" << m_lastError;
+        if (errorOut)
+            *errorOut = m_lastError;
+        if (unavailable)
+            *unavailable = true;
         g_error_free(error);
         if (ok)
             *ok = false;

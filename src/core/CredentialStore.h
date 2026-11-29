@@ -10,9 +10,13 @@ namespace rl {
 class CredentialStore
 {
 public:
-    bool store(qint64 hostId, const QString &password);
-    // ok is set to false when the keyring is unavailable or the lookup failed.
-    QString lookup(qint64 hostId, bool *ok = nullptr);
+    // False when the keyring refused it (no Secret Service running, a locked
+    // or missing default collection...); `error` gets the keyring's reason.
+    bool store(qint64 hostId, const QString &password, QString *error = nullptr);
+    // ok is set to false when there is no saved password OR the keyring failed;
+    // `unavailable` (optional) is true only for the latter, with `error` set.
+    QString lookup(qint64 hostId, bool *ok = nullptr, bool *unavailable = nullptr,
+                   QString *error = nullptr);
     bool remove(qint64 hostId);
     QString lastError() const { return m_lastError; }
 
