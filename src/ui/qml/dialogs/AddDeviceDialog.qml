@@ -23,8 +23,15 @@ Dialog {
     // are probed one at a time (testDeviceResult carries no address, and
     // parallel sign-ins would count against every device's lockout at once);
     // the ones that pass are added, the rest are listed with the reason.
-    property var bulkQueue: []
+    property var bulkQueue: []      // { ip, info } from the scan
     property string bulkCurrent: ""
+    // How to connect to the device being added, from its own scan result:
+    // one that only answered on the native port gets port 9000, the rest
+    // HTTPS. The form's HTTPS/port fields describe the address typed by hand,
+    // not every scanned device (issue #56: Add all tried HTTPS on cameras
+    // whose web ports were off, while adding them one by one worked).
+    property bool bulkHttps: true
+    property int bulkPort: 0
     property int bulkTotal: 0
     property int bulkAdded: 0
     property var bulkFailed: []
@@ -42,9 +49,9 @@ Dialog {
         var out = [];
         Devices.count; // re-evaluate bindings when devices are added
         for (var i = 0; i < discoveredModel.count; ++i) {
-            var ip = discoveredModel.get(i).ip;
-            if (!isKnownAddr(ip))
-                out.push(ip);
+            var d = discoveredModel.get(i);
+            if (!isKnownAddr(d.ip))
+                out.push({ ip: d.ip, info: d.info });
         }
         return out;
     }
@@ -75,11 +82,13 @@ Dialog {
             return;
         }
         var q = bulkQueue.slice();
-        bulkCurrent = q.shift();
+        var next = q.shift();
         bulkQueue = q;
+        bulkHttps = next.info !== "baichuan";
+        bulkPort = next.info === "baichuan" ? 9000 : 0;
+        bulkCurrent = next.ip;
         testing = true;
-        Devices.testDevice(bulkCurrent, userField.text, passwordField.text, httpsCheck.checked,
-                           portField.text.length > 0 ? parseInt(portField.text) : 0);
+        Devices.testDevice(bulkCurrent, userField.text, passwordField.text, bulkHttps, bulkPort);
     }
     function problemText(problem, message) {
         if (problem === "transport") return qsTr("not reachable");
@@ -123,8 +132,7 @@ Dialog {
             if (dialog.bulkRunning) {
                 if (ok) {
                     Devices.addDevice(dialog.bulkCurrent, userField.text, passwordField.text,
-                                      httpsCheck.checked,
-                                      portField.text.length > 0 ? parseInt(portField.text) : 0);
+                                      dialog.bulkHttps, dialog.bulkPort);
                     dialog.bulkAdded++;
                 } else {
                     var f = dialog.bulkFailed.slice();
