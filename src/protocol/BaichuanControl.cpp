@@ -324,6 +324,55 @@ int BaichuanControl::readEnable(quint32 getCmdId, int channel)
     return xml.mid(a + 8, b - a - 8).trimmed().toInt();
 }
 
+QVector<BaichuanControl::ChannelSlot> BaichuanControl::parseChannelInfoList(const QByteArray &xml)
+{
+    QVector<ChannelSlot> out;
+    QXmlStreamReader r(xml);
+    ChannelSlot cur;
+    bool inInfo = false;
+    QString tag;
+    while (!r.atEnd()) {
+        const auto token = r.readNext();
+        if (token == QXmlStreamReader::StartElement) {
+            tag = r.name().toString();
+            if (tag == QLatin1String("ChannelInfo")) {
+                inInfo = true;
+                cur = ChannelSlot{};
+            }
+        } else if (token == QXmlStreamReader::Characters && inInfo && !r.isWhitespace()) {
+            const QString text = r.text().toString().trimmed();
+            if (tag == QLatin1String("channelId")) {
+                bool ok = false;
+                const int ch = text.toInt(&ok);
+                if (ok)
+                    cur.channel = ch;
+            } else if (tag == QLatin1String("state")) {
+                cur.connected = text.compare(QLatin1String("connect"), Qt::CaseInsensitive) == 0;
+            } else if (tag == QLatin1String("uid")) {
+                cur.uid = text;
+            }
+        } else if (token == QXmlStreamReader::EndElement) {
+            if (r.name() == QLatin1String("ChannelInfo")) {
+                inInfo = false;
+                if (cur.channel >= 0)
+                    out.append(cur);
+            }
+            tag.clear();
+        }
+    }
+    return out;
+}
+
+QByteArray BaichuanControl::waitForPush(quint32 cmdId, int timeoutMs)
+{
+    if (!isOpen())
+        return {};
+    Msg msg;
+    if (!recvMatch(m_sock.get(), m_netBuf, cmdId, msg, timeoutMs))
+        return {};
+    return decryptReply(msg, m_aesKey);
+}
+
 QHash<int, BaichuanControl::LightAbility>
 BaichuanControl::parseLightAbilities(const QByteArray &xml)
 {

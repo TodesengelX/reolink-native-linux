@@ -321,6 +321,8 @@ signals:
     // A camera (channel >= 0) or a whole host (channel == -1) changed
     // connectivity. name is the camera/host display name.
     void connectivityChanged(qint64 hostId, int channel, const QString &name, bool online);
+    // Once per host, ever: an NVR was reached with HTTP/RTSP turned off.
+    void limitedNvrNotice(const QString &nvrName);
 
 private slots:
     void pollDetections();
@@ -387,6 +389,9 @@ private:
         QString hostName; // device/NVR name from GetDevInfo
         QString model;
         int channelNum = 0;
+        // Baichuan-only NVR whose HTTP (80/443) or RTSP (554) port is closed:
+        // no HTTP abilities, so PTZ and two-way audio controls are missing.
+        bool portsLimited = false;
         bool isAdmin = false;
         bool talk = false;
         QString password;

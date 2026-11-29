@@ -51,6 +51,45 @@ private slots:
         QCOMPARE(info.subSize, QSize(640, 360));
     }
 
+    void baichuanDeviceInfoNvr()
+    {
+        // RLN8-410 v3.6.5 login reply (HTTP disabled): no <name>, type "nvr".
+        const QByteArray xml = R"(<body><DeviceInfo version="1.1"><type>nvr</type>
+            <channelNum>12</channelNum><analogChnNum>0</analogChnNum>
+            <resolution><width>928</width><height>480</height></resolution>
+            <typeInfo>NVR</typeInfo></DeviceInfo></body>)";
+        const BaichuanSession::DeviceInfo info = BaichuanSession::parseDeviceInfo(xml);
+        QVERIFY(info.isNvr);
+        QCOMPARE(info.channelNum, 12);
+        QVERIFY(!BaichuanSession::parseDeviceInfo(
+                     R"(<body><DeviceInfo><type>ipc</type></DeviceInfo></body>)")
+                     .isNvr);
+    }
+
+    void baichuanChannelInfoList()
+    {
+        // Shape of the cmd-145 push from an RLN8-410 (UIDs shortened).
+        const QByteArray xml = R"(<?xml version="1.0" encoding="UTF-8" ?>
+            <body><ChannelInfoList version="1.1">
+            <ChannelInfo><channelId>0</channelId><state>connect</state><changed>0</changed>
+              <uid>UID0</uid><fakeUid>FAKE_00</fakeUid>
+              <streamSupport>mainStream,subStream,externStream</streamSupport></ChannelInfo>
+            <ChannelInfo><channelId>4</channelId><state>connect</state><uid>UID4</uid></ChannelInfo>
+            <ChannelInfo><channelId>5</channelId><state>none</state></ChannelInfo>
+            </ChannelInfoList></body>)";
+        const auto chanSlots = BaichuanControl::parseChannelInfoList(xml);
+        QCOMPARE(chanSlots.size(), 3);
+        QCOMPARE(chanSlots[0].channel, 0);
+        QVERIFY(chanSlots[0].connected);
+        QCOMPARE(chanSlots[0].uid, QStringLiteral("UID0"));
+        QCOMPARE(chanSlots[1].channel, 4);
+        QVERIFY(chanSlots[1].connected);
+        QCOMPARE(chanSlots[2].channel, 5);
+        QVERIFY(!chanSlots[2].connected);
+        QVERIFY(chanSlots[2].uid.isEmpty());
+        QVERIFY(BaichuanControl::parseChannelInfoList(QByteArray()).isEmpty());
+    }
+
     void baichuanDeviceInfoAdminMarker()
     {
         const QByteArray xml = R"(<body><DeviceInfo><name>Porch</name><userLevel>admin</userLevel>

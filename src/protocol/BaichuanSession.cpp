@@ -174,6 +174,12 @@ BaichuanSession::DeviceInfo parseLoginDeviceInfoImpl(const QByteArray &xml)
             const QString tag = elementStack.isEmpty() ? QString() : elementStack.last();
             const QString text = r.text().toString().trimmed();
             if (inDeviceInfo) {
+                if (tag == QLatin1String("type") || tag == QLatin1String("typeInfo")) {
+                    const QString t = text.toLower();
+                    if (t == QLatin1String("nvr") || t == QLatin1String("wifi_nvr")
+                        || t == QLatin1String("homehub"))
+                        out.isNvr = true;
+                }
                 if (tag == QLatin1String("name") && out.name.isEmpty())
                     out.name = text;
                 else if (tag == QLatin1String("type") && out.model.isEmpty())

@@ -19,6 +19,7 @@ public:
         QString name;
         QString model;
         int channelNum = 1;
+        bool isNvr = false; // <type> nvr/wifi_nvr/homehub (or <typeInfo> NVR…)
         QString mainCodec; // empty = let FFmpeg probe
         QSize mainSize;
         QSize subSize;

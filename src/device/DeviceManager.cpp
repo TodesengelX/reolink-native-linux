@@ -17,6 +17,7 @@
 #include <QRegularExpression>
 #include <QSettings>
 #include <QSet>
+#include <QTcpSocket>
 #include <QUrl>
 #include <QVariant>
 #include <QThread>
@@ -695,6 +696,15 @@ void DeviceManager::applyValidation(qint64 hostId, const Validation &v)
     rec.kind = v.channelNum > 1 ? QStringLiteral("nvr") : QStringLiteral("camera");
     m_db->updateHost(rec);
 
+    if (v.portsLimited) {
+        const QString key = QStringLiteral("notices/limitedNvr/%1").arg(rec.id);
+        QSettings settings;
+        if (!settings.value(key, false).toBool()) {
+            settings.setValue(key, true);
+            emit limitedNvrNotice(rec.name);
+        }
+    }
+
     // Build the new per-channel entries.
     QVector<Entry> fresh;
     fresh.reserve(v.channels.size());
@@ -813,7 +823,67 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
             qCInfo(lcProto) << rec.addr << "Baichuan validation: username" << rec.username
                             << "loginOk" << result.ok << "deviceAdmin" << result.device.isAdmin
                             << "effectiveAdmin" << v.isAdmin;
-            if (result.ok) {
+            if (result.ok && (result.device.isNvr || result.device.channelNum > 1)) {
+                // NVR with HTTP disabled (RLN8-410 v3.6.5 ships that way): its
+                // cameras come from the cmd-145 ChannelInfoList it pushes after
+                // login, names/models from cmd 318, its own from cmd 80.
+                v.online = true;
+                v.status = tr("online");
+                v.problem = Problem::None;
+                v.channelNum = qMax(2, result.device.channelNum);
+                BaichuanControl bc({rec.addr, rec.port, rec.username, password});
+                if (bc.open()) {
+                    QVector<BaichuanControl::ChannelSlot> chanSlots =
+                        BaichuanControl::parseChannelInfoList(bc.waitForPush(145, 4000));
+                    const bool fromPush = !chanSlots.isEmpty();
+                    if (!fromPush) {
+                        // No push: probe each slot; an empty one answers 400.
+                        for (int c = 0; c < result.device.channelNum && c < 64; ++c)
+                            chanSlots.append({c, true, QString()});
+                    }
+                    const QVariantMap host = bc.getConfigFlat(80, -1);
+                    if (!host.value(QStringLiteral("name")).toString().isEmpty())
+                        v.hostName = host.value(QStringLiteral("name")).toString();
+                    if (!host.value(QStringLiteral("type")).toString().isEmpty())
+                        v.model = host.value(QStringLiteral("type")).toString();
+                    for (const auto &slot : std::as_const(chanSlots)) {
+                        if (!slot.connected)
+                            continue;
+                        const QVariantMap info = bc.getConfigFlat(318, slot.channel);
+                        if (!fromPush && !info.contains(QStringLiteral("channelId")))
+                            continue;
+                        ChannelResult ch;
+                        ch.channel = slot.channel;
+                        ch.name = info.value(QStringLiteral("name")).toString();
+                        if (ch.name.isEmpty())
+                            ch.name = tr("Channel %1").arg(slot.channel + 1);
+                        ch.online = true;
+                        ch.uid = slot.uid;
+                        v.channels.append(ch);
+                    }
+                    bc.close();
+                }
+                // A quick look at the HTTP and RTSP ports (closed ports refuse
+                // at once on a LAN; 400 ms caps a filtered one).
+                auto portOpen = [&](quint16 port) {
+                    QTcpSocket s;
+                    s.connectToHost(rec.addr, port);
+                    const bool open = s.waitForConnected(400);
+                    s.abort();
+                    return open;
+                };
+                const bool httpOpen = portOpen(80) || portOpen(443);
+                const bool rtspOpen = portOpen(554);
+                v.portsLimited = !httpOpen || !rtspOpen;
+                qCInfo(lcProto) << rec.addr << "Baichuan NVR: channelNum" << result.device.channelNum
+                                << "connected cameras" << v.channels.size() << "http" << httpOpen
+                                << "rtsp" << rtspOpen;
+                if (v.channels.isEmpty()) {
+                    v.online = false;
+                    v.status = tr("NVR reports no connected cameras");
+                    v.problem = Problem::Unreachable; // retry: cameras may still be booting
+                }
+            } else if (result.ok) {
                 v.online = true;
                 v.status = tr("online");
                 v.problem = Problem::None;

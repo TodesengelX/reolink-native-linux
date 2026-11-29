@@ -400,8 +400,21 @@ ApplicationWindow {
             }
         }
     }
+    NoticeDialog {
+        id: limitedNvrDialog
+        title: qsTr("Some features are turned off on this NVR")
+        steps: [
+            qsTr("On the NVR's screen, or in the official Reolink app, open Settings → Network → Advanced → Server Settings (called Port Settings on some firmware)."),
+            qsTr("Turn on HTTPS and RTSP, then save."),
+            qsTr("Back here, right-click the NVR, choose Remove NVR, then add it again with the + button so it connects over HTTPS.")
+        ]
+    }
     Connections {
         target: Devices
+        function onLimitedNvrNotice(nvrName) {
+            limitedNvrDialog.message = qsTr("%1 has its HTTPS and/or RTSP ports turned off, so PTZ controls and audio won't work for its cameras. Live view and playback still work.").arg(nvrName);
+            limitedNvrDialog.open();
+        }
         function onSnapshotSaved(row, path) { toast.show(qsTr("Snapshot saved"), false); }
         function onSnapshotFailed(row, error) { toast.show(qsTr("Snapshot failed: %1").arg(error), true); }
         function onSettingApplied(row, command, ok, error) {

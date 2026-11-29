@@ -6,6 +6,7 @@
 #include <QHash>
 #include <QString>
 #include <QVariantMap>
+#include <QVector>
 
 #include "BaichuanSettings.h"
 
@@ -93,6 +94,23 @@ public:
     // is classification metadata only and does not imply that a lamp exists.
     static QHash<int, LightAbility> parseLightAbilities(const QByteArray &xml);
     QHash<int, LightAbility> lightAbilities();
+
+    // One slot of an NVR's cmd-145 ChannelInfoList. The NVR pushes that list
+    // right after login and refuses to send it on request (405), so it is
+    // read with waitForPush(). connected = <state>connect</state>; empty
+    // slots report <state>none</state>. Verified on an RLN8-410 (v3.6.5) with
+    // HTTP disabled, the firmware's default.
+    struct ChannelSlot {
+        int channel = -1;
+        bool connected = false;
+        QString uid;
+    };
+    static QVector<ChannelSlot> parseChannelInfoList(const QByteArray &xml);
+
+    // Wait up to timeoutMs for an unsolicited push with this cmd_id (buffered
+    // pushes that arrived during open() count). Returns the decrypted body, or
+    // empty on timeout. Call before other RPCs: those skip and drop pushes.
+    QByteArray waitForPush(quint32 cmdId, int timeoutMs);
 
     // Parse a command's config XML into a flat { leafTag: value } map (first
     // occurrence of each tag wins — fine because a device config's scalar tags

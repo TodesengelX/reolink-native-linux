@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [Unreleased]
+
+### Fixed
+
+- **NVRs with their web ports turned off now show their cameras.** Newer NVR
+  firmware (an RLN8-410 on v3.6.5, for example) ships with HTTP, HTTPS and
+  RTSP turned off, leaving only the native port 9000. Such an NVR was added as
+  a single camera with nothing under it. The app now reads the NVR's camera
+  list, names and model over the native connection.
+
+### Added
+
+- A one-time notice when an NVR is reached with HTTPS or RTSP turned off: PTZ
+  controls and audio won't work, with short steps to turn the ports on and
+  re-add the NVR.
+
 ## [0.2.1] — 2026-11-19
 
 ### Fixed
