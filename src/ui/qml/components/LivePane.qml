@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl // IconImage: tints the toolbar icons
 import QtQuick.Window
 import QtMultimedia
 import ReolinkApp
@@ -469,10 +470,11 @@ Rectangle {
         spacing: 6
         visible: root.batterySleeping
         z: 5
-        Text {
+        IconImage {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: "\u{1F50B}"
-            font.pixelSize: 22
+            source: "qrc:/icons/ui/battery.png"
+            sourceSize: Qt.size(24, 24)
+            color: Theme.textMuted
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -758,7 +760,8 @@ Rectangle {
             spacing: 2
 
             component ToolButton: Rectangle {
-                property string glyph: ""
+                property string glyph: ""   // text label (HD/SD) when there is no icon
+                property string icon: ""    // name under :/icons/ui (Material Symbols)
                 property string tip: ""
                 property bool active: false
                 property bool enabledTool: true
@@ -768,9 +771,17 @@ Rectangle {
                 color: active ? Theme.accentDim : (hover.hovered ? Theme.surfaceAlt : "transparent")
                 Text {
                     anchors.centerIn: parent
+                    visible: parent.icon === ""
                     text: parent.glyph
                     color: parent.active ? Theme.text : Theme.textMuted
                     font.pixelSize: 14
+                }
+                IconImage {
+                    anchors.centerIn: parent
+                    visible: parent.icon !== ""
+                    source: parent.icon !== "" ? "qrc:/icons/ui/" + parent.icon + ".png" : ""
+                    sourceSize: Qt.size(18, 18)
+                    color: parent.active || hover.hovered ? Theme.text : Theme.textMuted
                 }
                 HoverHandler { id: hover }
                 ToolTip {
@@ -801,20 +812,20 @@ Rectangle {
                 }
             }
             ToolButton {
-                glyph: "◉"; enabledTool: true
+                icon: "snapshot"; enabledTool: true
                 tip: qsTr("Save snapshot")
                 onActivated: Devices.snapshot(root.deviceRow)
             }
             // Manual record: taps the displayed stream, no second connection.
             ToolButton {
-                glyph: "⏺"; active: player.recording
+                icon: "record"; active: player.recording
                 tip: player.recording ? qsTr("Stop recording") : qsTr("Record video")
                 onActivated: player.recording ? player.stopRecording() : player.startRecording()
             }
             // Listen: one camera at a time. Shown on every pane — the camera's
             // ability report doesn't say whether it has a mic, the stream does.
             ToolButton {
-                glyph: root.audioOn ? "🔊" : "🔈"; active: root.audioOn
+                icon: root.audioOn ? "volume-on" : "volume-off"; active: root.audioOn
                 tip: !root.audioOn ? qsTr("Listen")
                      : (player.state === StreamPlayer.Streaming && !player.hasAudio)
                        ? qsTr("No audio on this camera's stream — enable Audio in its Encoding settings")
@@ -822,13 +833,13 @@ Rectangle {
                 onActivated: root.audioToggled(root.deviceRow)
             }
             ToolButton {
-                glyph: "⊕"; active: root.zoom > 1.01
+                icon: "zoom"; active: root.zoom > 1.01
                 tip: root.zoom > 1.01 ? qsTr("Reset zoom") : qsTr("Digital zoom (scroll to adjust)")
                 onActivated: { if (root.zoom > 1.01) { root.zoom = 1; root.panX = 0; root.panY = 0; }
                                else root.zoom = 2; }
             }
             ToolButton {
-                glyph: "⇅"; active: root.ptzOpen; enabledTool: root.capPtz
+                icon: "ptz"; active: root.ptzOpen; enabledTool: root.capPtz
                 tip: qsTr("PTZ controls")
                 onActivated: root.ptzOpen = !root.ptzOpen
             }
@@ -836,12 +847,12 @@ Rectangle {
             // transport (DESIGN §5.4) and wires in with the M12 protocol work;
             // this toggles the UI state and mic intent today.
             ToolButton {
-                glyph: "🎙"; active: root.talkActive; enabledTool: root.capTalk
+                icon: "talk"; active: root.talkActive; enabledTool: root.capTalk
                 tip: qsTr("Two-way talk (coming soon)")
                 onActivated: root.talkActive = !root.talkActive
             }
             ToolButton {
-                glyph: "📢"; enabledTool: root.capSiren
+                icon: "siren"; enabledTool: root.capSiren
                 tip: qsTr("Sound siren")
                 // AudioAlarmPlay takes its fields FLAT in param (verified on real
                 // firmware — a Set*-style wrapped object gets rspCode -4 "param
@@ -850,7 +861,7 @@ Rectangle {
                     { "alarm_mode": "times", "times": 1, "channel": Devices.channelOf(root.deviceRow) })
             }
             ToolButton {
-                glyph: "💡"; active: root.lightOn; enabledTool: root.capLight
+                icon: "light"; active: root.lightOn; enabledTool: root.capLight
                 tip: root.lightType === "floodlight"
                      ? (root.lightOn ? qsTr("Turn floodlight off") : qsTr("Turn floodlight on"))
                      : root.lightType === "spotlight"
@@ -860,12 +871,12 @@ Rectangle {
             }
             // Pop out into a detached window (drag to another monitor).
             ToolButton {
-                glyph: "⧉"
+                icon: "pop-out"
                 tip: qsTr("Pop out to a window")
                 onActivated: if (root.hasSource) root.popOut(root.deviceRow, root.label)
             }
             ToolButton {
-                glyph: "⛶"
+                icon: "maximize"
                 tip: root.forceMain ? qsTr("Restore grid") : qsTr("Maximize")
                 onActivated: if (root.hasSource) root.toggleMaximize(root.deviceRow)
             }
