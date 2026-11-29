@@ -8,6 +8,7 @@
 #include <QAudioSink>
 #include <QDateTime>
 #include <QDeadlineTimer>
+#include <QSettings>
 #include <QThread>
 #include <QUrl>
 #include <QMediaDevices>
@@ -547,9 +548,16 @@ bool emitFrame(const std::shared_ptr<Session> &s, AVFrame *out,
 // zero-copy path (DMA-BUF→GL lands with the GPU render spike, DESIGN §5.2) but
 // it already moves decode off the CPU, which is what lets a 16-tile grid scale.
 // Any failure falls back to software decode, per-stream and silently.
+// GPU decode, default on. Device Settings → System → "Hardware video decoding"
+// turns it off (issue #44: a GPU busy with games stalls the camera views); the
+// RL_HWDECODE environment variable, when set, overrides the setting. Read per
+// stream open, so a change applies to the next stream that starts.
 bool hwDecodeEnabled()
 {
-    return qgetenv("RL_HWDECODE") != "0"; // default on
+    const QByteArray env = qgetenv("RL_HWDECODE");
+    if (!env.isEmpty())
+        return env != "0";
+    return QSettings().value(QStringLiteral("video/hardwareDecode"), true).toBool();
 }
 
 AVPixelFormat getHwFormat(AVCodecContext *ctx, const AVPixelFormat *fmts)
