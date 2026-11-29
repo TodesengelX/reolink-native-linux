@@ -105,6 +105,18 @@ Item {
 
     // Audio follows a camera, not a row: rows are rebuilt at start-up and when
     // an NVR reconnects, so the saved camera is re-applied when its row appears.
+    // The one camera on screen in single view (the 1-camera layout, or a
+    // maximized camera); -1 in a multi-camera grid. With sound on, switching
+    // that camera takes the sound along: the camera you were listening to is
+    // no longer on screen.
+    readonly property int singleViewRow: maximizedIndex >= 0 ? maximizedIndex
+                                        : (preset === 1 ? rowAt(0) : -1)
+    function followSingleView() {
+        if (audioIndex >= 0 && singleViewRow >= 0 && singleViewRow !== audioIndex)
+            setAudio(singleViewRow);
+    }
+    onSingleViewRowChanged: followSingleView()
+
     property string pendingAudio: ""
     function applyPendingAudio() {
         if (pendingAudio === "")
@@ -114,6 +126,7 @@ Item {
         if (row >= 0) {
             audioIndex = row;
             pendingAudio = "";
+            followSingleView(); // restored onto a camera that isn't the one on screen
         }
     }
     function setAudio(row) {
