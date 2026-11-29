@@ -371,7 +371,7 @@ QByteArray BaichuanControl::waitForPush(quint32 cmdId, int timeoutMs)
     Msg msg;
     if (!recvMatch(m_sock.get(), m_netBuf, cmdId, msg, timeoutMs))
         return {};
-    return decryptReply(msg, m_aesKey);
+    return decryptReply(msg, m_cipher, m_aesKey);
 }
 
 QHash<int, BaichuanControl::LightAbility>
