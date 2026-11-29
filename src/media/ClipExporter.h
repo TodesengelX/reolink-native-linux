@@ -27,7 +27,7 @@ public:
         qint64 endEpoch = 0;
         QString path;                  // output .mp4
         QSize declaredSize;            // fallback if the bitstream doesn't say
-        int rotationOverride = 0;      // the camera's manual view rotation (degrees CCW, as VideoOutput)
+        int rotationOverride = 0;      // the camera's manual view rotation (degrees clockwise, as VideoOutput)
     };
     struct Result {
         bool ok = false;
@@ -51,7 +51,7 @@ public:
     // with no declared size, extremely portrait) combined with the camera's
     // manual rotation. Written to the MP4 as a display matrix, so the picture
     // is still stream-copied.
-    static int rotationCw(QSize coded, QSize declared, int overrideCcw);
+    static int rotationCw(QSize coded, QSize declared, int overrideCw);
 };
 
 } // namespace rl

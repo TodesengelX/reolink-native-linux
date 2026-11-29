@@ -946,10 +946,11 @@ private slots:
         // No declared size: extreme portrait counts as transposed.
         QCOMPARE(ClipExporter::rotationCw({2160, 7680}, {}, 0), 270);
         QCOMPARE(ClipExporter::rotationCw({1080, 1920}, {}, 0), 0);
-        // Manual rotation is counter-clockwise (VideoOutput.orientation).
-        QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 90), 270);
-        QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 270), 90);
-        QCOMPARE(ClipExporter::rotationCw({2160, 7680}, {7680, 2160}, 270), 0);
+        // Manual rotation is clockwise (Qt 6 VideoOutput.orientation) and adds.
+        QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 90), 90);
+        QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 270), 270);
+        QCOMPARE(ClipExporter::rotationCw({2160, 7680}, {7680, 2160}, 90), 0);
+        QCOMPARE(ClipExporter::rotationCw({2160, 7680}, {7680, 2160}, 270), 180);
         QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 180), 180);
     }
 

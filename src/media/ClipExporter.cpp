@@ -312,7 +312,7 @@ struct ExportState {
 
 } // namespace
 
-int ClipExporter::rotationCw(QSize coded, QSize declared, int overrideCcw)
+int ClipExporter::rotationCw(QSize coded, QSize declared, int overrideCw)
 {
     int autoCw = 0;
     const int w = coded.width();
@@ -323,8 +323,9 @@ int ClipExporter::rotationCw(QSize coded, QSize declared, int overrideCcw)
     } else if (w > 0 && h > w * 2) {
         autoCw = 270;
     }
-    // VideoOutput.orientation turns counter-clockwise, after the frame's own turn.
-    return (((autoCw - overrideCcw) % 360) + 360) % 360;
+    // Qt 6 VideoOutput.orientation turns the picture clockwise on screen, on
+    // top of the frame's own turn.
+    return (((autoCw + overrideCw) % 360) + 360) % 360;
 }
 
 ClipExporter::Result ClipExporter::run(const Request &req, const std::atomic<bool> &cancel,
