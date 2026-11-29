@@ -400,6 +400,35 @@ struct AudioDecoder {
     }
 };
 
+// Replace a stream's display matrix with a clockwise turn of `cw` degrees (0
+// removes it). av_display_rotation_set() takes the clockwise angle here: the
+// matrix reads back as -cw, and players (streamRotation below, ffplay, mpv)
+// turn the picture by the negation of that. Checked on a Duo 3 recording.
+void setDisplayRotation(AVStream *st, int cw)
+{
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(60, 15, 100)
+    AVCodecParameters *par = st->codecpar;
+    av_packet_side_data_remove(par->coded_side_data, &par->nb_coded_side_data,
+                               AV_PKT_DATA_DISPLAYMATRIX);
+    if (cw == 0)
+        return;
+    int32_t matrix[9];
+    av_display_rotation_set(matrix, cw);
+    if (AVPacketSideData *sd = av_packet_side_data_new(&par->coded_side_data,
+                                                       &par->nb_coded_side_data,
+                                                       AV_PKT_DATA_DISPLAYMATRIX,
+                                                       sizeof matrix, 0))
+        memcpy(sd->data, matrix, sizeof matrix);
+#else
+    if (cw == 0)
+        return; // older FFmpeg: a fresh stream carries no matrix to remove
+    int32_t matrix[9];
+    av_display_rotation_set(matrix, cw);
+    if (uint8_t *sd = av_stream_new_side_data(st, AV_PKT_DATA_DISPLAYMATRIX, sizeof matrix))
+        memcpy(sd, matrix, sizeof matrix);
+#endif
+}
+
 // Stream-copy recorder: taps the live demux, muxing video packets into an MP4
 // without re-encoding (DESIGN §5.5). Starts on the next keyframe and rebases
 // timestamps so the file begins at t=0.
@@ -414,7 +443,9 @@ struct Recorder {
 
     bool active() const { return oc != nullptr; }
 
-    bool open(const QString &outPath, const AVStream *in)
+    // displayCw: clockwise turn that shows the picture upright (0 = none),
+    // written as the file's display matrix so players turn it the same way.
+    bool open(const QString &outPath, const AVStream *in, int displayCw = 0)
     {
         path = outPath;
         inIndex = in->index;
@@ -426,6 +457,7 @@ struct Recorder {
         if (!out || avcodec_parameters_copy(out->codecpar, in->codecpar) < 0)
             return false;
         out->codecpar->codec_tag = 0; // let the muxer choose (avc1/hvc1)
+        setDisplayRotation(out, displayCw);
         outIndex = out->index;
         if (!(oc->oformat->flags & AVFMT_NOFILE) &&
             avio_open(&oc->pb, p.constData(), AVIO_FLAG_WRITE) < 0)
@@ -925,10 +957,19 @@ bool runSession(const std::shared_ptr<Session> &s)
                 QMutexLocker lock(&s->recMutex);
                 path = s->recPath;
             }
-            if (recorder.open(path, stream)) {
+            // Turn the file the way the camera is shown: the automatic fix for
+            // a transposed stream (`rotation`) plus the manual view rotation.
+            // Both are clockwise (Qt 6 VideoOutput.orientation turns the
+            // picture clockwise on screen).
+            const int autoCw = rotation == QtVideo::Rotation::Clockwise90 ? 90
+                             : rotation == QtVideo::Rotation::Clockwise180 ? 180
+                             : rotation == QtVideo::Rotation::Clockwise270 ? 270 : 0;
+            const int cw = (((autoCw + s->viewRotation.load()) % 360) + 360) % 360;
+            if (recorder.open(path, stream, cw)) {
                 s->recording.store(true);
                 postRecording(s, true, path, QString());
-                qCInfo(lcMedia) << redacted(source) << "recording to" << path;
+                qCInfo(lcMedia) << redacted(source) << "recording to" << path
+                                << "turned" << cw << "degrees clockwise";
             } else {
                 recorder.finalize();
                 s->recordRequested.store(false);
@@ -1214,6 +1255,17 @@ void StreamPlayer::setExpectedSize(const QSize &size)
     emit expectedSizeChanged();
 }
 
+void StreamPlayer::setViewRotation(int degrees)
+{
+    degrees = ((degrees % 360) + 360) % 360;
+    if (m_viewRotation == degrees)
+        return;
+    m_viewRotation = degrees;
+    if (m_session)
+        m_session->viewRotation.store(degrees); // a recording opened later uses it
+    emit viewRotationChanged();
+}
+
 void StreamPlayer::setPacketSource(std::function<int(unsigned char *, int)> reader,
                                    const QString &format, std::function<void()> onStop)
 {
@@ -1287,6 +1339,7 @@ void StreamPlayer::start()
     s->readPacket = m_pendingReader;
     s->forcedFormat = m_pendingFormat;
     s->expectedSize = m_expectedSize;
+    s->viewRotation.store(m_viewRotation);
     s->loop.store(m_loop);
     s->retryOnError.store(m_retryOnError);
     if (!m_audioRing)

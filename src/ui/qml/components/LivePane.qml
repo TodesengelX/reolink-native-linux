@@ -267,6 +267,7 @@ Rectangle {
         id: player
         videoSink: video.videoSink
         audioEnabled: root.audioOn
+        viewRotation: root.viewRotation // so Record video saves it upright
     }
 
     Component.onDestruction: player.stop()
