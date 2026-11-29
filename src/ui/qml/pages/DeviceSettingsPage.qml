@@ -1,3 +1,4 @@
+import QtCore
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -794,6 +795,29 @@ Item {
                 Text { text: page.val("GetDevInfo","DevInfo","hardVer") || "—"; color: Theme.textMuted; font.pixelSize: 12 } }
             SettingRow { label: qsTr("Channels")
                 Text { text: String(page.val("GetDevInfo","DevInfo","channelNum") || "—"); color: Theme.textMuted; font.pixelSize: 12 } }
+
+            // App setting, not the device's: applies to every camera.
+            Settings {
+                id: videoStore
+                category: "video"
+                property bool hardwareDecode: true
+            }
+            Text {
+                Layout.topMargin: Theme.spacing
+                text: qsTr("This computer")
+                color: Theme.text; font.pixelSize: 13; font.bold: true
+            }
+            SwitchRow {
+                label: qsTr("Hardware video decoding")
+                checked: videoStore.hardwareDecode
+                onCommit: (v) => videoStore.hardwareDecode = v
+            }
+            Text {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                color: Theme.textMuted; font.pixelSize: 11
+                text: qsTr("Decodes camera video on the graphics card. Turn it off to use the processor instead, for example if games or other apps need the graphics card. Applies to video opened after the change.")
+            }
             Item { Layout.fillHeight: true }
             Rectangle {
                 implicitWidth: rebootText.implicitWidth + 24

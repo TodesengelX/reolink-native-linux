@@ -8,6 +8,7 @@
 #include <QAudioSink>
 #include <QDateTime>
 #include <QDeadlineTimer>
+#include <QSettings>
 #include <QThread>
 #include <QUrl>
 #include <QMediaDevices>
@@ -399,6 +400,35 @@ struct AudioDecoder {
     }
 };
 
+// Replace a stream's display matrix with a clockwise turn of `cw` degrees (0
+// removes it). av_display_rotation_set() takes the clockwise angle here: the
+// matrix reads back as -cw, and players (streamRotation below, ffplay, mpv)
+// turn the picture by the negation of that. Checked on a Duo 3 recording.
+void setDisplayRotation(AVStream *st, int cw)
+{
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(60, 15, 100)
+    AVCodecParameters *par = st->codecpar;
+    av_packet_side_data_remove(par->coded_side_data, &par->nb_coded_side_data,
+                               AV_PKT_DATA_DISPLAYMATRIX);
+    if (cw == 0)
+        return;
+    int32_t matrix[9];
+    av_display_rotation_set(matrix, cw);
+    if (AVPacketSideData *sd = av_packet_side_data_new(&par->coded_side_data,
+                                                       &par->nb_coded_side_data,
+                                                       AV_PKT_DATA_DISPLAYMATRIX,
+                                                       sizeof matrix, 0))
+        memcpy(sd->data, matrix, sizeof matrix);
+#else
+    if (cw == 0)
+        return; // older FFmpeg: a fresh stream carries no matrix to remove
+    int32_t matrix[9];
+    av_display_rotation_set(matrix, cw);
+    if (uint8_t *sd = av_stream_new_side_data(st, AV_PKT_DATA_DISPLAYMATRIX, sizeof matrix))
+        memcpy(sd, matrix, sizeof matrix);
+#endif
+}
+
 // Stream-copy recorder: taps the live demux, muxing video packets into an MP4
 // without re-encoding (DESIGN §5.5). Starts on the next keyframe and rebases
 // timestamps so the file begins at t=0.
@@ -409,13 +439,25 @@ struct Recorder {
     AVRational inTb{};
     bool waitingKey = true;
     qint64 startTs = AV_NOPTS_VALUE;
+    // A raw elementary stream (native Baichuan) carries no timing: the demuxer
+    // makes up near-zero timestamps and the file played back many times too
+    // fast (10 s of Duo 3 HD came out as 0.001 s). Live packets arrive in real
+    // time, so their arrival time is their timestamp.
+    bool wallClock = false;
+    qint64 startWallUs = 0;
+    qint64 lastWallTs = AV_NOPTS_VALUE;
     QString path;
 
     bool active() const { return oc != nullptr; }
 
-    bool open(const QString &outPath, const AVStream *in)
+    // displayCw: clockwise turn that shows the picture upright (0 = none),
+    // written as the file's display matrix so players turn it the same way.
+    bool open(const QString &outPath, const AVStream *in, int displayCw = 0,
+              bool useWallClock = false)
     {
         path = outPath;
+        wallClock = useWallClock;
+        lastWallTs = AV_NOPTS_VALUE;
         inIndex = in->index;
         inTb = in->time_base;
         const QByteArray p = outPath.toUtf8();
@@ -425,6 +467,7 @@ struct Recorder {
         if (!out || avcodec_parameters_copy(out->codecpar, in->codecpar) < 0)
             return false;
         out->codecpar->codec_tag = 0; // let the muxer choose (avc1/hvc1)
+        setDisplayRotation(out, displayCw);
         outIndex = out->index;
         if (!(oc->oformat->flags & AVFMT_NOFILE) &&
             avio_open(&oc->pb, p.constData(), AVIO_FLAG_WRITE) < 0)
@@ -449,12 +492,26 @@ struct Recorder {
                 return; // start on a keyframe so the file is decodable
             waitingKey = false;
             startTs = src->pts != AV_NOPTS_VALUE ? src->pts : src->dts;
+            startWallUs = av_gettime_relative();
         }
         AVPacket *pkt = av_packet_clone(src); // original continues to the decoder
         if (!pkt)
             return;
         pkt->stream_index = outIndex;
         const AVRational outTb = oc->streams[outIndex]->time_base;
+        if (wallClock) {
+            qint64 ts = av_rescale_q(av_gettime_relative() - startWallUs, AVRational{1, 1000000},
+                                     outTb);
+            if (lastWallTs != AV_NOPTS_VALUE && ts <= lastWallTs)
+                ts = lastWallTs + 1; // keep dts strictly increasing
+            lastWallTs = ts;
+            pkt->pts = pkt->dts = ts; // no B-frames on these streams
+            pkt->duration = 0;
+            pkt->pos = -1;
+            av_interleaved_write_frame(oc, pkt);
+            av_packet_free(&pkt);
+            return;
+        }
         const qint64 off = startTs == AV_NOPTS_VALUE ? 0 : startTs;
         const auto rnd = static_cast<AVRounding>(AV_ROUND_NEAR_INF | AV_ROUND_PASS_MINMAX);
         if (pkt->pts != AV_NOPTS_VALUE)
@@ -547,9 +604,16 @@ bool emitFrame(const std::shared_ptr<Session> &s, AVFrame *out,
 // zero-copy path (DMA-BUF→GL lands with the GPU render spike, DESIGN §5.2) but
 // it already moves decode off the CPU, which is what lets a 16-tile grid scale.
 // Any failure falls back to software decode, per-stream and silently.
+// GPU decode, default on. Device Settings → System → "Hardware video decoding"
+// turns it off (issue #44: a GPU busy with games stalls the camera views); the
+// RL_HWDECODE environment variable, when set, overrides the setting. Read per
+// stream open, so a change applies to the next stream that starts.
 bool hwDecodeEnabled()
 {
-    return qgetenv("RL_HWDECODE") != "0"; // default on
+    const QByteArray env = qgetenv("RL_HWDECODE");
+    if (!env.isEmpty())
+        return env != "0";
+    return QSettings().value(QStringLiteral("video/hardwareDecode"), true).toBool();
 }
 
 AVPixelFormat getHwFormat(AVCodecContext *ctx, const AVPixelFormat *fmts)
@@ -923,10 +987,19 @@ bool runSession(const std::shared_ptr<Session> &s)
                 QMutexLocker lock(&s->recMutex);
                 path = s->recPath;
             }
-            if (recorder.open(path, stream)) {
+            // Turn the file the way the camera is shown: the automatic fix for
+            // a transposed stream (`rotation`) plus the manual view rotation.
+            // Both are clockwise (Qt 6 VideoOutput.orientation turns the
+            // picture clockwise on screen).
+            const int autoCw = rotation == QtVideo::Rotation::Clockwise90 ? 90
+                             : rotation == QtVideo::Rotation::Clockwise180 ? 180
+                             : rotation == QtVideo::Rotation::Clockwise270 ? 270 : 0;
+            const int cw = (((autoCw + s->viewRotation.load()) % 360) + 360) % 360;
+            if (recorder.open(path, stream, cw, /*useWallClock=*/!s->forcedFormat.isEmpty())) {
                 s->recording.store(true);
                 postRecording(s, true, path, QString());
-                qCInfo(lcMedia) << redacted(source) << "recording to" << path;
+                qCInfo(lcMedia) << redacted(source) << "recording to" << path
+                                << "turned" << cw << "degrees clockwise";
             } else {
                 recorder.finalize();
                 s->recordRequested.store(false);
@@ -1213,6 +1286,17 @@ void StreamPlayer::setExpectedSize(const QSize &size)
     emit expectedSizeChanged();
 }
 
+void StreamPlayer::setViewRotation(int degrees)
+{
+    degrees = ((degrees % 360) + 360) % 360;
+    if (m_viewRotation == degrees)
+        return;
+    m_viewRotation = degrees;
+    if (m_session)
+        m_session->viewRotation.store(degrees); // a recording opened later uses it
+    emit viewRotationChanged();
+}
+
 void StreamPlayer::setPacketSource(std::function<int(unsigned char *, int)> reader,
                                    const QString &format, std::function<void()> onStop)
 {
@@ -1307,6 +1391,7 @@ void StreamPlayer::start()
     s->readPacket = m_pendingReader;
     s->forcedFormat = m_pendingFormat;
     s->expectedSize = m_expectedSize;
+    s->viewRotation.store(m_viewRotation);
     s->loop.store(m_loop);
     s->retryOnError.store(m_retryOnError);
     s->speed.store(m_speed);

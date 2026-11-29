@@ -473,6 +473,15 @@ QByteArray BaichuanControl::ptzGuardOptionsXml(int channel, bool enable, int tim
            "</PtzGuard>\n</body>\n";
 }
 
+QByteArray BaichuanControl::floodlightManualXml(int channel, bool on)
+{
+    return QByteArrayLiteral("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<body>\n"
+                             "<FloodlightManual version=\"1.1\">\n<channelId>")
+        + QByteArray::number(channel) + QByteArrayLiteral("</channelId>\n<status>")
+        + (on ? "1" : "0")
+        + QByteArrayLiteral("</status>\n<duration>180</duration>\n</FloodlightManual>\n</body>\n");
+}
+
 QHash<int, BaichuanControl::LightAbility> BaichuanControl::lightAbilities()
 {
     // cmd 199 is host-level and returns per-channel <item> capability records.

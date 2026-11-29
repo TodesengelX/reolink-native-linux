@@ -82,6 +82,12 @@ public:
     // its "setTime" form is refused.
     static QByteArray ptzGuardOptionsXml(int channel, bool enable, int timeoutSecs);
 
+    // Switch a floodlight/spotlight on or off (cmd 288, FloodlightManual), the
+    // native counterpart of HTTP SetWhiteLed state. reolink_aio sends this
+    // shape, with its 180-second duration, for cameras that refuse the HTTP
+    // form. A state-only write: mode, brightness and schedule are untouched.
+    static QByteArray floodlightManualXml(int channel, bool on);
+
     struct LightAbility {
         api::LightSupport support = api::LightSupport::Unknown;
         api::LightType type = api::LightType::Unknown;

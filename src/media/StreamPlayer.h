@@ -40,6 +40,10 @@ class StreamPlayer : public QObject
     // decoded frame is this size transposed, the stream was transmitted rotated and
     // is corrected for display. Set alongside `source`; unset ⇒ heuristic fallback.
     Q_PROPERTY(QSize expectedSize READ expectedSize WRITE setExpectedSize NOTIFY expectedSizeChanged)
+    // The camera's manual view rotation (degrees clockwise, as Qt 6
+    // VideoOutput.orientation). Display ignores it; recordings use it so the
+    // saved file is turned the way the camera is shown.
+    Q_PROPERTY(int viewRotation READ viewRotation WRITE setViewRotation NOTIFY viewRotationChanged)
     Q_PROPERTY(QVideoSink *videoSink READ videoSink WRITE setVideoSink NOTIFY videoSinkChanged)
     Q_PROPERTY(State state READ state NOTIFY stateChanged)
     Q_PROPERTY(QString errorString READ errorString NOTIFY errorStringChanged)
@@ -66,6 +70,7 @@ public:
         std::atomic<qint64> framesDecoded{0};
         QString source;
         QSize expectedSize; // declared size for rotation detection (see property)
+        std::atomic<int> viewRotation{0}; // manual rotation, clockwise degrees (see property)
 
         // Custom packet source (native Baichuan): when set, the demuxer reads the
         // raw elementary stream via this blocking callback instead of opening a URL.
@@ -110,6 +115,8 @@ public:
 
     QSize expectedSize() const { return m_expectedSize; }
     void setExpectedSize(const QSize &size);
+    int viewRotation() const { return m_viewRotation; }
+    void setViewRotation(int degrees);
 
     // Drive playback from a blocking packet callback (native Baichuan) instead of a
     // URL. `reader` fills a buffer with elementary-stream bytes (returns count, 0/EOF
@@ -170,6 +177,7 @@ public:
 signals:
     void sourceChanged();
     void expectedSizeChanged();
+    void viewRotationChanged();
     void videoSinkChanged();
     void stateChanged();
     void errorStringChanged();
@@ -189,6 +197,7 @@ private:
 
     QString m_source;
     QSize m_expectedSize;
+    int m_viewRotation = 0;
     std::function<int(unsigned char *, int)> m_pendingReader;
     QString m_pendingFormat;
     std::function<void()> m_pendingStop; // teardown for the not-yet-started source

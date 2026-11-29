@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl // IconImage: tints the toolbar icons
 import QtQuick.Window
 import QtMultimedia
 import ReolinkApp
@@ -33,6 +34,24 @@ Rectangle {
     property bool capLight: false
     property string lightType: "unknown"
     property bool capTalk: false
+    // Battery camera (e.g. a battery doorbell bridged by an NVR): streaming it
+    // keeps it awake, and a grid tile left open drained one in about two hours
+    // (issue #39). Like the official app, it sleeps until clicked, and goes
+    // back to sleep after batteryWakeMs.
+    property bool capBattery: false
+    property bool batteryAwake: false
+    property int batteryWakeMs: 3 * 60 * 1000
+    readonly property bool batterySleeping: capBattery && !batteryAwake && hasSource
+    function wakeBattery() {
+        batteryAwake = true;
+        updateSource();
+    }
+    Timer {
+        id: batterySleepTimer
+        interval: root.batteryWakeMs
+        running: root.capBattery && root.batteryAwake
+        onTriggered: { root.batteryAwake = false; root.updateSource(); }
+    }
     property bool talkActive: false
     // This pane's camera is the one being listened to (the page keeps it to
     // one at a time). HD then plays over RTSP main, which carries the audio
@@ -137,7 +156,7 @@ Rectangle {
         // Only stream when the pane is laid out AND its page is actually on screen
         // — otherwise hidden Live View panes keep streaming and exhaust the NVR's
         // limited session slots (starving Playback and other cameras).
-        var want = deviceRow >= 0 && visible && pageActive;
+        var want = deviceRow >= 0 && visible && pageActive && !batterySleeping;
         var key = "";
         if (want) {
             if (Devices.transportAt(deviceRow) === "baichuan" && !bcFallback)
@@ -176,10 +195,16 @@ Rectangle {
     // session is wanted elsewhere (a swap hands it straight to another pane).
     onDeviceRowChanged: {
         bcFallback = false; subViaBc = false; rtspDelivered = false; threeD = false;
+        batteryAwake = false;
         seedQuality(); releaseStream(); updateSource();
     }
     onVisibleChanged: updateSource()
-    onPageActiveChanged: updateSource()
+    onPageActiveChanged: {
+        if (!pageActive)
+            batteryAwake = false; // leaving Live View lets it sleep again
+        updateSource();
+    }
+    onCapBatteryChanged: updateSource()
     onEffectiveMainChanged: { bcFallback = false; updateSource(); }
     onAudioOnChanged: updateSource()
     Component.onCompleted: { seedQuality(); updateSource(); }
@@ -242,6 +267,7 @@ Rectangle {
         id: player
         videoSink: video.videoSink
         audioEnabled: root.audioOn
+        viewRotation: root.viewRotation // so Record video saves it upright
     }
 
     Component.onDestruction: player.stop()
@@ -417,7 +443,7 @@ Rectangle {
 
     // ---- Name + zoom badge -------------------------------------------------
     Rectangle {
-        visible: root.hasSource && player.state === StreamPlayer.Streaming
+        visible: root.hasSource && (player.state === StreamPlayer.Streaming || root.batterySleeping)
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.margins: 6
@@ -439,11 +465,44 @@ Rectangle {
         }
     }
 
+    // ---- Battery camera asleep ---------------------------------------------
+    Column {
+        anchors.centerIn: parent
+        spacing: 6
+        visible: root.batterySleeping
+        z: 5
+        IconImage {
+            anchors.horizontalCenter: parent.horizontalCenter
+            source: "qrc:/icons/ui/battery.png"
+            sourceSize: Qt.size(24, 24)
+            color: Theme.textMuted
+        }
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: Math.min(implicitWidth, root.width - 20)
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            color: Theme.textMuted
+            font.pixelSize: 11
+            text: qsTr("Battery camera, asleep to save its battery")
+        }
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: wakeTxt.implicitWidth + 24; height: 28; radius: Theme.radius
+            color: wakeHover.hovered ? Theme.surfaceAlt : Theme.surface
+            border.color: Theme.border
+            Text { id: wakeTxt; anchors.centerIn: parent; text: qsTr("Click to view")
+                   color: Theme.text; font.pixelSize: 12 }
+            HoverHandler { id: wakeHover; cursorShape: Qt.PointingHandCursor }
+            TapHandler { onTapped: root.wakeBattery() }
+        }
+    }
+
     // ---- Connection-state overlay -----------------------------------------
     Column {
         anchors.centerIn: parent
         spacing: Theme.spacing
-        visible: player.state !== StreamPlayer.Streaming
+        visible: player.state !== StreamPlayer.Streaming && !root.batterySleeping
 
         BusyIndicator {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -702,7 +761,8 @@ Rectangle {
             spacing: 2
 
             component ToolButton: Rectangle {
-                property string glyph: ""
+                property string glyph: ""   // text label (HD/SD) when there is no icon
+                property string icon: ""    // name under :/icons/ui (Material Symbols)
                 property string tip: ""
                 property bool active: false
                 property bool enabledTool: true
@@ -712,9 +772,17 @@ Rectangle {
                 color: active ? Theme.accentDim : (hover.hovered ? Theme.surfaceAlt : "transparent")
                 Text {
                     anchors.centerIn: parent
+                    visible: parent.icon === ""
                     text: parent.glyph
                     color: parent.active ? Theme.text : Theme.textMuted
                     font.pixelSize: 14
+                }
+                IconImage {
+                    anchors.centerIn: parent
+                    visible: parent.icon !== ""
+                    source: parent.icon !== "" ? "qrc:/icons/ui/" + parent.icon + ".png" : ""
+                    sourceSize: Qt.size(18, 18)
+                    color: parent.active || hover.hovered ? Theme.text : Theme.textMuted
                 }
                 HoverHandler { id: hover }
                 ToolTip {
@@ -745,20 +813,20 @@ Rectangle {
                 }
             }
             ToolButton {
-                glyph: "◉"; enabledTool: true
+                icon: "snapshot"; enabledTool: true
                 tip: qsTr("Save snapshot")
                 onActivated: Devices.snapshot(root.deviceRow)
             }
             // Manual record: taps the displayed stream, no second connection.
             ToolButton {
-                glyph: "⏺"; active: player.recording
+                icon: "record"; active: player.recording
                 tip: player.recording ? qsTr("Stop recording") : qsTr("Record video")
                 onActivated: player.recording ? player.stopRecording() : player.startRecording()
             }
             // Listen: one camera at a time. Shown on every pane — the camera's
             // ability report doesn't say whether it has a mic, the stream does.
             ToolButton {
-                glyph: root.audioOn ? "🔊" : "🔈"; active: root.audioOn
+                icon: root.audioOn ? "volume-on" : "volume-off"; active: root.audioOn
                 tip: !root.audioOn ? qsTr("Listen")
                      : (player.state === StreamPlayer.Streaming && !player.hasAudio)
                        ? qsTr("No audio on this camera's stream — enable Audio in its Encoding settings")
@@ -766,13 +834,13 @@ Rectangle {
                 onActivated: root.audioToggled(root.deviceRow)
             }
             ToolButton {
-                glyph: "⊕"; active: root.zoom > 1.01
+                icon: "zoom"; active: root.zoom > 1.01
                 tip: root.zoom > 1.01 ? qsTr("Reset zoom") : qsTr("Digital zoom (scroll to adjust)")
                 onActivated: { if (root.zoom > 1.01) { root.zoom = 1; root.panX = 0; root.panY = 0; }
                                else root.zoom = 2; }
             }
             ToolButton {
-                glyph: "⇅"; active: root.ptzOpen; enabledTool: root.capPtz
+                icon: "ptz"; active: root.ptzOpen; enabledTool: root.capPtz
                 tip: qsTr("PTZ controls")
                 onActivated: root.ptzOpen = !root.ptzOpen
             }
@@ -780,12 +848,12 @@ Rectangle {
             // transport (DESIGN §5.4) and wires in with the M12 protocol work;
             // this toggles the UI state and mic intent today.
             ToolButton {
-                glyph: "🎙"; active: root.talkActive; enabledTool: root.capTalk
+                icon: "talk"; active: root.talkActive; enabledTool: root.capTalk
                 tip: qsTr("Two-way talk (coming soon)")
                 onActivated: root.talkActive = !root.talkActive
             }
             ToolButton {
-                glyph: "📢"; enabledTool: root.capSiren
+                icon: "siren"; enabledTool: root.capSiren
                 tip: qsTr("Sound siren")
                 // AudioAlarmPlay takes its fields FLAT in param (verified on real
                 // firmware — a Set*-style wrapped object gets rspCode -4 "param
@@ -794,7 +862,7 @@ Rectangle {
                     { "alarm_mode": "times", "times": 1, "channel": Devices.channelOf(root.deviceRow) })
             }
             ToolButton {
-                glyph: "💡"; active: root.lightOn; enabledTool: root.capLight
+                icon: "light"; active: root.lightOn; enabledTool: root.capLight
                 tip: root.lightType === "floodlight"
                      ? (root.lightOn ? qsTr("Turn floodlight off") : qsTr("Turn floodlight on"))
                      : root.lightType === "spotlight"
@@ -804,12 +872,12 @@ Rectangle {
             }
             // Pop out into a detached window (drag to another monitor).
             ToolButton {
-                glyph: "⧉"
+                icon: "pop-out"
                 tip: qsTr("Pop out to a window")
                 onActivated: if (root.hasSource) root.popOut(root.deviceRow, root.label)
             }
             ToolButton {
-                glyph: "⛶"
+                icon: "maximize"
                 tip: root.forceMain ? qsTr("Restore grid") : qsTr("Maximize")
                 onActivated: if (root.hasSource) root.toggleMaximize(root.deviceRow)
             }

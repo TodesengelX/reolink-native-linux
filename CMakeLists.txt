@@ -125,6 +125,14 @@ qt_add_resources(reolink-client "app_icons"
         packaging/icons/reolink-128.png
         packaging/icons/reolink-256.png
 )
+# Toolbar icons (Material Symbols Rounded, Apache-2.0; see src/ui/icons/README.md),
+# white PNGs at 1x/2x/3x tinted at runtime: :/icons/ui/<name>.png.
+file(GLOB UI_ICON_PNGS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "src/ui/icons/*.png")
+qt_add_resources(reolink-client "ui_icons"
+    PREFIX "/icons/ui"
+    BASE "src/ui/icons"
+    FILES ${UI_ICON_PNGS}
+)
 
 target_link_libraries(reolink-client PRIVATE reolink_core Qt6::QuickControls2 Qt6::Widgets)
 

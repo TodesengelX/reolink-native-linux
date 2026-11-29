@@ -98,6 +98,29 @@ Item {
         category: "liveGrid"
         property int preset: 4
         property string arrangement: ""
+        // The camera being listened to ("hostId:channel", "" = muted), restored
+        // at the next start (issue #45). One camera at a time, as in the grid.
+        property string audioCamera: ""
+    }
+
+    // Audio follows a camera, not a row: rows are rebuilt at start-up and when
+    // an NVR reconnects, so the saved camera is re-applied when its row appears.
+    property string pendingAudio: ""
+    function applyPendingAudio() {
+        if (pendingAudio === "")
+            return;
+        var parts = pendingAudio.split(":");
+        var row = parts.length === 2 ? Devices.rowOfHostChannel(Number(parts[0]), Number(parts[1])) : -1;
+        if (row >= 0) {
+            audioIndex = row;
+            pendingAudio = "";
+        }
+    }
+    function setAudio(row) {
+        audioIndex = row;
+        pendingAudio = "";
+        var c = row >= 0 ? Devices.cameraInfo(row) : null;
+        layoutStore.audioCamera = c && c.hostId !== undefined ? c.hostId + ":" + c.channel : "";
     }
     property bool layoutRestored: false
 
@@ -147,6 +170,7 @@ Item {
         if (layoutRestored || Devices.count === 0)
             return;
         layoutRestored = true;
+        pendingAudio = layoutStore.audioCamera;
         var saved = layoutStore.arrangement;
         if (saved.length > 0) {
             // Build "hostId:channel" -> row once, then place each saved pane.
@@ -169,6 +193,7 @@ Item {
             paneSlots = s;
         }
         syncSlots();   // place any camera the saved layout didn't cover
+        applyPendingAudio();
     }
 
     // Removing a device shifts row indices; keep maximized/selected pointing at the
@@ -185,6 +210,14 @@ Item {
                 page.selectedIndex -= removed;
             else if (page.selectedIndex >= first)
                 page.selectedIndex = -1;
+            if (page.audioIndex > last) {
+                page.audioIndex -= removed;
+            } else if (page.audioIndex >= first) {
+                // Its row is going (an NVR reconnecting rebuilds them): pick the
+                // camera up again when it comes back.
+                page.audioIndex = -1;
+                page.pendingAudio = layoutStore.audioCamera;
+            }
             // Slots hold row indices, which shift the same way.
             var s = page.paneSlots.slice();
             for (var i = 0; i < s.length; ++i) {
@@ -202,12 +235,16 @@ Item {
                 if (s[i] >= first) s[i] += added;
             page.paneSlots = s;
             // First devices to arrive are the cue to apply the saved layout.
+            if (page.audioIndex >= first)
+                page.audioIndex += added;
             if (!page.layoutRestored)
                 page.restoreLayout();
             else
                 page.syncSlots();
+            page.applyPendingAudio();
         }
         function onModelReset() {
+            page.audioIndex = -1; // restoreLayout() picks the saved camera up again
             page.paneSlots = [];
             page.layoutRestored = false;
             page.restoreLayout();
@@ -348,6 +385,7 @@ Item {
                     required property bool lightOn
                     required property string lightType
                     required property bool hasTalk
+                    required property bool hasBattery
                     required property int rotationOverride
 
                     readonly property int slot: page.paneOfRow(index)
@@ -380,6 +418,7 @@ Item {
                     lightOn: lightOn
                     lightType: lightType
                     capTalk: hasTalk
+                    capBattery: hasBattery
                     audioOn: page.audioIndex === index
                     // idx is the device row: maximizedIndex/selectedIndex track
                     // cameras, not cells, so they survive a rearrange.
@@ -387,7 +426,7 @@ Item {
                         page.maximizedIndex = page.maximizedIndex === idx ? -1 : idx;
                     }
                     onClicked: (idx) => page.selectedIndex = idx
-                    onAudioToggled: (idx) => page.audioIndex = page.audioIndex === idx ? -1 : idx
+                    onAudioToggled: (idx) => page.setAudio(page.audioIndex === idx ? -1 : idx)
                     onPopOut: (row, lbl) => page.popOut(row, lbl)
                     onCameraDropped: (targetPane, row) => page.assignPane(targetPane, row)
 
