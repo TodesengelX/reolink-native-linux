@@ -28,6 +28,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.3.1" date="2026-11-28">
+      <description><p>Settings rebuilt around what a change affects: one camera, the NVR, or this computer, each clearly marked. Switch the NVR's HTTPS, RTSP and other services on and off, even when its web ports are turned off. Rotation and corridor mode under Picture. A matching Devices sidebar. Going to Events or Settings and back to Live View is instant, and the Live View layout is remembered again.</p></description>
+    </release>
     <release version="0.3.0" date="2026-11-28">
       <description><p>Clip export rebuilt: any range up to a day, picked by dragging on the timeline, in HD or SD, to a folder you choose, with a progress window and Open file / Open folder at the end. Playback speed from 1x to 16x. A Russian translation. NVRs with their web ports turned off now list their cameras. Battery cameras sleep until clicked, so an open grid no longer drains them. Recordings and exports keep the camera's orientation, and HD recordings play at the right speed. New toolbar icons, a switch for hardware video decoding, the listened-to camera remembered across restarts, and a warning when the system keyring can't save passwords.</p></description>
     </release>

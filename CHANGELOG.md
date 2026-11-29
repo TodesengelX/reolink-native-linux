@@ -6,6 +6,41 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [0.3.1] — 2026-11-28
+
+### Changed
+
+- **Settings, rebuilt.** The page is split by what a change affects:
+  **Camera** (with a camera picker), **NVR** and **This computer**, each
+  with its own colour, and every section says whether it changes one
+  camera, the NVR and all its cameras, or only Reolink Client. Settings
+  are grouped into cards with plain-language hints, saving shows
+  Saving…/Saved or the reason it failed, and formatting a drive or
+  restarting the NVR asks first. The tab is now called Settings.
+- **The Devices sidebar** has the same look: the NVR as a card, cameras as
+  rows with Material icons, and a wider column so names fit.
+- **Going to Events or Settings and back is instant.** Live View stays
+  connected behind those tabs, muted and decoding only keyframes. Coming
+  back from Playback, which still needs the NVR's connections, shows each
+  camera's last picture while it reconnects.
+
+### Added
+
+- **Switch the NVR's services on and off** (Settings → NVR → Network):
+  HTTPS, RTSP, HTTP, ONVIF and RTMP, over the native connection, so it also
+  works on an NVR whose web ports are turned off. The service Reolink
+  Client connects through can't be switched off by accident.
+- **Rotation in Settings → Picture → Orientation** (Reolink Client's own,
+  also on the sidebar's right-click menu), and **corridor mode** for
+  cameras that can turn their own picture.
+
+### Fixed
+
+- **The Live View arrangement is remembered again.** Every start saved the
+  grid while the NVR's camera list was still loading, wiping the layout.
+- **In single view, the sound follows the camera on screen.** Switching
+  camera left the sound on the previous one, which was no longer shown.
+
 ## [0.3.0] — 2026-11-28
 
 Clip export rebuilt, playback speed, Russian, and support for NVRs with their
