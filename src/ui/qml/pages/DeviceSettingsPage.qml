@@ -1210,9 +1210,17 @@ Item {
                     onClicked: zoneDialog.openFor(page.deviceRow, page.md) }
             }
             SettingsCard {
+                id: smartCard
                 title: qsTr("Smart detection")
-                description: qsTr("Recognises what moved, for markers in Playback and filtered alerts.")
-                SwitchRow { label: qsTr("People"); enabledCtl: page.isAdmin
+                // Turning a type on or off exists only in the web interface
+                // (GetAiCfg/SetAiCfg); no native command is known. A native-only
+                // device can't be read or changed there, so say so instead of
+                // showing every type "off" and failing on a click (issue #58).
+                readonly property bool aiWeb: Devices.transportAt(page.deviceRow) !== "baichuan"
+                description: aiWeb
+                    ? qsTr("Recognises what moved, for markers in Playback and filtered alerts.")
+                    : qsTr("Turning detection types on or off needs Reolink Client to connect through the device's web interface (HTTPS). Make sure HTTPS is on in Network → Services, then remove the device and add it again. Sensitivity can be changed either way.")
+                SwitchRow { label: qsTr("People"); enabledCtl: page.isAdmin; visible: smartCard.aiWeb
                     checked: page.val("GetAiCfg","AiDetectType","people") === 1
                     onCommit: (v) => Devices.applySetting(page.deviceRow, "SetAiCfg",
                         { "channel": Devices.channelOf(page.deviceRow), "AiDetectType": { "people": v ? 1 : 0 } }) }
@@ -1220,7 +1228,7 @@ Item {
                     visible: page.aiSens["people"] !== undefined
                     value: parseInt((page.aiSens["people"] && page.aiSens["people"].sensitivity) || "50")
                     onCommit: (v) => Devices.writeBcConfig(page.deviceRow, 342, 343, { "sensitivity": v }, page.aiBody("people")) }
-                SwitchRow { label: qsTr("Vehicles"); enabledCtl: page.isAdmin
+                SwitchRow { label: qsTr("Vehicles"); enabledCtl: page.isAdmin; visible: smartCard.aiWeb
                     checked: page.val("GetAiCfg","AiDetectType","vehicle") === 1
                     onCommit: (v) => Devices.applySetting(page.deviceRow, "SetAiCfg",
                         { "channel": Devices.channelOf(page.deviceRow), "AiDetectType": { "vehicle": v ? 1 : 0 } }) }
@@ -1228,7 +1236,7 @@ Item {
                     visible: page.aiSens["vehicle"] !== undefined
                     value: parseInt((page.aiSens["vehicle"] && page.aiSens["vehicle"].sensitivity) || "50")
                     onCommit: (v) => Devices.writeBcConfig(page.deviceRow, 342, 343, { "sensitivity": v }, page.aiBody("vehicle")) }
-                SwitchRow { label: qsTr("Animals"); enabledCtl: page.isAdmin
+                SwitchRow { label: qsTr("Animals"); enabledCtl: page.isAdmin; visible: smartCard.aiWeb
                     checked: page.val("GetAiCfg","AiDetectType","dog_cat") === 1
                     onCommit: (v) => Devices.applySetting(page.deviceRow, "SetAiCfg",
                         { "channel": Devices.channelOf(page.deviceRow), "AiDetectType": { "dog_cat": v ? 1 : 0 } }) }
