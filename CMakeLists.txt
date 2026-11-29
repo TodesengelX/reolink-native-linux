@@ -85,6 +85,7 @@ set(APP_QML_FILES
     src/ui/qml/dialogs/UserEditDialog.qml
     src/ui/qml/dialogs/ConfirmDialog.qml
     src/ui/qml/dialogs/NoticeDialog.qml
+    src/ui/qml/dialogs/ExportDialog.qml
     src/ui/qml/dialogs/DetectionZoneDialog.qml
     src/ui/qml/dialogs/ScheduleDialog.qml
 )

@@ -567,9 +567,17 @@ Item {
         exportBtn.progress = 0;
         statusText.text = qsTr("Exporting %1 (%2)…").arg(page.spanText(toSec - fromSec))
                                                    .arg(mainStream ? "HD" : "SD");
+        var cam = Devices.cameraInfo(page.deviceRow);
+        exportDialog.start(qsTr("%1  ·  %2 – %3 (%4)  ·  %5")
+                               .arg(cam && cam.name ? cam.name : "")
+                               .arg(page.hms(fromSec)).arg(page.hms(toSec))
+                               .arg(page.spanText(toSec - fromSec))
+                               .arg(mainStream ? "HD" : "SD"),
+                           page.exportFolderShown);
         if (!Devices.exportRange(page.deviceRow, day + Math.floor(fromSec), day + Math.ceil(toSec),
                                  mainStream, pbStore.exportFolder)) {
             statusText.text = qsTr("An export is already running");
+            exportDialog.close();
             return;
         }
         // A request refused at once (bad range, device not ready) has already
@@ -585,6 +593,10 @@ Item {
         var home = StandardPaths.writableLocation(StandardPaths.HomeLocation).toString()
                    .replace(/^file:\/\//, "");
         return p.indexOf(home) === 0 ? "~" + p.slice(home.length) : p;
+    }
+    ExportDialog {
+        id: exportDialog
+        onCancelRequested: Devices.cancelExport()
     }
     FolderDialog {
         id: exportFolderDialog
@@ -649,13 +661,16 @@ Item {
         function onClipExported(row, path) {
             exportBtn.busy = false;
             statusText.text = qsTr("Clip saved: %1").arg(path);
+            exportDialog.finish(path);
         }
         function onClipExportFailed(row, error) {
             exportBtn.busy = false;
             statusText.text = qsTr("Export failed: %1").arg(error);
+            exportDialog.fail(error);
         }
         function onClipExportProgress(row, fraction) {
             exportBtn.progress = fraction;
+            exportDialog.progress = fraction;
         }
         function onRecordingsFound(row, segments) {
             if (page.paneCount === 4) {
