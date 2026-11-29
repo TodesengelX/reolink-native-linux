@@ -2397,16 +2397,12 @@ QVariantList DeviceManager::hostIds() const
 void DeviceManager::toggleLight(int row)
 {
     const QString cmd = QStringLiteral("SetWhiteLed");
-    if (row < 0 || row >= m_entries.size()) {
+    if (row < 0 || row >= m_entries.size() || !m_entries.at(row).primed
+        || m_entries.at(row).rec.kind == QLatin1String("stream")) {
         emit settingApplied(row, cmd, false, tr("device not ready"));
         return;
     }
-    auto client = clientFor(row);
-    if (!client) {
-        emit settingApplied(row, cmd, false, tr("device not ready"));
-        return;
-    }
-    if (row < m_entries.size() && !m_entries.at(row).isAdmin) {
+    if (!m_entries.at(row).isAdmin) {
         emit settingApplied(row, cmd, false, tr("requires an administrator account"));
         return;
     }
@@ -2414,58 +2410,74 @@ void DeviceManager::toggleLight(int row)
         emit settingApplied(row, cmd, false, tr("visible light not supported"));
         return;
     }
+    // No HTTP client on a native-only device: go straight to Baichuan.
+    auto client = m_entries.at(row).rec.transport == QLatin1String("baichuan")
+                      ? std::shared_ptr<ReolinkHttpClient>() : clientFor(row);
     const int ch = m_entries.at(row).channel;
     const qint64 hostId = m_entries.at(row).rec.id;
+    const int knownState = m_entries.at(row).lightState; // -1 unknown, 0 off, 1 on
     const BaichuanControl::Params bcParams{m_entries.at(row).rec.addr, 9000,
                                            m_entries.at(row).rec.username,
                                            m_entries.at(row).password};
-    m_pending.addFuture(QtConcurrent::run([this, client, row, ch, hostId, cmd, bcParams] {
-        // Read the actual state at click time (another client may have changed it).
-        const api::BatchResult getResult = client->call(Json::array({api::getWhiteLed(ch)}));
-        const api::CommandResult got = getResult.results.isEmpty()
-                                           ? api::CommandResult{}
-                                           : getResult.results.first();
+    m_pending.addFuture(QtConcurrent::run([this, client, row, ch, hostId, cmd, bcParams, knownState] {
         bool ok = false;
         QString error;
         int newState = -1;
-        if (got.ok) {
-            const api::WhiteLedInfo wl = api::parseWhiteLed(got.value, got.range, ch);
-            if (!wl.supported || !wl.stateKnown) {
-                error = tr("light state unavailable");
-            } else {
-                newState = wl.on ? 0 : 1;
-                const api::BatchResult setResult =
-                    client->call(Json::array({api::setWhiteLedState(ch, newState == 1)}));
-                const api::CommandResult put = setResult.results.isEmpty()
-                                                   ? api::CommandResult{}
-                                                   : setResult.results.first();
-                ok = setResult.transportOk && put.ok;
-                error = ok ? QString()
-                           : (!put.detail.isEmpty() ? put.detail
-                                                    : (!setResult.error.isEmpty() ? setResult.error
-                                                                                  : tr("failed")));
-                if (!ok && setResult.transportOk) {
-                    // Some floodlight cameras refuse HTTP SetWhiteLed ("param
-                    // error", issue #39, a Solar Floodlight Cam behind an
-                    // RLN8-410). Switch it natively, as reolink_aio does:
-                    // Baichuan cmd 288 FloodlightManual.
-                    quint16 status = 0;
-                    BaichuanControl bc(bcParams);
-                    if (bc.open()) {
-                        bc.transact(288, ch, BaichuanControl::floodlightManualXml(ch, newState == 1),
-                                    &status);
-                        bc.close();
-                    }
-                    qCInfo(lcProto) << "SetWhiteLed refused (" << error
-                                    << "); Baichuan cmd 288 status" << status;
-                    if (status == 200) {
-                        ok = true;
-                        error.clear();
-                    }
+        bool tryNative = false;
+        if (client) {
+            // Read the actual state at click time (another client may have changed it).
+            const api::BatchResult getResult = client->call(Json::array({api::getWhiteLed(ch)}));
+            const api::CommandResult got = getResult.results.isEmpty()
+                                               ? api::CommandResult{}
+                                               : getResult.results.first();
+            if (got.ok) {
+                const api::WhiteLedInfo wl = api::parseWhiteLed(got.value, got.range, ch);
+                if (!wl.supported || !wl.stateKnown) {
+                    error = tr("light state unavailable");
+                } else {
+                    newState = wl.on ? 0 : 1;
+                    const api::BatchResult setResult =
+                        client->call(Json::array({api::setWhiteLedState(ch, newState == 1)}));
+                    const api::CommandResult put = setResult.results.isEmpty()
+                                                       ? api::CommandResult{}
+                                                       : setResult.results.first();
+                    ok = setResult.transportOk && put.ok;
+                    error = ok ? QString()
+                               : (!put.detail.isEmpty() ? put.detail
+                                  : (!setResult.error.isEmpty() ? setResult.error : tr("failed")));
+                    // Refused over HTTP ("param error"): switch it natively.
+                    tryNative = !ok && setResult.transportOk;
                 }
+            } else {
+                // A Solar Floodlight Cam behind an RLN8-410 already refuses the
+                // HTTP *read* with "param error" (issue #39), so the native
+                // fallback has to cover a failed GetWhiteLed too. Toggle from
+                // the state we know; unknown counts as off.
+                error = got.detail.isEmpty() ? tr("light not supported") : got.detail;
+                tryNative = getResult.transportOk;
+                newState = knownState == 1 ? 0 : 1;
             }
         } else {
-            error = got.detail.isEmpty() ? tr("light not supported") : got.detail;
+            tryNative = true;
+            newState = knownState == 1 ? 0 : 1;
+        }
+        if (tryNative && newState >= 0) {
+            // Baichuan cmd 288 FloodlightManual, as reolink_aio switches it.
+            quint16 status = 0;
+            BaichuanControl bc(bcParams);
+            if (bc.open()) {
+                bc.transact(288, ch, BaichuanControl::floodlightManualXml(ch, newState == 1), &status);
+                bc.close();
+            }
+            qCInfo(lcProto) << "light: HTTP" << (client ? error : QStringLiteral("not used"))
+                            << "; Baichuan cmd 288 status" << status;
+            if (status == 200) {
+                ok = true;
+                error.clear();
+            } else if (!client || error.isEmpty()) {
+                error = status ? tr("the device refused the change (%1)").arg(status)
+                               : tr("couldn't connect to the device");
+            }
         }
         QMetaObject::invokeMethod(
             this,
