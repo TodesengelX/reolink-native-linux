@@ -12,6 +12,8 @@ Item {
 
     property bool fullscreen: false
     property bool active: true      // true only while Live View is the shown page
+    // Behind a tab that doesn't need the NVR's stream sessions: keep streaming.
+    property bool keepStreams: false
     signal fullscreenToggled()
     signal popOut(int deviceRow, string label)
 
@@ -407,8 +409,10 @@ Item {
 
                     // A maximized pane shows even when its slot is beyond the grid
                     // preset (e.g. camera 5 clicked while in the 4-grid).
-                    visible: isMaximized ||
-                             (page.maximizedIndex === -1 && slot >= 0 && slot < page.preset)
+                    inLayout: isMaximized ||
+                              (page.maximizedIndex === -1 && slot >= 0 && slot < page.preset)
+                    visible: inLayout
+                    keepInBackground: page.keepStreams
                     width: isMaximized ? gridArea.width : gridArea.cellWidth
                     height: isMaximized ? gridArea.height : gridArea.cellHeight
                     x: isMaximized || slot < 0 ? 0 : gridArea.slotX(slot)

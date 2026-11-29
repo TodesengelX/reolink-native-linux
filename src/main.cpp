@@ -194,6 +194,10 @@ int main(int argc, char *argv[])
     // Lets tests/screenshots open a specific page (0=Live,1=Playback,2=Events,3=Settings).
     engine.rootContext()->setContextProperty(
         QStringLiteral("initialPage"), qEnvironmentVariableIntValue("RL_INITIAL_PAGE"));
+    // ...and switch tabs on a schedule: "3@4000,0@9000" = Settings at 4 s,
+    // Live View at 9 s (for timing tab switches headless).
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("tabScript"), qEnvironmentVariable("RL_TAB_SCRIPT"));
     // ...and a specific Settings section (image, network, storage, app, ...).
     engine.rootContext()->setContextProperty(
         QStringLiteral("initialSettingsSection"), qEnvironmentVariable("RL_SETTINGS_SECTION"));

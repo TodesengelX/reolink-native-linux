@@ -174,6 +174,10 @@ ApplicationWindow {
                 LiveViewPage {
                     id: liveViewPage
                     active: nav.currentIndex === 0 && window.visible
+                    // Events and Settings leave the NVR's stream sessions alone,
+                    // so Live View stays connected behind them and comes back at
+                    // once; Playback needs those sessions, so it still releases.
+                    keepStreams: window.visible && (nav.currentIndex === 2 || nav.currentIndex === 3)
                     fullscreen: window.videoFullscreen
                     onFullscreenToggled: window.videoFullscreen = !window.videoFullscreen
                     onPopOut: (row, lbl) => window.openPopout(row, lbl)
@@ -228,7 +232,35 @@ ApplicationWindow {
             }
         }
     }
+    // Test hook (RL_TAB_SCRIPT): switch tabs on a schedule, "tab@ms,…".
+    Timer {
+        id: tabScriptTimer
+        property var steps: []
+        property double t0: 0
+        interval: 50
+        repeat: true
+        running: false
+        onTriggered: {
+            var now = Date.now() - t0;
+            while (steps.length > 0 && steps[0].at <= now) {
+                var st = steps.shift();
+                console.info("tab script: tab", st.tab, "at", Math.round(now), "ms");
+                nav.currentIndex = st.tab;
+            }
+            if (steps.length === 0)
+                stop();
+        }
+    }
+
     Component.onCompleted: {
+        if (typeof tabScript !== "undefined" && tabScript.length > 0) {
+            tabScriptTimer.steps = tabScript.split(",").map((p) => {
+                var a = p.split("@");
+                return { tab: parseInt(a[0]), at: parseInt(a[1]) };
+            });
+            tabScriptTimer.t0 = Date.now();
+            tabScriptTimer.start();
+        }
         if (typeof mockDoorbell !== "undefined" && mockDoorbell) {
             doorbell.camera = "Front Door";
             doorbell.active = true;

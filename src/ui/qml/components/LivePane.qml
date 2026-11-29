@@ -24,6 +24,17 @@ Rectangle {
     // Manual per-camera view rotation (degrees; sidebar right-click sets it).
     property int viewRotation: 0
     property bool pageActive: true // false when the Live View page isn't on screen
+    // In the current layout (the grid preset or the maximized camera). Unlike
+    // `visible`, this stays true while the whole page is behind another tab.
+    property bool inLayout: true
+    // Live View is behind a tab that doesn't need the NVR's stream sessions
+    // (Events, Settings): stay connected, decoding keyframes only, so coming
+    // back is instant. Playback is not such a tab, and neither is the tray.
+    property bool keepInBackground: false
+    // This pane has shown this camera before: while it reconnects, its last
+    // picture stays up, dimmed, instead of a blank "Connecting…".
+    property bool hadPicture: false
+    readonly property bool showingStale: hadPicture && player.state === StreamPlayer.Connecting
 
     // Capabilities (from the Devices model; false for empty slots). Named cap*
     // to avoid colliding with the identically-named model roles in the delegate.
@@ -144,9 +155,10 @@ Rectangle {
         // running session instead of reconnecting every pane (each reconnect
         // waits for the next keyframe, so it costs seconds per camera).
         //
-        // Leaving Live View entirely is deliberately NOT covered: Playback needs
-        // the NVR's session slots, and hidden panes holding them starve it.
-        if (deviceRow >= 0 && pageActive && !visible) {
+        // Leaving Live View for Playback or the tray is deliberately NOT
+        // covered: Playback needs the NVR's session slots, and hidden panes
+        // holding them starve it. Events and Settings keep them (keepInBackground).
+        if (deviceRow >= 0 && (pageActive || keepInBackground) && !inLayout) {
             if (streamKey !== "")
                 keepAlive.restart();
             return;
@@ -156,7 +168,7 @@ Rectangle {
         // Only stream when the pane is laid out AND its page is actually on screen
         // — otherwise hidden Live View panes keep streaming and exhaust the NVR's
         // limited session slots (starving Playback and other cameras).
-        var want = deviceRow >= 0 && visible && pageActive && !batterySleeping;
+        var want = deviceRow >= 0 && inLayout && (pageActive || keepInBackground) && !batterySleeping;
         var key = "";
         if (want) {
             if (Devices.transportAt(deviceRow) === "baichuan" && !bcFallback)
@@ -168,6 +180,10 @@ Rectangle {
             else
                 key = Devices.liveUrl(deviceRow, effectiveMain);
         }
+        // In the background keep only RTSP: a native (Baichuan) stream holds the
+        // NVR's one media session, which Settings' own native reads need.
+        if (!pageActive && isBaichuanKey(key))
+            key = "";
         if (key === streamKey)
             return;
         streamKey = key;
@@ -195,14 +211,18 @@ Rectangle {
     // session is wanted elsewhere (a swap hands it straight to another pane).
     onDeviceRowChanged: {
         bcFallback = false; subViaBc = false; rtspDelivered = false; threeD = false;
-        batteryAwake = false;
+        batteryAwake = false; hadPicture = false;
         seedQuality(); releaseStream(); updateSource();
     }
-    onVisibleChanged: updateSource()
+    onInLayoutChanged: updateSource()
+    // Leaving or returning to Live View flips pageActive and keepInBackground
+    // from the same tab change, in no fixed order: re-check once both have
+    // settled, or a pane would stop its stream in between and reconnect.
+    onKeepInBackgroundChanged: Qt.callLater(root.updateSource)
     onPageActiveChanged: {
         if (!pageActive)
             batteryAwake = false; // leaving Live View lets it sleep again
-        updateSource();
+        Qt.callLater(root.updateSource);
     }
     onCapBatteryChanged: updateSource()
     onEffectiveMainChanged: { bcFallback = false; updateSource(); }
@@ -266,8 +286,10 @@ Rectangle {
     StreamPlayer {
         id: player
         videoSink: video.videoSink
-        audioEnabled: root.audioOn
+        audioEnabled: root.audioOn && root.pageActive // silent behind another tab
         viewRotation: root.viewRotation // so Record video saves it upright
+        background: !root.pageActive
+        onStateChanged: if (state === StreamPlayer.Streaming) root.hadPicture = true
     }
 
     Component.onDestruction: player.stop()
@@ -351,7 +373,9 @@ Rectangle {
             id: video
             anchors.fill: parent
             fillMode: VideoOutput.PreserveAspectFit
-            visible: player.state === StreamPlayer.Streaming
+            visible: player.state === StreamPlayer.Streaming || root.showingStale
+            opacity: root.showingStale ? 0.45 : 1
+            Behavior on opacity { NumberAnimation { duration: 200 } }
             orientation: root.viewRotation
             transform: [
                 Scale {
@@ -443,7 +467,8 @@ Rectangle {
 
     // ---- Name + zoom badge -------------------------------------------------
     Rectangle {
-        visible: root.hasSource && (player.state === StreamPlayer.Streaming || root.batterySleeping)
+        visible: root.hasSource && (player.state === StreamPlayer.Streaming || root.batterySleeping
+                                    || root.showingStale)
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.margins: 6
@@ -498,11 +523,31 @@ Rectangle {
         }
     }
 
+    // ---- Reconnecting over the last picture -------------------------------
+    Rectangle {
+        id: staleBadge
+        visible: root.showingStale
+        anchors.centerIn: parent
+        implicitWidth: staleRow.implicitWidth + 24
+        implicitHeight: 30
+        radius: 15
+        color: Qt.rgba(Theme.window.r, Theme.window.g, Theme.window.b, 0.8)
+        Row {
+            id: staleRow
+            anchors.centerIn: parent
+            spacing: 8
+            BusyIndicator { running: staleBadge.visible; width: 16; height: 16
+                            anchors.verticalCenter: parent.verticalCenter }
+            Text { text: qsTr("Reconnecting…"); color: Theme.text; font.pixelSize: 12
+                   anchors.verticalCenter: parent.verticalCenter }
+        }
+    }
+
     // ---- Connection-state overlay -----------------------------------------
     Column {
         anchors.centerIn: parent
         spacing: Theme.spacing
-        visible: player.state !== StreamPlayer.Streaming && !root.batterySleeping
+        visible: player.state !== StreamPlayer.Streaming && !root.batterySleeping && !root.showingStale
 
         BusyIndicator {
             anchors.horizontalCenter: parent.horizontalCenter

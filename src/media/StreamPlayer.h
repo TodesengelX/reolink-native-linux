@@ -44,6 +44,11 @@ class StreamPlayer : public QObject
     // VideoOutput.orientation). Display ignores it; recordings use it so the
     // saved file is turned the way the camera is shown.
     Q_PROPERTY(int viewRotation READ viewRotation WRITE setViewRotation NOTIFY viewRotationChanged)
+    // Kept connected but not on screen (Live View behind another tab): decode
+    // only keyframes, so the last picture stays a few seconds fresh at a
+    // fraction of the work. Back in the foreground, full decoding resumes at
+    // the next keyframe. Recording is unaffected.
+    Q_PROPERTY(bool background READ background WRITE setBackground NOTIFY backgroundChanged)
     Q_PROPERTY(QVideoSink *videoSink READ videoSink WRITE setVideoSink NOTIFY videoSinkChanged)
     Q_PROPERTY(State state READ state NOTIFY stateChanged)
     Q_PROPERTY(QString errorString READ errorString NOTIFY errorStringChanged)
@@ -71,6 +76,7 @@ public:
         QString source;
         QSize expectedSize; // declared size for rotation detection (see property)
         std::atomic<int> viewRotation{0}; // manual rotation, clockwise degrees (see property)
+        std::atomic<bool> background{false}; // keyframes only (see property)
 
         // Custom packet source (native Baichuan): when set, the demuxer reads the
         // raw elementary stream via this blocking callback instead of opening a URL.
@@ -117,6 +123,8 @@ public:
     void setExpectedSize(const QSize &size);
     int viewRotation() const { return m_viewRotation; }
     void setViewRotation(int degrees);
+    bool background() const { return m_background; }
+    void setBackground(bool on);
 
     // Drive playback from a blocking packet callback (native Baichuan) instead of a
     // URL. `reader` fills a buffer with elementary-stream bytes (returns count, 0/EOF
@@ -178,6 +186,7 @@ signals:
     void sourceChanged();
     void expectedSizeChanged();
     void viewRotationChanged();
+    void backgroundChanged();
     void videoSinkChanged();
     void stateChanged();
     void errorStringChanged();
@@ -198,6 +207,7 @@ private:
     QString m_source;
     QSize m_expectedSize;
     int m_viewRotation = 0;
+    bool m_background = false;
     std::function<int(unsigned char *, int)> m_pendingReader;
     QString m_pendingFormat;
     std::function<void()> m_pendingStop; // teardown for the not-yet-started source

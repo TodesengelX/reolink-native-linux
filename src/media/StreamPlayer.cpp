@@ -979,6 +979,7 @@ bool runSession(const std::shared_ptr<Session> &s)
     };
 
     Recorder recorder;
+    bool needKeyframe = false; // video packets skipped since the last keyframe
     // Opens/closes the recorder to match the requested state. Called each packet.
     auto syncRecording = [&]() {
         if (s->recordRequested.load() && !recorder.active()) {
@@ -1074,6 +1075,18 @@ bool runSession(const std::shared_ptr<Session> &s)
         syncRecording();
         if (recorder.active())
             recorder.write(packet); // stream-copy before the packet is consumed
+        // In the background only keyframes are decoded; a P-frame decoded after
+        // skipped ones would smear, so after any skip wait for the next keyframe.
+        {
+            const bool keyPacket = packet->flags & AV_PKT_FLAG_KEY;
+            if (keyPacket)
+                needKeyframe = false;
+            if (!keyPacket && (needKeyframe || s->background.load(std::memory_order_relaxed))) {
+                needKeyframe = true;
+                av_packet_unref(packet);
+                continue;
+            }
+        }
         rc = avcodec_send_packet(dec, packet);
         av_packet_unref(packet);
         if (rc < 0 && rc != AVERROR(EAGAIN))
@@ -1297,6 +1310,16 @@ void StreamPlayer::setViewRotation(int degrees)
     emit viewRotationChanged();
 }
 
+void StreamPlayer::setBackground(bool on)
+{
+    if (m_background == on)
+        return;
+    m_background = on;
+    if (m_session)
+        m_session->background.store(on);
+    emit backgroundChanged();
+}
+
 void StreamPlayer::setPacketSource(std::function<int(unsigned char *, int)> reader,
                                    const QString &format, std::function<void()> onStop)
 {
@@ -1392,6 +1415,7 @@ void StreamPlayer::start()
     s->forcedFormat = m_pendingFormat;
     s->expectedSize = m_expectedSize;
     s->viewRotation.store(m_viewRotation);
+    s->background.store(m_background);
     s->loop.store(m_loop);
     s->retryOnError.store(m_retryOnError);
     s->speed.store(m_speed);
