@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl // IconImage: tinted Material Symbols
 import QtQuick.Window
 import QtQuick.Layouts
 import ReolinkApp
@@ -8,7 +9,9 @@ import ReolinkApp.Core
 Rectangle {
     id: root
     width: Theme.sidebarWidth
-    color: Theme.surface
+    color: Theme.rail
+
+    Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border; z: 1 }
 
     signal addRequested()
     signal deviceClicked(int row)      // open this camera in Live View
@@ -25,69 +28,35 @@ Rectangle {
         collapsed = c;
     }
 
-    // Small drawn device icons: an NVR chassis or a camera, tinted by state.
-    component DeviceGlyph: Canvas {
-        property string kind: "cam"      // "nvr" | "cam"
-        property color tint: Theme.textMuted
-        implicitWidth: 20; implicitHeight: 20
-        onTintChanged: requestPaint()
-        onKindChanged: requestPaint()
-        onPaint: {
-            var ctx = getContext("2d");
-            ctx.reset();
-            ctx.strokeStyle = tint; ctx.fillStyle = tint;
-            ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.lineCap = "round";
-            function rr(x, y, w, h, r) {
-                ctx.beginPath();
-                ctx.moveTo(x + r, y);
-                ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
-                ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
-                ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
-                ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
-                ctx.closePath();
-            }
-            if (kind === "nvr") {
-                rr(2, 5, 16, 10, 2.2); ctx.stroke();
-                ctx.beginPath();
-                ctx.moveTo(4.5, 8.5); ctx.lineTo(10, 8.5);
-                ctx.moveTo(4.5, 11.5); ctx.lineTo(10, 11.5);
-                ctx.stroke();
-                ctx.beginPath(); ctx.arc(14.5, 11.5, 1.2, 0, 2 * Math.PI); ctx.fill();
-            } else {
-                rr(2.5, 8, 10, 6, 2.5); ctx.stroke();
-                ctx.beginPath();
-                ctx.moveTo(12.5, 9.3); ctx.lineTo(17.2, 7.2);
-                ctx.lineTo(17.2, 14.8); ctx.lineTo(12.5, 12.7);
-                ctx.closePath(); ctx.stroke();
-                ctx.beginPath(); ctx.arc(6, 11, 1.7, 0, 2 * Math.PI); ctx.stroke();
-            }
-        }
-    }
-
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.margins: Theme.spacing
+            Layout.leftMargin: 18
+            Layout.rightMargin: 12
+            Layout.topMargin: 16
+            Layout.bottomMargin: 10
             Text {
-                text: qsTr("Devices")
-                color: Theme.text
-                font.pixelSize: 14
-                font.bold: true
+                text: qsTr("DEVICES")
+                color: Theme.textMuted
+                font.pixelSize: 11
+                font.weight: Font.DemiBold
+                font.letterSpacing: 0.9
             }
             Item { Layout.fillWidth: true }
             Rectangle {
-                width: 26
-                height: 26
-                radius: Theme.radius
+                width: 28
+                height: 28
+                radius: 8
                 color: addArea.containsMouse ? Theme.accentDim : Theme.surfaceAlt
+                border.color: addArea.containsMouse ? Theme.accent : Theme.border
                 Text {
                     anchors.centerIn: parent
                     text: "+"
                     color: Theme.text
-                    font.pixelSize: 16
+                    font.pixelSize: 17
                 }
                 MouseArea {
                     id: addArea
@@ -102,9 +71,11 @@ Rectangle {
         ListView {
             Layout.fillWidth: true
             Layout.fillHeight: true
+            Layout.leftMargin: 10
+            Layout.rightMargin: 10
             model: Devices
             clip: true
-            spacing: 1
+            spacing: 2
 
             // Group channels under their host. The header renders only for NVRs
             // (a standalone camera is its own host — no redundant parent row).
@@ -146,7 +117,7 @@ Rectangle {
                 // Grow with the host row rather than assuming a fixed height;
                 // the list has to reserve that height before the first channel
                 // is laid out or the header paints over it at large font sizes.
-                height: isNvr ? Math.max(48, headerColumn.implicitHeight + 2 * Theme.spacing) : 0
+                height: isNvr ? Math.max(62, headerColumn.implicitHeight + 24) + 10 : 0
                 // ListView drives section-item visibility itself and forces it
                 // back on, so `visible: isNvr` alone doesn't hide a standalone
                 // camera's header — it stayed shown at height 0 and its content
@@ -154,26 +125,37 @@ Rectangle {
                 // content and input on isNvr directly.
                 visible: isNvr
                 clip: true
-                color: nvrHover.hovered ? Theme.surfaceAlt : "transparent"
+                color: "transparent"
                 onIsNvrChanged: if (ListView.view) ListView.view.forceLayout()
 
+                // The NVR as a card, like the Settings page's NVR card.
+                Rectangle {
+                    visible: nvrHeader.isNvr
+                    anchors.fill: parent
+                    anchors.bottomMargin: 6
+                    anchors.topMargin: 4
+                    radius: 10
+                    color: nvrHover.hovered ? Theme.surfaceAlt : Theme.surface
+                    border.color: nvrHeader.inTrouble ? Theme.dangerBorder : Theme.border
+                }
                 RowLayout {
                     visible: nvrHeader.isNvr
                     anchors.fill: parent
-                    anchors.leftMargin: Theme.spacing
-                    anchors.rightMargin: Theme.spacing
+                    anchors.leftMargin: 10
+                    anchors.rightMargin: 10
                     anchors.topMargin: 4
-                    anchors.bottomMargin: 4
-                    spacing: 7
-                    Text {
-                        text: root.collapsed[nvrHeader.section] ? "▸" : "▾"
-                        color: Theme.textMuted; font.pixelSize: 11
-                        Layout.preferredWidth: 10
-                    }
-                    DeviceGlyph {
-                        kind: "nvr"
-                        tint: nvrHeader.host && nvrHeader.host.online ? Theme.accent : Theme.textMuted
+                    anchors.bottomMargin: 6
+                    spacing: 10
+                    Rectangle {
+                        implicitWidth: 38; implicitHeight: 38; radius: 8
+                        color: Theme.nvrTile
                         Layout.alignment: Qt.AlignVCenter
+                        IconImage {
+                            anchors.centerIn: parent
+                            source: "qrc:/icons/ui/nav-storage.png"
+                            sourceSize: Qt.size(20, 20)
+                            color: nvrHeader.host && nvrHeader.host.online ? Theme.scopeNvr : Theme.textMuted
+                        }
                     }
                     ColumnLayout {
                         id: headerColumn
@@ -187,7 +169,7 @@ Rectangle {
                                 Layout.maximumWidth: Math.ceil(implicitWidth) // layouts round down; a fraction short elides
                                 Layout.fillWidth: true
                                 text: nvrHeader.host ? nvrHeader.host.name : ""
-                                color: Theme.text; font.pixelSize: 13; font.bold: true
+                                color: Theme.text; font.pixelSize: 14; font.weight: Font.DemiBold
                                 elide: Text.ElideRight
                             }
                             Text {
@@ -207,7 +189,7 @@ Rectangle {
                             }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                width: nvrHeader.width - 68
+                                width: nvrHeader.width - 92
                                 text: {
                                     var h = nvrHeader.host;
                                     // Never string-concat a not-yet-populated host
@@ -220,22 +202,21 @@ Rectangle {
                                     if (nvrHeader.inTrouble)
                                         return h.status;
                                     return h.model + " · " + h.onlineCount
-                                           + "/" + h.channelCount + qsTr(" cameras");
+                                           + "/" + h.channelCount + qsTr(" online");
                                 }
-                                color: nvrHeader.inTrouble ? Theme.danger : Theme.textMuted
-                                font.pixelSize: 10
+                                color: nvrHeader.inTrouble ? Theme.dangerText : Theme.textMuted
+                                font.pixelSize: 12
                                 elide: Text.ElideRight
                             }
                         }
                     }
-                }
-                Rectangle {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    height: 1
-                    color: Theme.border
-                    opacity: 0.45
+                    Text {
+                        text: "▾"
+                        rotation: root.collapsed[nvrHeader.section] ? -90 : 0
+                        Behavior on rotation { NumberAnimation { duration: 120 } }
+                        color: Theme.textMuted; font.pixelSize: 12
+                        Layout.alignment: Qt.AlignVCenter
+                    }
                 }
                 HoverHandler { id: nvrHover; enabled: nvrHeader.isNvr }
                 MouseArea {
@@ -299,35 +280,36 @@ Rectangle {
                 width: ListView.view.width
                 // Let the row grow with the system font instead of clipping the
                 // name and status into each other at high font scales.
-                height: hidden ? 0 : Math.max(54, rowColumn.implicitHeight + 12)
+                height: hidden ? 0 : Math.max(50, rowColumn.implicitHeight + 14)
                 visible: !hidden
                 clip: true
-                color: delegateArea.containsMouse ? Theme.surfaceAlt : "transparent"
+                color: "transparent"
 
-                // Tree connector: a vertical trunk plus a branch to each camera,
-                // making the nesting under the NVR obvious.
+                // Cameras under an NVR hang off a thin guide line, indented.
                 Rectangle {
                     visible: camRow.underNvr && !camRow.hidden
-                    x: 17; y: 0; width: 2; height: parent.height
-                    color: Theme.textMuted; opacity: 0.35
+                    x: 18; y: -2; width: 1; height: parent.height + 4
+                    color: Theme.border
                 }
                 Rectangle {
-                    visible: camRow.underNvr && !camRow.hidden
-                    x: 17; y: parent.height / 2 - 1; width: 13; height: 2
-                    color: Theme.textMuted; opacity: 0.35
+                    anchors.fill: parent
+                    anchors.leftMargin: camRow.underNvr ? 26 : 0
+                    radius: 8
+                    color: delegateArea.containsMouse ? Theme.navActive : "transparent"
                 }
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: camRow.underNvr ? 30 : Theme.spacing
-                    anchors.rightMargin: Theme.spacing
-                    anchors.topMargin: 6
-                    anchors.bottomMargin: 6
-                    spacing: 8
+                    anchors.leftMargin: camRow.underNvr ? 38 : 12
+                    anchors.rightMargin: 10
+                    anchors.topMargin: 7
+                    anchors.bottomMargin: 7
+                    spacing: 10
 
-                    DeviceGlyph {
-                        kind: "cam"
-                        tint: camRow.online ? Theme.accent : Theme.textMuted
+                    IconImage {
+                        source: "qrc:/icons/ui/nav-video.png"
+                        sourceSize: Qt.size(18, 18)
+                        color: camRow.online ? Theme.scopeCamera : Theme.textMuted
                         Layout.alignment: Qt.AlignVCenter
                     }
                     ColumnLayout {
@@ -343,7 +325,7 @@ Rectangle {
                                 Layout.fillWidth: true
                                 text: name
                                 color: Theme.text
-                                font.pixelSize: 13
+                                font.pixelSize: 14
                                 elide: Text.ElideRight
                             }
                             // The device's address, so cameras with similar names
@@ -372,8 +354,8 @@ Rectangle {
                                 width: Math.min(implicitWidth, camRow.width - 80)
                                 text: camRow.underNvr ? status
                                     : (model.length > 0 ? model + " · " + status : status)
-                                color: camRow.inTrouble ? Theme.danger : Theme.textMuted
-                                font.pixelSize: 11
+                                color: camRow.inTrouble ? Theme.dangerText : Theme.textMuted
+                                font.pixelSize: 12
                                 elide: Text.ElideRight
                             }
                         }
@@ -417,15 +399,6 @@ Rectangle {
                         }
                     }
                 }
-                Rectangle {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    height: 1
-                    color: Theme.border
-                    opacity: 0.3
-                }
-
                 // Dragged into a Live View cell to put this camera there. Lives in
                 // the window overlay so the list delegate's clip doesn't cut it off.
                 Item {
