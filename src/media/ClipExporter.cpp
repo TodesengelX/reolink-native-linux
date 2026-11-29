@@ -13,6 +13,7 @@
 extern "C" {
 #include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
+#include <libavutil/display.h>
 #include <libavutil/mem.h>
 }
 
@@ -155,6 +156,29 @@ struct ExportState {
         memcpy(par->extradata, ps.constData(), ps.size());
         par->extradata_size = ps.size();
 
+        // Upright like the app shows it. Must be in place before the header.
+        const int cw = ClipExporter::rotationCw(bitstreamSize(id, f.annexB), req->declaredSize,
+                                                req->rotationOverride);
+        if (cw != 0) {
+            int32_t matrix[9];
+            // av_display_rotation_get() reads this back as -cw, and players
+            // (ffplay, mpv, StreamPlayer's streamRotation) turn the picture
+            // by the negation of that: cw clockwise. Checked by rendering a
+            // Duo 3 export: passing -cw comes out upside down.
+            av_display_rotation_set(matrix, cw);
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(60, 15, 100)
+            AVPacketSideData *sd = av_packet_side_data_new(
+                &par->coded_side_data, &par->nb_coded_side_data, AV_PKT_DATA_DISPLAYMATRIX,
+                sizeof matrix, 0);
+            if (sd)
+                memcpy(sd->data, matrix, sizeof matrix);
+#else
+            if (uint8_t *sd = av_stream_new_side_data(st, AV_PKT_DATA_DISPLAYMATRIX, sizeof matrix))
+                memcpy(sd, matrix, sizeof matrix);
+#endif
+            qCInfo(lcMedia) << "clip export: rotated" << cw << "degrees clockwise";
+        }
+
         rc = avio_open(&oc->pb, path.constData(), AVIO_FLAG_WRITE);
         if (rc < 0) {
             error = QStringLiteral("cannot write %1: %2").arg(req->path, averr(rc));
@@ -287,6 +311,21 @@ struct ExportState {
 };
 
 } // namespace
+
+int ClipExporter::rotationCw(QSize coded, QSize declared, int overrideCcw)
+{
+    int autoCw = 0;
+    const int w = coded.width();
+    const int h = coded.height();
+    if (declared.isValid()) {
+        if (w > 0 && h > w && declared.width() == h && declared.height() == w)
+            autoCw = 270;
+    } else if (w > 0 && h > w * 2) {
+        autoCw = 270;
+    }
+    // VideoOutput.orientation turns counter-clockwise, after the frame's own turn.
+    return (((autoCw - overrideCcw) % 360) + 360) % 360;
+}
 
 ClipExporter::Result ClipExporter::run(const Request &req, const std::atomic<bool> &cancel,
                                        const std::function<void(double)> &progress)

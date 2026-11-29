@@ -1,4 +1,5 @@
 #include "media/BcMediaParser.h"
+#include "media/ClipExporter.h"
 #include "protocol/BcCrypto.h"
 #include "protocol/BaichuanControl.h"
 #include "protocol/BaichuanSession.h"
@@ -930,6 +931,26 @@ private slots:
         QCOMPARE(bc::seal(bc::Cipher::Aes, xml, key, 3), bc::aesCfb(xml, key, false));
         for (bc::Cipher c : {bc::Cipher::None, bc::Cipher::Xor, bc::Cipher::Aes})
             QCOMPARE(bc::open(c, bc::seal(c, xml, key, 3), key, 3), xml);
+    }
+
+    void clipExportRotation()
+    {
+        // Duo 3 HD: declared 7680x2160, sent transposed as 2160x7680 -> the
+        // app turns it 270 clockwise, so the export must too.
+        QCOMPARE(ClipExporter::rotationCw({2160, 7680}, {7680, 2160}, 0), 270);
+        // Upright stream, nothing to do.
+        QCOMPARE(ClipExporter::rotationCw({7680, 2160}, {7680, 2160}, 0), 0);
+        // Landscape stream whose declared size merely looks swapped (issue #3
+        // doorbells): not rotated.
+        QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1080, 1920}, 0), 0);
+        // No declared size: extreme portrait counts as transposed.
+        QCOMPARE(ClipExporter::rotationCw({2160, 7680}, {}, 0), 270);
+        QCOMPARE(ClipExporter::rotationCw({1080, 1920}, {}, 0), 0);
+        // Manual rotation is counter-clockwise (VideoOutput.orientation).
+        QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 90), 270);
+        QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 270), 90);
+        QCOMPARE(ClipExporter::rotationCw({2160, 7680}, {7680, 2160}, 270), 0);
+        QCOMPARE(ClipExporter::rotationCw({1920, 1080}, {1920, 1080}, 180), 180);
     }
 
     void bcMediaParser()

@@ -2009,6 +2009,7 @@ bool DeviceManager::exportRange(int row, qint64 startEpoch, qint64 endEpoch, boo
     req.startEpoch = startEpoch;
     req.endEpoch = endEpoch;
     req.declaredSize = mainStream ? e.mainSize : e.subSize;
+    req.rotationOverride = e.rotationOverride;
 
     const QString safe = QString(e.chanName.isEmpty() ? e.rec.name : e.chanName)
                              .replace(QRegularExpression(QStringLiteral("[^\\w-]")),

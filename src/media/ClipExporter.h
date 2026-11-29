@@ -27,6 +27,7 @@ public:
         qint64 endEpoch = 0;
         QString path;                  // output .mp4
         QSize declaredSize;            // fallback if the bitstream doesn't say
+        int rotationOverride = 0;      // the camera's manual view rotation (degrees CCW, as VideoOutput)
     };
     struct Result {
         bool ok = false;
@@ -43,6 +44,14 @@ public:
     // keeps what was saved so far.
     static Result run(const Request &req, const std::atomic<bool> &cancel,
                       const std::function<void(double)> &progress);
+
+    // Clockwise turn (0/90/180/270) that shows the clip the way the app shows
+    // the camera: the automatic fix for a stream sent transposed (the rule in
+    // StreamPlayer's streamRotation: coded = declared size swapped, portrait;
+    // with no declared size, extremely portrait) combined with the camera's
+    // manual rotation. Written to the MP4 as a display matrix, so the picture
+    // is still stream-copied.
+    static int rotationCw(QSize coded, QSize declared, int overrideCcw);
 };
 
 } // namespace rl
