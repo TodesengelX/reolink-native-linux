@@ -348,6 +348,7 @@ Item {
                     required property bool lightOn
                     required property string lightType
                     required property bool hasTalk
+                    required property bool hasBattery
                     required property int rotationOverride
 
                     readonly property int slot: page.paneOfRow(index)
@@ -380,6 +381,7 @@ Item {
                     lightOn: lightOn
                     lightType: lightType
                     capTalk: hasTalk
+                    capBattery: hasBattery
                     audioOn: page.audioIndex === index
                     // idx is the device row: maximizedIndex/selectedIndex track
                     // cameras, not cells, so they survive a rearrange.

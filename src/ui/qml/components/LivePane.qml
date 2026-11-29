@@ -33,6 +33,24 @@ Rectangle {
     property bool capLight: false
     property string lightType: "unknown"
     property bool capTalk: false
+    // Battery camera (e.g. a battery doorbell bridged by an NVR): streaming it
+    // keeps it awake, and a grid tile left open drained one in about two hours
+    // (issue #39). Like the official app, it sleeps until clicked, and goes
+    // back to sleep after batteryWakeMs.
+    property bool capBattery: false
+    property bool batteryAwake: false
+    property int batteryWakeMs: 3 * 60 * 1000
+    readonly property bool batterySleeping: capBattery && !batteryAwake && hasSource
+    function wakeBattery() {
+        batteryAwake = true;
+        updateSource();
+    }
+    Timer {
+        id: batterySleepTimer
+        interval: root.batteryWakeMs
+        running: root.capBattery && root.batteryAwake
+        onTriggered: { root.batteryAwake = false; root.updateSource(); }
+    }
     property bool talkActive: false
     // This pane's camera is the one being listened to (the page keeps it to
     // one at a time). HD then plays over RTSP main, which carries the audio
@@ -137,7 +155,7 @@ Rectangle {
         // Only stream when the pane is laid out AND its page is actually on screen
         // — otherwise hidden Live View panes keep streaming and exhaust the NVR's
         // limited session slots (starving Playback and other cameras).
-        var want = deviceRow >= 0 && visible && pageActive;
+        var want = deviceRow >= 0 && visible && pageActive && !batterySleeping;
         var key = "";
         if (want) {
             if (Devices.transportAt(deviceRow) === "baichuan" && !bcFallback)
@@ -176,10 +194,16 @@ Rectangle {
     // session is wanted elsewhere (a swap hands it straight to another pane).
     onDeviceRowChanged: {
         bcFallback = false; subViaBc = false; rtspDelivered = false; threeD = false;
+        batteryAwake = false;
         seedQuality(); releaseStream(); updateSource();
     }
     onVisibleChanged: updateSource()
-    onPageActiveChanged: updateSource()
+    onPageActiveChanged: {
+        if (!pageActive)
+            batteryAwake = false; // leaving Live View lets it sleep again
+        updateSource();
+    }
+    onCapBatteryChanged: updateSource()
     onEffectiveMainChanged: { bcFallback = false; updateSource(); }
     onAudioOnChanged: updateSource()
     Component.onCompleted: { seedQuality(); updateSource(); }
@@ -417,7 +441,7 @@ Rectangle {
 
     // ---- Name + zoom badge -------------------------------------------------
     Rectangle {
-        visible: root.hasSource && player.state === StreamPlayer.Streaming
+        visible: root.hasSource && (player.state === StreamPlayer.Streaming || root.batterySleeping)
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.margins: 6
@@ -439,11 +463,43 @@ Rectangle {
         }
     }
 
+    // ---- Battery camera asleep ---------------------------------------------
+    Column {
+        anchors.centerIn: parent
+        spacing: 6
+        visible: root.batterySleeping
+        z: 5
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: "\u{1F50B}"
+            font.pixelSize: 22
+        }
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: Math.min(implicitWidth, root.width - 20)
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            color: Theme.textMuted
+            font.pixelSize: 11
+            text: qsTr("Battery camera, asleep to save its battery")
+        }
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: wakeTxt.implicitWidth + 24; height: 28; radius: Theme.radius
+            color: wakeHover.hovered ? Theme.surfaceAlt : Theme.surface
+            border.color: Theme.border
+            Text { id: wakeTxt; anchors.centerIn: parent; text: qsTr("Click to view")
+                   color: Theme.text; font.pixelSize: 12 }
+            HoverHandler { id: wakeHover; cursorShape: Qt.PointingHandCursor }
+            TapHandler { onTapped: root.wakeBattery() }
+        }
+    }
+
     // ---- Connection-state overlay -----------------------------------------
     Column {
         anchors.centerIn: parent
         spacing: Theme.spacing
-        visible: player.state !== StreamPlayer.Streaming
+        visible: player.state !== StreamPlayer.Streaming && !root.batterySleeping
 
         BusyIndicator {
             anchors.horizontalCenter: parent.horizontalCenter
