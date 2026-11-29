@@ -28,6 +28,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.3.2" date="2026-11-29">
+      <description><p>A 2-camera Live View layout. Resolution, frame rate and bit rate can be changed in Settings. Fixes for a Duo 3 added on its own (sideways HD, named by its IP), Add all on native-only cameras, Smart detection switches on native-only devices, a floodlight that refused its switch, Settings stuck on Loading, a duplicate fullscreen button, and exports of ranges that started or had gaps where nothing was recorded. Updated Russian translation.</p></description>
+    </release>
     <release version="0.3.1" date="2026-11-28">
       <description><p>Settings rebuilt around what a change affects: one camera, the NVR, or this computer, each clearly marked. Switch the NVR's HTTPS, RTSP and other services on and off, even when its web ports are turned off. Rotation and corridor mode under Picture. A matching Devices sidebar. Going to Events or Settings and back to Live View is instant, and the Live View layout is remembered again.</p></description>
     </release>

@@ -1,6 +1,6 @@
 # Maintainer: TodesengelX
 pkgname=reolink-native-linux
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Native Linux desktop client for Reolink cameras and NVRs (Qt6, no Wine/Electron)"
 arch=('x86_64')

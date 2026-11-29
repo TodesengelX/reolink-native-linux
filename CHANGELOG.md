@@ -6,6 +6,44 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [0.3.2] — 2026-11-29
+
+### Added
+
+- **A 2-camera layout** in Live View: two cameras side by side ([#51]).
+- **Change resolution, frame rate and bit rate** in Settings → Video &
+  audio, from the choices the camera offers. Picking a resolution moves
+  frame rate and bit rate to its defaults ([#55]).
+- **Russian translation updated** for the new screens. By ddprog ([#53]).
+
+### Fixed
+
+- **A Duo 3 added on its own showed HD sideways and was named by its IP**
+  when reached only over the native port ([#57]).
+- **"Add all" failed with "not reachable"** on cameras that only answer the
+  native port, while adding them one by one worked ([#56]).
+- **Smart detection switches failed** on a device reached only over the
+  native port. They are hidden there now, with how to get them back
+  ([#58]).
+- **The floodlight still failed with "param error"** on a Solar Floodlight
+  Cam behind an NVR: the native fallback now also covers the light's state
+  read ([#39]).
+- **Settings could stay on "Loading…"** when opened from the tab bar
+  after a fresh start; Live View had **two fullscreen buttons** ([#54]).
+- **Exporting a range that began where nothing was recorded** saved the
+  next recording under the requested time, and a gap inside the range
+  could run a clip past its end. Exports now cover only what was recorded.
+- The playback speed menu matches the rest of the app.
+
+[#39]: https://github.com/TodesengelX/reolink-native-linux/issues/39
+[#51]: https://github.com/TodesengelX/reolink-native-linux/issues/51
+[#53]: https://github.com/TodesengelX/reolink-native-linux/pull/53
+[#54]: https://github.com/TodesengelX/reolink-native-linux/issues/54
+[#55]: https://github.com/TodesengelX/reolink-native-linux/issues/55
+[#56]: https://github.com/TodesengelX/reolink-native-linux/issues/56
+[#57]: https://github.com/TodesengelX/reolink-native-linux/issues/57
+[#58]: https://github.com/TodesengelX/reolink-native-linux/issues/58
+
 ## [0.3.1] — 2026-11-28
 
 ### Changed
