@@ -26,6 +26,7 @@
 
 #include <chrono>
 #include <csignal>
+#include <atomic>
 #include <thread>
 #include <sys/socket.h>
 #include <unistd.h>
@@ -216,17 +217,25 @@ int main(int argc, char *argv[])
     engine.loadFromModule("ReolinkApp", "Main");
 
     // Tray -> window plumbing (QML handles close-to-tray via the Tray singleton).
-    auto quitApp = [&app] {
-        // Quit must be final: a worker blocked on an NVR socket can stall
-        // teardown (the destructors join them), leaving a process with no tray
-        // icon and no window. Arm an independent watchdog so "Quit" always
-        // exits; SQLite/keyring writes are synchronous, so nothing is lost.
+    // Quit must be final: a worker blocked on an NVR socket can stall
+    // teardown (the destructors join them), leaving a process with no tray
+    // icon and no window. An independent watchdog makes every quit exit:
+    // the tray's Quit, a signal, and closing the last window when there is no
+    // tray (issue #59). SQLite/keyring writes are synchronous, so nothing is lost.
+    static std::atomic_bool watchdogArmed{false};
+    auto armQuitWatchdog = [] {
+        if (watchdogArmed.exchange(true))
+            return;
         std::thread([] {
             std::this_thread::sleep_for(std::chrono::seconds(3));
             // Reached only when graceful teardown stalled — worth knowing.
             qCWarning(lcUi) << "shutdown stalled; forcing exit";
             ::_exit(0);
         }).detach();
+    };
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, &app, armQuitWatchdog);
+    auto quitApp = [&app, armQuitWatchdog] {
+        armQuitWatchdog(); // now, in case the event loop never gets to aboutToQuit
         app.quit();
     };
     QObject::connect(&tray, &rl::TrayIcon::quitRequested, &app, quitApp);
