@@ -709,6 +709,9 @@ bool runSession(const std::shared_ptr<Session> &s)
     const bool live = packetSource || isLiveUrl(source);
 
     InterruptContext interrupt{s.get(), QDeadlineTimer(kOpenTimeoutMs)};
+    QElapsedTimer openTimer; // for the "opened" line: where startup time goes
+    openTimer.start();
+    qint64 connectMs = 0, infoMs = 0;
 
     AVFormatContext *fmt = avformat_alloc_context();
     fmt->interrupt_callback.callback = &InterruptContext::callback;
@@ -770,6 +773,7 @@ bool runSession(const std::shared_ptr<Session> &s)
     StreamPlayer::routeFfmpegLogs();
     int rc = avformat_open_input(&fmt, packetSource ? nullptr : url.constData(), ifmt, &opts);
     av_dict_free(&opts);
+    connectMs = openTimer.elapsed();
     if (rc < 0) {
         char buf[AV_ERROR_MAX_STRING_SIZE]{};
         av_strerror(rc, buf, sizeof(buf));
@@ -798,6 +802,7 @@ bool runSession(const std::shared_ptr<Session> &s)
         postState(s, State::Error, QStringLiteral("could not read stream info"));
         return !packetSource && (live || s->retryOnError.load());
     }
+    infoMs = openTimer.elapsed() - connectMs;
 
     const int videoIndex = av_find_best_stream(fmt, AVMEDIA_TYPE_VIDEO, -1, -1, nullptr, 0);
     if (videoIndex < 0) {
@@ -852,7 +857,8 @@ bool runSession(const std::shared_ptr<Session> &s)
 
     qCInfo(lcMedia) << redacted(source) << "opened:" << codec->name << stream->codecpar->width
                     << "x" << stream->codecpar->height
-                    << (hwPixFmt != AV_PIX_FMT_NONE ? "[hw]" : "[sw]");
+                    << (hwPixFmt != AV_PIX_FMT_NONE ? "[hw]" : "[sw]") << "in" << openTimer.elapsed()
+                    << "ms (connect" << connectMs << "ms, stream info" << infoMs << "ms)";
 
     // Audio track (Reolink RTSP/FLV carry AAC when the camera's audio is on).
     // Opened up front so the UI knows a speaker toggle has something to play;
@@ -990,7 +996,8 @@ bool runSession(const std::shared_ptr<Session> &s)
                 if (!streaming) {
                     streaming = true;
                     postState(s, State::Streaming, QString());
-                    qCInfo(lcMedia) << redacted(source) << "first frame delivered";
+                    qCInfo(lcMedia) << redacted(source) << "first frame delivered"
+                                    << openTimer.elapsed() << "ms after connecting";
                 }
                 // The first frame too, so a framesDecoded > 0 binding shows the
                 // picture at once rather than after 100 frames.
