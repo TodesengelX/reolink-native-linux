@@ -6,6 +6,40 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [0.3.4] — 2026-12-02
+
+### Added
+
+- **Settings → This PC → General** ([#63]): choose the interface language
+  (System default, English, Deutsch, Español, Русский) with a
+  "Restart now" button; hardware video decoding moves here from its own
+  tab, and offers the same restart. A **Troubleshooting** card opens the
+  log in its own window (copy, save, clear) and the folder with the log
+  files: this run's and the previous one's, kept in
+  `~/.local/state/reolink-client/`. Passwords and tokens are removed from
+  every line, so the log is safe to attach to a bug report.
+- **Detailed logging** switch for bug reports: device commands, streams,
+  and what you clicked. Off by default.
+- The log now records device state changes, failures the app shows,
+  detections, notifications and FFmpeg's own messages.
+- **Spanish translation**, and the German and Russian translations are
+  complete again.
+
+### Fixed
+
+- **A TrackFlex camera on port 9000 stayed offline** as "NVR reports no
+  connected cameras": a camera with two lenses was taken for an NVR.
+  It's added as a camera again, as in 0.2.1 ([#64]).
+- **Live view tiles could stay black for minutes** with hardware
+  decoding off, when their stream started while another page was open.
+  They now show a picture straight away.
+- **Closing the window left the app running in the tray** when "Keep
+  running when closed" was off ([#62]).
+
+[#62]: https://github.com/TodesengelX/reolink-native-linux/issues/62
+[#63]: https://github.com/TodesengelX/reolink-native-linux/issues/63
+[#64]: https://github.com/TodesengelX/reolink-native-linux/issues/64
+
 ## [0.3.3] — 2026-12-02
 
 ### Fixed
