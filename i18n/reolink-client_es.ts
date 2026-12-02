@@ -268,19 +268,19 @@
     <name>DeviceSettingsPage</name>
     <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="62"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1015"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1013"/>
         <source>Picture</source>
         <translation>Imagen</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="63"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="85"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="84"/>
         <source>Light</source>
         <translation>Luz</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="64"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1138"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1136"/>
         <source>On-screen text</source>
         <translation>Texto en pantalla</translation>
     </message>
@@ -291,7 +291,7 @@
     </message>
     <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="66"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1304"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1302"/>
         <source>Recording</source>
         <translation>Grabación</translation>
     </message>
@@ -331,1110 +331,1105 @@
         <translation>General</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="74"/>
-        <source>Video playback</source>
-        <translation>Reproducción de vídeo</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="84"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="83"/>
         <source>Floodlight</source>
         <translation>Foco</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="85"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="84"/>
         <source>Spotlight</source>
         <translation>Reflector</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="171"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1012"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1301"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1425"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1476"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1550"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="170"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1010"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1299"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1423"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1474"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1548"/>
         <source>Loading…</source>
         <translation>Cargando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="230"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="229"/>
         <source>Some settings couldn&apos;t be read from the device.</source>
         <translation>No se pudieron leer algunos ajustes del dispositivo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="235"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="234"/>
         <source>Couldn&apos;t read these settings: %1</source>
         <translation>No se pudieron leer estos ajustes: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="361"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="360"/>
         <source>CAMERA</source>
         <translation>CÁMARA</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="400"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="399"/>
         <source>Select a camera</source>
         <translation>Selecciona una cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="408"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="407"/>
         <source>Channel %1 · %2</source>
         <translation>Canal %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="441"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="440"/>
         <source>NVR</source>
         <translation>NVR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="500"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="499"/>
         <source>THIS COMPUTER</source>
         <translation>ESTE EQUIPO</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="552"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1036"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="551"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1034"/>
         <source>This computer</source>
         <translation>Este equipo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="553"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="552"/>
         <source>NVR · %1</source>
         <translation>NVR · %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="554"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="553"/>
         <source>Camera · %1</source>
         <translation>Cámara · %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="570"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="569"/>
         <source>Saved in Reolink Client on this computer. Doesn&apos;t change any camera or NVR.</source>
         <translation>Se guarda en Reolink Client en este equipo. No cambia ninguna cámara ni NVR.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="572"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="571"/>
         <source>Changes apply to the NVR and its camera.</source>
         <translation>Los cambios se aplican al NVR y a su cámara.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="573"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="572"/>
         <source>Changes apply to the NVR and all %1 of its cameras.</source>
         <translation>Los cambios se aplican al NVR y a sus %1 cámaras.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="574"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="573"/>
         <source>Changes apply to %1 only.</source>
         <translation>Los cambios se aplican solo a %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="599"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="598"/>
         <source>Saving…</source>
         <translation>Guardando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="600"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="599"/>
         <source>Saved</source>
         <translation>Guardado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="601"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="600"/>
         <source>Couldn&apos;t save: %1</source>
         <translation>No se pudo guardar: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="602"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="601"/>
         <source>Changes save as you make them</source>
         <translation>Los cambios se guardan al hacerlos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="614"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="613"/>
         <source>This account isn&apos;t an administrator, so these settings are read-only.</source>
         <translation>Esta cuenta no es de administrador, así que estos ajustes son de solo lectura.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="670"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="668"/>
         <source>Format %1?</source>
         <translation>¿Formatear %1?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="671"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="669"/>
         <source>Every recording on this drive will be erased.</source>
         <translation>Se borrarán todas las grabaciones de esta unidad.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="672"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="670"/>
         <source>This can&apos;t be undone.</source>
         <translation>No se puede deshacer.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="673"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="671"/>
         <source>Format drive</source>
         <translation>Formatear unidad</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="678"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="676"/>
         <source>Restart the NVR?</source>
         <translation>¿Reiniciar el NVR?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="678"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="676"/>
         <source>Restart the camera?</source>
         <translation>¿Reiniciar la cámara?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="680"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="678"/>
         <source>Its cameras go offline until it&apos;s back, usually two or three minutes.</source>
         <translation>Sus cámaras quedan desconectadas hasta que vuelva, normalmente dos o tres minutos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="681"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="679"/>
         <source>The camera goes offline until it&apos;s back, usually about a minute.</source>
         <translation>La cámara queda desconectada hasta que vuelva, normalmente un minuto.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="683"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="681"/>
         <source>Restart</source>
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="688"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="686"/>
         <source>Turn off %1?</source>
         <translation>¿Desactivar %1?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="690"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="688"/>
         <source>The live grid and live audio use RTSP. Without it, cameras on this NVR show only in HD.</source>
         <translation>La cuadrícula en directo y el audio en directo usan RTSP. Sin él, las cámaras de este NVR solo se ven en HD.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="691"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="689"/>
         <source>Reolink Client uses HTTPS for PTZ, audio and several settings on this device.</source>
         <translation>Reolink Client usa HTTPS para PTZ, audio y varios ajustes de este dispositivo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="693"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="691"/>
         <source>Turn off</source>
         <translation>Desactivar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="998"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="996"/>
         <source>Stream URLs have no device settings.</source>
         <translation>Las URL de stream no tienen ajustes de dispositivo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="999"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="997"/>
         <source>Add a camera or NVR to see its settings.</source>
         <translation>Añade una cámara o un NVR para ver sus ajustes.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1011"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1009"/>
         <source>The camera didn&apos;t send its picture settings. Try again in a moment.</source>
         <translation>La cámara no envió sus ajustes de imagen. Inténtalo de nuevo en un momento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1016"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1014"/>
         <source>Applied on the camera, so recordings change too.</source>
         <translation>Se aplica en la cámara, así que también cambian las grabaciones.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1017"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1121"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1127"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1015"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1119"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1125"/>
         <source>Brightness</source>
         <translation>Brillo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1020"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1018"/>
         <source>Contrast</source>
         <translation>Contraste</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1023"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1021"/>
         <source>Saturation</source>
         <translation>Saturación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1026"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1024"/>
         <source>Sharpness</source>
         <translation>Nitidez</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1031"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1029"/>
         <source>Orientation</source>
         <translation>Orientación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1035"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1033"/>
         <source>Rotation</source>
         <translation>Rotación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1037"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1035"/>
         <source>Turns the picture clockwise in Reolink Client only: live view, playback, recordings and exports. The camera isn&apos;t changed.</source>
         <translation>Gira la imagen en sentido horario solo en Reolink Client: vista en directo, reproducción, grabaciones y exportaciones. La cámara no cambia.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1048"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1046"/>
         <source>Rotate %1 degrees</source>
         <translation>Girar %1 grados</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1063"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1061"/>
         <source>Corridor mode</source>
         <translation>Modo pasillo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1064"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1062"/>
         <source>The camera turns its own picture 90°, for tall spaces like hallways. Applies everywhere, including the NVR&apos;s recordings and the phone app.</source>
         <translation>La cámara gira su propia imagen 90°, para espacios altos como pasillos. Se aplica en todas partes, también en las grabaciones del NVR y en la app del móvil.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1069"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1067"/>
         <source>Mirror</source>
         <translation>Espejo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1069"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1067"/>
         <source>Flips the picture left to right.</source>
         <translation>Voltea la imagen de izquierda a derecha.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1073"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1071"/>
         <source>Upside down</source>
         <translation>Boca abajo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1073"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1071"/>
         <source>For a camera mounted on a ceiling.</source>
         <translation>Para una cámara montada en el techo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1079"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1077"/>
         <source>Day and night</source>
         <translation>Día y noche</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1080"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1078"/>
         <source>Mode</source>
         <translation>Modo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1082"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1080"/>
         <source>Automatic</source>
         <translation>Automático</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1082"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1080"/>
         <source>Always colour</source>
         <translation>Siempre en color</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1082"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1080"/>
         <source>Always black and white</source>
         <translation>Siempre en blanco y negro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1085"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1083"/>
         <source>Switch to night</source>
         <translation>Pasar a modo noche</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1085"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1083"/>
         <source>How dark it must get before night mode starts.</source>
         <translation>Cuánto debe oscurecer antes de que empiece el modo noche.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1088"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1086"/>
         <source>Later (darker)</source>
         <translation>Más tarde (más oscuro)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1088"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1086"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1088"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1086"/>
         <source>Sooner</source>
         <translation>Antes</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1117"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1115"/>
         <source>Turn on now</source>
         <translation>Encender ahora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1127"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1125"/>
         <source>This camera doesn&apos;t offer a brightness control.</source>
         <translation>Esta cámara no ofrece control de brillo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1139"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1137"/>
         <source>Drawn into the picture by the camera, so it shows in recordings and every app.</source>
         <translation>La cámara lo dibuja en la imagen, así que aparece en las grabaciones y en todas las apps.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1140"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1138"/>
         <source>Show camera name</source>
         <translation>Mostrar nombre de la cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1144"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1142"/>
         <source>Show date and time</source>
         <translation>Mostrar fecha y hora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1148"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1146"/>
         <source>Name shown</source>
         <translation>Nombre mostrado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1148"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1146"/>
         <source>The text the camera draws. Saved when you press Enter or leave the field.</source>
         <translation>El texto que dibuja la cámara. Se guarda al pulsar Intro o al salir del campo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1166"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1164"/>
         <source>%1 Mbps</source>
         <translation>%1 Mbps</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1166"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1164"/>
         <source>%1 kbps</source>
         <translation>%1 kbps</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1207"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1205"/>
         <source>Clear (HD)</source>
         <translation>Nítido (HD)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1208"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1206"/>
         <source>Full quality: used when a camera is maximized, for recordings and HD playback. Changing these restarts the camera&apos;s video for a few seconds.</source>
         <translation>Calidad completa: se usa con una cámara maximizada, para grabaciones y reproducción en HD. Cambiar esto reinicia el vídeo de la cámara unos segundos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1211"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1245"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1255"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1209"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1243"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1253"/>
         <source>Resolution</source>
         <translation>Resolución</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1230"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1246"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1258"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1272"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1228"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1244"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1256"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1270"/>
         <source>Frame rate</source>
         <translation>Velocidad de fotogramas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1232"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1247"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1260"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1273"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1230"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1245"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1258"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1271"/>
         <source>%1 fps</source>
         <translation>%1 fps</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1238"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1248"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1266"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1274"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1236"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1246"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1264"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1272"/>
         <source>Bit rate</source>
         <translation>Tasa de bits</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1238"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1236"/>
         <source>Higher is sharper, and uses more storage and network.</source>
         <translation>Más alta, más nítida, pero usa más almacenamiento y red.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1250"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1248"/>
         <source>Codec</source>
         <translation>Códec</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1253"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1251"/>
         <source>Fluent (SD)</source>
         <translation>Fluido (SD)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1254"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1252"/>
         <source>Light: used for the live grid.</source>
         <translation>Ligero: se usa en la cuadrícula en directo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1278"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1276"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1280"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1278"/>
         <source>Record sound</source>
         <translation>Grabar sonido</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1282"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1280"/>
         <source>Off: live view and recordings from this camera are silent.</source>
         <translation>Desactivado: la vista en directo y las grabaciones de esta cámara no tienen sonido.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1283"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1281"/>
         <source>Sound for live view, recordings and playback.</source>
         <translation>Sonido para la vista en directo, las grabaciones y la reproducción.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1300"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1298"/>
         <source>The device didn&apos;t send its recording settings. Try again in a moment.</source>
         <translation>El dispositivo no envió sus ajustes de grabación. Inténtalo de nuevo en un momento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1305"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1303"/>
         <source>Schedule</source>
         <translation>Programación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1305"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1303"/>
         <source>When this camera records, hour by hour, for each kind of event.</source>
         <translation>Cuándo graba esta cámara, hora a hora, para cada tipo de evento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1306"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1304"/>
         <source>Edit schedule…</source>
         <translation>Editar programación…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1309"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1307"/>
         <source>Overwrite oldest recordings when the drive is full</source>
         <translation>Sobrescribir las grabaciones más antiguas cuando la unidad esté llena</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1315"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1313"/>
         <source>Around an event</source>
         <translation>Alrededor de un evento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1316"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1314"/>
         <source>How much is kept either side of a detection.</source>
         <translation>Cuánto se guarda antes y después de una detección.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1317"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1315"/>
         <source>Before</source>
         <translation>Antes</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1317"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1320"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1315"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1318"/>
         <source> s</source>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1320"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1318"/>
         <source>After</source>
         <translation>Después</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1323"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1321"/>
         <source>Recording file length</source>
         <translation>Duración de los archivos de grabación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1324"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1322"/>
         <source>%1 min</source>
         <translation>%1 min</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1335"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1333"/>
         <source>Motion</source>
         <translation>Movimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1336"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1334"/>
         <source>Sensitivity</source>
         <translation>Sensibilidad</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1336"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1334"/>
         <source>Higher catches smaller movements, and more false alarms.</source>
         <translation>Más alta detecta movimientos más pequeños, y más falsas alarmas.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1340"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1338"/>
         <source>Detection area</source>
         <translation>Zona de detección</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1340"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1338"/>
         <source>Paint the parts of the picture where motion counts.</source>
         <translation>Pinta las partes de la imagen donde cuenta el movimiento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1341"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1339"/>
         <source>Edit area…</source>
         <translation>Editar zona…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1347"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1345"/>
         <source>Smart detection</source>
         <translation>Detección inteligente</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1354"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1352"/>
         <source>Recognises what moved, for markers in Playback and filtered alerts.</source>
         <translation>Reconoce qué se movió, para marcas en Reproducción y alertas filtradas.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1355"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1353"/>
         <source>Turning detection types on or off needs Reolink Client to connect through the device&apos;s web interface (HTTPS). Make sure HTTPS is on in Network → Services, then remove the device and add it again. Sensitivity can be changed either way.</source>
         <translation>Para activar o desactivar tipos de detección, Reolink Client debe conectarse mediante la interfaz web del dispositivo (HTTPS). Activa HTTPS en Red → Servicios y luego elimina el dispositivo y vuelve a añadirlo. La sensibilidad se puede cambiar de cualquier forma.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1356"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1354"/>
         <source>People</source>
         <translation>Personas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1360"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1358"/>
         <source>People sensitivity</source>
         <translation>Sensibilidad para personas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1364"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1362"/>
         <source>Vehicles</source>
         <translation>Vehículos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1368"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1366"/>
         <source>Vehicle sensitivity</source>
         <translation>Sensibilidad para vehículos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1372"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1370"/>
         <source>Animals</source>
         <translation>Animales</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1376"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1374"/>
         <source>Animal sensitivity</source>
         <translation>Sensibilidad para animales</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1382"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1380"/>
         <source>Alerts</source>
         <translation>Alertas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1383"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1381"/>
         <source>The device didn&apos;t send its alert settings. Try again in a moment.</source>
         <translation>El dispositivo no envió sus ajustes de alertas. Inténtalo de nuevo en un momento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1384"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1382"/>
         <source>Phone notifications</source>
         <translation>Notificaciones en el móvil</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1384"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1382"/>
         <source>Sent by the Reolink app on your phone.</source>
         <translation>Las envía la app de Reolink en tu móvil.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1387"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1385"/>
         <source>Email</source>
         <translation>Correo electrónico</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1387"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1385"/>
         <source>Uses the email account set up on the device.</source>
         <translation>Usa la cuenta de correo configurada en el dispositivo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1390"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1388"/>
         <source>Upload to FTP</source>
         <translation>Subir a FTP</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1390"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1388"/>
         <source>Uses the FTP server set up on the device.</source>
         <translation>Usa el servidor FTP configurado en el dispositivo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1412"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1413"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1410"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1411"/>
         <source>Connection</source>
         <translation>Conexión</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1414"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1412"/>
         <source>Addressing</source>
         <translation>Direccionamiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1415"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1413"/>
         <source>Automatic (DHCP)</source>
         <translation>Automático (DHCP)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1416"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1414"/>
         <source>Fixed</source>
         <translation>Fija</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1417"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1415"/>
         <source>IP address</source>
         <translation>Dirección IP</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1418"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1416"/>
         <source>Gateway</source>
         <translation>Puerta de enlace</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1419"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1417"/>
         <source>Subnet mask</source>
         <translation>Máscara de subred</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1420"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1418"/>
         <source>MAC address</source>
         <translation>Dirección MAC</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1424"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1422"/>
         <source>Services</source>
         <translation>Servicios</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1426"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1424"/>
         <source>The device didn&apos;t send its service settings. Try again in a moment.</source>
         <translation>El dispositivo no envió sus ajustes de servicios. Inténtalo de nuevo en un momento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1427"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1425"/>
         <source>Ways other apps can reach this device. Reolink Client needs HTTPS and RTSP for PTZ, audio and the live grid.</source>
         <translation>Formas en que otras apps pueden conectar con este dispositivo. Reolink Client necesita HTTPS y RTSP para PTZ, audio y la cuadrícula en directo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1429"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1427"/>
         <source>HTTPS</source>
         <translation>HTTPS</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1430"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1443"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1428"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1441"/>
         <source>Port %1 · Reolink Client connects through this</source>
         <translation>Puerto %1 · Reolink Client se conecta por aquí</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1431"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1429"/>
         <source>Port %1 · secure web access, PTZ and audio</source>
         <translation>Puerto %1 · acceso web seguro, PTZ y audio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1436"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1434"/>
         <source>RTSP</source>
         <translation>RTSP</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1437"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1435"/>
         <source>Port %1 · live grid and live audio</source>
         <translation>Puerto %1 · cuadrícula en directo y audio en directo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1442"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1440"/>
         <source>HTTP</source>
         <translation>HTTP</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1444"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1442"/>
         <source>Port %1 · unencrypted web access</source>
         <translation>Puerto %1 · acceso web sin cifrar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1449"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1447"/>
         <source>ONVIF</source>
         <translation>ONVIF</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1450"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1448"/>
         <source>Port %1 · for other recording software</source>
         <translation>Puerto %1 · para otro software de grabación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1455"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1453"/>
         <source>RTMP</source>
         <translation>RTMP</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1456"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1454"/>
         <source>Port %1 · for streaming services</source>
         <translation>Puerto %1 · para servicios de streaming</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1461"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1459"/>
         <source>Use HTTPS in Reolink Client</source>
         <translation>Usar HTTPS en Reolink Client</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1462"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1460"/>
         <source>This device was added without HTTPS. Right-click it in the sidebar, remove it and add it again to turn on PTZ and audio.</source>
         <translation>Este dispositivo se añadió sin HTTPS. Haz clic derecho sobre él en la barra lateral, elimínalo y vuelve a añadirlo para activar PTZ y audio.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1476"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1474"/>
         <source>No drive reported.</source>
         <translation>No se ha detectado ninguna unidad.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1484"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1482"/>
         <source>Drive %1</source>
         <translation>Unidad %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1486"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1484"/>
         <source>Used</source>
         <translation>Usado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1487"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1485"/>
         <source>Not mounted</source>
         <translation>No montada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1487"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1485"/>
         <source>Not formatted</source>
         <translation>Sin formatear</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1500"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1498"/>
         <source>%1 of %2 used</source>
         <translation>%1 de %2 usado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1508"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1506"/>
         <source>Danger zone</source>
         <translation>Zona de peligro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1515"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1513"/>
         <source>Format drive %1</source>
         <translation>Formatear la unidad %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1516"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1514"/>
         <source>Erases every recording on the drive. Can&apos;t be undone.</source>
         <translation>Borra todas las grabaciones de la unidad. No se puede deshacer.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1517"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1515"/>
         <source>Format…</source>
         <translation>Formatear…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1520"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1518"/>
         <source>drive %1</source>
         <translation>la unidad %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1528"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1526"/>
         <source>1 camera</source>
         <translation>1 cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1528"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1526"/>
         <source>%1 cameras</source>
         <translation>%1 cámaras</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1535"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1533"/>
         <source>%1 TB</source>
         <translation>%1 TB</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1535"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1533"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1546"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1544"/>
         <source>Accounts</source>
         <translation>Cuentas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1547"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1545"/>
         <source>Who can sign in to this NVR, from any app.</source>
         <translation>Quién puede iniciar sesión en este NVR, desde cualquier app.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1548"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1546"/>
         <source>Who can sign in to this camera, from any app.</source>
         <translation>Quién puede iniciar sesión en esta cámara, desde cualquier app.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1550"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1548"/>
         <source>No accounts reported.</source>
         <translation>No se ha detectado ninguna cuenta.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1558"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1556"/>
         <source>Administrator</source>
         <translation>Administrador</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1558"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1556"/>
         <source>Viewer</source>
         <translation>Espectador</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1559"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1557"/>
         <source> · the account Reolink Client uses</source>
         <translation> · la cuenta que usa Reolink Client</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1560"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1558"/>
         <source>Change password…</source>
         <translation>Cambiar contraseña…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1564"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1562"/>
         <source>Confirm remove</source>
         <translation>Confirmar eliminación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1564"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1562"/>
         <source>Remove</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1578"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1576"/>
         <source>Add a user</source>
         <translation>Añadir un usuario</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1578"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1576"/>
         <source>Viewers can watch and play back, but not change settings.</source>
         <translation>Los espectadores pueden ver en directo y reproducir, pero no cambiar ajustes.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1579"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1577"/>
         <source>Add user…</source>
         <translation>Añadir usuario…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1591"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1589"/>
         <source>Clock</source>
         <translation>Reloj</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1592"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1590"/>
         <source>NVR time</source>
         <translation>Hora del NVR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1592"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1590"/>
         <source>Camera time</source>
         <translation>Hora de la cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1599"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1597"/>
         <source>Time zone</source>
         <translation>Zona horaria</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1610"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1608"/>
         <source>Set the time automatically</source>
         <translation>Ajustar la hora automáticamente</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1611"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1609"/>
         <source>Use a time server</source>
         <translation>Usar un servidor de hora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1611"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1609"/>
         <source>Keeps recordings and events on the right time.</source>
         <translation>Mantiene la hora correcta en grabaciones y eventos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1619"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1617"/>
         <source>Time server</source>
         <translation>Servidor de hora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1635"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1721"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1633"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1711"/>
         <source>About</source>
         <translation>Información</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1636"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1634"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1637"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1635"/>
         <source>Model</source>
         <translation>Modelo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1638"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1636"/>
         <source>Firmware</source>
         <translation>Firmware</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1639"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1637"/>
         <source>Hardware</source>
         <translation>Hardware</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1640"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1638"/>
         <source>Cameras</source>
         <translation>Cámaras</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1642"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1640"/>
         <source>%1 of %2 channels in use</source>
         <translation>%1 de %2 canales en uso</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1644"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1642"/>
         <source>Address</source>
         <translation>Dirección</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1647"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1645"/>
         <source>Maintenance</source>
         <translation>Mantenimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1649"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1647"/>
         <source>Restart the NVR</source>
         <translation>Reiniciar el NVR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1649"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1647"/>
         <source>Restart the camera</source>
         <translation>Reiniciar la cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1650"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1648"/>
         <source>All its cameras go offline for a few minutes.</source>
         <translation>Todas sus cámaras se desconectan unos minutos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1651"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1649"/>
         <source>The camera goes offline for about a minute.</source>
         <translation>La cámara se desconecta durante un minuto.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1652"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1650"/>
         <source>Restart…</source>
         <translation>Reiniciar…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1664"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1687"/>
         <source>Video</source>
         <translation>Vídeo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1665"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1688"/>
         <source>Hardware video decoding</source>
         <translation>Decodificación de vídeo por hardware</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1666"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1689"/>
         <source>Decodes on the graphics card. Turn it off if games or other apps need the graphics card. Applies to video opened after the change.</source>
         <translation>Decodifica en la tarjeta gráfica. Desactívala si los juegos u otras apps necesitan la tarjeta gráfica. Se aplica al vídeo que se abra después del cambio.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1690"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1673"/>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1692"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1675"/>
         <source>Interface language</source>
         <translation>Idioma de la interfaz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1693"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1676"/>
         <source>Applies when Reolink Client restarts.</source>
         <translation>Se aplica cuando Reolink Client se reinicia.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1695"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1678"/>
         <source>System default</source>
         <translation>Predeterminado del sistema</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1698"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1681"/>
         <source>Restart to use the new language</source>
         <translation>Reinicia para usar el nuevo idioma</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1700"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1683"/>
         <source>Restart now</source>
         <translation>Reiniciar ahora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1704"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1694"/>
         <source>Troubleshooting</source>
         <translation>Solución de problemas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1705"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1695"/>
         <source>What Reolink Client has been doing, for a bug report. Passwords are removed.</source>
         <translation>Lo que ha hecho Reolink Client, para un informe de errores. Las contraseñas se eliminan.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1706"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1696"/>
         <source>Log</source>
         <translation>Registro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1707"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1697"/>
         <source>The latest lines, updating as they come in.</source>
         <translation>Las últimas líneas, actualizadas a medida que llegan.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1708"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1698"/>
         <source>Show log</source>
         <translation>Mostrar registro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1710"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1700"/>
         <source>Detailed logging</source>
         <translation>Registro detallado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1711"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1701"/>
         <source>Also logs every command sent to your devices. Turn on while reproducing a problem; it makes the log much longer.</source>
         <translation>También registra cada comando enviado a tus dispositivos. Actívalo mientras reproduces un problema; hace el registro mucho más largo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1714"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1704"/>
         <source>Log files</source>
         <translation>Archivos de registro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1715"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1705"/>
         <source>This run and the one before, in %1</source>
         <translation>Esta ejecución y la anterior, en %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1717"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1707"/>
         <source>Open folder</source>
         <translation>Abrir carpeta</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1722"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1712"/>
         <source>Version</source>
         <translation>Versión</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1722"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1712"/>
         <source>Reolink Client %1</source>
         <translation>Reolink Client %1</translation>
     </message>
@@ -2890,13 +2885,13 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1377"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1379"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1384"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1386"/>
         <source>no reply</source>
         <translation>sin respuesta</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1382"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1389"/>
         <source>device error %1</source>
         <translation>error del dispositivo %1</translation>
     </message>
@@ -3158,234 +3153,234 @@ Haz clic en + para añadir uno.</translation>
     <name>rl::DeviceManager</name>
     <message>
         <location filename="../src/device/DeviceManager.cpp" line="111"/>
-        <location filename="../src/device/DeviceManager.cpp" line="715"/>
+        <location filename="../src/device/DeviceManager.cpp" line="722"/>
         <source>ready</source>
         <translation>listo</translation>
     </message>
     <message>
         <location filename="../src/device/DeviceManager.cpp" line="111"/>
-        <location filename="../src/device/DeviceManager.cpp" line="617"/>
-        <location filename="../src/device/DeviceManager.cpp" line="643"/>
-        <location filename="../src/device/DeviceManager.cpp" line="673"/>
+        <location filename="../src/device/DeviceManager.cpp" line="624"/>
+        <location filename="../src/device/DeviceManager.cpp" line="650"/>
+        <location filename="../src/device/DeviceManager.cpp" line="680"/>
         <source>connecting…</source>
         <translation>conectando…</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="263"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1080"/>
+        <location filename="../src/device/DeviceManager.cpp" line="270"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1087"/>
         <source>unreachable</source>
         <translation>inaccesible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="274"/>
-        <location filename="../src/device/DeviceManager.cpp" line="289"/>
-        <location filename="../src/device/DeviceManager.cpp" line="831"/>
-        <location filename="../src/device/DeviceManager.cpp" line="969"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1026"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1095"/>
+        <location filename="../src/device/DeviceManager.cpp" line="281"/>
+        <location filename="../src/device/DeviceManager.cpp" line="296"/>
+        <location filename="../src/device/DeviceManager.cpp" line="838"/>
+        <location filename="../src/device/DeviceManager.cpp" line="976"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1033"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1102"/>
         <source>online</source>
         <translation>en línea</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="289"/>
-        <location filename="../src/device/DeviceManager.cpp" line="831"/>
+        <location filename="../src/device/DeviceManager.cpp" line="296"/>
+        <location filename="../src/device/DeviceManager.cpp" line="838"/>
         <source>offline</source>
         <translation>desconectado</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="584"/>
+        <location filename="../src/device/DeviceManager.cpp" line="591"/>
         <source>the device did not answer like a Reolink camera or NVR</source>
         <translation>el dispositivo no respondió como una cámara o un NVR Reolink</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="926"/>
+        <location filename="../src/device/DeviceManager.cpp" line="933"/>
         <source>can&apos;t read the saved password — keyring unavailable</source>
         <translation>no se puede leer la contraseña guardada: el llavero no está disponible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="997"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1004"/>
         <source>Channel %1</source>
         <translation>Canal %1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1021"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1028"/>
         <source>NVR reports no connected cameras</source>
         <translation>El NVR no indica ninguna cámara conectada</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1392"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1462"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1513"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1610"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1676"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1682"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1858"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1957"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2076"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2170"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2339"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2398"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2534"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2640"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2769"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1399"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1469"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1520"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1617"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1683"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1689"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1865"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1964"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2083"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2177"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2346"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2405"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2541"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2647"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2776"/>
         <source>device not ready</source>
         <translation>el dispositivo no está listo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1479"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1486"/>
         <source>couldn&apos;t read the lens position</source>
         <translation>no se pudo leer la posición de la lente</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1526"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1971"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1533"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1978"/>
         <source>couldn&apos;t open a Baichuan session</source>
         <translation>no se pudo abrir una sesión Baichuan</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1533"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1540"/>
         <source>device refused (status %1)</source>
         <translation>el dispositivo lo rechazó (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1533"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1540"/>
         <source>no reply</source>
         <translation>sin respuesta</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1638"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1645"/>
         <source>snapshot failed</source>
         <translation>error en la captura</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1709"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1716"/>
         <source>couldn&apos;t connect to the Baichuan device</source>
         <translation>no se pudo conectar con el dispositivo Baichuan</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1752"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1759"/>
         <source>camera returned no recording search handle (status %1)</source>
         <translation>la cámara no devolvió ningún identificador de búsqueda de grabaciones (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1805"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1812"/>
         <source>recording search failed</source>
         <translation>error en la búsqueda de grabaciones</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1901"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1908"/>
         <source>search failed</source>
         <translation>error en la búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1984"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1991"/>
         <source>the device refused the event search (status %1)</source>
         <translation>el dispositivo rechazó la búsqueda de eventos (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2081"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2088"/>
         <source>no recordings on this device</source>
         <translation>no hay grabaciones en este dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2115"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2122"/>
         <source>no clip available for this moment</source>
         <translation>no hay ningún clip para este momento</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2129"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2136"/>
         <source>clip download failed</source>
         <translation>error al descargar el clip</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2132"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2139"/>
         <source>clip request failed</source>
         <translation>error al solicitar el clip</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2163"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2170"/>
         <source>nothing to export</source>
         <translation>nada que exportar</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2200"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2207"/>
         <source>can&apos;t write to %1</source>
         <translation>no se puede escribir en %1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2375"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2382"/>
         <source>settings fetch failed</source>
         <translation>error al obtener los ajustes</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2402"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2538"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2645"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2773"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2915"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2992"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3131"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2409"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2545"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2652"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2780"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2922"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2999"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3138"/>
         <source>requires an administrator account</source>
         <translation>requiere una cuenta de administrador</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2409"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2579"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2693"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2416"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2586"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2700"/>
         <source>failed</source>
         <translation>error</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2542"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2549"/>
         <source>visible light not supported</source>
         <translation>luz visible no compatible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2568"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2575"/>
         <source>light state unavailable</source>
         <translation>estado de la luz no disponible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2588"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2649"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2595"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2656"/>
         <source>light not supported</source>
         <translation>luz no compatible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2610"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2797"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2617"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2804"/>
         <source>the device refused the change (%1)</source>
         <translation>el dispositivo rechazó el cambio (%1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2611"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2796"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2618"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2803"/>
         <source>couldn&apos;t connect to the device</source>
         <translation>no se pudo conectar con el dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2656"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2663"/>
         <source>brightness must not be negative</source>
         <translation>el brillo no puede ser negativo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2696"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2703"/>
         <source>brightness control not supported</source>
         <translation>control de brillo no compatible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2936"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3021"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2943"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3028"/>
         <source>couldn&apos;t reach the device</source>
         <translation>no se pudo conectar con el dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3015"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3022"/>
         <source>device rejected the schedule (status %1)</source>
         <translation>el dispositivo rechazó la programación (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3017"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3024"/>
         <source>schedule type not found on this device</source>
         <translation>tipo de programación no encontrado en este dispositivo</translation>
     </message>

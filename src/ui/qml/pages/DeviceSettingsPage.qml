@@ -70,8 +70,7 @@ Item {
         { key: "users",     scope: "nvr",    icon: "nav-users",     label: qsTr("Users"),              cmds: ["GetUser"] },
         { key: "time",      scope: "nvr",    icon: "nav-time",      label: qsTr("Date & time"),        cmds: ["GetTime", "GetNtp"] },
         { key: "system",    scope: "nvr",    icon: "nav-about",     label: qsTr("About & maintenance"), cmds: ["GetDevInfo"] },
-        { key: "general",   scope: "app",    icon: "nav-general",   label: qsTr("General"),            cmds: [] },
-        { key: "app",       scope: "app",    icon: "nav-computer",  label: qsTr("Video playback"),     cmds: [] }
+        { key: "general",   scope: "app",    icon: "nav-general",   label: qsTr("General"),            cmds: [] }
     ]
     function catOf(key) {
         for (var i = 0; i < categories.length; i++)
@@ -638,7 +637,6 @@ Item {
                         case "time": return timePanel;
                         case "system": return systemPanel;
                         case "general": return generalPanel;
-                        case "app": return appPanel;
                         default: return noDevicePanel;
                         }
                     }
@@ -1655,22 +1653,7 @@ Item {
         }
     }
 
-    // ---- This computer: video playback ----
-    Component {
-        id: appPanel
-        ColumnLayout {
-            spacing: 16
-            SettingsCard {
-                title: qsTr("Video")
-                SwitchRow { label: qsTr("Hardware video decoding")
-                    hint: qsTr("Decodes on the graphics card. Turn it off if games or other apps need the graphics card. Applies to video opened after the change.")
-                    checked: videoStore.hardwareDecode
-                    onCommit: (v) => videoStore.hardwareDecode = v }
-            }
-        }
-    }
-
-    // ---- This computer: general (issue #63) ----
+    // ---- This computer: general (issue #63; video playback merged in) ----
     // One log window for the page; it outlives a switch to another section.
     property var logWindow: null
     function showLog() {
@@ -1699,6 +1682,13 @@ Item {
                     visible: App.language !== App.startLanguage
                     button: qsTr("Restart now")
                     onClicked: App.restart() }
+            }
+            SettingsCard {
+                title: qsTr("Video")
+                SwitchRow { label: qsTr("Hardware video decoding")
+                    hint: qsTr("Decodes on the graphics card. Turn it off if games or other apps need the graphics card. Applies to video opened after the change.")
+                    checked: videoStore.hardwareDecode
+                    onCommit: (v) => videoStore.hardwareDecode = v }
             }
             SettingsCard {
                 title: qsTr("Troubleshooting")
