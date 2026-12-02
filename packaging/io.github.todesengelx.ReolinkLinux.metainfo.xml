@@ -28,6 +28,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.3.3" date="2026-12-02">
+      <description><p>Fixes: Smart detection, on-screen text and NTP switches now move when clicked; the Playback calendar shows recording days when you change month; quitting always exits; editing the time server no longer turns NTP on. Updated Russian translation.</p></description>
+    </release>
     <release version="0.3.2" date="2026-11-29">
       <description><p>A 2-camera Live View layout. Resolution, frame rate and bit rate can be changed in Settings. Fixes for a Duo 3 added on its own (sideways HD, named by its IP), Add all on native-only cameras, Smart detection switches on native-only devices, a floodlight that refused its switch, Settings stuck on Loading, a duplicate fullscreen button, and exports of ranges that started or had gaps where nothing was recorded. Updated Russian translation.</p></description>
     </release>

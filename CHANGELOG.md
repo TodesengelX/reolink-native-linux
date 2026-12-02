@@ -6,6 +6,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [0.3.3] — 2026-12-02
+
+### Fixed
+
+- **Settings switches didn't move when clicked** (Smart detection over
+  HTTPS, on-screen text, NTP). The change reached the camera, but the
+  switch only caught up after leaving the page, so the next click did
+  nothing. Switches now show what the camera kept ([#58]).
+- **The Playback calendar kept the previous month's recording dots** after
+  ‹ or ›, until a day was clicked. Changing month now loads that month's
+  days, and the selected day is highlighted only in its own month ([#60]).
+- **The app could stay running after its window closed** on a desktop
+  without a system tray. Quitting now always exits within a few seconds
+  ([#59]).
+- Editing the time server turned NTP back on when it was off.
+- **Russian translation updated**. By ddprog ([#61]).
+
+[#58]: https://github.com/TodesengelX/reolink-native-linux/issues/58
+[#59]: https://github.com/TodesengelX/reolink-native-linux/issues/59
+[#60]: https://github.com/TodesengelX/reolink-native-linux/issues/60
+[#61]: https://github.com/TodesengelX/reolink-native-linux/pull/61
+
 ## [0.3.2] — 2026-11-29
 
 ### Added
