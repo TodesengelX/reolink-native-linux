@@ -846,6 +846,19 @@ private slots:
         QCOMPARE(s.value("streamType", std::string{}), std::string("main"));
         QCOMPARE(s["StartTime"].value("year", 0), 2026);
         QCOMPARE(s["EndTime"].value("hour", 0), 23);
+        QCOMPARE(s.value("onlyStatus", -1), 0);
+        // The calendar's month query asks for the day bitmap alone (issue #60).
+        QCOMPARE(api::searchBody(0, start, end, QStringLiteral("sub"), true)["param"]["Search"]
+                     .value("onlyStatus", -1), 1);
+        // An onlyStatus reply has no File list; the days still parse.
+        const QByteArray statusOnly =
+            R"({"SearchResult":{"channel":0,"Status":[{"mon":11,"year":2026,"table":"0000000000111111111111111111110"}]}})";
+        const api::SearchResult days = api::parseSearch(
+            Json::parse(statusOnly.constData(), statusOnly.constData() + statusOnly.size(), nullptr, false));
+        QVERIFY(days.ok);
+        QVERIFY(days.files.isEmpty());
+        QCOMPARE(days.recordingDays.size(), 20);
+        QCOMPARE(days.recordingDays.first(), 11);
 
         // Real RLN8-410 firmware: File entries have NO "name", size is a STRING,
         // "type" is the stream ("sub"), and Status.table is the calendar bitmap.

@@ -24,9 +24,31 @@ Item {
         selYear = now.getFullYear();
         selMonth = now.getMonth() + 1;
         selDay = now.getDate();
+        calYear = selYear;
+        calMonth = selMonth;
     }
 
+    // The month the calendar shows. It returns to the selected day's month on
+    // every refresh(); ‹ › move it on its own without changing the day.
+    property int calYear: 2026
+    property int calMonth: 7
+    // Days with recordings in the shown month, for the calendar dots.
     property var recordingDays: []
+    // Last known days per "row/year-month", so stepping back to a month shows
+    // its dots at once. A camera over Baichuan only ever reports the days that
+    // were searched; only the web interface answers a whole month.
+    property var _dayCache: ({})
+    // In grid mode the calendar follows the first pane's camera.
+    function calRow() { return page.paneCount === 4 ? page.gridRows[0] : page.deviceRow; }
+    function _daysKey(row, y, m) { return row + "/" + y + "-" + m; }
+    function showMonth(y, m, search) {
+        page.calYear = y;
+        page.calMonth = m;
+        var row = page.calRow();
+        page.recordingDays = page._dayCache[page._daysKey(row, y, m)] || [];
+        if (search && row >= 0)
+            Devices.searchRecordingDays(row, y, m);
+    }
     property real playheadSecs: 0    // playhead position (seconds into the day)
     // Manual view-rotation for the single-pane camera (grid panes carry their own).
     property int camRotation: 0
@@ -374,6 +396,8 @@ Item {
 
     function refresh() {
         page.missedEvent = null; // a different camera or day: the event still no longer applies
+        // The day search below also reports its month's days.
+        page.showMonth(page.selYear, page.selMonth, false);
         if (page.paneCount === 4) {
             // One Search per distinct grid camera. These queue behind the
             // per-device request lock in ReolinkHttpClient rather than racing —
@@ -761,9 +785,11 @@ Item {
             }
         }
         function onRecordingDaysFound(row, year, month, days) {
-            // In grid mode the calendar follows the first pane's camera.
-            var calRow = page.paneCount === 4 ? page.gridRows[0] : page.deviceRow;
-            if (row === calRow && year === page.selYear && month === page.selMonth)
+            if (row !== page.calRow())
+                return;
+            var cache = page._dayCache;
+            cache[page._daysKey(row, year, month)] = days;
+            if (year === page.calYear && month === page.calMonth)
                 page.recordingDays = days;
         }
         function onAlarmEventsFound(row, year, month, day, events) {
@@ -1530,10 +1556,12 @@ Item {
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.topMargin: Theme.spacing
-                year: page.selYear
-                month: page.selMonth
-                selDay: page.selDay
+                year: page.calYear
+                month: page.calMonth
+                selDay: page.calYear === page.selYear && page.calMonth === page.selMonth
+                        ? page.selDay : -1
                 markedDays: page.recordingDays
+                onMonthStepped: (y, m) => page.showMonth(y, m, true)
                 onDateSelected: (y, m, d) => {
                     page.selYear = y; page.selMonth = m; page.selDay = d;
                     // Cached per-camera days are for the OLD date; a stale entry

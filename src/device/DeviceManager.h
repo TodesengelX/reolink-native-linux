@@ -199,6 +199,10 @@ public:
     // {start,end,type,name} where start/end are seconds into the day), and build
     // a playable URL for a recording file handle.
     Q_INVOKABLE void searchRecordings(int row, int year, int month, int day);
+    // Just the days of a month that have recordings (recordingDaysFound), for
+    // the calendar. Web-interface devices only: over Baichuan no month query is
+    // known, so nothing is emitted and the calendar keeps the days it has seen.
+    Q_INVOKABLE void searchRecordingDays(int row, int year, int month);
     // The day's detections from the device's own index (Baichuan alarm search):
     // reports alarmEventsFound with [{ start, end, kinds }], seconds into the day.
     Q_INVOKABLE void searchAlarmEvents(int row, int year, int month, int day);

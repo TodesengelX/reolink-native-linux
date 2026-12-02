@@ -4,6 +4,9 @@ import ReolinkApp
 
 // Compact month calendar. Emits dateSelected(year, month, day) — month is
 // 1-based. Days that have recordings can be marked via markedDays.
+// It keeps no state of its own: ‹ › only ask for another month
+// (monthStepped), so the owner can fetch that month's markers (issue #60).
+// selDay is the highlighted day of the month shown; -1 highlights none.
 Column {
     id: root
     spacing: 6
@@ -14,6 +17,7 @@ Column {
     property var markedDays: []      // days (1..31) with recordings → blue dot
 
     signal dateSelected(int year, int month, int day)
+    signal monthStepped(int year, int month)
 
     // Weekday letters and the first day of the week follow the system locale
     // (Monday-first in most of Europe; issue #46). 0 = Sunday, as getDay().
@@ -29,10 +33,8 @@ Column {
             color: prevHover.hovered ? Theme.surfaceAlt : "transparent"
             Text { anchors.centerIn: parent; text: "‹"; color: Theme.text; font.pixelSize: 16 }
             HoverHandler { id: prevHover }
-            TapHandler { onTapped: {
-                if (root.month === 1) { root.month = 12; root.year--; }
-                else root.month--;
-            } }
+            TapHandler { onTapped: root.month === 1 ? root.monthStepped(root.year - 1, 12)
+                                                    : root.monthStepped(root.year, root.month - 1) }
         }
         Text {
             Layout.fillWidth: true
@@ -47,10 +49,8 @@ Column {
             color: nextHover.hovered ? Theme.surfaceAlt : "transparent"
             Text { anchors.centerIn: parent; text: "›"; color: Theme.text; font.pixelSize: 16 }
             HoverHandler { id: nextHover }
-            TapHandler { onTapped: {
-                if (root.month === 12) { root.month = 1; root.year++; }
-                else root.month++;
-            } }
+            TapHandler { onTapped: root.month === 12 ? root.monthStepped(root.year + 1, 1)
+                                                     : root.monthStepped(root.year, root.month + 1) }
         }
     }
 
@@ -104,10 +104,7 @@ Column {
                     HoverHandler { id: dayHover; enabled: parent.parent.valid }
                     TapHandler {
                         enabled: parent.parent.valid
-                        onTapped: {
-                            root.selDay = parent.parent.dayNum;
-                            root.dateSelected(root.year, root.month, parent.parent.dayNum);
-                        }
+                        onTapped: root.dateSelected(root.year, root.month, parent.parent.dayNum)
                     }
                 }
             }

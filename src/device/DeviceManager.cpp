@@ -1816,6 +1816,32 @@ void DeviceManager::searchRecordings(int row, int year, int month, int day)
     }));
 }
 
+void DeviceManager::searchRecordingDays(int row, int year, int month)
+{
+    const QDate first(year, month, 1);
+    if (row < 0 || row >= m_entries.size() || !first.isValid()
+        || m_entries.at(row).rec.transport == QLatin1String("baichuan"))
+        return;
+    auto client = clientFor(row);
+    if (!client)
+        return;
+    const int ch = m_entries.at(row).channel;
+    const QDateTime start(first, QTime(0, 0, 0));
+    const QDateTime end(first.addDays(first.daysInMonth() - 1), QTime(23, 59, 59));
+    m_pending.addFuture(QtConcurrent::run([this, client, ch, row, start, end, year, month] {
+        const api::BatchResult batch = client->call(
+            Json::array({api::searchBody(ch, start, end, QStringLiteral("sub"), true)}));
+        if (!batch.transportOk || batch.results.isEmpty() || !batch.results.first().ok)
+            return; // the calendar keeps what it had; a day search still fills it
+        QVariantList days;
+        for (int d : api::parseSearch(batch.results.first().value).recordingDays)
+            days.append(d);
+        QMetaObject::invokeMethod(
+            this, [this, row, year, month, days] { emit recordingDaysFound(row, year, month, days); },
+            Qt::QueuedConnection);
+    }));
+}
+
 void DeviceManager::searchAlarmEvents(int row, int year, int month, int day)
 {
     const QDate date(year, month, day);

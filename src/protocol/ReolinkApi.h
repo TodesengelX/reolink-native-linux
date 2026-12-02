@@ -241,8 +241,9 @@ BatteryInfo parseBatteryInfo(const Json &value);
 
 // ---- Playback search ------------------------------------------------------
 // Search recorded files for a channel in [start,end]. streamType is "main"/"sub".
+// onlyStatus asks for the per-month recording-day bitmap alone, no file list.
 Json searchBody(int channel, const QDateTime &start, const QDateTime &end,
-                const QString &streamType = QStringLiteral("sub"));
+                const QString &streamType = QStringLiteral("sub"), bool onlyStatus = false);
 
 struct RecordingFile {
     QString name;      // file handle (empty on NVR firmware — identify by start)

@@ -550,10 +550,10 @@ static QDateTime parseTimeObj(const Json &o)
 }
 
 Json searchBody(int channel, const QDateTime &start, const QDateTime &end,
-                const QString &streamType)
+                const QString &streamType, bool onlyStatus)
 {
     Json search = {{"channel", channel},
-                   {"onlyStatus", 0},
+                   {"onlyStatus", onlyStatus ? 1 : 0},
                    {"streamType", streamType.toStdString()},
                    {"StartTime", timeObj(start)},
                    {"EndTime", timeObj(end)}};
