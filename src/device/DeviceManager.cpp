@@ -967,7 +967,36 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
                         || rec.username.compare(QStringLiteral("admin"), Qt::CaseInsensitive) == 0;
             qCInfo(lcProto) << rec.addr << "Baichuan validation: username" << rec.username
                             << "loginOk" << result.ok << "deviceAdmin" << result.device.isAdmin
-                            << "effectiveAdmin" << v.isAdmin;
+                            << "effectiveAdmin" << v.isAdmin << "type" << result.device.model
+                            << "nvrType" << result.device.isNvr << "channels"
+                            << result.device.channelNum;
+            // A single camera: channel 0, named by its login reply or cmd 80.
+            auto addAsCamera = [&] {
+                v.online = true;
+                v.status = tr("online");
+                v.problem = Problem::None;
+                // Some cameras' login reply has no name (a Duo 3 left the row
+                // named by its IP, issue #57); cmd 80 has the name and model.
+                if (result.device.name.isEmpty()) {
+                    BaichuanControl bc({rec.addr, rec.port, rec.username, password});
+                    if (bc.open()) {
+                        const QVariantMap info = bc.getConfigFlat(80, -1);
+                        bc.close();
+                        if (!info.value(QStringLiteral("name")).toString().isEmpty())
+                            v.hostName = info.value(QStringLiteral("name")).toString();
+                        if (!info.value(QStringLiteral("type")).toString().isEmpty())
+                            v.model = info.value(QStringLiteral("type")).toString();
+                    }
+                }
+                ChannelResult ch;
+                ch.channel = 0;
+                ch.name = v.hostName;
+                ch.online = true;
+                ch.codec = normalizeCodec(result.device.mainCodec);
+                ch.mainSize = result.device.mainSize;
+                ch.subSize = result.device.subSize;
+                v.channels.append(ch);
+            };
             if (result.ok && (result.device.isNvr || result.device.channelNum > 1)) {
                 // NVR with HTTP disabled (RLN8-410 v3.6.5 ships that way): its
                 // cameras come from the cmd-145 ChannelInfoList it pushes after
@@ -1023,36 +1052,22 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
                 qCInfo(lcProto) << rec.addr << "Baichuan NVR: channelNum" << result.device.channelNum
                                 << "connected cameras" << v.channels.size() << "http" << httpOpen
                                 << "rtsp" << rtspOpen;
-                if (v.channels.isEmpty()) {
+                if (v.channels.isEmpty() && !result.device.isNvr) {
+                    // A camera with more than one lens (TrackFlex, issue #64)
+                    // reports several channels but isn't an NVR and lists no
+                    // cameras: it is one camera, as before 0.3.0.
+                    qCInfo(lcProto) << rec.addr << "reports" << result.device.channelNum
+                                    << "channels but no NVR cameras; adding it as a camera";
+                    v.channelNum = 0;
+                    v.portsLimited = false;
+                    addAsCamera();
+                } else if (v.channels.isEmpty()) {
                     v.online = false;
                     v.status = tr("NVR reports no connected cameras");
                     v.problem = Problem::Unreachable; // retry: cameras may still be booting
                 }
             } else if (result.ok) {
-                v.online = true;
-                v.status = tr("online");
-                v.problem = Problem::None;
-                // Some cameras' login reply has no name (a Duo 3 left the row
-                // named by its IP, issue #57); cmd 80 has the name and model.
-                if (result.device.name.isEmpty()) {
-                    BaichuanControl bc({rec.addr, rec.port, rec.username, password});
-                    if (bc.open()) {
-                        const QVariantMap info = bc.getConfigFlat(80, -1);
-                        bc.close();
-                        if (!info.value(QStringLiteral("name")).toString().isEmpty())
-                            v.hostName = info.value(QStringLiteral("name")).toString();
-                        if (!info.value(QStringLiteral("type")).toString().isEmpty())
-                            v.model = info.value(QStringLiteral("type")).toString();
-                    }
-                }
-                ChannelResult ch;
-                ch.channel = 0;
-                ch.name = v.hostName;
-                ch.online = true;
-                ch.codec = normalizeCodec(result.device.mainCodec);
-                ch.mainSize = result.device.mainSize;
-                ch.subSize = result.device.subSize;
-                v.channels.append(ch);
+                addAsCamera();
             } else {
                 v.status = result.error;
                 v.problem = result.failKind == BaichuanSession::FailKind::Auth
