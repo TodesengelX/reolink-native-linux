@@ -1115,8 +1115,10 @@ bool runSession(const std::shared_ptr<Session> &s)
             recorder.write(packet); // stream-copy before the packet is consumed
         // In the background only keyframes are decoded; a P-frame decoded after
         // skipped ones would smear, so after any skip wait for the next keyframe.
+        bool backgroundKey = false;
         {
             const bool keyPacket = packet->flags & AV_PKT_FLAG_KEY;
+            backgroundKey = keyPacket && s->background.load(std::memory_order_relaxed);
             ++stats.video;
             if (keyPacket) {
                 ++stats.keyframes;
@@ -1137,6 +1139,18 @@ bool runSession(const std::shared_ptr<Session> &s)
             continue; // tolerate bitstream hiccups on live sources
         }
         receiveFrames();
+        // A frame-threaded decoder (software, thread_count auto) holds back
+        // about one frame per thread before it returns any. Fed only keyframes,
+        // every 4 s or so, a stream that starts in the background showed
+        // nothing and the 15 s watchdog reconnected it until it came into view.
+        // Drain each background keyframe out now, then reset the decoder; the
+        // next frame decoded is a keyframe again.
+        if (backgroundKey) {
+            avcodec_send_packet(dec, nullptr);
+            receiveFrames();
+            avcodec_flush_buffers(dec);
+            needKeyframe = true;
+        }
     }
     finalizeRecording(); // clean stop
     return false;
