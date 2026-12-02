@@ -31,6 +31,21 @@ QString Paths::thumbnailsDir()
     return ensured(dataDir() + QStringLiteral("/thumbnails"));
 }
 
+// Logs are state, not data (XDG): ~/.local/state. Resolved by hand because
+// QStandardPaths only knows StateLocation from Qt 6.7 and we support 6.5.
+QString Paths::logDir()
+{
+    QString base = qEnvironmentVariable("XDG_STATE_HOME");
+    if (base.isEmpty() || !QDir::isAbsolutePath(base))
+        base = QDir::homePath() + QStringLiteral("/.local/state");
+    return ensured(base + QStringLiteral("/reolink-client"));
+}
+
+QString Paths::logFile()
+{
+    return logDir() + QStringLiteral("/reolink-client.log");
+}
+
 QString Paths::recordingsDir()
 {
     return ensured(QStandardPaths::writableLocation(QStandardPaths::MoviesLocation)

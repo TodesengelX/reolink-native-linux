@@ -1,9 +1,11 @@
 #include "core/CredentialStore.h"
 #include "core/Database.h"
+#include "core/Language.h"
 #include "core/Log.h"
 #include "core/Paths.h"
 #include "core/SingleInstance.h"
 #include "core/Updater.h"
+#include "ui/AppControl.h"
 #include "ui/TrayIcon.h"
 #include "device/DeviceDiscovery.h"
 #include "device/DeviceManager.h"
@@ -16,6 +18,7 @@
 #include <QIcon>
 #include <QLibraryInfo>
 #include <QLocale>
+#include <QProcess>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickStyle>
@@ -25,6 +28,7 @@
 #include <QTranslator>
 
 #include <chrono>
+#include <cerrno>
 #include <csignal>
 #include <atomic>
 #include <thread>
@@ -66,17 +70,24 @@ int main(int argc, char *argv[])
 
     rl::installLogging();
 
-    // UI language follows the system locale (LANG / LC_MESSAGES). The .qm files
-    // are compiled from i18n/*.ts by qt_add_translations and embedded under
-    // :/i18n; without a match the English source strings are shown. Qt's own
-    // strings (standard dialog buttons etc.) come from the Qt installation.
-    // Both translators must be installed before the QML engine is created.
+    // UI language: the one chosen in Settings → This PC → General, else the
+    // system locale (LANG / LC_MESSAGES). The .qm files are compiled from
+    // i18n/*.ts by qt_add_translations and embedded under :/i18n; without a
+    // match the English source strings are shown. Qt's own strings (standard
+    // dialog buttons etc.) come from the Qt installation. Both translators and
+    // the default locale must be set before the QML engine is created.
+    // The calendar's first weekday stays the system's either way (issue #46).
+    const QLocale systemLocale = QLocale::system();
+    const QString languageChoice = rl::languageChoice();
+    const QLocale uiLocale = rl::uiLocale(languageChoice, systemLocale);
+    if (!languageChoice.isEmpty())
+        QLocale::setDefault(uiLocale);
     QTranslator appTranslator;
-    if (appTranslator.load(QLocale(), QStringLiteral("reolink-client"), QStringLiteral("_"),
+    if (appTranslator.load(uiLocale, QStringLiteral("reolink-client"), QStringLiteral("_"),
                            QStringLiteral(":/i18n")))
         QCoreApplication::installTranslator(&appTranslator);
     QTranslator qtTranslator;
-    if (qtTranslator.load(QLocale(), QStringLiteral("qtbase"), QStringLiteral("_"),
+    if (qtTranslator.load(uiLocale, QStringLiteral("qtbase"), QStringLiteral("_"),
                           QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
         QCoreApplication::installTranslator(&qtTranslator);
 
@@ -110,6 +121,12 @@ int main(int argc, char *argv[])
     // Autostart entries launch with the window hidden — monitoring only.
     QCommandLineOption hiddenOption(QStringLiteral("start-hidden"),
                                     QStringLiteral("Start minimized to the system tray."));
+    // Internal, for "Restart now": wait for the old process to exit before
+    // the single-instance check, which it would otherwise hand this launch to.
+    QCommandLineOption waitPidOption(QStringLiteral("wait-for-pid"),
+                                     QStringLiteral("Wait for this process to exit first."),
+                                     QStringLiteral("pid"));
+    waitPidOption.setFlags(QCommandLineOption::HiddenFromHelp);
     parser.addOption(smokeOption);
     parser.addOption(smokeDelayOption);
     parser.addOption(recordOption);
@@ -117,6 +134,7 @@ int main(int argc, char *argv[])
     parser.addOption(recordSecsOption);
     parser.addOption(discoverOption);
     parser.addOption(hiddenOption);
+    parser.addOption(waitPidOption);
     parser.process(app);
 
     if (parser.isSet(discoverOption)) {
@@ -167,10 +185,19 @@ int main(int argc, char *argv[])
     rl::SingleInstance instance;
     const bool guardInstance = !parser.isSet(smokeOption)
                                && !qEnvironmentVariableIsSet("RL_ALLOW_MULTI");
+    if (parser.isSet(waitPidOption)) {
+        const pid_t old = static_cast<pid_t>(parser.value(waitPidOption).toLongLong());
+        // Bounded: the old process's own quit watchdog ends it within ~3 s.
+        for (int i = 0; i < 100 && old > 0 && (::kill(old, 0) == 0 || errno == EPERM); ++i)
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
     if (guardInstance && !instance.acquire(parser.isSet(hiddenOption))) {
         qCInfo(lcUi) << "another instance is already running; handed this launch to it";
         return 0;
     }
+    // Only the primary keeps a log file; see startLogFile.
+    if (guardInstance)
+        rl::startLogFile(rl::Paths::logFile());
 
     rl::Database database(rl::Paths::databaseFile());
     if (!database.open()) {
@@ -183,6 +210,7 @@ int main(int argc, char *argv[])
     rl::DeviceDiscovery discovery;
     rl::Updater updater;
     rl::TrayIcon tray;
+    rl::AppControl appControl;
 
     qmlRegisterType<rl::StreamPlayer>("ReolinkApp.Core", 1, 0, "StreamPlayer");
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Devices", &devices);
@@ -190,8 +218,13 @@ int main(int argc, char *argv[])
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Discovery", &discovery);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Updater", &updater);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Tray", &tray);
+    qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "App", &appControl);
+    qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Logs", rl::LogStore::instance());
 
     QQmlApplicationEngine engine;
+    // The calendar's week starts as the system's does, whatever the language.
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("systemFirstDayOfWeek"), static_cast<int>(systemLocale.firstDayOfWeek()));
     // Lets tests/screenshots open a specific page (0=Live,1=Playback,2=Events,3=Settings).
     engine.rootContext()->setContextProperty(
         QStringLiteral("initialPage"), qEnvironmentVariableIntValue("RL_INITIAL_PAGE"));
@@ -239,6 +272,20 @@ int main(int argc, char *argv[])
         app.quit();
     };
     QObject::connect(&tray, &rl::TrayIcon::quitRequested, &app, quitApp);
+    // "Restart now" (a new language): start a fresh copy that waits for this
+    // one to exit, then quit. An AppImage is restarted through $APPIMAGE, since
+    // its mounted image goes away with this process; a Flatpak's copy starts
+    // inside the same sandbox.
+    QObject::connect(&appControl, &rl::AppControl::restartRequested, &app, [quitApp] {
+        const QString appImage = qEnvironmentVariable("APPIMAGE");
+        const QString program = appImage.isEmpty() ? QCoreApplication::applicationFilePath() : appImage;
+        const QStringList args{QStringLiteral("--wait-for-pid"),
+                               QString::number(QCoreApplication::applicationPid())};
+        if (QProcess::startDetached(program, args))
+            quitApp();
+        else
+            qCWarning(lcUi) << "couldn't restart" << program;
+    });
     if (::socketpair(AF_UNIX, SOCK_STREAM, 0, g_signalFds) == 0) {
         auto *notifier = new QSocketNotifier(g_signalFds[1], QSocketNotifier::Read, &app);
         QObject::connect(notifier, &QSocketNotifier::activated, &app, [notifier, quitApp] {

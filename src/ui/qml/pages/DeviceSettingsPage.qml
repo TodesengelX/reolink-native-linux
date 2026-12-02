@@ -70,6 +70,7 @@ Item {
         { key: "users",     scope: "nvr",    icon: "nav-users",     label: qsTr("Users"),              cmds: ["GetUser"] },
         { key: "time",      scope: "nvr",    icon: "nav-time",      label: qsTr("Date & time"),        cmds: ["GetTime", "GetNtp"] },
         { key: "system",    scope: "nvr",    icon: "nav-about",     label: qsTr("About & maintenance"), cmds: ["GetDevInfo"] },
+        { key: "general",   scope: "app",    icon: "nav-general",   label: qsTr("General"),            cmds: [] },
         { key: "app",       scope: "app",    icon: "nav-computer",  label: qsTr("Video playback"),     cmds: [] }
     ]
     function catOf(key) {
@@ -131,7 +132,7 @@ Item {
     // until another camera was chosen (issue #54). Re-read when the tab is
     // opened, and retry a section that's still loading.
     readonly property bool sectionLoaded: {
-        if (page.category === "app" || page.deviceRow < 0 || page.isStream)
+        if (page.scopeOf(page.category) === "app" || page.deviceRow < 0 || page.isStream)
             return true;
         if (page.category === "image") return page.imgReady;
         if (page.category === "recording") return page.recReady;
@@ -155,7 +156,7 @@ Item {
         page.fetched = false;
         page.saveState = "";
         page.refreshCamera();
-        if (page.category === "app") {
+        if (page.scopeOf(page.category) === "app") {
             page.loadNote = "";
             return;
         }
@@ -622,7 +623,7 @@ Item {
                 Loader {
                     Layout.fillWidth: true
                     sourceComponent: {
-                        if (page.category !== "app" && (page.deviceRow < 0 || page.isStream))
+                        if (page.scopeOf(page.category) !== "app" && (page.deviceRow < 0 || page.isStream))
                             return noDevicePanel;
                         switch (page.category) {
                         case "image": return imagePanel;
@@ -636,6 +637,7 @@ Item {
                         case "users": return usersPanel;
                         case "time": return timePanel;
                         case "system": return systemPanel;
+                        case "general": return generalPanel;
                         case "app": return appPanel;
                         default: return noDevicePanel;
                         }
@@ -1664,6 +1666,53 @@ Item {
                     hint: qsTr("Decodes on the graphics card. Turn it off if games or other apps need the graphics card. Applies to video opened after the change.")
                     checked: videoStore.hardwareDecode
                     onCommit: (v) => videoStore.hardwareDecode = v }
+            }
+        }
+    }
+
+    // ---- This computer: general (issue #63) ----
+    // One log window for the page; it outlives a switch to another section.
+    property var logWindow: null
+    function showLog() {
+        if (!page.logWindow)
+            page.logWindow = logWindowComponent.createObject(page);
+        page.logWindow.show();
+        page.logWindow.raise();
+        page.logWindow.requestActivate();
+    }
+    Component { id: logWindowComponent; LogWindow {} }
+
+    Component {
+        id: generalPanel
+        ColumnLayout {
+            spacing: 16
+            SettingsCard {
+                title: qsTr("Language")
+                // Each language in its own words, so it can be found from any other.
+                // Only languages with a translation: i18n/*_es.ts is still empty.
+                EnumRow { label: qsTr("Interface language")
+                    hint: qsTr("Applies when Reolink Client restarts.")
+                    options: ["", "en", "de", "ru"]
+                    labels: [qsTr("System default"), "English", "Deutsch", "Русский"]
+                    value: App.language
+                    onCommit: (v) => App.language = v }
+                ActionRow { label: qsTr("Restart to use the new language")
+                    visible: App.language !== App.startLanguage
+                    button: qsTr("Restart now")
+                    onClicked: App.restart() }
+            }
+            SettingsCard {
+                title: qsTr("Troubleshooting")
+                description: qsTr("What Reolink Client has been doing, for a bug report. Passwords are removed.")
+                ActionRow { label: qsTr("Log")
+                    hint: qsTr("The latest lines, updating as they come in.")
+                    button: qsTr("Show log")
+                    onClicked: page.showLog() }
+                ActionRow { label: qsTr("Log files")
+                    hint: qsTr("This run and the one before, in %1").arg(Logs.logDir)
+                    visible: Logs.logDir.length > 0
+                    button: qsTr("Open folder")
+                    onClicked: Logs.openFolder() }
             }
             SettingsCard {
                 title: qsTr("About")

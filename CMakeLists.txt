@@ -24,6 +24,7 @@ pkg_check_modules(SECRET REQUIRED IMPORTED_TARGET libsecret-1)
 # ---------------------------------------------------------------------------
 add_library(reolink_core STATIC
     src/core/Log.h src/core/Log.cpp
+    src/core/Language.h src/core/Language.cpp
     src/core/Paths.h src/core/Paths.cpp
     src/core/Database.h src/core/Database.cpp
     src/core/CredentialStore.h src/core/CredentialStore.cpp
@@ -54,7 +55,8 @@ target_link_libraries(reolink_core PUBLIC
 # ---------------------------------------------------------------------------
 # Application
 # ---------------------------------------------------------------------------
-qt_add_executable(reolink-client src/main.cpp src/ui/TrayIcon.h src/ui/TrayIcon.cpp)
+qt_add_executable(reolink-client src/main.cpp src/ui/TrayIcon.h src/ui/TrayIcon.cpp
+    src/ui/AppControl.h src/ui/AppControl.cpp)
 
 set(APP_QML_FILES
     src/ui/qml/Main.qml
@@ -78,6 +80,7 @@ set(APP_QML_FILES
     src/ui/qml/components/CameraComboBox.qml
     src/ui/qml/components/DoorbellOverlay.qml
     src/ui/qml/components/PoppedWindow.qml
+    src/ui/qml/components/LogWindow.qml
     src/ui/qml/components/FisheyeView.qml
     src/ui/qml/pages/LiveViewPage.qml
     src/ui/qml/pages/PlaybackPage.qml
@@ -162,7 +165,7 @@ endforeach()
 # Tests
 # ---------------------------------------------------------------------------
 enable_testing()
-foreach(t IN ITEMS test_protocol test_database test_singleinstance test_tls test_baichuan test_rtsp_teardown)
+foreach(t IN ITEMS test_protocol test_database test_singleinstance test_tls test_baichuan test_rtsp_teardown test_logging)
     qt_add_executable(${t} tests/${t}.cpp)
     target_link_libraries(${t} PRIVATE reolink_core Qt6::Test)
     add_test(NAME ${t} COMMAND ${t})

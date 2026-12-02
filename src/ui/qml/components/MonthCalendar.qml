@@ -19,9 +19,11 @@ Column {
     signal dateSelected(int year, int month, int day)
     signal monthStepped(int year, int month)
 
-    // Weekday letters and the first day of the week follow the system locale
-    // (Monday-first in most of Europe; issue #46). 0 = Sunday, as getDay().
-    readonly property int weekStart: Qt.locale().firstDayOfWeek % 7
+    // The first day of the week follows the system locale (Monday-first in most
+    // of Europe; issue #46), even when another interface language is chosen;
+    // the weekday letters follow the language. 0 = Sunday, as getDay().
+    readonly property int weekStart: (typeof systemFirstDayOfWeek !== "undefined"
+                                      ? systemFirstDayOfWeek : Qt.locale().firstDayOfWeek) % 7
     function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
     // Column of the 1st in the grid, counted from weekStart.
     function firstWeekday(y, m) { return (new Date(y, m - 1, 1).getDay() - weekStart + 7) % 7; }
