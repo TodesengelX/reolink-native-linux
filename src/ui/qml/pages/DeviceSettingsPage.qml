@@ -254,6 +254,13 @@ Item {
                 page.fetch();
             if (command === "SetEnc" && page.category === "encoding")
                 page.fetch();  // show what the camera actually kept
+            // Switches only follow the device (ToggleSwitch never flips itself),
+            // so after any other web-interface Set re-read this page's settings
+            // quietly: without it the switch stayed put and the next click sent
+            // the same value again (issue #58). Also undoes a refused change.
+            else if (command.startsWith("Set") && command !== "SetWhiteLed" // re-fetched above
+                     && page.cmdsFor(page.category).indexOf("Get" + command.slice(3)) >= 0)
+                Devices.fetchSettings(page.deviceRow, page.cmdsFor(page.category));
             if (command === "push" || command === "email" || command === "ftp")
                 Devices.fetchAlerts(page.deviceRow);
             if (command === "Set25")
@@ -1610,7 +1617,7 @@ Item {
                 TextRow { label: qsTr("Time server"); enabledCtl: page.isAdmin
                     value: page.val("GetNtp","Ntp","server") || ""
                     onCommit: (v) => { if (v.length > 0) Devices.applySetting(page.deviceRow, "SetNtp",
-                        { "Ntp": { "enable": page.val("GetNtp","Ntp","enable") || 1, "server": v,
+                        { "Ntp": { "enable": page.val("GetNtp","Ntp","enable") ?? 1, "server": v,
                                    "port": page.val("GetNtp","Ntp","port") || 123,
                                    "interval": page.val("GetNtp","Ntp","interval") || 1440 } }) } }
             }
