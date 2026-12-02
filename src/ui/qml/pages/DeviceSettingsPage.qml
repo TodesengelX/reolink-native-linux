@@ -1689,11 +1689,10 @@ Item {
             SettingsCard {
                 title: qsTr("Language")
                 // Each language in its own words, so it can be found from any other.
-                // Only languages with a translation: i18n/*_es.ts is still empty.
                 EnumRow { label: qsTr("Interface language")
                     hint: qsTr("Applies when Reolink Client restarts.")
-                    options: ["", "en", "de", "ru"]
-                    labels: [qsTr("System default"), "English", "Deutsch", "Русский"]
+                    options: ["", "en", "de", "es", "ru"]
+                    labels: [qsTr("System default"), "English", "Deutsch", "Español", "Русский"]
                     value: App.language
                     onCommit: (v) => App.language = v }
                 ActionRow { label: qsTr("Restart to use the new language")
