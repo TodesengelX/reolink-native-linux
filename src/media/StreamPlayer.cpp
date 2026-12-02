@@ -897,13 +897,24 @@ bool runSession(const std::shared_ptr<Session> &s)
     qint64 firstPtsUs = AV_NOPTS_VALUE;
     double pacedSpeed = 1.0; // speed the current pacing anchor was taken at
 
+    // What arrived since the last shown frame, for the no-decodable-frame
+    // warning: whether video stopped coming (an NVR once sent only audio for
+    // two minutes), the decoder refused it, or its frames were damaged.
+    struct Stats {
+        int video = 0, keyframes = 0, audio = 0, skipped = 0;
+        int sendErrors = 0, decoded = 0, corrupt = 0, unusable = 0;
+        int lastSendError = 0;
+    } stats;
+
     // Drain one decoded frame at a time; shared by the normal and flush paths.
     auto receiveFrames = [&]() {
         while (avcodec_receive_frame(dec, frame) == 0 && !s->abort.load()) {
+            ++stats.decoded;
             // Don't render frames the decoder knows are damaged (missing slices or
             // references — e.g. Reolink's flawed RTSP output for 8K duo mains).
             // A brief freeze beats a band of macroblock garbage.
             if ((frame->flags & AV_FRAME_FLAG_CORRUPT) || frame->decode_error_flags) {
+                ++stats.corrupt;
                 av_frame_unref(frame);
                 continue;
             }
@@ -911,6 +922,7 @@ bool runSession(const std::shared_ptr<Session> &s)
             AVFrame *decoded = frame;
             if (hwPixFmt != AV_PIX_FMT_NONE && frame->format == hwPixFmt) {
                 if (av_hwframe_transfer_data(hwTransfer, frame, 0) < 0) {
+                    ++stats.unusable;
                     av_frame_unref(frame);
                     continue;
                 }
@@ -927,6 +939,7 @@ bool runSession(const std::shared_ptr<Session> &s)
                                            decoded->width, decoded->height, AV_PIX_FMT_YUV420P,
                                            SWS_BILINEAR, nullptr, nullptr, nullptr);
                 if (!sws) {
+                    ++stats.unusable;
                     if (decoded == hwTransfer)
                         av_frame_unref(hwTransfer);
                     av_frame_unref(frame);
@@ -936,6 +949,7 @@ bool runSession(const std::shared_ptr<Session> &s)
                 converted->height = decoded->height;
                 converted->format = AV_PIX_FMT_YUV420P;
                 if (av_frame_get_buffer(converted, 0) < 0) {
+                    ++stats.unusable;
                     if (decoded == hwTransfer)
                         av_frame_unref(hwTransfer);
                     av_frame_unref(frame);
@@ -966,8 +980,11 @@ bool runSession(const std::shared_ptr<Session> &s)
                     abortableSleepUs(s.get(), waitUs);
             }
 
-            if (emitFrame(s, out, outFormat, rotation)) {
+            if (!emitFrame(s, out, outFormat, rotation)) {
+                ++stats.unusable;
+            } else {
                 lastGoodFrameUs = av_gettime_relative();
+                stats = Stats{};
                 const qint64 n = s->framesDecoded.fetch_add(1) + 1;
                 if (!streaming) {
                     streaming = true;
@@ -1065,13 +1082,24 @@ bool runSession(const std::shared_ptr<Session> &s)
         // Baichuan playback seek); let their returned packets reach the decoder.
         if (!packetSource && live
             && av_gettime_relative() - lastGoodFrameUs >= kDecodedFrameStallTimeoutUs) {
-            qCWarning(lcMedia) << redacted(source)
-                               << "no decodable frame for 15s — reconnecting";
+            char sendError[AV_ERROR_MAX_STRING_SIZE]{};
+            if (stats.lastSendError)
+                av_strerror(stats.lastSendError, sendError, sizeof sendError);
+            qCWarning(lcMedia).nospace().noquote()
+                << '"' << redacted(source) << "\" no decodable frame for 15s — reconnecting (since the last frame: "
+                << stats.video << " video packets, " << stats.keyframes << " keyframes, "
+                << stats.audio << " audio packets; skipped " << stats.skipped
+                << " waiting for a keyframe; decoder refused " << stats.sendErrors
+                << (stats.lastSendError ? QStringLiteral(" (%1)").arg(QString::fromUtf8(sendError))
+                                        : QString())
+                << "; decoded " << stats.decoded << " frames, " << stats.corrupt << " damaged, "
+                << stats.unusable << " unusable)";
             postState(s, State::Error, QStringLiteral("no decoded frames / stalled"));
             finalizeRecording();
             return true;
         }
         if (hasAudio && packet->stream_index == audioIndex) {
+            ++stats.audio;
             if (s->audioEnabled.load(std::memory_order_relaxed))
                 audio.decode(packet, *s->audioRing);
             av_packet_unref(packet);
@@ -1088,9 +1116,13 @@ bool runSession(const std::shared_ptr<Session> &s)
         // skipped ones would smear, so after any skip wait for the next keyframe.
         {
             const bool keyPacket = packet->flags & AV_PKT_FLAG_KEY;
-            if (keyPacket)
+            ++stats.video;
+            if (keyPacket) {
+                ++stats.keyframes;
                 needKeyframe = false;
+            }
             if (!keyPacket && (needKeyframe || s->background.load(std::memory_order_relaxed))) {
+                ++stats.skipped;
                 needKeyframe = true;
                 av_packet_unref(packet);
                 continue;
@@ -1098,8 +1130,11 @@ bool runSession(const std::shared_ptr<Session> &s)
         }
         rc = avcodec_send_packet(dec, packet);
         av_packet_unref(packet);
-        if (rc < 0 && rc != AVERROR(EAGAIN))
+        if (rc < 0 && rc != AVERROR(EAGAIN)) {
+            ++stats.sendErrors;
+            stats.lastSendError = rc;
             continue; // tolerate bitstream hiccups on live sources
+        }
         receiveFrames();
     }
     finalizeRecording(); // clean stop
