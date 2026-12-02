@@ -18,7 +18,12 @@ ApplicationWindow {
     // maximized window.
     property bool videoFullscreen: false
     property int _preFsVisibility: Window.AutomaticVisibility
+
+    LoggingCategory { id: lcUi; name: "rl.ui"; defaultLogLevel: LoggingCategory.Info }
+    onVisibleChanged: console.debug(lcUi, "window", visible ? "shown" : "hidden")
+
     onVideoFullscreenChanged: {
+        console.debug(lcUi, "video fullscreen", videoFullscreen ? "on" : "off");
         if (videoFullscreen) {
             if (visibility !== Window.FullScreen)
                 _preFsVisibility = visibility;
@@ -64,6 +69,8 @@ ApplicationWindow {
             Layout.fillWidth: true
             visible: !window.videoFullscreen
             onFullscreenRequested: window.videoFullscreen = true
+            onCurrentIndexChanged: console.debug(lcUi, "page:",
+                ["Live", "Playback", "Events", "Settings"][currentIndex] || currentIndex)
         }
 
         Rectangle { // divider

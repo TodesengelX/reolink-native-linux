@@ -376,7 +376,7 @@ void DeviceManager::pollDetections()
             const bool wantStatus = hp.channels.size() > 1;
             if (wantStatus)
                 cmds.push_back(api::command(QStringLiteral("GetChannelstatus"), Json::object()));
-            const api::BatchResult batch = hp.client->call(cmds);
+            const api::BatchResult batch = hp.client->call(cmds, /*quietWhenOk=*/true);
 
             QHash<int, bool> chanOnline; // parsed channel -> online (NVRs only)
             if (batch.transportOk && wantStatus && batch.results.size() == items.size() + 1) {

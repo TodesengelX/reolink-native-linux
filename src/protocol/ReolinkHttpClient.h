@@ -39,7 +39,9 @@ public:
     FailKind lastFailKind();
 
     // Sends a batch of commands (api::command(...)), handling login transparently.
-    api::BatchResult call(const Json &commands);
+    // Each batch is a detailed-log line; `quietWhenOk` leaves out a routine
+    // batch (the 10 s detection poll) unless it fails.
+    api::BatchResult call(const Json &commands, bool quietWhenOk = false);
 
     // Convenience for a single command; returns the lone CommandResult.
     api::CommandResult callOne(const QString &cmd, Json param = Json::object(), int action = 0);

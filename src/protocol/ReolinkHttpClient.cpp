@@ -2,6 +2,7 @@
 
 #include "core/Log.h"
 
+#include <QElapsedTimer>
 #include <QFile>
 
 #include <curl/curl.h>
@@ -64,6 +65,61 @@ size_t writeToByteArray(char *ptr, size_t size, size_t nmemb, void *userdata)
         return 0; // signals an error to libcurl, aborting the transfer
     out->append(ptr, incoming);
     return size * nmemb;
+}
+
+// "GetEnc ch 0": the command and, when its parameters name one, the channel
+// (top level, or one object down as in {"Isp": {"channel": 0}}).
+QString describeCommand(const Json &command)
+{
+    QString out = QString::fromStdString(jsonStr(command, "cmd"));
+    const auto param = command.find("param");
+    if (param == command.end() || !param->is_object())
+        return out;
+    auto channelOf = [](const Json &obj) -> int {
+        const auto c = obj.find("channel");
+        return c != obj.end() && c->is_number_integer() ? c->get<int>() : -1;
+    };
+    int channel = channelOf(*param);
+    for (auto it = param->begin(); channel < 0 && it != param->end(); ++it)
+        if (it->is_object())
+            channel = channelOf(*it);
+    if (channel >= 0)
+        out += QStringLiteral(" ch %1").arg(channel);
+    return out;
+}
+
+// One line per batch: each command and how it went, then time and size.
+void logBatch(const QString &host, const Json &commands, const api::BatchResult &out,
+              const QString &transportError, qint64 ms, qsizetype bytes, bool quietWhenOk)
+{
+    QStringList parts;
+    bool allOk = transportError.isEmpty() && out.transportOk;
+    int i = 0;
+    for (const Json &command : commands) {
+        QString part = describeCommand(command);
+        if (i < out.results.size()) {
+            const api::CommandResult &r = out.results.at(i);
+            if (r.ok) {
+                part += QStringLiteral(" ok");
+            } else {
+                allOk = false;
+                part += QStringLiteral(" failed %1").arg(r.rspCode);
+                if (!r.detail.isEmpty())
+                    part += QStringLiteral(" (%1)").arg(r.detail);
+            }
+        }
+        parts.append(part);
+        ++i;
+    }
+    if (allOk && quietWhenOk)
+        return;
+    QString line = QStringLiteral("HTTP ") + parts.join(QStringLiteral("; "));
+    if (!transportError.isEmpty())
+        line += QStringLiteral(" — failed: ") + transportError;
+    else if (!out.transportOk)
+        line += QStringLiteral(" — unreadable reply");
+    line += QStringLiteral(" — %1 ms, %2 bytes").arg(ms).arg(bytes);
+    qCDebug(lcProto).noquote() << '"' + host + '"' << line;
 }
 
 } // namespace
@@ -188,12 +244,20 @@ bool ReolinkHttpClient::downloadToFile(const QString &url, const QString &destPa
     curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
     configureDeviceTls(curl);
 
+    QElapsedTimer timer;
+    timer.start();
     const CURLcode rc = curl_easy_perform(curl);
     long status = 0;
+    curl_off_t bytes = 0;
     if (rc == CURLE_OK)
         curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
+    curl_easy_getinfo(curl, CURLINFO_SIZE_DOWNLOAD_T, &bytes);
     curl_easy_cleanup(curl);
     std::fclose(fp);
+    qCDebug(lcProto).noquote() << '"' + m_host + '"' << "HTTP download ->" << destPath << "-"
+                               << (rc != CURLE_OK ? QString::fromUtf8(curl_easy_strerror(rc))
+                                                  : QStringLiteral("HTTP %1").arg(status))
+                               << "-" << timer.elapsed() << "ms," << qint64(bytes) << "bytes";
 
     if (rc != CURLE_OK) {
         QFile::remove(destPath);
@@ -224,12 +288,17 @@ QByteArray ReolinkHttpClient::fetchSnapshot(int channel, QString *error)
             QMutexLocker lock(&m_mutex);
             token = m_token;
         }
+        QElapsedTimer timer;
+        timer.start();
         const HttpResponse resp = get(api::snapUrl(m_host, m_port, m_https, channel, token));
         if (!resp.ok) {
+            qCDebug(lcProto) << m_host << "HTTP Snap ch" << channel << "failed:" << resp.error;
             if (error)
                 *error = resp.error;
             return {};
         }
+        qCDebug(lcProto) << m_host << "HTTP Snap ch" << channel << "-" << timer.elapsed() << "ms,"
+                         << resp.body.size() << "bytes" << resp.contentType;
         // A JSON body instead of an image means the token was rejected — the
         // device answers Snap with an error object. Relogin once and retry.
         if (resp.contentType.contains("image") || resp.body.startsWith("\xFF\xD8")) {
@@ -354,7 +423,7 @@ void ReolinkHttpClient::logout()
     m_tokenExpiry = {};
 }
 
-api::BatchResult ReolinkHttpClient::call(const Json &commands)
+api::BatchResult ReolinkHttpClient::call(const Json &commands, bool quietWhenOk)
 {
     api::BatchResult out;
     if (!commands.is_array() || commands.empty()) {
@@ -378,15 +447,20 @@ api::BatchResult ReolinkHttpClient::call(const Json &commands)
         }
         const QString firstCmd = QString::fromStdString(jsonStr(commands.front(), "cmd"));
         const QString url = api::apiUrl(m_host, m_port, m_https, firstCmd, token);
+        QElapsedTimer timer;
+        timer.start();
         const HttpResponse resp = post(url, QByteArray::fromStdString(commands.dump()));
         if (!resp.ok) {
             setFailKind(FailKind::Transport);
             out.error = resp.error;
+            logBatch(m_host, commands, out, resp.error, timer.elapsed(), resp.body.size(), quietWhenOk);
             return out;
         }
         out = api::parseBatch(resp.body);
         setFailKind(out.transportOk ? FailKind::None : FailKind::Protocol);
+        logBatch(m_host, commands, out, QString(), timer.elapsed(), resp.body.size(), quietWhenOk);
         if (out.transportOk && out.needsRelogin() && attempt == 0) {
+            qCDebug(lcProto) << m_host << "token no longer accepted; logging in again";
             // Token invalidated server-side (reboot, credential change) — relogin once.
             // Compare-and-clear: only drop the token WE used, so a token another
             // thread just refreshed survives.

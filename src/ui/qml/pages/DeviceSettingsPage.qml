@@ -17,6 +17,12 @@ Item {
     id: page
 
     property int deviceRow: -1
+    // Detailed log (Settings → General): what the user did, so a log shows
+    // which page or camera was up when something went wrong.
+    LoggingCategory { id: lcUi; name: "rl.ui"; defaultLogLevel: LoggingCategory.Info }
+    function camName(row) { return row >= 0 ? (Devices.cameraInfo(row).name || ("row " + row)) : "none"; }
+    onDeviceRowChanged: console.debug(lcUi, "settings: device", camName(deviceRow))
+    onCategoryChanged: console.debug(lcUi, "settings:", category)
     property string category: (typeof initialSettingsSection !== "undefined" && initialSettingsSection.length > 0)
                               ? initialSettingsSection : "image"
     property var settings: ({})      // cmd -> value map from the last HTTP fetch

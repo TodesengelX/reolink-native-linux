@@ -17,6 +17,12 @@ Item {
     property int selYear: 2026
     property int selMonth: 7
     property int selDay: 9
+    // Detailed log (Settings → General): what the user did, so a log shows
+    // which page or camera was up when something went wrong.
+    LoggingCategory { id: lcUi; name: "rl.ui"; defaultLogLevel: LoggingCategory.Info }
+    function camName(row) { return row >= 0 ? (Devices.cameraInfo(row).name || ("row " + row)) : "none"; }
+    on_SelKeyChanged: if (deviceRow >= 0)
+        console.debug(lcUi, "playback:", camName(deviceRow), selYear + "-" + selMonth + "-" + selDay)
 
     // Default the date to today.
     Component.onCompleted: {
@@ -60,6 +66,7 @@ Item {
     // HD mode streams the full-resolution main stream over native Baichuan; off =
     // light sub-stream (FLV) scrubbing.
     property bool hdMode: false
+    onHdModeChanged: console.debug(lcUi, "playback: HD", hdMode ? "on" : "off")
     // Play the recording's sound. In the 4-pane grid only one camera is heard:
     // the maximized one, else the top-left pane.
     property bool audioOn: false

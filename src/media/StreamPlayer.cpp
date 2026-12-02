@@ -10,6 +10,7 @@
 #include <QAudioSink>
 #include <QDateTime>
 #include <QDeadlineTimer>
+#include <QElapsedTimer>
 #include <QSettings>
 #include <QThread>
 #include <QUrl>
@@ -1150,7 +1151,13 @@ void runWorker(std::shared_ptr<Session> s)
     // Live sources reconnect indefinitely; a non-live retry (playback FLV on a
     // busy NVR) is capped so it can't loop forever.
     const bool live = isLiveUrl(s->source);
+    const QString label = s->readPacket
+        ? QStringLiteral("native %1 stream").arg(s->forcedFormat)
+        : QLatin1Char('"') + redacted(s->source) + QLatin1Char('"');
+    QElapsedTimer running;
+    running.start();
     int retriesLeft = 6;
+    int reconnects = 0;
     while (!s->abort.load()) {
         const qint64 framesBefore = s->framesDecoded.load();
         const bool retry = runSession(s);
@@ -1163,6 +1170,8 @@ void runWorker(std::shared_ptr<Session> s)
         if (!live && --retriesLeft <= 0)
             break;
         postState(s, State::Connecting, QStringLiteral("reconnecting"));
+        qCDebug(lcMedia).noquote() << label << "reconnecting in" << backoffMs << "ms (attempt"
+                                   << ++reconnects << ")";
         QDeadlineTimer wait(backoffMs);
         while (!wait.hasExpired() && !s->abort.load())
             QThread::msleep(50);
@@ -1170,6 +1179,9 @@ void runWorker(std::shared_ptr<Session> s)
     }
     if (!s->abort.load()) // terminal non-retryable end (EOF/no-video)
         postState(s, State::Stopped, QString());
+    qCDebug(lcMedia).noquote() << label << (s->abort.load() ? "stopped" : "ended") << "after"
+                               << running.elapsed() / 1000 << "s," << s->framesDecoded.load()
+                               << "frames," << reconnects << "reconnects";
 }
 
 // FFmpeg log callback; see StreamPlayer::routeFfmpegLogs. Runs on whatever
@@ -1207,7 +1219,8 @@ void ffmpegLog(void *avcl, int level, const char *fmt, va_list vl)
         last = message;
         repeats = 0;
     }
-    if (level <= AV_LOG_WARNING)
+    // "Immediate exit requested" is our own interrupt stopping a stream.
+    if (level <= AV_LOG_WARNING && !message.contains(QLatin1String("Immediate exit requested")))
         qCWarning(lcMedia).noquote() << "ffmpeg:" << message;
     else
         qCDebug(lcMedia).noquote() << "ffmpeg:" << message;
@@ -1405,8 +1418,11 @@ void StreamPlayer::setBackground(bool on)
     if (m_background == on)
         return;
     m_background = on;
-    if (m_session)
+    if (m_session) {
         m_session->background.store(on);
+        qCDebug(lcMedia).noquote() << '"' + redacted(m_session->source) + '"'
+                                   << (on ? "in the background: keyframes only" : "in view: every frame");
+    }
     emit backgroundChanged();
 }
 
@@ -1525,6 +1541,10 @@ void StreamPlayer::start()
     m_activeStop = std::move(m_pendingStop);
     m_pendingStop = nullptr;
     applyState(State::Connecting, QString());
+    qCDebug(lcMedia).noquote() << "stream start"
+                               << (s->readPacket ? QStringLiteral("native %1").arg(s->forcedFormat)
+                                                 : '"' + redacted(s->source) + '"')
+                               << (m_background ? "(background)" : "");
     ++g_liveWorkers;
     std::thread(runWorker, s).detach();
 }
