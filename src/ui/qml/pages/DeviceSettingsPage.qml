@@ -1681,7 +1681,7 @@ Item {
                 ActionRow { label: qsTr("Restart to use the new language")
                     visible: App.language !== App.startLanguage
                     button: qsTr("Restart now")
-                    onClicked: App.restart() }
+                    onClicked: { videoStore.sync(); App.restart(); } }
             }
             SettingsCard {
                 title: qsTr("Video")
@@ -1689,6 +1689,11 @@ Item {
                     hint: qsTr("Decodes on the graphics card. Turn it off if games or other apps need the graphics card. Applies to video opened after the change.")
                     checked: videoStore.hardwareDecode
                     onCommit: (v) => videoStore.hardwareDecode = v }
+                // Video already playing keeps its decoder until it reopens.
+                ActionRow { label: qsTr("Restart to apply it to video that's already open")
+                    visible: videoStore.hardwareDecode !== App.startHardwareDecode
+                    button: qsTr("Restart now")
+                    onClicked: { videoStore.sync(); App.restart(); } }
             }
             SettingsCard {
                 title: qsTr("Troubleshooting")

@@ -1173,7 +1173,7 @@
     </message>
     <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1633"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1711"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1716"/>
         <source>About</source>
         <translation>Info</translation>
     </message>
@@ -1264,66 +1264,72 @@
     </message>
     <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1683"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1695"/>
         <source>Restart now</source>
         <translation>Jetzt neu starten</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1694"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1693"/>
+        <source>Restart to apply it to video that&apos;s already open</source>
+        <translation>Neu starten, um es auf bereits geöffnetes Video anzuwenden</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1699"/>
         <source>Troubleshooting</source>
         <translation>Fehlerbehebung</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1695"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1700"/>
         <source>What Reolink Client has been doing, for a bug report. Passwords are removed.</source>
         <translation>Was Reolink Client getan hat, für einen Fehlerbericht. Passwörter werden entfernt.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1696"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1701"/>
         <source>Log</source>
         <translation>Protokoll</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1697"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1702"/>
         <source>The latest lines, updating as they come in.</source>
         <translation>Die neuesten Zeilen, laufend aktualisiert.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1698"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1703"/>
         <source>Show log</source>
         <translation>Protokoll anzeigen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1700"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1705"/>
         <source>Detailed logging</source>
         <translation>Ausführliches Protokoll</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1701"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1706"/>
         <source>Also logs every command sent to your devices. Turn on while reproducing a problem; it makes the log much longer.</source>
         <translation>Protokolliert auch jeden Befehl an deine Geräte. Schalte es ein, während du ein Problem nachstellst; das Protokoll wird dadurch viel länger.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1704"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1709"/>
         <source>Log files</source>
         <translation>Protokolldateien</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1705"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1710"/>
         <source>This run and the one before, in %1</source>
         <translation>Dieser und der vorige Start, in %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1707"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1712"/>
         <source>Open folder</source>
         <translation>Ordner öffnen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1712"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1717"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1712"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1717"/>
         <source>Reolink Client %1</source>
         <translation>Reolink Client %1</translation>
     </message>

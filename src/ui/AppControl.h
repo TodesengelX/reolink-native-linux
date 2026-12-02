@@ -13,6 +13,9 @@ class AppControl : public QObject
     Q_OBJECT
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
     Q_PROPERTY(QString startLanguage READ startLanguage CONSTANT)
+    // Hardware decoding as this run started: video already open keeps its
+    // decoder, so a change shows "Restart now" until the next start.
+    Q_PROPERTY(bool startHardwareDecode READ startHardwareDecode CONSTANT)
 
 public:
     explicit AppControl(QObject *parent = nullptr);
@@ -21,6 +24,7 @@ public:
     void setLanguage(const QString &code);
     // The language this run started with; differs from `language` until a restart.
     QString startLanguage() const { return m_startLanguage; }
+    bool startHardwareDecode() const { return m_startHardwareDecode; }
 
     Q_INVOKABLE void restart() { emit restartRequested(); }
 
@@ -31,6 +35,7 @@ signals:
 private:
     QString m_language;
     QString m_startLanguage;
+    bool m_startHardwareDecode = true;
 };
 
 } // namespace rl

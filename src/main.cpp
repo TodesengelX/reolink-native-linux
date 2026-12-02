@@ -274,7 +274,7 @@ int main(int argc, char *argv[])
         app.quit();
     };
     QObject::connect(&tray, &rl::TrayIcon::quitRequested, &app, quitApp);
-    // "Restart now" (a new language): start a fresh copy that waits for this
+    // "Restart now" (a new language or decoder setting): start a fresh copy that waits for this
     // one to exit, then quit. An AppImage is restarted through $APPIMAGE, since
     // its mounted image goes away with this process; a Flatpak's copy starts
     // inside the same sandbox.
@@ -283,7 +283,7 @@ int main(int argc, char *argv[])
         const QString program = appImage.isEmpty() ? QCoreApplication::applicationFilePath() : appImage;
         const QStringList args{QStringLiteral("--wait-for-pid"),
                                QString::number(QCoreApplication::applicationPid())};
-        qCInfo(lcUi) << "restarting for a new interface language";
+        qCInfo(lcUi) << "restarting to apply a settings change";
         if (QProcess::startDetached(program, args))
             quitApp();
         else
