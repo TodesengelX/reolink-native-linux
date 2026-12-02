@@ -1707,6 +1707,10 @@ Item {
                     hint: qsTr("The latest lines, updating as they come in.")
                     button: qsTr("Show log")
                     onClicked: page.showLog() }
+                SwitchRow { label: qsTr("Detailed logging")
+                    hint: qsTr("Also logs every command sent to your devices. Turn on while reproducing a problem; it makes the log much longer.")
+                    checked: Logs.detailed
+                    onCommit: (v) => Logs.detailed = v }
                 ActionRow { label: qsTr("Log files")
                     hint: qsTr("This run and the one before, in %1").arg(Logs.logDir)
                     visible: Logs.logDir.length > 0

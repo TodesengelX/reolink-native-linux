@@ -7,6 +7,7 @@
 #include <QGuiApplication>
 #include <QMutexLocker>
 #include <QRegularExpression>
+#include <QSettings>
 #include <QTimer>
 #include <QUrl>
 
@@ -71,8 +72,16 @@ void installLogging()
         QStringLiteral("%{time hh:mm:ss.zzz} %{category} "
                        "%{if-debug}D%{endif}%{if-info}I%{endif}%{if-warning}W%{endif}"
                        "%{if-critical}C%{endif}%{if-fatal}F%{endif} %{message}"));
-    LogStore::instance(); // created on this (the GUI) thread
-    g_previous = qInstallMessageHandler(handler);
+    LogStore *store = LogStore::instance(); // created on this (the GUI) thread
+    store->m_detailed = QSettings().value(QStringLiteral("log/detailed"), false).toBool();
+    store->applyFilter();
+    // Once only: a second install would make the handler its own "previous"
+    // and recurse until the stack runs out.
+    static bool installed = false;
+    if (!installed) {
+        installed = true;
+        g_previous = qInstallMessageHandler(handler);
+    }
 }
 
 void startLogFile(const QString &path)
@@ -138,6 +147,25 @@ QString LogStore::logDir() const
 {
     QMutexLocker lock(&m_mutex);
     return m_logFile.isEmpty() ? QString() : QFileInfo(m_logFile).absolutePath();
+}
+
+void LogStore::setDetailed(bool on)
+{
+    if (on == m_detailed)
+        return;
+    m_detailed = on;
+    QSettings().setValue(QStringLiteral("log/detailed"), on);
+    applyFilter();
+    qCInfo(lcCore) << "detailed logging" << (on ? "on" : "off");
+    emit detailedChanged();
+}
+
+// Our categories' debug lines follow the switch; Qt's own stay off. Rules set
+// here sit below QT_LOGGING_RULES, so a developer's environment still wins.
+void LogStore::applyFilter()
+{
+    QLoggingCategory::setFilterRules(m_detailed ? QStringLiteral("rl.*.debug=true")
+                                                : QStringLiteral("rl.*.debug=false"));
 }
 
 void LogStore::setLogFile(const QString &path)

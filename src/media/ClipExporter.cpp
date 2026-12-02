@@ -1,6 +1,7 @@
 #include "ClipExporter.h"
 
 #include "core/Log.h"
+#include "media/StreamPlayer.h"
 
 #include <QElapsedTimer>
 #include <QFile>
@@ -136,6 +137,7 @@ struct ExportState {
             size = req->declaredSize;
 
         const QByteArray path = req->path.toUtf8();
+        StreamPlayer::routeFfmpegLogs(); // see there
         int rc = avformat_alloc_output_context2(&oc, nullptr, "mp4", path.constData());
         if (rc < 0 || !oc) {
             error = QStringLiteral("mp4 muxer: %1").arg(averr(rc));

@@ -55,6 +55,10 @@ void Updater::setState(State s)
     if (m_state == s)
         return;
     m_state = s;
+    if (s == Downloading)
+        qCInfo(lcCore) << "update: downloading" << m_latest;
+    else if (s == Failed)
+        qCWarning(lcCore).noquote() << "update failed:" << m_error;
     emit stateChanged();
 }
 

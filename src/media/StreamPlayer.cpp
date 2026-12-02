@@ -3,6 +3,8 @@
 #include "core/Log.h"
 #include "core/Paths.h"
 
+#include <QMutex>
+#include <QMutexLocker>
 #include <QAudioDevice>
 #include <QAudioFormat>
 #include <QAudioSink>
@@ -762,6 +764,9 @@ bool runSession(const std::shared_ptr<Session> &s)
     // rather than depending on a library default that moved under us.
     if (!packetSource && (url.startsWith("https://") || url.startsWith("rtsps://")))
         av_dict_set(&opts, "tls_verify", "0", 0);
+    // Qt Multimedia resets FFmpeg's logging when it loads, after main() ran:
+    // claim it again before each open so FFmpeg's errors reach the app log.
+    StreamPlayer::routeFfmpegLogs();
     int rc = avformat_open_input(&fmt, packetSource ? nullptr : url.constData(), ifmt, &opts);
     av_dict_free(&opts);
     if (rc < 0) {
@@ -1132,7 +1137,53 @@ void runWorker(std::shared_ptr<Session> s)
         postState(s, State::Stopped, QString());
 }
 
+// FFmpeg log callback; see StreamPlayer::routeFfmpegLogs. Runs on whatever
+// thread FFmpeg logs from.
+void ffmpegLog(void *avcl, int level, const char *fmt, va_list vl)
+{
+    if (level > av_log_get_level())
+        return;
+    // FFmpeg may build one line from several calls: collect up to the newline.
+    thread_local QByteArray pending;
+    thread_local int printPrefix = 1;
+    char part[1024];
+    av_log_format_line2(avcl, level, fmt, vl, part, sizeof part, &printPrefix);
+    pending += part;
+    if (!pending.endsWith('\n'))
+        return;
+    const QString message = QString::fromUtf8(pending).trimmed();
+    pending.clear();
+    if (message.isEmpty())
+        return;
+
+    // A broken stream can repeat one error every frame: say it once, then how often.
+    static QMutex mutex;
+    static QString last;
+    static int repeats = 0;
+    {
+        QMutexLocker lock(&mutex);
+        if (message == last) {
+            if (++repeats % 500 == 0)
+                qCWarning(lcMedia).noquote() << "ffmpeg: last message repeated" << repeats << "times";
+            return;
+        }
+        if (repeats > 0)
+            qCInfo(lcMedia).noquote() << "ffmpeg: previous message repeated" << repeats << "times";
+        last = message;
+        repeats = 0;
+    }
+    if (level <= AV_LOG_WARNING)
+        qCWarning(lcMedia).noquote() << "ffmpeg:" << message;
+    else
+        qCDebug(lcMedia).noquote() << "ffmpeg:" << message;
+}
+
 } // namespace
+
+void StreamPlayer::routeFfmpegLogs()
+{
+    av_log_set_callback(ffmpegLog);
+}
 
 // applyStateFromWorker runs on the GUI thread (posted via invokeMethod).
 void StreamPlayer::applyStateFromWorker(State state, const QString &error)

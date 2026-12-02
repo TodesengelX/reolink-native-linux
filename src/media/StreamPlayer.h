@@ -117,6 +117,12 @@ public:
     ~StreamPlayer() override;
 
     QString source() const { return m_source; }
+    // Send FFmpeg's own messages (connection failures, decode errors) to the
+    // app log instead of straight to stderr, so the log window has them. Cheap
+    // and repeatable: Qt Multimedia resets FFmpeg's logging when it loads, so
+    // this runs again before FFmpeg is used.
+    static void routeFfmpegLogs();
+
     void setSource(const QString &source);
 
     QSize expectedSize() const { return m_expectedSize; }

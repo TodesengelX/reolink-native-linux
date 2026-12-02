@@ -1264,7 +1264,7 @@
     </message>
     <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1635"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1718"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1721"/>
         <source>About</source>
         <translation>Información</translation>
     </message>
@@ -1354,77 +1354,87 @@
         <translation>Idioma</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1693"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1692"/>
         <source>Interface language</source>
         <translation>Idioma de la interfaz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1694"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1693"/>
         <source>Applies when Reolink Client restarts.</source>
         <translation>Se aplica cuando Reolink Client se reinicia.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1696"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1695"/>
         <source>System default</source>
         <translation>Predeterminado del sistema</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1699"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1698"/>
         <source>Restart to use the new language</source>
         <translation>Reinicia para usar el nuevo idioma</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1701"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1700"/>
         <source>Restart now</source>
         <translation>Reiniciar ahora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1705"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1704"/>
         <source>Troubleshooting</source>
         <translation>Solución de problemas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1706"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1705"/>
         <source>What Reolink Client has been doing, for a bug report. Passwords are removed.</source>
         <translation>Lo que ha hecho Reolink Client, para un informe de errores. Las contraseñas se eliminan.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1707"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1706"/>
         <source>Log</source>
         <translation>Registro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1708"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1707"/>
         <source>The latest lines, updating as they come in.</source>
         <translation>Las últimas líneas, actualizadas a medida que llegan.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1709"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1708"/>
         <source>Show log</source>
         <translation>Mostrar registro</translation>
     </message>
     <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1710"/>
+        <source>Detailed logging</source>
+        <translation>Registro detallado</translation>
+    </message>
+    <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1711"/>
+        <source>Also logs every command sent to your devices. Turn on while reproducing a problem; it makes the log much longer.</source>
+        <translation>También registra cada comando enviado a tus dispositivos. Actívalo mientras reproduces un problema; hace el registro mucho más largo.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1714"/>
         <source>Log files</source>
         <translation>Archivos de registro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1712"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1715"/>
         <source>This run and the one before, in %1</source>
         <translation>Esta ejecución y la anterior, en %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1714"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1717"/>
         <source>Open folder</source>
         <translation>Abrir carpeta</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1719"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1722"/>
         <source>Version</source>
         <translation>Versión</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1719"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1722"/>
         <source>Reolink Client %1</source>
         <translation>Reolink Client %1</translation>
     </message>
@@ -1931,268 +1941,268 @@
         <translation>Reolink Client</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="95"/>
+        <location filename="../src/ui/qml/Main.qml" line="98"/>
         <source>Downloading update… %1%</source>
         <translation>Descargando actualización… %1%</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="97"/>
+        <location filename="../src/ui/qml/Main.qml" line="100"/>
         <source>Update failed: %1</source>
         <translation>Error al actualizar: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="98"/>
+        <location filename="../src/ui/qml/Main.qml" line="101"/>
         <source>Version %1 is available — you have %2</source>
         <translation>Está disponible la versión %1; tienes la %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="114"/>
+        <location filename="../src/ui/qml/Main.qml" line="117"/>
         <source>Retry</source>
         <translation>Reintentar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="114"/>
+        <location filename="../src/ui/qml/Main.qml" line="117"/>
         <source>What&apos;s new</source>
         <translation>Novedades</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="119"/>
+        <location filename="../src/ui/qml/Main.qml" line="122"/>
         <source>Update now</source>
         <translation>Actualizar ahora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="119"/>
+        <location filename="../src/ui/qml/Main.qml" line="122"/>
         <source>Download</source>
         <translation>Descargar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="292"/>
+        <location filename="../src/ui/qml/Main.qml" line="295"/>
         <source>PTZ</source>
         <translation>PTZ</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="293"/>
+        <location filename="../src/ui/qml/Main.qml" line="296"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="294"/>
+        <location filename="../src/ui/qml/Main.qml" line="297"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="295"/>
+        <location filename="../src/ui/qml/Main.qml" line="298"/>
         <source>Two-way talk</source>
         <translation>Audio bidireccional</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="296"/>
+        <location filename="../src/ui/qml/Main.qml" line="299"/>
         <source>Siren</source>
         <translation>Sirena</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="298"/>
-        <location filename="../src/ui/qml/Main.qml" line="469"/>
+        <location filename="../src/ui/qml/Main.qml" line="301"/>
+        <location filename="../src/ui/qml/Main.qml" line="472"/>
         <source>Floodlight</source>
         <translation>Foco</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="299"/>
-        <location filename="../src/ui/qml/Main.qml" line="470"/>
+        <location filename="../src/ui/qml/Main.qml" line="302"/>
+        <location filename="../src/ui/qml/Main.qml" line="473"/>
         <source>Spotlight</source>
         <translation>Reflector</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="299"/>
-        <location filename="../src/ui/qml/Main.qml" line="470"/>
+        <location filename="../src/ui/qml/Main.qml" line="302"/>
+        <location filename="../src/ui/qml/Main.qml" line="473"/>
         <source>Light</source>
         <translation>Luz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="300"/>
+        <location filename="../src/ui/qml/Main.qml" line="303"/>
         <source>Battery</source>
         <translation>Batería</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="302"/>
+        <location filename="../src/ui/qml/Main.qml" line="305"/>
         <source>Camera on %1</source>
         <translation>Cámara en %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="303"/>
-        <location filename="../src/ui/qml/Main.qml" line="324"/>
+        <location filename="../src/ui/qml/Main.qml" line="306"/>
+        <location filename="../src/ui/qml/Main.qml" line="327"/>
         <source>Camera</source>
         <translation>Cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="305"/>
+        <location filename="../src/ui/qml/Main.qml" line="308"/>
         <source>Status</source>
         <translation>Estado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="305"/>
+        <location filename="../src/ui/qml/Main.qml" line="308"/>
         <source>Online</source>
         <translation>En línea</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="305"/>
+        <location filename="../src/ui/qml/Main.qml" line="308"/>
         <source>Offline</source>
         <translation>Desconectada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="306"/>
+        <location filename="../src/ui/qml/Main.qml" line="309"/>
         <source>Channel</source>
         <translation>Canal</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="307"/>
+        <location filename="../src/ui/qml/Main.qml" line="310"/>
         <source>Main stream</source>
         <translation>Stream principal</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="309"/>
+        <location filename="../src/ui/qml/Main.qml" line="312"/>
         <source>Sub stream</source>
         <translation>Substream</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="310"/>
+        <location filename="../src/ui/qml/Main.qml" line="313"/>
         <source>Features</source>
         <translation>Funciones</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="311"/>
+        <location filename="../src/ui/qml/Main.qml" line="314"/>
         <source>UID</source>
         <translation>UID</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="317"/>
-        <location filename="../src/ui/qml/Main.qml" line="337"/>
+        <location filename="../src/ui/qml/Main.qml" line="320"/>
+        <location filename="../src/ui/qml/Main.qml" line="340"/>
         <source>Remove device</source>
         <translation>Eliminar dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="324"/>
+        <location filename="../src/ui/qml/Main.qml" line="327"/>
         <source>Reolink NVR</source>
         <translation>NVR Reolink</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="326"/>
+        <location filename="../src/ui/qml/Main.qml" line="329"/>
         <source>Model</source>
         <translation>Modelo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="327"/>
+        <location filename="../src/ui/qml/Main.qml" line="330"/>
         <source>Address</source>
         <translation>Dirección</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="328"/>
+        <location filename="../src/ui/qml/Main.qml" line="331"/>
         <source> (HTTPS)</source>
         <translation> (HTTPS)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="329"/>
+        <location filename="../src/ui/qml/Main.qml" line="332"/>
         <source>Account</source>
         <translation>Cuenta</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="329"/>
+        <location filename="../src/ui/qml/Main.qml" line="332"/>
         <source> · admin</source>
         <translation> · admin</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="330"/>
+        <location filename="../src/ui/qml/Main.qml" line="333"/>
         <source>Cameras</source>
         <translation>Cámaras</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="331"/>
+        <location filename="../src/ui/qml/Main.qml" line="334"/>
         <source> online</source>
         <translation> en línea</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="337"/>
+        <location filename="../src/ui/qml/Main.qml" line="340"/>
         <source>Remove NVR</source>
         <translation>Eliminar NVR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="422"/>
+        <location filename="../src/ui/qml/Main.qml" line="425"/>
         <source>Exit full screen</source>
         <translation>Salir de pantalla completa</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="437"/>
+        <location filename="../src/ui/qml/Main.qml" line="440"/>
         <source>Some features are turned off on this NVR</source>
         <translation>Algunas funciones están desactivadas en este NVR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="439"/>
+        <location filename="../src/ui/qml/Main.qml" line="442"/>
         <source>On the NVR&apos;s screen, or in the official Reolink app, open Settings → Network → Advanced → Server Settings (called Port Settings on some firmware).</source>
         <translation>En la pantalla del NVR, o en la app oficial de Reolink, abre Ajustes → Red → Avanzado → Configuración del servidor (Configuración de puertos en algunos firmwares).</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="440"/>
+        <location filename="../src/ui/qml/Main.qml" line="443"/>
         <source>Turn on HTTPS and RTSP, then save.</source>
         <translation>Activa HTTPS y RTSP y guarda.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="441"/>
+        <location filename="../src/ui/qml/Main.qml" line="444"/>
         <source>Back here, right-click the NVR, choose Remove NVR, then add it again with the + button so it connects over HTTPS.</source>
         <translation>De vuelta aquí, haz clic derecho en el NVR, elige Eliminar NVR y vuelve a añadirlo con el botón + para que se conecte por HTTPS.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="446"/>
+        <location filename="../src/ui/qml/Main.qml" line="449"/>
         <source>Passwords can&apos;t be saved</source>
         <translation>No se pueden guardar las contraseñas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="448"/>
+        <location filename="../src/ui/qml/Main.qml" line="451"/>
         <source>Make sure a keyring service is running and unlocked: GNOME Keyring on most desktops, or KDE Wallet on KDE Plasma (turn it on in System Settings → KDE Wallet).</source>
         <translation>Asegúrate de que hay un servicio de llavero en marcha y desbloqueado: GNOME Keyring en la mayoría de escritorios, o KDE Wallet en KDE Plasma (actívalo en Preferencias del sistema → KDE Wallet).</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="449"/>
+        <location filename="../src/ui/qml/Main.qml" line="452"/>
         <source>Restart Reolink Client, then right-click each device and choose Update credentials… to save its password again.</source>
         <translation>Reinicia Reolink Client y luego haz clic derecho en cada dispositivo y elige Actualizar credenciales… para volver a guardar su contraseña.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="455"/>
+        <location filename="../src/ui/qml/Main.qml" line="458"/>
         <source>Reolink Client stores device passwords in your system keyring, and the keyring isn&apos;t working (%1). Devices work for now, but you&apos;ll have to enter their passwords again after a restart.</source>
         <translation>Reolink Client guarda las contraseñas de los dispositivos en el llavero del sistema, y el llavero no funciona (%1). Los dispositivos funcionan por ahora, pero tendrás que volver a introducir sus contraseñas tras reiniciar.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="459"/>
+        <location filename="../src/ui/qml/Main.qml" line="462"/>
         <source>%1 has its HTTPS and/or RTSP ports turned off, so PTZ controls and audio won&apos;t work for its cameras. Live view and playback still work.</source>
         <translation>%1 tiene desactivados los puertos HTTPS y/o RTSP, así que los controles PTZ y el audio no funcionarán en sus cámaras. La vista en directo y la reproducción siguen funcionando.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="462"/>
+        <location filename="../src/ui/qml/Main.qml" line="465"/>
         <source>Snapshot saved</source>
         <translation>Captura guardada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="463"/>
+        <location filename="../src/ui/qml/Main.qml" line="466"/>
         <source>Snapshot failed: %1</source>
         <translation>Error en la captura: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="466"/>
+        <location filename="../src/ui/qml/Main.qml" line="469"/>
         <source>Siren triggered</source>
         <translation>Sirena activada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="466"/>
+        <location filename="../src/ui/qml/Main.qml" line="469"/>
         <source>Siren failed: %1</source>
         <translation>Error en la sirena: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="471"/>
+        <location filename="../src/ui/qml/Main.qml" line="474"/>
         <source>%1 toggled</source>
         <translation>%1 cambiado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="472"/>
         <location filename="../src/ui/qml/Main.qml" line="475"/>
+        <location filename="../src/ui/qml/Main.qml" line="478"/>
         <source>%1 failed: %2</source>
         <translation>Error en %1: %2</translation>
     </message>
@@ -2880,13 +2890,13 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1272"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1274"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1377"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1379"/>
         <source>no reply</source>
         <translation>sin respuesta</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1277"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1382"/>
         <source>device error %1</source>
         <translation>error del dispositivo %1</translation>
     </message>
@@ -3148,234 +3158,234 @@ Haz clic en + para añadir uno.</translation>
     <name>rl::DeviceManager</name>
     <message>
         <location filename="../src/device/DeviceManager.cpp" line="111"/>
-        <location filename="../src/device/DeviceManager.cpp" line="610"/>
+        <location filename="../src/device/DeviceManager.cpp" line="715"/>
         <source>ready</source>
         <translation>listo</translation>
     </message>
     <message>
         <location filename="../src/device/DeviceManager.cpp" line="111"/>
-        <location filename="../src/device/DeviceManager.cpp" line="512"/>
-        <location filename="../src/device/DeviceManager.cpp" line="538"/>
-        <location filename="../src/device/DeviceManager.cpp" line="568"/>
+        <location filename="../src/device/DeviceManager.cpp" line="617"/>
+        <location filename="../src/device/DeviceManager.cpp" line="643"/>
+        <location filename="../src/device/DeviceManager.cpp" line="673"/>
         <source>connecting…</source>
         <translation>conectando…</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="158"/>
-        <location filename="../src/device/DeviceManager.cpp" line="975"/>
+        <location filename="../src/device/DeviceManager.cpp" line="263"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1080"/>
         <source>unreachable</source>
         <translation>inaccesible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="169"/>
-        <location filename="../src/device/DeviceManager.cpp" line="184"/>
-        <location filename="../src/device/DeviceManager.cpp" line="726"/>
-        <location filename="../src/device/DeviceManager.cpp" line="864"/>
-        <location filename="../src/device/DeviceManager.cpp" line="921"/>
-        <location filename="../src/device/DeviceManager.cpp" line="990"/>
+        <location filename="../src/device/DeviceManager.cpp" line="274"/>
+        <location filename="../src/device/DeviceManager.cpp" line="289"/>
+        <location filename="../src/device/DeviceManager.cpp" line="831"/>
+        <location filename="../src/device/DeviceManager.cpp" line="969"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1026"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1095"/>
         <source>online</source>
         <translation>en línea</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="184"/>
-        <location filename="../src/device/DeviceManager.cpp" line="726"/>
+        <location filename="../src/device/DeviceManager.cpp" line="289"/>
+        <location filename="../src/device/DeviceManager.cpp" line="831"/>
         <source>offline</source>
         <translation>desconectado</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="479"/>
+        <location filename="../src/device/DeviceManager.cpp" line="584"/>
         <source>the device did not answer like a Reolink camera or NVR</source>
         <translation>el dispositivo no respondió como una cámara o un NVR Reolink</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="821"/>
+        <location filename="../src/device/DeviceManager.cpp" line="926"/>
         <source>can&apos;t read the saved password — keyring unavailable</source>
         <translation>no se puede leer la contraseña guardada: el llavero no está disponible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="892"/>
+        <location filename="../src/device/DeviceManager.cpp" line="997"/>
         <source>Channel %1</source>
         <translation>Canal %1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="916"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1021"/>
         <source>NVR reports no connected cameras</source>
         <translation>El NVR no indica ninguna cámara conectada</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1287"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1357"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1408"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1505"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1571"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1577"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1753"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1852"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1971"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2065"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2234"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2293"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2429"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2535"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2664"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1392"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1462"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1513"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1610"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1676"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1682"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1858"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1957"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2076"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2170"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2339"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2398"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2534"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2640"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2769"/>
         <source>device not ready</source>
         <translation>el dispositivo no está listo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1374"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1479"/>
         <source>couldn&apos;t read the lens position</source>
         <translation>no se pudo leer la posición de la lente</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1421"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1866"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1526"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1971"/>
         <source>couldn&apos;t open a Baichuan session</source>
         <translation>no se pudo abrir una sesión Baichuan</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1428"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1533"/>
         <source>device refused (status %1)</source>
         <translation>el dispositivo lo rechazó (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1428"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1533"/>
         <source>no reply</source>
         <translation>sin respuesta</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1533"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1638"/>
         <source>snapshot failed</source>
         <translation>error en la captura</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1604"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1709"/>
         <source>couldn&apos;t connect to the Baichuan device</source>
         <translation>no se pudo conectar con el dispositivo Baichuan</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1647"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1752"/>
         <source>camera returned no recording search handle (status %1)</source>
         <translation>la cámara no devolvió ningún identificador de búsqueda de grabaciones (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1700"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1805"/>
         <source>recording search failed</source>
         <translation>error en la búsqueda de grabaciones</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1796"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1901"/>
         <source>search failed</source>
         <translation>error en la búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1879"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1984"/>
         <source>the device refused the event search (status %1)</source>
         <translation>el dispositivo rechazó la búsqueda de eventos (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1976"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2081"/>
         <source>no recordings on this device</source>
         <translation>no hay grabaciones en este dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2010"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2115"/>
         <source>no clip available for this moment</source>
         <translation>no hay ningún clip para este momento</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2024"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2129"/>
         <source>clip download failed</source>
         <translation>error al descargar el clip</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2027"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2132"/>
         <source>clip request failed</source>
         <translation>error al solicitar el clip</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2058"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2163"/>
         <source>nothing to export</source>
         <translation>nada que exportar</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2095"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2200"/>
         <source>can&apos;t write to %1</source>
         <translation>no se puede escribir en %1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2270"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2375"/>
         <source>settings fetch failed</source>
         <translation>error al obtener los ajustes</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2297"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2433"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2540"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2668"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2810"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2887"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3026"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2402"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2538"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2645"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2773"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2915"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2992"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3131"/>
         <source>requires an administrator account</source>
         <translation>requiere una cuenta de administrador</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2304"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2474"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2588"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2409"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2579"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2693"/>
         <source>failed</source>
         <translation>error</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2437"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2542"/>
         <source>visible light not supported</source>
         <translation>luz visible no compatible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2463"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2568"/>
         <source>light state unavailable</source>
         <translation>estado de la luz no disponible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2483"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2544"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2588"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2649"/>
         <source>light not supported</source>
         <translation>luz no compatible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2505"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2692"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2610"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2797"/>
         <source>the device refused the change (%1)</source>
         <translation>el dispositivo rechazó el cambio (%1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2506"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2691"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2611"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2796"/>
         <source>couldn&apos;t connect to the device</source>
         <translation>no se pudo conectar con el dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2551"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2656"/>
         <source>brightness must not be negative</source>
         <translation>el brillo no puede ser negativo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2591"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2696"/>
         <source>brightness control not supported</source>
         <translation>control de brillo no compatible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2831"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2916"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2936"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3021"/>
         <source>couldn&apos;t reach the device</source>
         <translation>no se pudo conectar con el dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2910"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3015"/>
         <source>device rejected the schedule (status %1)</source>
         <translation>el dispositivo rechazó la programación (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2912"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3017"/>
         <source>schedule type not found on this device</source>
         <translation>tipo de programación no encontrado en este dispositivo</translation>
     </message>
@@ -3383,57 +3393,57 @@ Haz clic en + para añadir uno.</translation>
 <context>
     <name>rl::EventManager</name>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="139"/>
+        <location filename="../src/device/EventManager.cpp" line="141"/>
         <source>Today %1</source>
         <translation>Hoy %1</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="141"/>
+        <location filename="../src/device/EventManager.cpp" line="143"/>
         <source>Yesterday %1</source>
         <translation>Ayer %1</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="239"/>
+        <location filename="../src/device/EventManager.cpp" line="245"/>
         <source>Person detected</source>
         <translation>Persona detectada</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="240"/>
+        <location filename="../src/device/EventManager.cpp" line="246"/>
         <source>Vehicle detected</source>
         <translation>Vehículo detectado</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="242"/>
+        <location filename="../src/device/EventManager.cpp" line="248"/>
         <source>Pet detected</source>
         <translation>Mascota detectada</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="243"/>
+        <location filename="../src/device/EventManager.cpp" line="249"/>
         <source>Visitor at the door</source>
         <translation>Visitante en la puerta</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="244"/>
+        <location filename="../src/device/EventManager.cpp" line="250"/>
         <source>Motion detected</source>
         <translation>Movimiento detectado</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="245"/>
+        <location filename="../src/device/EventManager.cpp" line="251"/>
         <source>Camera</source>
         <translation>Cámara</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="347"/>
+        <location filename="../src/device/EventManager.cpp" line="358"/>
         <source>Device</source>
         <translation>Dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="348"/>
+        <location filename="../src/device/EventManager.cpp" line="359"/>
         <source>Back online</source>
         <translation>Vuelve a estar en línea</translation>
     </message>
     <message>
-        <location filename="../src/device/EventManager.cpp" line="348"/>
+        <location filename="../src/device/EventManager.cpp" line="359"/>
         <source>Went offline ⚠</source>
         <translation>Se desconectó ⚠</translation>
     </message>
@@ -3441,7 +3451,7 @@ Haz clic en + para añadir uno.</translation>
 <context>
     <name>rl::Notifier</name>
     <message>
-        <location filename="../src/core/Notifier.cpp" line="48"/>
+        <location filename="../src/core/Notifier.cpp" line="52"/>
         <source>View recording</source>
         <translation>Ver grabación</translation>
     </message>
@@ -3491,17 +3501,17 @@ Haz clic en + para añadir uno.</translation>
 <context>
     <name>rl::Updater</name>
     <message>
-        <location filename="../src/core/Updater.cpp" line="128"/>
+        <location filename="../src/core/Updater.cpp" line="132"/>
         <source>Can&apos;t write to %1</source>
         <translation>No se puede escribir en %1</translation>
     </message>
     <message>
-        <location filename="../src/core/Updater.cpp" line="162"/>
+        <location filename="../src/core/Updater.cpp" line="166"/>
         <source>The download was incomplete.</source>
         <translation>La descarga quedó incompleta.</translation>
     </message>
     <message>
-        <location filename="../src/core/Updater.cpp" line="177"/>
+        <location filename="../src/core/Updater.cpp" line="181"/>
         <source>Couldn&apos;t replace the AppImage.</source>
         <translation>No se pudo sustituir la AppImage.</translation>
     </message>

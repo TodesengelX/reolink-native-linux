@@ -368,6 +368,14 @@ private:
     // because each rejected login burns the firmware's lockout counter.
     enum class Problem { None, Connecting, Unreachable, Auth, Locked, Protocol };
 
+    // Logging (Settings → This PC → General → Log): device state changes and
+    // every failure the UI is told about, from this model's own signals, so
+    // no call site has to remember to log.
+    void installLogHooks();
+    void logStateChanges(int first, int last);
+    QString logLabel(int row) const;
+    QHash<QString, QString> m_loggedState; // "host/channel" -> last logged state
+
     struct Entry {
         HostRecord rec;    // host connection (shared across an NVR's channels)
         int channel = 0;   // channel index on the host

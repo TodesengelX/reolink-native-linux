@@ -1,5 +1,7 @@
 #include "Notifier.h"
 
+#include "Log.h"
+
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
@@ -35,8 +37,10 @@ void Notifier::notify(const QString &title, const QString &body, const QString &
                       qint64 hostId, int channel, qint64 timestamp)
 {
     QDBusConnection bus = QDBusConnection::sessionBus();
-    if (!bus.isConnected())
+    if (!bus.isConnected()) {
+        qCWarning(lcCore) << "notification not shown: no D-Bus session bus";
         return;
+    }
 
     // org.freedesktop.Notifications.Notify(app_name, replaces_id, app_icon,
     //   summary, body, actions, hints, expire_timeout)
@@ -60,17 +64,20 @@ void Notifier::notify(const QString &title, const QString &body, const QString &
            }
         << qint32(7000);                       // expire timeout (ms)
 
-    if (hostId < 0) {
-        bus.asyncCall(msg); // fire-and-forget; never blocks the GUI thread
-        return;
-    }
-    // Track the daemon-assigned id so a later click maps back to this event.
+    // Asynchronous, so it never blocks the GUI thread. For an event, track the
+    // daemon-assigned id so a later click maps back to it.
     auto *watcher = new QDBusPendingCallWatcher(bus.asyncCall(msg), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this,
-            [this, hostId, channel, timestamp](QDBusPendingCallWatcher *w) {
+            [this, hostId, channel, timestamp, title, body](QDBusPendingCallWatcher *w) {
                 QDBusPendingReply<quint32> reply = *w;
                 w->deleteLater();
-                if (!reply.isError())
+                if (reply.isError()) {
+                    qCWarning(lcCore).noquote() << "notification" << title << "/" << body
+                                                << "failed:" << reply.error().message();
+                    return;
+                }
+                qCInfo(lcCore).noquote() << "notification shown:" << title << "/" << body;
+                if (hostId >= 0)
                     m_pending.insert(reply.value(), {hostId, channel, timestamp, QString()});
             });
 }

@@ -1,5 +1,7 @@
 #include "EventManager.h"
 
+#include "core/Log.h"
+
 #include "DeviceManager.h"
 
 #include "core/Paths.h"
@@ -202,10 +204,14 @@ bool EventManager::isRepeat(qint64 hostId, int channel, const QString &type, qin
 void EventManager::onDetection(qint64 hostId, int channel, const QString &type,
                                const QString &camera)
 {
-    if (type == QLatin1String("motion") && !m_motionEvents)
+    if (type == QLatin1String("motion") && !m_motionEvents) {
+        qCDebug(lcCore).noquote() << "event: motion on" << camera << "not kept (motion-only events off)";
         return;
-    if (isRepeat(hostId, channel, type, QDateTime::currentSecsSinceEpoch()))
+    }
+    if (isRepeat(hostId, channel, type, QDateTime::currentSecsSinceEpoch())) {
+        qCDebug(lcCore).noquote() << "event:" << type << "on" << camera << "merged into the previous one";
         return; // same activity as an event already in the inbox
+    }
 
     EventRecord rec;
     rec.hostId = hostId;
@@ -245,6 +251,11 @@ void EventManager::onDetection(qint64 hostId, int channel, const QString &type,
         m_notifier.notify(camera.isEmpty() ? tr("Camera") : camera, what,
                           QStringLiteral("io.github.todesengelx.ReolinkLinux"),
                           hostId, channel, rec.timestamp);
+    } else {
+        qCInfo(lcCore).noquote() << "event:" << type << "on" << camera << "- no pop-up ("
+                                 << (m_popupsEnabled ? "the camera's push notifications are off"
+                                                     : "event pop-ups are off")
+                                 << ")";
     }
 
     // Enforce the retention cap: drop the oldest events beyond kMaxEvents from

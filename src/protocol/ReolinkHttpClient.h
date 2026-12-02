@@ -94,6 +94,9 @@ private:
     QString m_token;
     QDateTime m_tokenExpiry;
     FailKind m_failKind = FailKind::None;
+    // The last login failure logged: an offline device is retried every poll,
+    // and logging each attempt would bury everything else in the log.
+    QString m_loggedLoginError;
 };
 
 } // namespace rl

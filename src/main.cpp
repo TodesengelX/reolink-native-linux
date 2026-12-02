@@ -69,6 +69,7 @@ int main(int argc, char *argv[])
     }
 
     rl::installLogging();
+    rl::StreamPlayer::routeFfmpegLogs();
 
     // UI language: the one chosen in Settings → This PC → General, else the
     // system locale (LANG / LC_MESSAGES). The .qm files are compiled from
@@ -268,6 +269,7 @@ int main(int argc, char *argv[])
     };
     QObject::connect(&app, &QCoreApplication::aboutToQuit, &app, armQuitWatchdog);
     auto quitApp = [&app, armQuitWatchdog] {
+        qCInfo(lcUi) << "quitting";
         armQuitWatchdog(); // now, in case the event loop never gets to aboutToQuit
         app.quit();
     };
@@ -281,6 +283,7 @@ int main(int argc, char *argv[])
         const QString program = appImage.isEmpty() ? QCoreApplication::applicationFilePath() : appImage;
         const QStringList args{QStringLiteral("--wait-for-pid"),
                                QString::number(QCoreApplication::applicationPid())};
+        qCInfo(lcUi) << "restarting for a new interface language";
         if (QProcess::startDetached(program, args))
             quitApp();
         else
@@ -334,7 +337,16 @@ int main(int argc, char *argv[])
         app.setQuitOnLastWindowClosed(!tray.available() || !tray.closeToTray());
     };
     syncQuitOnClose();
-    QObject::connect(&tray, &rl::TrayIcon::closeToTrayChanged, &app, syncQuitOnClose);
+    QObject::connect(&tray, &rl::TrayIcon::closeToTrayChanged, &app, [&tray, syncQuitOnClose] {
+        qCInfo(lcUi) << "keep running when closed:" << tray.closeToTray();
+        syncQuitOnClose();
+    });
+    // The setup behind most "it won't quit" / "it quit" reports (#59, #62).
+    qCInfo(lcUi).noquote() << "Reolink Client" << QCoreApplication::applicationVersion()
+                           << "- Qt" << qVersion() << "-" << QGuiApplication::platformName()
+                           << "- language" << uiLocale.name()
+                           << "- tray" << (tray.available() ? "available" : "not available")
+                           << "- keep running when closed:" << tray.closeToTray();
 
     // Check GitHub for a newer release shortly after the UI is up (skipped in
     // the headless screenshot mode). Silent unless an update is found.

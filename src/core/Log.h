@@ -36,6 +36,9 @@ class LogStore : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString logDir READ logDir CONSTANT)
+    // Debug lines too (every device command, every recording segment). Off by
+    // default so the log stays readable; saved, and applies at once.
+    Q_PROPERTY(bool detailed READ detailed WRITE setDetailed NOTIFY detailedChanged)
 
 public:
     static constexpr int kMaxLines = 5000;
@@ -43,6 +46,9 @@ public:
     static LogStore *instance();
 
     QString logDir() const;
+    bool detailed() const { return m_detailed; }
+    void setDetailed(bool on);
+    void applyFilter(); // the category rules for the current `detailed`
     void setLogFile(const QString &path);
 
     Q_INVOKABLE QString text() const;     // the kept lines, oldest first
@@ -56,8 +62,10 @@ public:
 signals:
     void linesAdded(const QString &lines); // newline-joined
     void cleared();
+    void detailedChanged();
 
 private:
+    friend void installLogging(); // loads `detailed` without saving it back
     void flush();
 
     mutable QMutex m_mutex;
@@ -65,6 +73,7 @@ private:
     QStringList m_pending;
     bool m_flushScheduled = false;
     QString m_logFile;
+    bool m_detailed = false;
 };
 
 } // namespace rl

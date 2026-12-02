@@ -32,8 +32,11 @@ ApplicationWindow {
     // keep running; Quit lives in the tray menu.
     onClosing: (close) => {
         if (Tray.available && Tray.closeToTray) {
+            console.info("window closed: still running in the tray");
             close.accepted = false;
             window.hide();
+        } else {
+            console.info("window closed: quitting");
         }
     }
 

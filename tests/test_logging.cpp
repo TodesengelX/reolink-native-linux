@@ -12,6 +12,14 @@ class TestLogging : public QObject
     Q_OBJECT
 
 private slots:
+    void initTestCase()
+    {
+        // QSettings must not touch the real profile.
+        QVERIFY(m_config.isValid());
+        qputenv("XDG_CONFIG_HOME", m_config.path().toUtf8());
+        QCoreApplication::setOrganizationName(QStringLiteral("reolink-linux-test"));
+    }
+
     void scrubsUrlCredentials()
     {
         const QString out = rl::scrubSecrets(
@@ -92,6 +100,23 @@ private slots:
         QCOMPARE(rl::LogStore::instance()->logDir(), dir.path());
     }
 
+    void detailedSwitchGatesDebugLines()
+    {
+        rl::installLogging();
+        rl::LogStore *store = rl::LogStore::instance();
+        store->setDetailed(false);
+        store->clear();
+        qCDebug(lcProto) << "hidden detail";
+        qCInfo(lcProto) << "shown summary";
+        QVERIFY(!store->text().contains(QLatin1String("hidden detail")));
+        QVERIFY(store->text().contains(QLatin1String("shown summary")));
+
+        store->setDetailed(true);
+        qCDebug(lcProto) << "visible detail";
+        QVERIFY(store->text().contains(QLatin1String("visible detail")));
+        store->setDetailed(false);
+    }
+
     void languageChoiceMapsToLocale()
     {
         const QLocale us(QLocale::English, QLocale::UnitedStates);
@@ -104,6 +129,9 @@ private slots:
         QCOMPARE(en.territory(), QLocale::Germany);                      // pairing Qt has
         QCOMPARE(rl::uiLocale(QStringLiteral("zz-bogus"), us), us);      // unknown code
     }
+
+private:
+    QTemporaryDir m_config;
 };
 
 QTEST_MAIN(TestLogging)

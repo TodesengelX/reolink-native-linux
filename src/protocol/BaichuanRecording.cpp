@@ -161,10 +161,7 @@ SearchResult parseSearch(const QByteArray &xml)
                         if (!segment.playbackStart.isValid())
                             segment.playbackStart = filenameTimestamp(
                                 leafText(fields, {QStringLiteral("fileName")}));
-                        
-                        // Log the raw segment data
-                        // qCInfo(lcProto) is not available here, using printf for now or I can include Log.h
-                        // Actually, I'll just return it and let DeviceManager log it.
+                        // DeviceManager logs the segments (debug level).
                         result.segments.append(segment);
                     }
                     fields.clear();

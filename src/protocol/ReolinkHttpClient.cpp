@@ -285,7 +285,11 @@ bool ReolinkHttpClient::loginLocked(QString *error)
         m_failKind = FailKind::Transport;
         if (error)
             *error = resp.error;
-        qCWarning(lcProto) << m_host << "login transport error:" << resp.error;
+        if (m_loggedLoginError != resp.error) {
+            m_loggedLoginError = resp.error;
+            qCWarning(lcProto) << m_host << "login transport error:" << resp.error
+                               << "(repeats are not logged)";
+        }
         return false;
     }
     const api::LoginResult login = api::parseLogin(resp.body);
@@ -305,7 +309,10 @@ bool ReolinkHttpClient::loginLocked(QString *error)
             m_failKind = FailKind::Auth;
         if (error)
             *error = msg;
-        qCWarning(lcProto) << m_host << "login rejected:" << msg;
+        if (m_loggedLoginError != msg) {
+            m_loggedLoginError = msg;
+            qCWarning(lcProto) << m_host << "login rejected:" << msg;
+        }
         return false;
     }
     m_failKind = FailKind::None;
@@ -316,7 +323,10 @@ bool ReolinkHttpClient::loginLocked(QString *error)
     const int reported = login.leaseTimeSec > 0 ? login.leaseTimeSec : kDefaultLeaseSec;
     const int lease = qMax(kLeaseFloorSec, reported - kLeaseMarginSec);
     m_tokenExpiry = QDateTime::currentDateTimeUtc().addSecs(lease);
-    qCInfo(lcProto) << m_host << "logged in, lease" << reported << "s";
+    if (!m_loggedLoginError.isEmpty())
+        qCInfo(lcProto) << m_host << "login works again";
+    m_loggedLoginError.clear();
+    qCDebug(lcProto) << m_host << "logged in, lease" << reported << "s";
     return true;
 }
 

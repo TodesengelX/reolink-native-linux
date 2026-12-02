@@ -1,5 +1,7 @@
 #include "BaichuanControl.h"
 
+#include "core/Log.h"
+
 #include "protocol/BcCrypto.h"
 
 #include <QElapsedTimer>
@@ -181,6 +183,8 @@ bool BaichuanControl::open()
     m_sock = std::make_unique<QTcpSocket>();
     m_sock->connectToHost(m_p.host, static_cast<quint16>(m_p.port));
     if (!m_sock->waitForConnected(m_p.connectTimeoutMs)) {
+        qCWarning(lcProto) << m_p.host << "Baichuan: can't connect to port" << m_p.port << "-"
+                           << m_sock->errorString();
         m_lastFailure = FailureKind::Transport;
         m_sock.reset();
         return false;
@@ -191,6 +195,7 @@ bool BaichuanControl::open()
     m_sock->flush();
     Msg nonceMsg;
     if (!recvMatch(m_sock.get(), m_netBuf, 1, nonceMsg, m_p.replyTimeoutMs)) {
+        qCWarning(lcProto) << m_p.host << "Baichuan: no reply to hello (not a Reolink device?)";
         m_lastFailure = FailureKind::Protocol;
         close();
         return false;
@@ -199,6 +204,7 @@ bool BaichuanControl::open()
     const int a = nonceXml.indexOf("<nonce>");
     const int z = nonceXml.indexOf("</nonce>");
     if (a < 0 || z < 0) {
+        qCWarning(lcProto) << m_p.host << "Baichuan: hello reply has no nonce";
         m_lastFailure = FailureKind::Protocol;
         close();
         return false;
@@ -221,15 +227,21 @@ bool BaichuanControl::open()
     m_sock->flush();
     Msg loginReply;
     if (!recvMatch(m_sock.get(), m_netBuf, 1, loginReply, m_p.replyTimeoutMs)) {
+        qCWarning(lcProto) << m_p.host << "Baichuan: no reply to login";
         m_lastFailure = FailureKind::Transport;
         close();
         return false;
     }
     if (loginReply.status != 200) {
+        // Each rejection counts towards the device's lockout: worth seeing.
+        qCWarning(lcProto) << m_p.host << "Baichuan: login"
+                           << (loginReply.status == 403 ? "refused, account locked" : "rejected")
+                           << "for user" << m_p.username << "(status" << loginReply.status << ")";
         m_lastFailure = loginReply.status == 403 ? FailureKind::Locked : FailureKind::Auth;
         close();
         return false;
     }
+    qCDebug(lcProto) << m_p.host << "Baichuan: session open";
     return true;
 }
 
@@ -275,10 +287,15 @@ QByteArray BaichuanControl::transactReply(quint32 requestCmd, quint32 responseCm
     m_sock->flush();
 
     Msg reply;
-    if (!recvMatch(m_sock.get(), m_netBuf, responseCmd, reply, m_p.replyTimeoutMs))
+    if (!recvMatch(m_sock.get(), m_netBuf, responseCmd, reply, m_p.replyTimeoutMs)) {
+        qCWarning(lcProto) << m_p.host << "Baichuan: no reply to cmd" << requestCmd
+                           << "channel" << channel;
         return {};
+    }
     if (statusOut)
         *statusOut = reply.status;
+    qCDebug(lcProto) << m_p.host << "Baichuan: cmd" << requestCmd << "channel" << channel
+                     << "status" << reply.status << "bytes" << reply.body.size();
     return decryptReply(reply, m_cipher, m_aesKey);
 }
 

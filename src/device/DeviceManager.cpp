@@ -125,6 +125,118 @@ DeviceManager::DeviceManager(Database *db, CredentialStore *credentials, QObject
     m_pollTimer.setInterval(10000);
     connect(&m_pollTimer, &QTimer::timeout, this, &DeviceManager::pollDetections);
     m_pollTimer.start();
+
+    installLogHooks();
+    logStateChanges(0, static_cast<int>(m_entries.size()) - 1);
+}
+
+// "192.168.1.20 ch 3 \"Driveway\"": enough to tell devices apart in a log.
+QString DeviceManager::logLabel(int row) const
+{
+    if (row < 0 || row >= m_entries.size())
+        return QStringLiteral("row %1").arg(row);
+    const Entry &e = m_entries.at(row);
+    const QString name = e.chanName.isEmpty() ? e.rec.name : e.chanName;
+    return QStringLiteral("%1 ch %2 \"%3\"").arg(e.rec.addr).arg(e.channel).arg(name);
+}
+
+// Log a row when its state changes: online or not, why not (in English, for
+// whoever reads the report), and the status text the sidebar shows.
+void DeviceManager::logStateChanges(int first, int last)
+{
+    static const char *const problems[] = {"ok", "connecting", "unreachable",
+                                           "sign-in rejected", "account locked",
+                                           "protocol error"};
+    for (int row = qMax(0, first); row <= last && row < m_entries.size(); ++row) {
+        const Entry &e = m_entries.at(row);
+        const QString key = QStringLiteral("%1/%2").arg(e.rec.id).arg(e.channel);
+        const QString state = e.online
+            ? QStringLiteral("online (%1)").arg(e.status)
+            : QStringLiteral("offline, %1 (%2)")
+                  .arg(QLatin1String(problems[static_cast<int>(e.problem)]), e.status);
+        if (m_loggedState.value(key) == state)
+            continue;
+        m_loggedState.insert(key, state);
+        if (e.problem == Problem::Auth || e.problem == Problem::Locked)
+            qCWarning(lcCore).noquote() << logLabel(row) << "->" << state;
+        else
+            qCInfo(lcCore).noquote() << logLabel(row) << "->" << state;
+    }
+}
+
+void DeviceManager::installLogHooks()
+{
+    connect(this, &QAbstractItemModel::dataChanged, this,
+            [this](const QModelIndex &a, const QModelIndex &b) { logStateChanges(a.row(), b.row()); });
+    connect(this, &QAbstractItemModel::rowsInserted, this,
+            [this](const QModelIndex &, int a, int b) { logStateChanges(a, b); });
+    connect(this, &QAbstractItemModel::modelReset, this,
+            [this] { logStateChanges(0, static_cast<int>(m_entries.size()) - 1); });
+
+    // Failures the UI reports: the log shows the same, with which device.
+    auto failed = [this](const char *what) {
+        return [this, what](int row, const QString &error) {
+            // A device still connecting fails everything; that's its state,
+            // already logged, not news.
+            // A stream URL has no recordings or settings to fail at.
+            if (row >= 0 && row < m_entries.size()
+                && (!m_entries.at(row).online || m_entries.at(row).rec.kind == QLatin1String("stream")))
+                qCDebug(lcCore).noquote() << logLabel(row) << what << "failed:" << error;
+            else
+                qCWarning(lcCore).noquote() << logLabel(row) << what << "failed:" << error;
+        };
+    };
+    connect(this, &DeviceManager::snapshotFailed, this, failed("snapshot"));
+    connect(this, &DeviceManager::recordingsFailed, this, failed("recording search"));
+    connect(this, &DeviceManager::hdClipFailed, this, failed("HD clip"));
+    connect(this, &DeviceManager::clipExportFailed, this, failed("clip export"));
+    connect(this, &DeviceManager::settingsFailed, this, failed("reading settings"));
+    connect(this, &DeviceManager::alarmEventsFailed, this,
+            [this](int row, int y, int m, int d, const QString &error) {
+                qCWarning(lcCore).noquote() << logLabel(row) << "event search for"
+                                            << QDate(y, m, d).toString(Qt::ISODate)
+                                            << "failed:" << error;
+            });
+    connect(this, &DeviceManager::settingApplied, this,
+            [this](int row, const QString &command, bool ok, const QString &error) {
+                if (ok)
+                    qCInfo(lcCore).noquote() << logLabel(row) << command << "applied";
+                else
+                    qCWarning(lcCore).noquote() << logLabel(row) << command << "failed:" << error;
+            });
+    connect(this, &DeviceManager::ptzCommandDone, this,
+            [this](int row, const QString &command, bool ok, const QString &error) {
+                if (!ok)
+                    qCWarning(lcCore).noquote() << logLabel(row) << "PTZ" << command << "failed:" << error;
+            });
+    connect(this, &DeviceManager::deviceError, this, [](const QString &addr, const QString &message) {
+        qCWarning(lcCore).noquote() << addr << "error:" << message;
+    });
+    connect(this, &DeviceManager::testDeviceResult, this,
+            [](bool ok, const QString &message, const QString &name, const QString &model,
+               const QString &problem) {
+                if (ok)
+                    qCInfo(lcCore).noquote() << "add device: found" << model << name;
+                else
+                    qCWarning(lcCore).noquote() << "add device failed:" << problem << message;
+            });
+    connect(this, &DeviceManager::keyringProblem, this, [](const QString &reason) {
+        qCWarning(lcCore).noquote() << "keyring unavailable:" << reason;
+    });
+    connect(this, &DeviceManager::limitedNvrNotice, this, [](const QString &nvr) {
+        qCWarning(lcCore).noquote() << nvr << "has HTTPS and/or RTSP turned off; PTZ and audio unavailable";
+    });
+
+    // What the devices report: the first questions behind "I got no alert".
+    connect(this, &DeviceManager::detectionEvent, this,
+            [](qint64 hostId, int channel, const QString &type, const QString &camera) {
+                qCInfo(lcCore).noquote() << "detection:" << type << "on" << camera
+                                         << QStringLiteral("(host %1 ch %2)").arg(hostId).arg(channel);
+            });
+    connect(this, &DeviceManager::connectivityChanged, this,
+            [](qint64, int, const QString &name, bool online) {
+                qCInfo(lcCore).noquote() << name << (online ? "came back online" : "went offline");
+            });
 }
 
 DeviceManager::~DeviceManager()
@@ -1617,7 +1729,7 @@ void DeviceManager::searchRecordings(int row, int year, int month, int day)
                                            "<streamType>mainStream</streamType><recordType>manual,sched,io,md,people,face,vehicle,dog_cat,visitor,other,package</recordType>")
                         + time + QByteArrayLiteral("</FileInfo></FileInfoList></body>");
                     const QByteArray openXml = control.transact(14, -1, openRequest, &status);
-                    qCInfo(lcProto) << params.host << "Baichuan recording search open: cmd" << 14
+                    qCDebug(lcProto) << params.host << "Baichuan recording search open: cmd" << 14
                                     << "status" << status << "bytes" << openXml.size()
                                     << "uidPresent" << !uid.isEmpty();
                     int handleStart = openXml.indexOf("<fileHandle>");
@@ -1660,7 +1772,7 @@ void DeviceManager::searchRecordings(int row, int year, int month, int day)
 
                             QByteArray listXml = control.transact(15, -1, listRequest, &status);
                             parsed = bcrecording::parseSearch(listXml);
-                            qCInfo(lcProto) << params.host << "Baichuan search page" << page << "ok" << parsed.ok << "segments" << parsed.segments.size();
+                            qCDebug(lcProto) << params.host << "Baichuan search page" << page << "ok" << parsed.ok << "segments" << parsed.segments.size();
 
                             if (parsed.ok && !parsed.segments.isEmpty()) {
                                 totalParsed.segments.append(parsed.segments);
@@ -1705,7 +1817,7 @@ void DeviceManager::searchRecordings(int row, int year, int month, int day)
                                         << handle.isEmpty() << "offset" << playbackOffset;
                         bool haveOffset = false;
                         for (const bcrecording::Segment &segment : parsed.segments) {
-                            qCInfo(lcProto) << params.host << "Segment:" << segment.start.toString() << "to" << segment.end.toString() << "pbStart" << segment.playbackStart.toString() << "name" << segment.name;
+                            qCDebug(lcProto) << params.host << "Segment:" << segment.start.toString() << "to" << segment.end.toString() << "pbStart" << segment.playbackStart.toString() << "name" << segment.name;
                             if (!haveOffset && segment.playbackStart.isValid()) {
                                 playbackOffset = segment.start.secsTo(segment.playbackStart);
                                 haveOffset = true;
@@ -2971,7 +3083,7 @@ void DeviceManager::fetchBcConfig(int row, int cmdId, const QString &reqBody)
         }
         if (isBaichuan) {
             if (structured.ok) {
-                qCInfo(lcProto) << p.host << "Baichuan settings received: cmd" << cmdId
+                qCDebug(lcProto) << p.host << "Baichuan settings received: cmd" << cmdId
                                 << "channel" << ch << "status" << structured.status
                                 << "fields" << structured.fields
                                 << "unknownFields" << structured.unknownFields.keys();
