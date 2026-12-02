@@ -279,8 +279,15 @@ int main(int argc, char *argv[])
                      &rl::EventManager::setPopupsEnabled);
     QObject::connect(&events, &rl::EventManager::popupsEnabledChanged, &tray,
                      [&tray, &events] { tray.setPopupsChecked(events.popupsEnabled()); });
-    // With the window closed the app lives in the tray; don't exit.
-    app.setQuitOnLastWindowClosed(!tray.available());
+    // Closing the window keeps the app in the tray only when the tray's "Keep
+    // running when closed" is on; otherwise it quits. This used to follow the
+    // tray alone, so with the setting off the window closed and the process
+    // stayed (issue #62). Main.qml hides instead of closing in the first case.
+    auto syncQuitOnClose = [&app, &tray] {
+        app.setQuitOnLastWindowClosed(!tray.available() || !tray.closeToTray());
+    };
+    syncQuitOnClose();
+    QObject::connect(&tray, &rl::TrayIcon::closeToTrayChanged, &app, syncQuitOnClose);
 
     // Check GitHub for a newer release shortly after the UI is up (skipped in
     // the headless screenshot mode). Silent unless an update is found.
