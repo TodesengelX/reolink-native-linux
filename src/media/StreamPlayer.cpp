@@ -824,12 +824,15 @@ bool runSession(const std::shared_ptr<Session> &s)
     } decGuard{dec};
 
     avcodec_parameters_to_context(dec, stream->codecpar);
-    dec->thread_count = 0; // auto
-
     AVBufferRef *hwCtx = nullptr;
     AVPixelFormat hwPixFmt = AV_PIX_FMT_NONE;
     if (hwDecodeEnabled())
         hwPixFmt = setupHwDecode(dec, codec, &hwCtx);
+    // Software: as many threads as FFmpeg likes. Hardware: one. The GPU does
+    // the work, and each extra thread needs more decode surfaces: with 16,
+    // NVDEC wanted 37 against its limit of 32, refused, and the stream was
+    // decoded in software after all (#62).
+    dec->thread_count = hwPixFmt != AV_PIX_FMT_NONE ? 1 : 0;
     struct HwGuard {
         AVBufferRef **ctx;
         ~HwGuard() { av_buffer_unref(ctx); }
@@ -845,6 +848,7 @@ bool runSession(const std::shared_ptr<Session> &s)
             dec->get_format = nullptr;
             dec->opaque = nullptr;
             hwPixFmt = AV_PIX_FMT_NONE;
+            dec->thread_count = 0;
             if (avcodec_open2(dec, codec, nullptr) < 0) {
                 postState(s, State::Error, decoderOpenError(codec));
                 return false;
@@ -914,6 +918,7 @@ bool runSession(const std::shared_ptr<Session> &s)
     } stats;
 
     // Drain one decoded frame at a time; shared by the normal and flush paths.
+    bool swFallbackLogged = false;
     auto receiveFrames = [&]() {
         while (avcodec_receive_frame(dec, frame) == 0 && !s->abort.load()) {
             ++stats.decoded;
@@ -927,6 +932,13 @@ bool runSession(const std::shared_ptr<Session> &s)
             }
             // Hardware frames live on the GPU; pull them into system memory.
             AVFrame *decoded = frame;
+            if (hwPixFmt != AV_PIX_FMT_NONE && frame->format != hwPixFmt && !swFallbackLogged) {
+                // The decoder opened for the GPU but couldn't set it up for
+                // this stream; FFmpeg carries on in software.
+                swFallbackLogged = true;
+                qCInfo(lcMedia) << redacted(source)
+                                << "hardware decoder refused this stream; decoding in software";
+            }
             if (hwPixFmt != AV_PIX_FMT_NONE && frame->format == hwPixFmt) {
                 if (av_hwframe_transfer_data(hwTransfer, frame, 0) < 0) {
                     ++stats.unusable;
