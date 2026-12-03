@@ -28,6 +28,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.3.5" date="2026-12-03">
+      <description><p>"Keep running when closed" is now also in Settings, and the first close to the tray says the app is still running. Fixes: closing the window didn't quit while the log or a pop-out window was open; hardware decoding on NVIDIA fell back to software; logging warnings on Qt 6.7.</p></description>
+    </release>
     <release version="0.3.4" date="2026-12-02">
       <description><p>A General settings tab: interface language (now including Spanish), hardware decoding, and a log window with detailed logging for bug reports. Fixes: a TrackFlex camera taken for an NVR and left offline; live tiles that stayed black for minutes with hardware decoding off; closing the window left the app in the tray when keep running was off.</p></description>
     </release>

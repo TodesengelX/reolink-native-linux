@@ -6,6 +6,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [0.3.5] — 2026-12-03
+
+### Added
+
+- **"Keep running when closed" is now in Settings → This computer →
+  General** as well as the tray menu. The first time the window closes to
+  the tray, a notification says the app is still running and how to quit
+  it. On desktops where the tray is easy to miss, such as GNOME, a closed
+  window that keeps running looked like an app that wouldn't exit ([#59]).
+
+### Fixed
+
+- **Closing the window still didn't quit** with "Keep running when
+  closed" off, while another window was open, such as the log window or a
+  popped-out camera. Closing the main window now quits ([#62]).
+- **Hardware decoding on NVIDIA fell back to software** without saying
+  so: with many CPU threads, NVDEC refused to set up. The hardware decoder
+  now runs with one thread, and a stream it still refuses says so in the
+  log ([#62]).
+- On Qt 6.7, the log showed "A QmlLoggingCatgory was provided without a
+  valid name" warnings, and some detailed-logging lines were lost.
+
+[#59]: https://github.com/TodesengelX/reolink-native-linux/issues/59
+[#62]: https://github.com/TodesengelX/reolink-native-linux/issues/62
+
 ## [0.3.4] — 2026-12-02
 
 ### Added
