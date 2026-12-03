@@ -56,6 +56,10 @@ public:
     Q_INVOKABLE void copyAll() const;     // to the clipboard
     Q_INVOKABLE bool saveTo(const QUrl &file) const;
     Q_INVOKABLE void openFolder() const;
+    // A detail line from QML (page, layout, camera), as rl.ui debug. QML's own
+    // LoggingCategory is unready while a page is being built, and Qt 6.7
+    // rejects lines logged then with "provided without a valid name" (#62).
+    Q_INVOKABLE void uiDebug(const QString &message) const;
 
     void append(const QString &line);     // thread-safe
 

@@ -111,9 +111,14 @@ private slots:
         QVERIFY(!store->text().contains(QLatin1String("hidden detail")));
         QVERIFY(store->text().contains(QLatin1String("shown summary")));
 
+        store->uiDebug(QStringLiteral("live: layout 4 panes"));
+        QVERIFY(!store->text().contains(QLatin1String("live: layout")));
+
         store->setDetailed(true);
         qCDebug(lcProto) << "visible detail";
         QVERIFY(store->text().contains(QLatin1String("visible detail")));
+        store->uiDebug(QStringLiteral("live: layout 4 panes"));
+        QVERIFY(store->text().contains(QLatin1String("rl.ui D live: layout 4 panes")));
         store->setDetailed(false);
     }
 

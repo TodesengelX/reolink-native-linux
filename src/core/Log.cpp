@@ -215,6 +215,11 @@ void LogStore::openFolder() const
         QDesktopServices::openUrl(QUrl::fromLocalFile(dir));
 }
 
+void LogStore::uiDebug(const QString &message) const
+{
+    qCDebug(lcUi).noquote() << message;
+}
+
 void LogStore::append(const QString &line)
 {
     bool schedule = false;

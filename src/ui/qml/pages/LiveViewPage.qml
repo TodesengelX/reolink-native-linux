@@ -21,11 +21,10 @@ Item {
     property int maximizedIndex: -1
     // Detailed log (Settings → General): what the user did, so a log shows
     // which page or camera was up when something went wrong.
-    LoggingCategory { id: lcUi; name: "rl.ui"; defaultLogLevel: LoggingCategory.Info }
     function camName(row) { return row >= 0 ? (Devices.cameraInfo(row).name || ("row " + row)) : "none"; }
-    onPresetChanged: console.debug(lcUi, "live: layout", preset, "panes")
-    onMaximizedIndexChanged: console.debug(lcUi, "live:", maximizedIndex >= 0
-        ? "showing " + camName(maximizedIndex) + " alone" : "back to the grid")
+    onPresetChanged: Logs.uiDebug(["live: layout", preset, "panes"].join(" "))
+    onMaximizedIndexChanged: Logs.uiDebug(["live:", maximizedIndex >= 0
+        ? "showing " + camName(maximizedIndex) + " alone" : "back to the grid"].join(" "))
     property int selectedIndex: -1
     property int audioIndex: -1  // device row being listened to (-1 = all muted)
 
