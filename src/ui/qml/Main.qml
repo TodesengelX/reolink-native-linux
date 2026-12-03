@@ -40,8 +40,12 @@ ApplicationWindow {
             console.info("window closed: still running in the tray");
             close.accepted = false;
             window.hide();
+            Tray.noteHiddenToTray();
         } else {
+            // Quit outright: another open window (the log, a pop-out) would
+            // otherwise keep the app running with this one closed (#62).
             console.info("window closed: quitting");
+            Tray.quit();
         }
     }
 

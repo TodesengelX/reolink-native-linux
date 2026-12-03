@@ -1690,6 +1690,15 @@ Item {
                     onClicked: { videoStore.sync(); App.restart(); } }
             }
             SettingsCard {
+                title: qsTr("Closing the window")
+                // Also in the tray menu, which is easy to miss on GNOME (#59).
+                visible: Tray.available
+                SwitchRow { label: qsTr("Keep running when closed")
+                    hint: qsTr("Reolink Client stays in the system tray and keeps showing event notifications. To quit, choose Quit in its tray menu.")
+                    checked: Tray.closeToTray
+                    onCommit: (v) => Tray.closeToTray = v }
+            }
+            SettingsCard {
                 title: qsTr("Video")
                 SwitchRow { label: qsTr("Hardware video decoding")
                     hint: qsTr("Decodes on the graphics card. Turn it off if games or other apps need the graphics card. Applies to video opened after the change.")

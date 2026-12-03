@@ -30,10 +30,10 @@ TrayIcon::TrayIcon(QObject *parent) : QObject(parent)
     connect(open, &QAction::triggered, this, &TrayIcon::openRequested);
     m_menu->addSeparator();
 
-    QAction *closeTray = m_menu->addAction(tr("Keep running when closed"));
-    closeTray->setCheckable(true);
-    closeTray->setChecked(m_closeToTray);
-    connect(closeTray, &QAction::toggled, this, &TrayIcon::setCloseToTray);
+    m_closeToTrayAction = m_menu->addAction(tr("Keep running when closed"));
+    m_closeToTrayAction->setCheckable(true);
+    m_closeToTrayAction->setChecked(m_closeToTray);
+    connect(m_closeToTrayAction, &QAction::toggled, this, &TrayIcon::setCloseToTray);
 
     QAction *autostart = m_menu->addAction(tr("Start on login"));
     autostart->setCheckable(true);
@@ -73,7 +73,26 @@ void TrayIcon::setCloseToTray(bool on)
         return;
     m_closeToTray = on;
     QSettings().setValue(QStringLiteral("tray/closeToTray"), on);
+    // Also set from Settings → General: keep the menu's tick in step.
+    if (m_closeToTrayAction && m_closeToTrayAction->isChecked() != on) {
+        const QSignalBlocker block(m_closeToTrayAction);
+        m_closeToTrayAction->setChecked(on);
+    }
     emit closeToTrayChanged();
+}
+
+void TrayIcon::noteHiddenToTray()
+{
+    QSettings settings;
+    const QString key = QStringLiteral("tray/hiddenNoticeShown");
+    if (!m_tray || settings.value(key, false).toBool())
+        return;
+    settings.setValue(key, true);
+    m_tray->showMessage(tr("Reolink Client is still running"),
+                        tr("It keeps watching your cameras in the system tray. To quit, choose Quit "
+                           "in its tray menu, or turn off \"Keep running when closed\" in "
+                           "Settings → This computer → General."),
+                        QSystemTrayIcon::Information, 10000);
 }
 
 void TrayIcon::setPopupsChecked(bool on)
