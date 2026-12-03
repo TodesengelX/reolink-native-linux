@@ -2301,7 +2301,13 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     player->setPacketSource(
         [client](unsigned char *buf, int size) { return client->read(buf, size); },
         format,
-        [client] { client->stop(); });
+        [client] { client->stop(); },
+        // Named in the log like the device lines: address, then channel.
+        QStringLiteral("%1 ch %2 %3 (native%4)")
+            .arg(e.rec.addr)
+            .arg(e.channel)
+            .arg(mainStream ? QStringLiteral("main") : QStringLiteral("sub"),
+                 startEpoch > 0 ? QStringLiteral(" playback") : QString()));
     if (startEpoch > 0) {
         std::weak_ptr<BaichuanClient> weak = client;
         player->setSpeedListener([weak](double speed) {

@@ -132,6 +132,12 @@ std::atomic<int> g_liveWorkers{0};
 using Session = StreamPlayer::Session;
 using State = StreamPlayer::State;
 
+// The abort flag of the session this worker thread is running, if any. FFmpeg
+// logs on the thread that called it, so ffmpegLog can tell what it says while
+// a stream is being stopped (a packet cut short, "missing picture in access
+// unit") from a real problem.
+thread_local const std::atomic<bool> *t_sessionAbort = nullptr;
+
 bool isLiveUrl(const QString &source)
 {
     return source.startsWith(QLatin1String("rtsp://")) ||
@@ -661,7 +667,14 @@ AVPixelFormat setupHwDecode(AVCodecContext *dec, const AVCodec *codec, AVBufferR
 {
     static const AVHWDeviceType order[] = {AV_HWDEVICE_TYPE_VAAPI, AV_HWDEVICE_TYPE_CUDA,
                                            AV_HWDEVICE_TYPE_VDPAU};
-    for (AVHWDeviceType type : order) {
+    // A device type that wouldn't start is skipped for the rest of the run: on
+    // NVIDIA, VAAPI failed and logged the same two warnings for every stream
+    // before CUDA took over.
+    static std::atomic<bool> unusable[std::size(order)];
+    for (size_t t = 0; t < std::size(order); ++t) {
+        const AVHWDeviceType type = order[t];
+        if (unusable[t].load())
+            continue;
         AVPixelFormat pixfmt = AV_PIX_FMT_NONE;
         for (int i = 0;; ++i) {
             const AVCodecHWConfig *cfg = avcodec_get_hw_config(codec, i);
@@ -676,8 +689,12 @@ AVPixelFormat setupHwDecode(AVCodecContext *dec, const AVCodec *codec, AVBufferR
         if (pixfmt == AV_PIX_FMT_NONE)
             continue;
         AVBufferRef *ctx = nullptr;
-        if (av_hwdevice_ctx_create(&ctx, type, nullptr, nullptr, 0) < 0)
+        if (av_hwdevice_ctx_create(&ctx, type, nullptr, nullptr, 0) < 0) {
+            if (!unusable[t].exchange(true))
+                qCInfo(lcMedia) << "hw decode:" << av_hwdevice_get_type_name(type)
+                                << "unavailable; not tried again this run";
             continue;
+        }
         *hwCtx = ctx;
         dec->hw_device_ctx = av_buffer_ref(ctx);
         dec->opaque = reinterpret_cast<void *>(static_cast<intptr_t>(pixfmt));
@@ -701,6 +718,10 @@ int avioReadThunk(void *opaque, uint8_t *buf, int size)
 // One open→decode session. Returns true when the caller should retry (reconnect).
 bool runSession(const std::shared_ptr<Session> &s)
 {
+    t_sessionAbort = &s->abort;
+    struct AbortFlagGuard {
+        ~AbortFlagGuard() { t_sessionAbort = nullptr; }
+    } abortFlagGuard;
     const QString source = s->source;
     const QByteArray url = source.toUtf8();
     // A custom packet source (native Baichuan) is treated as live: real-time paced
@@ -842,7 +863,7 @@ bool runSession(const std::shared_ptr<Session> &s)
         // Hardware path can fail at open on some driver/profile combos; retry
         // software before giving up.
         if (hwPixFmt != AV_PIX_FMT_NONE) {
-            qCInfo(lcMedia) << redacted(source) << "hw decoder open failed — software fallback";
+            qCInfo(lcMedia).noquote() << s->logName << "hw decoder open failed — software fallback";
             av_buffer_unref(&dec->hw_device_ctx);
             av_buffer_unref(&hwCtx);
             dec->get_format = nullptr;
@@ -859,7 +880,7 @@ bool runSession(const std::shared_ptr<Session> &s)
         }
     }
 
-    qCInfo(lcMedia) << redacted(source) << "opened:" << codec->name << stream->codecpar->width
+    qCInfo(lcMedia).noquote() << s->logName << "opened:" << codec->name << stream->codecpar->width
                     << "x" << stream->codecpar->height
                     << (hwPixFmt != AV_PIX_FMT_NONE ? "[hw]" : "[sw]") << "in" << openTimer.elapsed()
                     << "ms (connect" << connectMs << "ms, stream info" << infoMs << "ms)";
@@ -873,7 +894,7 @@ bool runSession(const std::shared_ptr<Session> &s)
     const bool hasAudio = audioIndex >= 0 && audio.open(fmt->streams[audioIndex], s->audioRing->format);
     if (audioIndex >= 0) {
         const AVCodecParameters *ap = fmt->streams[audioIndex]->codecpar;
-        qCInfo(lcMedia) << redacted(source) << "audio:" << avcodec_get_name(ap->codec_id)
+        qCInfo(lcMedia).noquote() << s->logName << "audio:" << avcodec_get_name(ap->codec_id)
                         << ap->sample_rate << "Hz" << (hasAudio ? "" : "(no decoder)");
     }
     // A packet source's audio comes in apart from the demuxer (SideAudio), which
@@ -936,7 +957,7 @@ bool runSession(const std::shared_ptr<Session> &s)
                 // The decoder opened for the GPU but couldn't set it up for
                 // this stream; FFmpeg carries on in software.
                 swFallbackLogged = true;
-                qCInfo(lcMedia) << redacted(source)
+                qCInfo(lcMedia).noquote() << s->logName
                                 << "hardware decoder refused this stream; decoding in software";
             }
             if (hwPixFmt != AV_PIX_FMT_NONE && frame->format == hwPixFmt) {
@@ -1008,7 +1029,7 @@ bool runSession(const std::shared_ptr<Session> &s)
                 if (!streaming) {
                     streaming = true;
                     postState(s, State::Streaming, QString());
-                    qCInfo(lcMedia) << redacted(source) << "first frame delivered"
+                    qCInfo(lcMedia).noquote() << s->logName << "first frame delivered"
                                     << openTimer.elapsed() << "ms after connecting";
                 }
                 // The first frame too, so a framesDecoded > 0 binding shows the
@@ -1045,7 +1066,7 @@ bool runSession(const std::shared_ptr<Session> &s)
             if (recorder.open(path, stream, cw, /*useWallClock=*/!s->forcedFormat.isEmpty())) {
                 s->recording.store(true);
                 postRecording(s, true, path, QString());
-                qCInfo(lcMedia) << redacted(source) << "recording to" << path
+                qCInfo(lcMedia).noquote() << s->logName << "recording to" << '"' + path + '"'
                                 << "turned" << cw << "degrees clockwise";
             } else {
                 recorder.finalize();
@@ -1106,7 +1127,7 @@ bool runSession(const std::shared_ptr<Session> &s)
             if (stats.lastSendError)
                 av_strerror(stats.lastSendError, sendError, sizeof sendError);
             qCWarning(lcMedia).nospace().noquote()
-                << '"' << redacted(source) << "\" no decodable frame for 15s — reconnecting (since the last frame: "
+                << s->logName << " no decodable frame for 15s — reconnecting (since the last frame: "
                 << stats.video << " video packets, " << stats.keyframes << " keyframes, "
                 << stats.audio << " audio packets; skipped " << stats.skipped
                 << " waiting for a keyframe; decoder refused " << stats.sendErrors
@@ -1184,9 +1205,7 @@ void runWorker(std::shared_ptr<Session> s)
     // Live sources reconnect indefinitely; a non-live retry (playback FLV on a
     // busy NVR) is capped so it can't loop forever.
     const bool live = isLiveUrl(s->source);
-    const QString label = s->readPacket
-        ? QStringLiteral("native %1 stream").arg(s->forcedFormat)
-        : QLatin1Char('"') + redacted(s->source) + QLatin1Char('"');
+    const QString &label = s->logName;
     QElapsedTimer running;
     running.start();
     int retriesLeft = 6;
@@ -1203,8 +1222,8 @@ void runWorker(std::shared_ptr<Session> s)
         if (!live && --retriesLeft <= 0)
             break;
         postState(s, State::Connecting, QStringLiteral("reconnecting"));
-        qCDebug(lcMedia).noquote() << label << "reconnecting in" << backoffMs << "ms (attempt"
-                                   << ++reconnects << ")";
+        qCDebug(lcMedia).noquote() << label << "reconnecting in" << backoffMs
+                                   << QStringLiteral("ms (attempt %1)").arg(++reconnects);
         QDeadlineTimer wait(backoffMs);
         while (!wait.hasExpired() && !s->abort.load())
             QThread::msleep(50);
@@ -1252,8 +1271,11 @@ void ffmpegLog(void *avcl, int level, const char *fmt, va_list vl)
         last = message;
         repeats = 0;
     }
-    // "Immediate exit requested" is our own interrupt stopping a stream.
-    if (level <= AV_LOG_WARNING && !message.contains(QLatin1String("Immediate exit requested")))
+    // "Immediate exit requested" is our own interrupt stopping a stream, and
+    // anything said while a stream is being stopped is about the cut, not a fault.
+    const bool stopping = t_sessionAbort && t_sessionAbort->load();
+    if (level <= AV_LOG_WARNING && !stopping
+        && !message.contains(QLatin1String("Immediate exit requested")))
         qCWarning(lcMedia).noquote() << "ffmpeg:" << message;
     else
         qCDebug(lcMedia).noquote() << "ffmpeg:" << message;
@@ -1453,18 +1475,20 @@ void StreamPlayer::setBackground(bool on)
     m_background = on;
     if (m_session) {
         m_session->background.store(on);
-        qCDebug(lcMedia).noquote() << '"' + redacted(m_session->source) + '"'
+        qCDebug(lcMedia).noquote() << m_session->logName
                                    << (on ? "in the background: keyframes only" : "in view: every frame");
     }
     emit backgroundChanged();
 }
 
 void StreamPlayer::setPacketSource(std::function<int(unsigned char *, int)> reader,
-                                   const QString &format, std::function<void()> onStop)
+                                   const QString &format, std::function<void()> onStop,
+                                   const QString &label)
 {
     stop();
     m_pendingReader = std::move(reader);
     m_pendingFormat = format;
+    m_pendingLabel = label;
     m_pendingStop = std::move(onStop);
     m_speedListener = nullptr;
     m_source.clear();
@@ -1552,6 +1576,9 @@ void StreamPlayer::start()
     s->source = m_source;
     s->readPacket = m_pendingReader;
     s->forcedFormat = m_pendingFormat;
+    s->logName = !s->readPacket ? QLatin1Char('"') + redacted(m_source) + QLatin1Char('"')
+               : !m_pendingLabel.isEmpty() ? m_pendingLabel
+               : QStringLiteral("native %1 stream").arg(m_pendingFormat.isEmpty() ? QStringLiteral("video") : m_pendingFormat);
     s->expectedSize = m_expectedSize;
     s->viewRotation.store(m_viewRotation);
     s->background.store(m_background);
@@ -1574,10 +1601,8 @@ void StreamPlayer::start()
     m_activeStop = std::move(m_pendingStop);
     m_pendingStop = nullptr;
     applyState(State::Connecting, QString());
-    qCDebug(lcMedia).noquote() << "stream start"
-                               << (s->readPacket ? QStringLiteral("native %1").arg(s->forcedFormat)
-                                                 : '"' + redacted(s->source) + '"')
-                               << (m_background ? "(background)" : "");
+    qCDebug(lcMedia).noquote() << "stream start" << s->logName
+                               + (m_background ? QStringLiteral(" (background)") : QString());
     ++g_liveWorkers;
     std::thread(runWorker, s).detach();
 }

@@ -8,6 +8,7 @@
 #include <QVideoSink>
 
 #include <atomic>
+#include <iterator>
 #include <functional>
 #include <memory>
 #include <thread>
@@ -74,6 +75,9 @@ public:
         std::atomic<bool> loop{false};
         std::atomic<qint64> framesDecoded{0};
         QString source;
+        // How log lines name the stream: the quoted URL without credentials,
+        // or a packet source's label (native streams have no URL).
+        QString logName;
         QSize expectedSize; // declared size for rotation detection (see property)
         std::atomic<int> viewRotation{0}; // manual rotation, clockwise degrees (see property)
         std::atomic<bool> background{false}; // keyframes only (see property)
@@ -137,8 +141,9 @@ public:
     // to end); `format` is the demuxer ("h264"/"hevc"); `onStop` is invoked on
     // stop()/destruction to unblock and tear down the source. Set before start();
     // cleared by setSource(). Not a QML API.
+    // `label` names the stream in the log, e.g. "192.168.1.10 ch 2 main (native)".
     void setPacketSource(std::function<int(unsigned char *, int)> reader, const QString &format,
-                         std::function<void()> onStop);
+                         std::function<void()> onStop, const QString &label = QString());
     // Feed for a packet source's audio, which arrives apart from the video
     // elementary stream: takes AAC (ADTS) frames from any thread and plays them
     // through this player's audio output while audioEnabled. Not a QML API.
@@ -216,6 +221,7 @@ private:
     bool m_background = false;
     std::function<int(unsigned char *, int)> m_pendingReader;
     QString m_pendingFormat;
+    QString m_pendingLabel; // log name for the pending packet source
     std::function<void()> m_pendingStop; // teardown for the not-yet-started source
     std::function<void()> m_activeStop;  // teardown for the running session's source
     bool m_loop = false;
