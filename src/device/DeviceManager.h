@@ -16,6 +16,7 @@
 #include <QTimer>
 #include <QMutex>
 
+#include <functional>
 #include <memory>
 
 namespace rl {
@@ -33,6 +34,7 @@ namespace rl {
 // violation (GCC 16 reports it as -Wsfinae-incomplete) and it left the
 // registered metatype without its PointerToQObject flag.
 class BaichuanClient;
+class NativePtzLink;
 class ReolinkHttpClient;
 }
 
@@ -457,11 +459,23 @@ private:
     void postKeyringProblem(const QString &reason);           // marshals to GUI thread
     bool m_keyringProblemShown = false;
     std::shared_ptr<ReolinkHttpClient> clientFor(int row);
-    // Send one PTZ Set*/PtzCtrl command off the GUI thread; reports ptzCommandDone.
+    // PTZ goes over the native protocol first (TCP 9000, one session kept
+    // open per device) and falls back to HTTP for devices that have it
+    // (issue #65: an E1 has only the native protocol).
+    // The device's native PTZ session; null for a stream or before login.
+    std::shared_ptr<NativePtzLink> ptzLinkFor(int row);
+    // The HTTP client to fall back on; null when the device is native-only.
+    std::shared_ptr<ReolinkHttpClient> ptzHttpFor(int row);
+    // Run job off the GUI thread: on the native session's thread, in order
+    // with the device's other PTZ jobs (link null when there's no session).
+    void runPtzJob(int row, std::function<void(NativePtzLink *link)> job);
+    // An HTTP-only PTZ Set*/PtzCtrl command (patrol, preset save/delete, AI
+    // tracking: no known native form); reports ptzCommandDone.
     void runPtzCommand(int row, const QString &label, const Json &command);
-    // The same over Baichuan (TCP 9000): send body to cmdId; status 200 is success.
+    // A native-only PTZ command (3D positioning, home options); reports ptzCommandDone.
     void runBaichuanPtzCommand(int row, const QString &label, quint32 cmdId,
                                const QByteArray &body);
+    QHash<qint64, std::shared_ptr<NativePtzLink>> m_ptzLinks; // by host id
 
     Database *m_db;
     CredentialStore *m_credentials;
@@ -473,11 +487,13 @@ private:
     // Keyed by (host id, channel); one worker at a time drains `pending`.
     struct PtzMotion {
         QMutex mutex;
-        Json pending;         // next command to send; null when none
-        bool sending = false; // a worker is draining this camera's queue
+        QString op;              // next move ("Stop" included) to send
+        int speed = 0;
+        bool hasPending = false;
+        bool sending = false;    // a worker is draining this camera's queue
     };
     QHash<QPair<qint64, int>, std::shared_ptr<PtzMotion>> m_ptzMotion;
-    void sendPtzMotion(int row, Json command);
+    void sendPtzMotion(int row, const QString &op, int speed);
 
     QTimer m_pollTimer;
     // Keyed by "hostId:channel" so each NVR camera is tracked independently.

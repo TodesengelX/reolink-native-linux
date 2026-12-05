@@ -668,7 +668,7 @@ Rectangle {
                             onTapped: { Devices.ptzPreset(panel.deviceRow, card.modelData.id); panel.lensMoved(); }
                         }
                         Rectangle { // delete, on hover
-                            visible: cardHover.hovered && !card.confirming
+                            visible: panel.cam.capPtzPresetEdit !== false && cardHover.hovered && !card.confirming
                             anchors.top: parent.top
                             anchors.right: parent.right
                             anchors.margins: 4
@@ -709,7 +709,9 @@ Rectangle {
                     }
                 }
                 Rectangle { // save the current view
-                    visible: panel.nextPresetId >= 0
+                    // Saving and deleting need the HTTP API: there's no known
+                    // native form, so a native-only camera only goes to presets.
+                    visible: panel.nextPresetId >= 0 && panel.cam.capPtzPresetEdit !== false
                     Layout.fillWidth: true
                     Layout.preferredHeight: panel.cardHeight
                     radius: 8

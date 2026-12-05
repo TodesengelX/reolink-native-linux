@@ -155,6 +155,7 @@ struct ChannelCaps {
     bool zoom = false;
     bool focus = false;
     bool ptzSpeed = false;      // PtzCtrl honours `speed`
+    bool ptzDiagonal = true;    // LeftUp etc.; off when native ptzControl says so
     bool ptz3D = false;         // 3D positioning (Set3DPos / Baichuan 445)
     bool autoFocus = false;     // auto focus can be switched (Baichuan 224/225)
     bool zoomFocusPos = false;  // absolute zoom/focus positions (sliders)

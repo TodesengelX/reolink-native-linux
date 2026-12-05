@@ -6,6 +6,8 @@
 #include "media/StreamPlayer.h"
 #include "protocol/BaichuanClient.h"
 #include "protocol/BaichuanControl.h"
+#include "protocol/BaichuanPtz.h"
+#include "device/NativePtzLink.h"
 #include "protocol/BaichuanRecording.h"
 #include "protocol/BaichuanSession.h"
 #include "protocol/ReolinkHttpClient.h"
@@ -242,6 +244,9 @@ void DeviceManager::installLogHooks()
 DeviceManager::~DeviceManager()
 {
     cancelExport(); // don't hold app exit for a long export; the file is closed properly
+    // Native PTZ sessions first: each finishes its current command and drops
+    // the rest, so no job outlives this object.
+    m_ptzLinks.clear();
     m_pending.waitForFinished();
 }
 
@@ -1078,6 +1083,31 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
                                         ? Problem::Protocol
                                         : Problem::Unreachable;
             }
+            // There's no HTTP ability list to say what each camera can do, so
+            // read the native one (cmd 199). Without it a PTZ camera reached
+            // only this way, such as an E1, had no PTZ controls (issue #65).
+            if (v.online && !v.channels.isEmpty()) {
+                BaichuanControl bc({rec.addr, rec.port, rec.username, password});
+                if (bc.open()) {
+                    const auto items = bcptz::parseAbilityItems(bc.get(bcptz::kCmdAbilities, -1));
+                    bc.close();
+                    for (ChannelResult &ch : v.channels) {
+                        auto it = items.constFind(ch.channel);
+                        // A lone camera may number its one record differently.
+                        if (it == items.cend() && items.size() == 1 && v.channels.size() == 1)
+                            it = items.cbegin();
+                        if (it == items.cend())
+                            continue;
+                        bcptz::applyPtzAbilities(*it, ch.caps);
+                        qCInfo(lcProto) << rec.addr << "ch" << ch.channel << "native PTZ type"
+                                        << it->value(QStringLiteral("ptzType"), 0) << "control"
+                                        << it->value(QStringLiteral("ptzControl"), 0) << "-> ptz"
+                                        << ch.caps.ptz << "zoom" << ch.caps.zoom << "presets"
+                                        << ch.caps.ptzPreset << "speed" << ch.caps.ptzSpeed
+                                        << "diagonal" << ch.caps.ptzDiagonal;
+                    }
+                }
+            }
             postValidation(hostId, v);
             return;
         }
@@ -1330,65 +1360,6 @@ std::shared_ptr<ReolinkHttpClient> DeviceManager::clientFor(int row)
     return e.client;
 }
 
-void DeviceManager::ptzMove(int row, const QString &op, int speed)
-{
-    if (row < 0 || row >= m_entries.size())
-        return;
-    sendPtzMotion(row, api::ptzCtrl(m_entries.at(row).channel, op, speed));
-}
-
-void DeviceManager::ptzStop(int row)
-{
-    if (row < 0 || row >= m_entries.size())
-        return;
-    sendPtzMotion(row, api::ptzCtrl(m_entries.at(row).channel, QStringLiteral("Stop")));
-}
-
-void DeviceManager::sendPtzMotion(int row, Json command)
-{
-    auto client = clientFor(row);
-    if (!client)
-        return;
-    const Entry &e = m_entries.at(row);
-    std::shared_ptr<PtzMotion> &slot = m_ptzMotion[qMakePair(e.rec.id, e.channel)];
-    if (!slot)
-        slot = std::make_shared<PtzMotion>();
-    const std::shared_ptr<PtzMotion> motion = slot;
-    {
-        QMutexLocker lock(&motion->mutex);
-        motion->pending = std::move(command); // replaces any move not yet sent
-        if (motion->sending)
-            return;
-        motion->sending = true;
-    }
-    m_pending.addFuture(QtConcurrent::run([client, motion] {
-        for (;;) {
-            Json next;
-            {
-                QMutexLocker lock(&motion->mutex);
-                if (motion->pending.is_null()) {
-                    motion->sending = false;
-                    return;
-                }
-                next = std::move(motion->pending);
-                motion->pending = Json();
-            }
-            client->call(Json::array({next}));
-        }
-    }));
-}
-
-void DeviceManager::ptzPreset(int row, int presetId)
-{
-    auto client = clientFor(row);
-    if (!client)
-        return;
-    const int ch = m_entries.at(row).channel;
-    m_pending.addFuture(QtConcurrent::run([client, ch, presetId] {
-        client->call(Json::array({api::ptzCtrl(ch, QStringLiteral("ToPos"), 32, presetId)}));
-    }));
-}
-
 namespace {
 // Whether a single-command batch succeeded; otherwise why not, for the UI.
 bool singleOk(const api::BatchResult &b, QString *error)
@@ -1405,13 +1376,192 @@ bool singleOk(const api::BatchResult &b, QString *error)
                      : b.results.first().detail;
     return false;
 }
+
+// One PTZ action: the native command first, then the HTTP one when the
+// device has HTTP. Returns whether either worked; *error says why not.
+bool ptzNativeThenHttp(NativePtzLink *link, quint32 cmdId, int channel, const QByteArray &body,
+                       ReolinkHttpClient *http, const Json &httpCommand, QString *error)
+{
+    error->clear();
+    if (link) {
+        const NativePtzLink::Reply r = link->call(cmdId, channel, body);
+        if (r.ok())
+            return true;
+        *error = r.sent ? QObject::tr("device refused (status %1)").arg(r.status)
+                        : QObject::tr("no answer over the native protocol");
+    }
+    if (http && !httpCommand.is_null()) {
+        if (link)
+            qCDebug(lcProto) << "PTZ cmd" << cmdId << "native failed (" << *error
+                             << "), trying HTTP";
+        return singleOk(http->call(Json::array({httpCommand})), error);
+    }
+    if (error->isEmpty())
+        *error = QObject::tr("device not ready");
+    return false;
+}
+
+// The lens positions, native first: the GetZoomFocus value (with _range) or
+// an invalid QVariant.
+QVariant readZoomFocus(NativePtzLink *link, ReolinkHttpClient *http, int channel)
+{
+    if (link) {
+        const NativePtzLink::Reply r = link->call(bcptz::kCmdZoomFocusRead, channel);
+        if (r.ok()) {
+            const QVariantMap v = bcptz::zoomFocusState(r.body);
+            if (!v.isEmpty())
+                return v;
+        }
+    }
+    if (http) {
+        const api::CommandResult r = getWithRetry(*http, QStringLiteral("GetZoomFocus"), channel);
+        if (r.ok)
+            return valueWithRange(r);
+    }
+    return {};
+}
+
+bool isDiagonal(const QString &op)
+{
+    return (op.startsWith(QLatin1String("Left")) || op.startsWith(QLatin1String("Right")))
+           && (op.endsWith(QLatin1String("Up")) || op.endsWith(QLatin1String("Down")));
+}
 } // namespace
+
+std::shared_ptr<NativePtzLink> DeviceManager::ptzLinkFor(int row)
+{
+    if (row < 0 || row >= m_entries.size())
+        return {};
+    const Entry &e = m_entries.at(row);
+    if (e.rec.kind == QLatin1String("stream") || !e.primed)
+        return {};
+    BaichuanControl::Params p{e.rec.addr, 9000, e.rec.username, e.password};
+    // Short waits: a move that waits is a camera that overshoots.
+    p.connectTimeoutMs = 1500;
+    p.replyTimeoutMs = 3000;
+    std::shared_ptr<NativePtzLink> &link = m_ptzLinks[e.rec.id];
+    if (link && (link->params().host != p.host || link->params().username != p.username
+                 || link->params().password != p.password)) {
+        // New address or login: start over. The old session's queued moves
+        // are dropped, so its cameras' move queues start over too.
+        link.reset();
+        for (auto it = m_ptzMotion.begin(); it != m_ptzMotion.end();)
+            it = it.key().first == e.rec.id ? m_ptzMotion.erase(it) : std::next(it);
+    }
+    if (!link)
+        link = std::make_shared<NativePtzLink>(p);
+    return link;
+}
+
+std::shared_ptr<ReolinkHttpClient> DeviceManager::ptzHttpFor(int row)
+{
+    if (row < 0 || row >= m_entries.size()
+        || m_entries.at(row).rec.transport == QLatin1String("baichuan"))
+        return {};
+    return clientFor(row);
+}
+
+void DeviceManager::runPtzJob(int row, std::function<void(NativePtzLink *)> job)
+{
+    // The job gets the link as a plain pointer: a link must never own a
+    // reference to itself, or the last one could be dropped on its own
+    // thread, which can't join itself.
+    if (const auto link = ptzLinkFor(row))
+        link->post([job = std::move(job)](NativePtzLink &l) { job(&l); });
+    else
+        m_pending.addFuture(QtConcurrent::run([job = std::move(job)] { job(nullptr); }));
+}
+
+void DeviceManager::ptzMove(int row, const QString &op, int speed)
+{
+    if (row < 0 || row >= m_entries.size())
+        return;
+    QString move = op;
+    // A camera that can't move diagonally gets the sideways part of it.
+    if (!m_entries.at(row).caps.ptzDiagonal && isDiagonal(move))
+        move = move.startsWith(QLatin1String("Left")) ? QStringLiteral("Left")
+                                                       : QStringLiteral("Right");
+    sendPtzMotion(row, move, speed);
+}
+
+void DeviceManager::ptzStop(int row)
+{
+    sendPtzMotion(row, QStringLiteral("Stop"), 0);
+}
+
+void DeviceManager::sendPtzMotion(int row, const QString &op, int speed)
+{
+    if (row < 0 || row >= m_entries.size())
+        return;
+    const auto link = ptzLinkFor(row);
+    const auto http = ptzHttpFor(row);
+    if (!link && !http)
+        return;
+    const Entry &e = m_entries.at(row);
+    std::shared_ptr<PtzMotion> &slot = m_ptzMotion[qMakePair(e.rec.id, e.channel)];
+    if (!slot)
+        slot = std::make_shared<PtzMotion>();
+    const std::shared_ptr<PtzMotion> motion = slot;
+    {
+        QMutexLocker lock(&motion->mutex);
+        motion->op = op; // replaces any move not yet sent
+        motion->speed = speed;
+        motion->hasPending = true;
+        if (motion->sending)
+            return;
+        motion->sending = true;
+    }
+    const int ch = e.channel;
+    const bool speedNative = e.caps.ptzSpeed;
+    runPtzJob(row, [http, motion, ch, speedNative](NativePtzLink *link) {
+        for (;;) {
+            QString op;
+            int speed = 0;
+            {
+                QMutexLocker lock(&motion->mutex);
+                if (!motion->hasPending) {
+                    motion->sending = false;
+                    return;
+                }
+                op = motion->op;
+                speed = motion->speed;
+                motion->hasPending = false;
+            }
+            const bool stop = op == QLatin1String("Stop");
+            QString error;
+            if (!ptzNativeThenHttp(link, bcptz::kCmdControl, ch,
+                                   bcptz::controlXml(ch, op, stop || !speedNative ? 0 : speed),
+                                   http.get(),
+                                   stop ? api::ptzCtrl(ch, op) : api::ptzCtrl(ch, op, speed),
+                                   &error))
+                qCWarning(lcProto) << "PTZ" << op << "failed:" << error;
+        }
+    });
+}
+
+void DeviceManager::ptzPreset(int row, int presetId)
+{
+    if (row < 0 || row >= m_entries.size())
+        return;
+    const auto http = ptzHttpFor(row);
+    const int ch = m_entries.at(row).channel;
+    runPtzJob(row, [http, ch, presetId](NativePtzLink *link) {
+        QString error;
+        if (!ptzNativeThenHttp(link, bcptz::kCmdPresetGo, ch, bcptz::presetGoXml(ch, presetId),
+                               http.get(), api::ptzCtrl(ch, QStringLiteral("ToPos"), 32, presetId),
+                               &error))
+            qCWarning(lcProto) << "PTZ preset" << presetId << "failed:" << error;
+    });
+}
 
 void DeviceManager::runPtzCommand(int row, const QString &label, const Json &command)
 {
-    auto client = clientFor(row);
+    auto client = ptzHttpFor(row);
     if (!client) {
-        emit ptzCommandDone(row, label, false, tr("device not ready"));
+        emit ptzCommandDone(row, label, false,
+                            row >= 0 && row < m_entries.size() && m_entries.at(row).primed
+                                ? tr("not available without the device's HTTP API")
+                                : tr("device not ready"));
         return;
     }
     m_pending.addFuture(QtConcurrent::run([this, client, row, label, command] {
@@ -1427,65 +1577,129 @@ void DeviceManager::runPtzCommand(int row, const QString &label, const Json &com
 
 void DeviceManager::fetchPtzState(int row)
 {
-    auto client = clientFor(row);
-    if (!client)
+    if (row < 0 || row >= m_entries.size())
         return;
-    const int ch = m_entries.at(row).channel;
-    m_pending.addFuture(QtConcurrent::run([this, client, row, ch] {
-        static const QStringList cmds = {
-            QStringLiteral("GetZoomFocus"),
-            QStringLiteral("GetPtzPreset"), QStringLiteral("GetPtzPatrol"),
-            QStringLiteral("GetPtzGuard"),  QStringLiteral("GetAiCfg")};
+    const auto http = ptzHttpFor(row);
+    const Entry &e = m_entries.at(row);
+    const int ch = e.channel;
+    const bool lens = e.caps.zoom || e.caps.focus || e.caps.zoomFocusPos;
+    const bool presets = e.caps.ptzPreset;
+    // What HTTP adds: what the native reads didn't give, and what has no
+    // native form (patrols, AI tracking). On the thread pool, not the PTZ
+    // session's thread: a move pressed meanwhile mustn't wait behind it.
+    auto finish = [this, http, row, ch](QVariantMap values) {
+        if (!http) {
+            emit ptzStateLoaded(row, values);
+            return;
+        }
+        m_pending.addFuture(QtConcurrent::run([this, http, row, ch, values]() mutable {
+            static const QStringList cmds = {
+                QStringLiteral("GetZoomFocus"), QStringLiteral("GetPtzPreset"),
+                QStringLiteral("GetPtzPatrol"), QStringLiteral("GetPtzGuard"),
+                QStringLiteral("GetAiCfg")};
+            for (const QString &c : cmds) {
+                if (values.contains(c))
+                    continue;
+                const api::CommandResult r = getWithRetry(*http, c, ch);
+                if (r.ok)
+                    values.insert(c, valueWithRange(r));
+            }
+            QMetaObject::invokeMethod(
+                this, [this, row, values] { emit ptzStateLoaded(row, values); },
+                Qt::QueuedConnection);
+        }));
+    };
+    runPtzJob(row, [this, finish, row, ch, lens, presets](NativePtzLink *link) {
         QVariantMap values;
-        for (const QString &c : cmds) {
-            const api::CommandResult r = getWithRetry(*client, c, ch);
-            if (r.ok)
-                values.insert(c, valueWithRange(r));
+        if (link) {
+            if (lens) {
+                const QVariant zf = readZoomFocus(link, nullptr, ch);
+                if (zf.isValid())
+                    values.insert(QStringLiteral("GetZoomFocus"), zf);
+            }
+            if (presets) {
+                const NativePtzLink::Reply r = link->call(bcptz::kCmdPresetList, ch);
+                const QVariantMap v = r.ok() ? bcptz::presetsState(r.body) : QVariantMap();
+                if (!v.isEmpty())
+                    values.insert(QStringLiteral("GetPtzPreset"), v);
+            }
+            const NativePtzLink::Reply r = link->call(bcptz::kCmdGuardRead, ch);
+            const QVariantMap v = r.ok() ? bcptz::guardState(r.body) : QVariantMap();
+            if (!v.isEmpty())
+                values.insert(QStringLiteral("GetPtzGuard"), v);
         }
         QMetaObject::invokeMethod(
-            this,
-            [this, row, values] {
-                emit ptzStateLoaded(row, values);
-            },
-            Qt::QueuedConnection);
-    }));
+            this, [finish, values] { finish(values); }, Qt::QueuedConnection);
+    });
 }
 
 void DeviceManager::fetchZoomFocus(int row)
 {
-    auto client = clientFor(row);
-    if (!client)
+    if (row < 0 || row >= m_entries.size())
         return;
+    const auto http = ptzHttpFor(row);
     const int ch = m_entries.at(row).channel;
-    m_pending.addFuture(QtConcurrent::run([this, client, row, ch] {
-        const api::CommandResult r = getWithRetry(*client, QStringLiteral("GetZoomFocus"), ch);
-        if (!r.ok)
+    // Native on the PTZ session; the HTTP fallback on the thread pool, so a
+    // move pressed meanwhile doesn't wait behind it.
+    auto viaHttp = [this, http, row, ch] {
+        if (!http)
             return;
-        const QVariantMap values{{QStringLiteral("GetZoomFocus"), valueWithRange(r)}};
+        m_pending.addFuture(QtConcurrent::run([this, http, row, ch] {
+            const QVariant zf = readZoomFocus(nullptr, http.get(), ch);
+            if (!zf.isValid())
+                return;
+            const QVariantMap values{{QStringLiteral("GetZoomFocus"), zf}};
+            QMetaObject::invokeMethod(
+                this, [this, row, values] { emit ptzStateLoaded(row, values); },
+                Qt::QueuedConnection);
+        }));
+    };
+    runPtzJob(row, [this, viaHttp, row, ch](NativePtzLink *link) {
+        const QVariant zf = link ? readZoomFocus(link, nullptr, ch) : QVariant();
         QMetaObject::invokeMethod(
-            this, [this, row, values] { emit ptzStateLoaded(row, values); }, Qt::QueuedConnection);
-    }));
+            this,
+            [this, viaHttp, row, zf] {
+                if (!zf.isValid())
+                    viaHttp();
+                else
+                    emit ptzStateLoaded(row, QVariantMap{{QStringLiteral("GetZoomFocus"), zf}});
+            },
+            Qt::QueuedConnection);
+    });
 }
 
 void DeviceManager::ptzZoomFocusTo(int row, const QString &what, int pos)
 {
     if (row < 0 || row >= m_entries.size())
         return;
-    const QString op = what == QLatin1String("focus") ? QStringLiteral("FocusPos")
-                                                      : QStringLiteral("ZoomPos");
-    runPtzCommand(row, QStringLiteral("StartZoomFocus"),
-                  api::startZoomFocus(m_entries.at(row).channel, op, pos));
+    const auto http = ptzHttpFor(row);
+    const int ch = m_entries.at(row).channel;
+    const bool focus = what == QLatin1String("focus");
+    runPtzJob(row, [this, http, row, ch, focus, pos](NativePtzLink *link) {
+        QString error;
+        const bool ok = ptzNativeThenHttp(
+            link, bcptz::kCmdZoomFocusSet, ch, bcptz::zoomFocusXml(ch, focus, pos), http.get(),
+            api::startZoomFocus(ch, focus ? QStringLiteral("FocusPos") : QStringLiteral("ZoomPos"),
+                                pos),
+            &error);
+        if (!ok)
+            qCWarning(lcProto) << "PTZ StartZoomFocus failed:" << error;
+        QMetaObject::invokeMethod(
+            this,
+            [this, row, ok, error] {
+                emit ptzCommandDone(row, QStringLiteral("StartZoomFocus"), ok, error);
+            },
+            Qt::QueuedConnection);
+    });
 }
 
 void DeviceManager::ptzAutoFocus(int row)
 {
-    auto client = clientFor(row);
-    if (!client) {
-        emit ptzCommandDone(row, QStringLiteral("AutoFocus"), false, tr("device not ready"));
+    if (row < 0 || row >= m_entries.size())
         return;
-    }
+    const auto http = ptzHttpFor(row);
     const int ch = m_entries.at(row).channel;
-    m_pending.addFuture(QtConcurrent::run([this, client, row, ch] {
+    runPtzJob(row, [this, http, row, ch](NativePtzLink *link) {
         // Through an RLN8-410 every autofocus command is refused (HTTP Get/
         // SetAutoFocus, Baichuan 224/225: 405). The camera does refocus after
         // any zoom move, landing back on the sharp position (verified: focus
@@ -1493,18 +1707,25 @@ void DeviceManager::ptzAutoFocus(int row)
         // it with a one-step nudge and back.
         QString error;
         bool ok = false;
-        const api::CommandResult zf = getWithRetry(*client, QStringLiteral("GetZoomFocus"), ch);
-        const Json zoom = jsonObj(jsonObj(zf.value, "ZoomFocus"), "zoom");
-        const int pos = jsonInt(zoom, "pos", -1);
-        const int max = jsonInt(jsonObj(jsonObj(jsonObj(zf.range, "ZoomFocus"), "zoom"), "pos"), "max", pos + 1);
-        if (!zf.ok || pos < 0) {
+        const QVariantMap zf = readZoomFocus(link, http.get(), ch).toMap();
+        const int pos = zf.value(QStringLiteral("ZoomFocus")).toMap().value(QStringLiteral("zoom"))
+                            .toMap().value(QStringLiteral("pos"), -1).toInt();
+        const int max = zf.value(QStringLiteral("_range")).toMap().value(QStringLiteral("ZoomFocus"))
+                            .toMap().value(QStringLiteral("zoom")).toMap().value(QStringLiteral("pos"))
+                            .toMap().value(QStringLiteral("max"), pos + 1).toInt();
+        auto zoomTo = [&](int target) {
+            return ptzNativeThenHttp(link, bcptz::kCmdZoomFocusSet, ch,
+                                     bcptz::zoomFocusXml(ch, false, target), http.get(),
+                                     api::startZoomFocus(ch, QStringLiteral("ZoomPos"), target),
+                                     &error);
+        };
+        if (pos < 0) {
             error = tr("couldn't read the lens position");
         } else {
-            const int nudge = pos < max ? pos + 1 : pos - 1;
-            ok = singleOk(client->call(Json::array({api::startZoomFocus(ch, QStringLiteral("ZoomPos"), nudge)})), &error);
+            ok = zoomTo(pos < max ? pos + 1 : pos - 1);
             if (ok) {
                 QThread::msleep(1200);
-                ok = singleOk(client->call(Json::array({api::startZoomFocus(ch, QStringLiteral("ZoomPos"), pos)})), &error);
+                ok = zoomTo(pos);
             }
         }
         if (!ok)
@@ -1512,7 +1733,7 @@ void DeviceManager::ptzAutoFocus(int row)
         QMetaObject::invokeMethod(
             this, [this, row, ok, error] { emit ptzCommandDone(row, QStringLiteral("AutoFocus"), ok, error); },
             Qt::QueuedConnection);
-    }));
+    });
 }
 
 void DeviceManager::ptz3D(int row, double left, double top, double w, double h, int speed,
@@ -1530,36 +1751,31 @@ void DeviceManager::ptz3D(int row, double left, double top, double w, double h, 
 void DeviceManager::runBaichuanPtzCommand(int row, const QString &label, quint32 cmdId,
                                           const QByteArray &body)
 {
-    const Entry &e = m_entries.at(row);
-    if (e.rec.kind == QLatin1String("stream") || !e.primed) {
+    if (row < 0 || row >= m_entries.size())
+        return;
+    const int ch = m_entries.at(row).channel;
+    if (!ptzLinkFor(row)) {
         emit ptzCommandDone(row, label, false, tr("device not ready"));
         return;
     }
-    BaichuanControl::Params p;
-    p.host = e.rec.addr;
-    p.username = e.rec.username;
-    p.password = e.password;
-    const int ch = e.channel;
-    m_pending.addFuture(QtConcurrent::run([this, p, row, ch, label, cmdId, body] {
+    runPtzJob(row, [this, row, ch, label, cmdId, body](NativePtzLink *link) {
         QString error;
         bool ok = false;
-        BaichuanControl bc(p);
-        if (!bc.open()) {
-            error = tr("couldn't open a Baichuan session");
+        if (!link) {
+            error = tr("device not ready");
         } else {
-            quint16 status = 0;
-            bc.transact(cmdId, ch, body, &status);
-            bc.close();
-            ok = status == 200;
+            const NativePtzLink::Reply r = link->call(cmdId, ch, body);
+            ok = r.ok();
             if (!ok)
-                error = status ? tr("device refused (status %1)").arg(status) : tr("no reply");
+                error = r.sent ? tr("device refused (status %1)").arg(r.status)
+                               : tr("couldn't reach the device's native port");
         }
         if (!ok)
             qCWarning(lcProto) << "PTZ" << label << "failed:" << error;
         QMetaObject::invokeMethod(
             this, [this, row, label, ok, error] { emit ptzCommandDone(row, label, ok, error); },
             Qt::QueuedConnection);
-    }));
+    });
 }
 
 void DeviceManager::ptzPatrol(int row, int patrolId, bool start)
@@ -1602,8 +1818,36 @@ void DeviceManager::ptzGuard(int row, const QString &cmdStr)
     if (row < 0 || row >= m_entries.size()
         || (cmdStr != QLatin1String("toPos") && cmdStr != QLatin1String("setPos")))
         return;
-    runPtzCommand(row, QStringLiteral("SetPtzGuard"),
-                  api::ptzGuardCommand(m_entries.at(row).channel, cmdStr));
+    const auto http = ptzHttpFor(row);
+    const int ch = m_entries.at(row).channel;
+    runPtzJob(row, [this, http, row, ch, cmdStr](NativePtzLink *link) {
+        // The native command takes the whole home record: read it, send it
+        // back with the command (reolink_aio does the same).
+        bool enable = true;
+        int timeout = 60;
+        if (link) {
+            const NativePtzLink::Reply r = link->call(bcptz::kCmdGuardRead, ch);
+            const QVariantMap g = r.ok() ? bcptz::guardState(r.body).value(QStringLiteral("PtzGuard")).toMap()
+                                         : QVariantMap();
+            if (!g.isEmpty()) {
+                enable = g.value(QStringLiteral("benable")).toInt() != 0;
+                timeout = g.value(QStringLiteral("timeout")).toInt();
+            }
+        }
+        const bool setPos = cmdStr == QLatin1String("setPos");
+        QString error;
+        const bool ok = ptzNativeThenHttp(
+            link, bcptz::kCmdGuardSet, ch,
+            bcptz::guardXml(ch, setPos ? QStringLiteral("setGrd") : QStringLiteral("toGrd"), enable,
+                            timeout, setPos),
+            http.get(), api::ptzGuardCommand(ch, cmdStr), &error);
+        if (!ok)
+            qCWarning(lcProto) << "PTZ home" << cmdStr << "failed:" << error;
+        QMetaObject::invokeMethod(
+            this,
+            [this, row, ok, error] { emit ptzCommandDone(row, QStringLiteral("SetPtzGuard"), ok, error); },
+            Qt::QueuedConnection);
+    });
 }
 
 void DeviceManager::ptzGuardOptions(int row, bool enable, int timeoutSecs)
@@ -2512,6 +2756,7 @@ QVariantMap DeviceManager::cameraInfo(int row) const
     m["capZoom"] = e.caps.zoom;
     m["capFocus"] = e.caps.focus;
     m["capPtzPreset"] = e.caps.ptzPreset;
+    m["capPtzPresetEdit"] = e.caps.ptzPreset && e.rec.transport != QLatin1String("baichuan");
     m["capPtzSpeed"] = e.caps.ptzSpeed;
     m["capPtz3D"] = e.caps.ptz3D;
     m["capAutoFocus"] = e.caps.autoFocus;

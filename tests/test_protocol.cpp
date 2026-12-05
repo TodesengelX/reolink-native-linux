@@ -2,6 +2,7 @@
 #include "media/ClipExporter.h"
 #include "protocol/BcCrypto.h"
 #include "protocol/BaichuanControl.h"
+#include "protocol/BaichuanPtz.h"
 #include "protocol/BaichuanSession.h"
 #include "protocol/BaichuanSettings.h"
 #include "protocol/BaichuanRecording.h"
@@ -1092,6 +1093,104 @@ private slots:
         QCOMPARE(audio.size(), 1);
         QCOMPARE(audio[0], adts);
         QCOMPARE(video, 1);
+    }
+    // Native PTZ (issue #65): an E1 has no HTTP API, so its abilities and
+    // replies come from the native protocol.
+    void nativePtzAbilitiesFromCmd199()
+    {
+        const QByteArray xml =
+            "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<body>\n<Support version=\"1.1\">\n"
+            "<netPort>1</netPort>\n"
+            "<item>\n<chnID>0</chnID>\n<ptzType>3</ptzType>\n<ptzControl>2</ptzControl>\n"
+            "<ptzPreset>1</ptzPreset>\n<ledCtrl>0</ledCtrl>\n"
+            "<subItem>\n<chnID>1</chnID>\n<ptzType>1</ptzType>\n</subItem>\n</item>\n"
+            "<item>\n<chnID>1</chnID>\n<ptzType>5</ptzType>\n<ptzControl>64</ptzControl>\n"
+            "<ptzPreset>1</ptzPreset>\n<supportPtz3DLocation>1</supportPtz3DLocation>\n</item>\n"
+            "<item>\n<chnID>2</chnID>\n<ptzType>0</ptzType>\n</item>\n"
+            "</Support>\n</body>\n";
+        const auto items = rl::bcptz::parseAbilityItems(xml);
+        QCOMPARE(items.size(), 3);
+        QCOMPARE(items.value(0).value(QStringLiteral("ptzType")), 3); // not the sub-item's 1
+
+        // An E1-like pan/tilt camera: no zoom, no diagonal moves (bit 1).
+        rl::api::ChannelCaps e1;
+        rl::bcptz::applyPtzAbilities(items.value(0), e1);
+        QVERIFY(e1.ptz);
+        QVERIFY(e1.ptzPreset);
+        QVERIFY(!e1.zoom);
+        QVERIFY(!e1.ptzSpeed);
+        QVERIFY(!e1.ptzDiagonal);
+        QVERIFY(!e1.ptz3D);
+
+        // Pan, tilt and zoom with speed and 3D positioning.
+        rl::api::ChannelCaps ptz;
+        rl::bcptz::applyPtzAbilities(items.value(1), ptz);
+        QVERIFY(ptz.ptz && ptz.zoom && ptz.zoomFocusPos && ptz.ptzSpeed && ptz.ptz3D);
+        QVERIFY(ptz.ptzDiagonal);
+
+        rl::api::ChannelCaps none;
+        rl::bcptz::applyPtzAbilities(items.value(2), none);
+        QVERIFY(!none.ptz);
+    }
+
+    void nativePtzRequests()
+    {
+        const QByteArray move = rl::bcptz::controlXml(3, QStringLiteral("LeftUp"), 20);
+        QVERIFY(move.contains("<PtzControl version=\"1.1\">"));
+        QVERIFY(move.contains("<channelId>3</channelId>"));
+        QVERIFY(move.contains("<command>LeftUp</command>"));
+        QVERIFY(move.contains("<speed>20</speed>"));
+        QVERIFY(!rl::bcptz::controlXml(0, QStringLiteral("Stop"), 0).contains("<speed>"));
+
+        const QByteArray preset = rl::bcptz::presetGoXml(1, 4);
+        QVERIFY(preset.contains("<preset>\n<id>4</id>\n<command>toPos</command>\n</preset>"));
+
+        const QByteArray zoom = rl::bcptz::zoomFocusXml(0, false, 12);
+        QVERIFY(zoom.contains("<command>zoomPos</command>\n<movePos>12</movePos>"));
+
+        const QByteArray home = rl::bcptz::guardXml(0, QStringLiteral("setGrd"), true, 45, true);
+        QVERIFY(home.contains("<benable>1</benable>\n<command>setGrd</command>\n<timeout>45</timeout>\n"
+                              "<needSetPos>1</needSetPos>"));
+    }
+
+    void nativePtzReplies()
+    {
+        const QVariantMap presets = rl::bcptz::presetsState(
+            "<body><PtzPreset version=\"1.1\"><channelId>0</channelId><presetList>"
+            "<preset><id>0</id><name>Gate</name></preset>"
+            "<preset><id>3</id><name>Drive &amp; path</name></preset>"
+            "</presetList></PtzPreset></body>");
+        const QVariantList list = presets.value(QStringLiteral("PtzPreset")).toList();
+        QCOMPARE(list.size(), 2);
+        QCOMPARE(list[1].toMap().value(QStringLiteral("id")).toInt(), 3);
+        QCOMPARE(list[1].toMap().value(QStringLiteral("name")).toString(), QStringLiteral("Drive & path"));
+        QCOMPARE(list[1].toMap().value(QStringLiteral("enable")).toInt(), 1);
+        // An empty list is still an answer (no presets yet); junk isn't.
+        QVERIFY(!rl::bcptz::presetsState("<body><PtzPreset><presetList/></PtzPreset></body>").isEmpty());
+        QVERIFY(rl::bcptz::presetsState("<body><Other/></body>").isEmpty());
+
+        const QVariantMap zf = rl::bcptz::zoomFocusState(
+            "<body><PtzZoomFocus version=\"1.1\"><channelId>0</channelId>"
+            "<zoom><minPos>0</minPos><maxPos>41</maxPos><curPos>7</curPos></zoom>"
+            "<focus><minPos>0</minPos><maxPos>1038</maxPos><curPos>678</curPos></focus>"
+            "</PtzZoomFocus></body>");
+        QCOMPARE(zf.value(QStringLiteral("ZoomFocus")).toMap().value(QStringLiteral("zoom")).toMap()
+                     .value(QStringLiteral("pos")).toInt(), 7);
+        QCOMPARE(zf.value(QStringLiteral("ZoomFocus")).toMap().value(QStringLiteral("focus")).toMap()
+                     .value(QStringLiteral("pos")).toInt(), 678);
+        QCOMPARE(zf.value(QStringLiteral("_range")).toMap().value(QStringLiteral("ZoomFocus")).toMap()
+                     .value(QStringLiteral("zoom")).toMap().value(QStringLiteral("pos")).toMap()
+                     .value(QStringLiteral("max")).toInt(), 41);
+        QVERIFY(rl::bcptz::zoomFocusState("<body><PtzZoomFocus/></body>").isEmpty());
+
+        const QVariantMap guard = rl::bcptz::guardState(
+            "<body><PtzGuard version=\"1.1\"><channelId>0</channelId><benable>1</benable>"
+            "<timeout>60</timeout><bexistPos>1</bexistPos></PtzGuard></body>");
+        const QVariantMap g = guard.value(QStringLiteral("PtzGuard")).toMap();
+        QCOMPARE(g.value(QStringLiteral("benable")).toInt(), 1);
+        QCOMPARE(g.value(QStringLiteral("timeout")).toInt(), 60);
+        QCOMPARE(g.value(QStringLiteral("bexistPos")).toInt(), 1);
+        QVERIFY(rl::bcptz::guardState("<body><Nothing/></body>").isEmpty());
     }
 };
 
