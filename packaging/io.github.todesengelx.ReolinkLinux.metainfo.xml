@@ -28,6 +28,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.3.6" date="2026-12-05">
+      <description><p>PTZ goes over the native protocol first, with HTTP as the fallback, so cameras without an HTTP API, such as the E1, can now be moved. Clearer logs for native streams and hardware decoding.</p></description>
+    </release>
     <release version="0.3.5" date="2026-12-03">
       <description><p>"Keep running when closed" is now also in Settings, and the first close to the tray says the app is still running. Fixes: closing the window didn't quit while the log or a pop-out window was open; hardware decoding on NVIDIA fell back to software; logging warnings on Qt 6.7.</p></description>
     </release>

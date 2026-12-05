@@ -6,6 +6,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [0.3.6] — 2026-12-05
+
+### Added
+
+- **PTZ over the native protocol.** Pan, tilt, zoom, focus, presets and
+  the home position now go over the device's native protocol (port 9000)
+  first, and over its HTTP or HTTPS API only when that fails. Cameras
+  added without an HTTP API, such as the E1, now show the PTZ panel and
+  can be moved. On those cameras, presets can be used but not saved or
+  deleted, and patrols aren't available ([#65]). This is new and not yet
+  tested on every model: please report a camera that doesn't move.
+
+### Fixed
+
+- The log names native streams by address and channel, instead of `""`.
+- A hardware decoder type that fails to start is logged once and not
+  tried again for the rest of the run, instead of two warnings per stream.
+- FFmpeg messages while a stream is being stopped are debug lines now,
+  not warnings.
+
+[#65]: https://github.com/TodesengelX/reolink-native-linux/issues/65
+
 ## [0.3.5] — 2026-12-03
 
 ### Added
