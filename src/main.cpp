@@ -329,6 +329,9 @@ int main(int argc, char *argv[])
                      &rl::EventManager::setPopupsEnabled);
     QObject::connect(&events, &rl::EventManager::popupsEnabledChanged, &tray,
                      [&tray, &events] { tray.setPopupsChecked(events.popupsEnabled()); });
+    tray.setEventsEnabled(events.enabled());
+    QObject::connect(&events, &rl::EventManager::enabledChanged, &tray,
+                     [&tray, &events] { tray.setEventsEnabled(events.enabled()); });
     // Closing the window keeps the app in the tray only when the tray's "Keep
     // running when closed" is on; otherwise it quits. This used to follow the
     // tray alone, so with the setting off the window closed and the process

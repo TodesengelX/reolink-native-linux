@@ -267,6 +267,21 @@
 <context>
     <name>DeviceSettingsPage</name>
     <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1694"/>
+        <source>Off stops detection checks, the event list and notifications for every camera. Nothing changes on the cameras themselves.</source>
+        <translation>Если выключено, для всех камер не проверяются обнаружения, не ведётся список событий и не показываются уведомления. На самих камерах ничего не меняется.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1693"/>
+        <source>Check cameras for events</source>
+        <translation>Проверять события камер</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1692"/>
+        <source>Events</source>
+        <translation>События</translation>
+    </message>
+    <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="69"/>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="90"/>
         <source>Light</source>
@@ -1485,6 +1500,16 @@
 </context>
 <context>
     <name>EventsPage</name>
+    <message>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="250"/>
+        <source>Turn on</source>
+        <translation>Включить</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="237"/>
+        <source>Events are off. Cameras aren&apos;t checked for detections.</source>
+        <translation>События выключены. Камеры не опрашиваются на обнаружения.</translation>
+    </message>
     <message>
         <location filename="../src/ui/qml/pages/EventsPage.qml" line="29"/>
         <location filename="../src/ui/qml/pages/EventsPage.qml" line="227"/>

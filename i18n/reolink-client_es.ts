@@ -267,6 +267,21 @@
 <context>
     <name>DeviceSettingsPage</name>
     <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1694"/>
+        <source>Off stops detection checks, the event list and notifications for every camera. Nothing changes on the cameras themselves.</source>
+        <translation>Al desactivarlo se dejan de consultar las detecciones, de registrar eventos y de mostrar notificaciones para todas las cámaras. No se cambia nada en las propias cámaras.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1693"/>
+        <source>Check cameras for events</source>
+        <translation>Buscar eventos en las cámaras</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1692"/>
+        <source>Events</source>
+        <translation>Eventos</translation>
+    </message>
+    <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="68"/>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1019"/>
         <source>Picture</source>
@@ -1485,6 +1500,16 @@
 </context>
 <context>
     <name>EventsPage</name>
+    <message>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="250"/>
+        <source>Turn on</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="237"/>
+        <source>Events are off. Cameras aren&apos;t checked for detections.</source>
+        <translation>Los eventos están desactivados. No se consultan las detecciones de las cámaras.</translation>
+    </message>
     <message>
         <location filename="../src/ui/qml/pages/EventsPage.qml" line="29"/>
         <location filename="../src/ui/qml/pages/EventsPage.qml" line="227"/>

@@ -35,6 +35,8 @@ EventManager::EventManager(Database *db, DeviceManager *devices, QObject *parent
     : QAbstractListModel(parent), m_db(db), m_devices(devices)
 {
     QSettings settings;
+    m_enabled = settings.value(QStringLiteral("events/enabled"), true).toBool();
+    m_devices->setEventsEnabled(m_enabled);
     m_popupsEnabled = settings.value(QStringLiteral("notify/popups"), true).toBool();
     m_mergeSeconds = settings.value(QStringLiteral("events/mergeSeconds"), 60).toInt();
     m_motionEvents = settings.value(QStringLiteral("events/motion"), true).toBool();
@@ -204,6 +206,8 @@ bool EventManager::isRepeat(qint64 hostId, int channel, const QString &type, qin
 void EventManager::onDetection(qint64 hostId, int channel, const QString &type,
                                const QString &camera)
 {
+    if (!m_enabled)
+        return;
     if (type == QLatin1String("motion") && !m_motionEvents) {
         qCDebug(lcCore).noquote() << "event: motion on" << camera << "not kept (motion-only events off)";
         return;
@@ -320,6 +324,20 @@ void EventManager::purgeExpired()
         reload();
 }
 
+void EventManager::setEnabled(bool on)
+{
+    if (m_enabled == on)
+        return;
+    m_enabled = on;
+    QSettings().setValue(QStringLiteral("events/enabled"), on);
+    m_devices->setEventsEnabled(on);
+    m_lastSeen.clear();
+    if (!on)
+        markAllRead(); // no badge for a feature that is off
+    qCInfo(lcCore) << "events" << (on ? "turned on" : "turned off");
+    emit enabledChanged();
+}
+
 void EventManager::setPopupsEnabled(bool on)
 {
     if (m_popupsEnabled == on)
@@ -334,6 +352,8 @@ void EventManager::onConnectivity(qint64 hostId, int channel, const QString &nam
     // Health alert: a camera (channel >= 0) or a whole host dropped or returned.
     // Recorded in the inbox and always notified — a dead camera can't announce
     // itself, so the client has to.
+    if (!m_enabled)
+        return;
     EventRecord rec;
     rec.hostId = hostId;
     rec.channel = qMax(0, channel);

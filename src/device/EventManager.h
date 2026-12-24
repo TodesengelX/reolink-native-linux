@@ -19,6 +19,9 @@ class EventManager : public QAbstractListModel
     Q_PROPERTY(int unread READ unread NOTIFY unreadChanged)
     Q_PROPERTY(QString filter READ filter WRITE setFilter NOTIFY filterChanged)
     Q_PROPERTY(QString cameraFilter READ cameraFilter WRITE setCameraFilter NOTIFY cameraFilterChanged)
+    // Events as a whole, for every device. Off records nothing, notifies nothing
+    // and stops the detection polling; events already in the inbox stay.
+    Q_PROPERTY(bool enabled READ enabled WRITE setEnabled NOTIFY enabledChanged)
     // Desktop pop-ups for new events. Off still records every event in the
     // inbox; it only silences the notification. Persisted across runs.
     Q_PROPERTY(bool popupsEnabled READ popupsEnabled WRITE setPopupsEnabled NOTIFY popupsEnabledChanged)
@@ -53,6 +56,8 @@ public:
     void setFilter(const QString &filter);
     QString cameraFilter() const { return m_cameraFilter; }
     void setCameraFilter(const QString &camera);
+    bool enabled() const { return m_enabled; }
+    void setEnabled(bool on);
     bool popupsEnabled() const { return m_popupsEnabled; }
     void setPopupsEnabled(bool on);
     int mergeSeconds() const { return m_mergeSeconds; }
@@ -82,6 +87,7 @@ signals:
     void unreadChanged();
     void filterChanged();
     void cameraFilterChanged();
+    void enabledChanged();
     void popupsEnabledChanged();
     void cleanupChanged();
     // The user clicked a desktop notification — jump to this event's playback.
@@ -108,6 +114,7 @@ private:
     QString m_filter;                // "" = all, else a type
     QString m_cameraFilter;          // "" = all cameras, else a camera name
     int m_unread = 0;
+    bool m_enabled = true;
     bool m_popupsEnabled = true;
     int m_mergeSeconds = 60;
     bool m_motionEvents = true;

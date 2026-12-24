@@ -103,6 +103,12 @@ void TrayIcon::setPopupsChecked(bool on)
     }
 }
 
+void TrayIcon::setEventsEnabled(bool on)
+{
+    if (m_popups)
+        m_popups->setEnabled(on);
+}
+
 void TrayIcon::setUnread(int unread)
 {
     if (m_tray)

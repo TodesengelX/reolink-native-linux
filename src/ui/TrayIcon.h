@@ -38,6 +38,7 @@ public:
 
     void setUnread(int unread); // tooltip badge
     void setPopupsChecked(bool on); // mirror EventManager::popupsEnabled
+    void setEventsEnabled(bool on); // greys the pop-ups item while events are off
 
 signals:
     void closeToTrayChanged();
