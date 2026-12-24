@@ -15,7 +15,7 @@
 // I-frame). Info frames update the declared width/height. AAC audio frames
 // (ADTS) are handed to onAudio; ADPCM audio is skipped.
 //
-// Clean-room from the documented BCMedia frame layout (a factual wire format),
+// Written from the documented BCMedia frame layout (a factual wire format),
 // not from AGPL neolink.
 namespace rl {
 
@@ -30,6 +30,10 @@ public:
         quint32 microseconds = 0; // presentation time source
         quint32 time = 0;         // POSIX UTC wall-clock of the frame (0 if absent)
         QByteArray annexB;        // raw elementary-stream bytes, feed to a decoder
+        // The AI TLV data in the frame's extra header (see AiTlvParser): an
+        // I-frame's extra header after its 8-byte time/size prefix, a
+        // P-frame's whole extra header.
+        QByteArray tlv;
     };
 
     // Called for each complete video frame, in stream order.

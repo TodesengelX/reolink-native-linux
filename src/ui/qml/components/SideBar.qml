@@ -1,3 +1,4 @@
+import QtCore
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.impl // IconImage: tinted Material Symbols
@@ -8,24 +9,93 @@ import ReolinkApp.Core
 
 Rectangle {
     id: root
-    width: Theme.sidebarWidth
+    // Main's SplitView sets the width; its handle is the divider.
+    implicitWidth: Theme.sidebarWidth
     color: Theme.rail
-
-    Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border; z: 1 }
 
     signal addRequested()
     signal deviceClicked(int row)      // open this camera in Live View
     signal openSettings(int row)       // open Device Settings for this row
     signal cameraProperties(int row)   // show the camera properties dialog
     signal nvrProperties(var host)     // show the NVR properties dialog (hostInfo map)
+    signal toastRequested(string message)
+
+    // Privacy Mode in the device list: an online camera in privacy mode reads
+    // "Privacy Mode" (State.Sleep, in the disabled colour) in place of its
+    // status; an admin gets the privacy button when the camera has the mode.
+    // A tap asks first, the button shows the new state at once (applyState)
+    // and goes back with a toast if the switch fails. On a camera without
+    // privacy mode the button may be the PIR switch (privacyAction "pir"): no
+    // question, the state changes when the device took it, "Operation
+    // failed." when not. Either switch shows the page's loading overlay while
+    // it runs: `switching`.
+    property var privacyPending: ({}) // row -> wanted state while a switch runs
+    property var pirPending: ({})     // row -> true while a PIR switch runs
+    readonly property bool switching: Object.keys(privacyPending).length > 0
+                                      || Object.keys(pirPending).length > 0
+    function setPirPending(row, v) {
+        var p = Object.assign({}, pirPending);
+        if (!v) delete p[row]; else p[row] = true;
+        pirPending = p;
+    }
+    function setPrivacyPending(row, v) {
+        var p = Object.assign({}, privacyPending);
+        if (v === undefined) delete p[row]; else p[row] = v;
+        privacyPending = p;
+    }
+    ConfirmDialog {
+        id: privacyAsk
+        calm: true
+        confirmLabel: qsTr("Confirm")
+        onConfirmed: (payload) => {
+            root.setPrivacyPending(payload.row, payload.on);
+            Devices.switchPrivacyMode(payload.row, payload.on);
+        }
+    }
+    Connections {
+        target: Devices
+        function onPrivacyModeSwitched(row, on, ok) {
+            root.setPrivacyPending(row, undefined);
+            if (!ok)
+                root.toastRequested(on ? qsTr("Failed to set Privacy Mode")
+                                       : qsTr("Privacy Mode couldn't be turned off. Try again in a while."));
+        }
+        function onPirSwitched(row, on, ok) {
+            root.setPirPending(row, false);
+            if (!ok)
+                root.toastRequested(qsTr("Operation failed."));
+        }
+    }
 
     // Collapsed NVR hosts (hostId key -> true). Reassigned wholesale so the
     // bindings that read it re-evaluate (QML doesn't observe deep mutation).
-    property var collapsed: ({})
+    // Kept between runs as a JSON list of host ids; ids of removed hosts
+    // left in it do no harm.
+    Settings {
+        id: sidebarStore
+        category: "layout"
+        property string collapsedHosts: "[]"
+    }
+    property var collapsed: {
+        var c = {};
+        try {
+            var ids = JSON.parse(sidebarStore.collapsedHosts);
+            if (ids && ids.length !== undefined)
+                for (var i = 0; i < ids.length; ++i)
+                    c[String(ids[i])] = true;
+        } catch (e) {
+            // A hand-edited or damaged value: start with every group open.
+        }
+        return c;
+    }
     function toggleCollapse(key) {
         var c = Object.assign({}, collapsed);
-        c[key] = !c[key];
+        if (c[key])
+            delete c[key];
+        else
+            c[key] = true;
         collapsed = c;
+        sidebarStore.collapsedHosts = JSON.stringify(Object.keys(c));
     }
 
     ColumnLayout {
@@ -41,7 +111,7 @@ Rectangle {
             Text {
                 text: qsTr("DEVICES")
                 color: Theme.textMuted
-                font.pixelSize: 11
+                font.pixelSize: Theme.fontCaption
                 font.weight: Font.DemiBold
                 font.letterSpacing: 0.9
             }
@@ -104,7 +174,8 @@ Rectangle {
                 property bool isNvr: host && host.kind === "nvr"
                 readonly property bool inTrouble:
                     host && (host.problem === "unreachable" || host.problem === "auth"
-                             || host.problem === "locked")
+                             || host.problem === "locked" || host.problem === "denied"
+                             || host.problem === "refused")
                 Connections {
                     target: Devices
                     function onDataChanged() { nvrHeader._rev++; }
@@ -169,12 +240,12 @@ Rectangle {
                                 Layout.maximumWidth: Math.ceil(implicitWidth) // layouts round down; a fraction short elides
                                 Layout.fillWidth: true
                                 text: nvrHeader.host ? nvrHeader.host.name : ""
-                                color: Theme.text; font.pixelSize: 14; font.weight: Font.DemiBold
+                                color: Theme.text; font.pixelSize: Theme.fontTitle; font.weight: Font.DemiBold
                                 elide: Text.ElideRight
                             }
                             Text {
                                 text: nvrHeader.host ? nvrHeader.host.addr : ""
-                                color: Theme.textMuted; font.pixelSize: 11
+                                color: Theme.textMuted; font.pixelSize: Theme.fontCaption
                                 Layout.alignment: Qt.AlignBaseline
                             }
                             Item { Layout.fillWidth: true }
@@ -205,7 +276,7 @@ Rectangle {
                                            + "/" + h.channelCount + qsTr(" online");
                                 }
                                 color: nvrHeader.inTrouble ? Theme.dangerText : Theme.textMuted
-                                font.pixelSize: 12
+                                font.pixelSize: Theme.fontSmall
                                 elide: Text.ElideRight
                             }
                         }
@@ -268,11 +339,22 @@ Rectangle {
                 required property bool batteryCharging
                 required property string problem
                 required property int rotationOverride
+                required property string privacyButton
+                required property string privacyAction
+                required property bool privacyOn
+                // The model shows a switch's target at once and keeps it for
+                // up to 10 s against stale reports (applyState), so does the
+                // status.
+                readonly property bool privacyShownOn: privacyButton === "on"
+                readonly property bool privacyListOn: online && (privacyAction === "privacy"
+                                                                 && privacyButton !== "hide"
+                                                                 ? privacyButton === "on" : privacyOn)
 
                 // A problem that needs the user's eyes (or just their patience):
                 // red dot + red status, unlike plain "offline" grey.
                 readonly property bool inTrouble:
                     problem === "unreachable" || problem === "auth" || problem === "locked"
+                    || problem === "denied" || problem === "refused"
 
                 readonly property bool underNvr: kind === "nvr"
                 readonly property bool hidden: underNvr && root.collapsed[hostId] === true
@@ -299,6 +381,9 @@ Rectangle {
                 }
 
                 RowLayout {
+                    // Above the row's MouseArea, so the privacy button gets
+                    // its taps; the texts don't take the mouse.
+                    z: 1
                     anchors.fill: parent
                     anchors.leftMargin: camRow.underNvr ? 38 : 12
                     anchors.rightMargin: 10
@@ -325,7 +410,7 @@ Rectangle {
                                 Layout.fillWidth: true
                                 text: name
                                 color: Theme.text
-                                font.pixelSize: 14
+                                font.pixelSize: Theme.fontTitle
                                 elide: Text.ElideRight
                             }
                             // The device's address, so cameras with similar names
@@ -336,7 +421,7 @@ Rectangle {
                                 visible: camRow.kind === "camera"
                                 text: camRow.addr
                                 color: Theme.textMuted
-                                font.pixelSize: 11
+                                font.pixelSize: Theme.fontCaption
                                 Layout.alignment: Qt.AlignBaseline
                             }
                             Item { Layout.fillWidth: true }
@@ -352,11 +437,52 @@ Rectangle {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: Math.min(implicitWidth, camRow.width - 80)
-                                text: camRow.underNvr ? status
-                                    : (model.length > 0 ? model + " · " + status : status)
+                                readonly property string shownStatus: camRow.privacyListOn ? qsTr("Privacy Mode") : status
+                                text: camRow.underNvr ? shownStatus
+                                    : (model.length > 0 ? model + " · " + shownStatus : shownStatus)
                                 color: camRow.inTrouble ? Theme.dangerText : Theme.textMuted
-                                font.pixelSize: 12
+                                font.pixelSize: Theme.fontSmall
                                 elide: Text.ElideRight
+                            }
+                        }
+                    }
+
+                    // Privacy button: selected = on; the PIR switch has its
+                    // own picture (ours is the detection icon).
+                    Rectangle {
+                        visible: camRow.privacyButton !== "hide"
+                        Layout.alignment: Qt.AlignVCenter
+                        width: 24; height: 24; radius: 12
+                        color: camRow.privacyShownOn ? Theme.accent
+                             : privacyHover.hovered ? Theme.surfaceAlt : Theme.surface
+                        border.color: Theme.border
+                        opacity: root.switching ? 0.6 : 1.0
+                        IconImage {
+                            anchors.centerIn: parent
+                            source: camRow.privacyAction === "pir" ? "qrc:/icons/ui/nav-detection.png"
+                                                                   : "qrc:/icons/ui/lock.png"
+                            sourceSize: Qt.size(14, 14)
+                            color: camRow.privacyShownOn ? "white" : Theme.textMuted
+                        }
+                        ToolTip.visible: privacyHover.hovered
+                        ToolTip.text: camRow.privacyAction === "pir" ? qsTr("PIR Motion Sensor") : qsTr("Privacy Mode")
+                        HoverHandler { id: privacyHover; cursorShape: Qt.PointingHandCursor }
+                        TapHandler {
+                            onTapped: {
+                                if (root.switching)
+                                    return;
+                                var on = !camRow.privacyShownOn;
+                                if (camRow.privacyAction === "pir") {
+                                    root.setPirPending(camRow.index, true);
+                                    Devices.switchPir(camRow.index, on);
+                                    return;
+                                }
+                                privacyAsk.payload = { row: camRow.index, on: on };
+                                privacyAsk.title = on ? qsTr("Enable Privacy Mode?") : qsTr("Turn Off Privacy Mode?");
+                                privacyAsk.message = on
+                                    ? qsTr("The camera stops watching, alerting and recording, and there's no live picture. Old recordings and device details stay available, and the doorbell still tells you when it rings.")
+                                    : qsTr("The camera watches, alerts and records again, and the live picture is back.");
+                                privacyAsk.open();
                             }
                         }
                     }
@@ -368,7 +494,7 @@ Rectangle {
                         Text {
                             text: batteryCharging ? "⚡" : ""
                             color: Theme.online
-                            font.pixelSize: 11
+                            font.pixelSize: Theme.fontCaption
                             anchors.verticalCenter: parent.verticalCenter
                         }
                         Rectangle {
@@ -394,7 +520,7 @@ Rectangle {
                         Text {
                             text: batteryPercent + "%"
                             color: Theme.textMuted
-                            font.pixelSize: 10
+                            font.pixelSize: Theme.fontCaption
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }
@@ -428,7 +554,7 @@ Rectangle {
                             elide: Text.ElideRight
                             text: camRow.name
                             color: Theme.text
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.fontSmall
                         }
                     }
                 }
@@ -531,7 +657,7 @@ Rectangle {
                 visible: Devices.count === 0
                 text: qsTr("No devices yet.\nClick + to add one.")
                 color: Theme.textMuted
-                font.pixelSize: 12
+                font.pixelSize: Theme.fontSmall
                 horizontalAlignment: Text.AlignHCenter
             }
         }
@@ -540,11 +666,11 @@ Rectangle {
     // Fix a host's sign-in without removing and re-adding it — the recovery
     // path for the auth/locked states (which are never auto-retried, since
     // every rejected login burns the firmware's lockout counter).
-    Dialog {
+    AppDialog {
         id: credsDialog
-        modal: true
+        form: true
+        initialFocus: credsUser
         width: 360
-        anchors.centerIn: Overlay.overlay
         property int targetRow: -1
 
         function openFor(row) {
@@ -557,11 +683,6 @@ Rectangle {
             open();
         }
 
-        background: Rectangle {
-            color: Theme.surface
-            border.color: Theme.border
-            radius: Theme.radius
-        }
         header: Item {
             implicitHeight: 44
             Text {
@@ -573,37 +694,23 @@ Rectangle {
                 anchors.rightMargin: Theme.spacing
                 elide: Text.ElideRight
                 color: Theme.text
-                font.pixelSize: 14
+                font.pixelSize: Theme.fontTitle
                 font.bold: true
             }
         }
 
         contentItem: ColumnLayout {
             spacing: Theme.spacing
-            TextField {
+            AppTextField {
                 id: credsUser
                 Layout.fillWidth: true
                 placeholderText: qsTr("Username")
-                color: Theme.text
-                placeholderTextColor: Theme.textMuted
-                background: Rectangle {
-                    color: Theme.surfaceAlt
-                    border.color: parent.activeFocus ? Theme.accent : Theme.border
-                    radius: 4
-                }
             }
-            TextField {
+            AppTextField {
                 id: credsPassword
                 Layout.fillWidth: true
                 placeholderText: qsTr("New password (blank keeps the current one)")
                 echoMode: TextInput.Password
-                color: Theme.text
-                placeholderTextColor: Theme.textMuted
-                background: Rectangle {
-                    color: Theme.surfaceAlt
-                    border.color: parent.activeFocus ? Theme.accent : Theme.border
-                    radius: 4
-                }
             }
         }
 
@@ -619,7 +726,7 @@ Rectangle {
                     color: ccHov.hovered ? Theme.surfaceAlt : "transparent"
                     border.color: Theme.border
                     Text { id: ccLbl; anchors.centerIn: parent; text: qsTr("Cancel")
-                           color: Theme.text; font.pixelSize: 13 }
+                           color: Theme.text; font.pixelSize: Theme.fontBody }
                     HoverHandler { id: ccHov }
                     TapHandler { onTapped: credsDialog.close() }
                 }
@@ -628,7 +735,7 @@ Rectangle {
                     color: csHov.hovered ? Theme.accent : Theme.accentDim
                     border.color: Theme.accent
                     Text { id: csLbl; anchors.centerIn: parent; text: qsTr("Save & reconnect")
-                           color: Theme.text; font.pixelSize: 13 }
+                           color: Theme.text; font.pixelSize: Theme.fontBody }
                     HoverHandler { id: csHov }
                     TapHandler {
                         onTapped: {

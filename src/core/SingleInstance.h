@@ -9,13 +9,12 @@ class QLocalSocket;
 namespace rl {
 
 // One client per user session.
-//
 // The app is designed to keep running in the tray with its window closed, so
 // "launch it again" is the normal way users come back to it. Without a guard
 // every launch built a whole second app — its own tray icon, NVR login and
-// decoder set — and they piled up over a day of use. The first process listens
-// on a per-user socket; later launches hand it their activation token and exit,
-// so the running window is raised instead.
+// decoder set — and they piled up over a day of use. The first process
+// listens on a per-user socket; later launches hand it their activation token
+// and exit, so the running window is raised instead.
 class SingleInstance : public QObject
 {
     Q_OBJECT

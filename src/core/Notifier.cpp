@@ -42,17 +42,16 @@ void Notifier::notify(const QString &title, const QString &body, const QString &
         return;
     }
 
-    // org.freedesktop.Notifications.Notify(app_name, replaces_id, app_icon,
-    //   summary, body, actions, hints, expire_timeout)
+    //   Summary, body, actions, hints
     QDBusMessage msg = QDBusMessage::createMethodCall(
         QLatin1String(kService), QLatin1String(kPath), QLatin1String(kInterface),
         QStringLiteral("Notify"));
     QStringList actions;
     if (hostId >= 0) // "default" = clicking the notification body itself
         actions << QStringLiteral("default") << tr("View recording");
-    msg << QStringLiteral("Reolink Client")   // app_name
-        << quint32(0)                          // replaces_id (0 = new bubble)
-        << iconName                            // app_icon
+    msg << QStringLiteral("Reolink Client")
+        << quint32(0)
+        << iconName
         << title                               // summary
         << body                                // body
         << actions                             // actions

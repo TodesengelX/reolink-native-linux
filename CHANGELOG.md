@@ -6,6 +6,186 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [0.4.0] — 2026-12-24
+
+The biggest release so far. Settings, playback, PTZ and the Events page now
+cover nearly everything a camera, NVR or Home Hub can do, over the device's
+own protocol. What you see depends on your device: a
+setting it doesn't have isn't listed.
+
+**Please report what doesn't work.** Most of this is tested on an RLN8-410
+NVR with Duo 3, PTZ and dual-lens cameras. We don't own the rest, so these
+are **not yet tested on real devices**:
+
+- Home Hub, battery cameras, chimes, IoT lights and expansion kits
+- doorbells, including the voice changer for two-way talk
+- the fisheye views
+- scene schedules and AI Summary
+
+Two-way talk is new and hasn't been tried through a real camera in this
+version either.
+
+If you can use any of these, please try it and tell us how it went.
+
+### Added
+
+**Live view**
+
+- **Two-way talk**, with fun voices on doorbells, a microphone mute and echo
+  cancelling, so you don't hear yourself back.
+- **Dual-lens cameras** show both lenses: picture in picture, side by side
+  or in separate panes. Click the wide picture to aim the PTZ lens there.
+- An **8-camera layout**, and a grid that picks its shape from the window's
+  size. With one or two cameras on screen the picture is HD; a switch in
+  Settings turns that off.
+- A camera that can't play says why in its pane, with a Retry button.
+- **Privacy Mode**: a camera in it says so in its pane, with a button to
+  turn it off. The siren button now works on cameras without an HTTP API.
+- **Hide the device list** with a button at the left of the top bar or
+  Ctrl+B; the choice is remembered ([#73]). Drag its edge to resize it.
+
+**Playback**
+
+- Search, calendar and playback run over the native protocol, so they work
+  with the device's web ports off.
+- **Both lenses** of a dual-lens camera play side by side, and an export
+  can save both.
+- **Thumbnails** along the timeline, and a list view with a cover for every
+  recording.
+- A timeline that goes on past midnight into other days.
+- Previous / next event and 5-second skip buttons, speeds from 0.25x, and
+  an Event Type filter with every type the device knows, plus Remove All.
+- Encrypted recordings (you enter the key), fisheye display modes, motion
+  tracks, Auto Framing, the camera's own SD card behind a Home Hub, and
+  deleting a recording.
+
+**PTZ**
+
+- On cameras without an HTTP API, presets can now be saved, renamed and
+  deleted, and patrols run and edited, with their schedule ([#65]).
+- Tap to focus, zoom multiples, a focus area per preset, tracking range,
+  privacy masks that follow the camera, calibration, and panorama stitching
+  on cameras that have it.
+- The panel can be dragged anywhere in the pane or popped out.
+
+**Events**
+
+- Events come from the **NVR's own log**, so you also see what happened
+  while the app was closed. The page opens at once and new detections show
+  up in it within seconds. A plain list of the app's own detections is
+  still used for devices without a log.
+- On a wide window the list and the clip player sit side by side.
+- Detections are pushed by the device instead of asked for every few
+  seconds, so notifications arrive sooner.
+- **Smart Security Summary** and **Weekly Insights** on devices that make
+  them.
+
+**Settings, per camera**
+
+- Detection: zones and object size per lens, alarm delay, **Smart AI rules**
+  (line crossing, zone intrusion, loitering, forgotten and removed objects),
+  sound and crying detection, YOLO-World, Tamper Alert, person blur, Sports
+  Mode, customer flow analysis, PIR and AI tracking.
+- Picture and video: day and night, exposure and the rest of the picture
+  page, on-screen text, privacy masks (with free shapes and one set per lens
+  where the camera has them), streams, lens settings.
+- Recording: schedules per type, pre-record, extended recording, photo
+  record, Smart Battery Mode.
+- **PTZ page**: Auto Tracking or SyncTrack on and off, what to follow, its
+  range, schedule and stop times, patrol and focus settings.
+- Light, siren, doorbell sounds, quick replies, your own alarm sounds, and
+  chimes.
+- Battery page with working modes, a 30-day chart and PIR; Timed Sleep;
+  Scene Mode; Surveillance Rules; camera Wi-Fi and Wi-Fi repeater; Reolink
+  IoT lights and Smart Linking.
+- Time Lapse: create, watch and export.
+
+**Settings, NVR and Home Hub**
+
+- Email, FTP, buzzer, webhooks, IO alarms and SNMP.
+- Network, DDNS, ports, HTTPS certificate, Wi-Fi access point.
+- Users, storage, USB export, file encryption, date and time.
+- Firmware upgrade, auto reboot, restore, device information, diagnostics,
+  camera passwords, data migration and Alert Training.
+- **Cameras** on recorders that can manage them: see every channel's state,
+  add and remove cameras, and turn Auto Add on or off.
+
+**The app itself**
+
+- **Keyboard**: Ctrl+W closes the window it's pressed in, Ctrl+Q quits
+  ([#74]), Ctrl+1 to Ctrl+4 switch pages, and F1 lists every shortcut.
+- The window's size is remembered, Settings uses up to three columns on a
+  wide screen, and a switch in Settings starts the app at login.
+- German, Spanish and Russian cover all of it. The new texts were
+  translated by machine: corrections are welcome.
+
+### Changed
+
+- **One login per device.** Settings, searches, thumbnails and one-off
+  actions share a connection instead of logging in each time, so pages open
+  faster and the NVR has less to do.
+- A refused password is never tried again by itself, so a wrong one can't
+  lock you out of the device.
+- Much less work for the graphics card and processor: the timeline is drawn
+  in one piece, and video isn't drawn while the window is hidden.
+- The AppImage comes with Qt 6.11, like the Flatpak.
+- Symbols such as the fullscreen button no longer show as empty boxes on
+  systems with few fonts.
+- Building from source now needs **Qt 6.8** and **lz4**. webrtc-audio-processing (echo
+  cancelling) and qrencode (the UID page's QR code) are optional.
+
+### Fixed
+
+- Playback: picking another day in the calendar while a recording plays
+  now plays the same time on the new day, instead of leaving the Pause
+  button up over no video. The 4-camera grid does the same ([#68]).
+- Live View: a camera zoomed and panned while shown alone no longer
+  comes back black in the grid ([#69]).
+- Detection: motion sensitivity ran the wrong way round: a higher value in
+  the app made the camera less sensitive. Check yours if you changed it
+  with an earlier version ([#67]).
+- Detection zones are read and saved with the camera's own grid size, so
+  they should sit where you drew them and stay saved. Not yet
+  confirmed on the RLC-81PA it was reported on ([#71]).
+- Playback: at 2x and faster the first picture could take over 15 seconds,
+  so picking another day looked like nothing played. It now takes 1 to 3.
+- Playback: at 2x and faster the second lens of a dual-lens camera stood
+  still.
+- Playback: "Open in playback" on an event whose type was unticked in the
+  Event Type filter opened on a black picture.
+- With KWallet or GNOME Keyring still locked at login, the app waits for it
+  instead of logging in with no password.
+- Playback: a dual-lens camera on an NVR could show no recordings, or only part
+  of the day's events, because the searches for its two lenses ran at the same
+  time.
+- On computers without graphics acceleration, part of the timeline could be
+  drawn over the top of the window.
+- Updating from inside the app could close the old version without the new
+  one opening. The new version now waits for the old one to finish.
+- Opening a page right after the start no longer logs in before the saved
+  password is read. The device counted each of those as a wrong password.
+- Settings that can't be read say so and offer Retry, instead of missing
+  without a word.
+
+### Known limits
+
+- A dual-lens camera added on its own, not through an NVR or Home Hub, is
+  listed as two cameras in playback, and its second lens's recordings on
+  the SD card can't be played.
+- At 2x and faster, HD from a high-resolution camera shows about one picture
+  a second, because that is what the device sends.
+- At 8x and 16x the second lens of a dual-lens camera runs a little behind
+  the first.
+- Battery cameras work only through a Home Hub or NVR.
+
+[#65]: https://github.com/TodesengelX/reolink-native-linux/issues/65
+[#67]: https://github.com/TodesengelX/reolink-native-linux/issues/67
+[#68]: https://github.com/TodesengelX/reolink-native-linux/issues/68
+[#69]: https://github.com/TodesengelX/reolink-native-linux/issues/69
+[#71]: https://github.com/TodesengelX/reolink-native-linux/issues/71
+[#73]: https://github.com/TodesengelX/reolink-native-linux/issues/73
+[#74]: https://github.com/TodesengelX/reolink-native-linux/issues/74
+
 ## [0.3.6] — 2026-12-05
 
 ### Added
@@ -300,7 +480,7 @@ atripathy86, aalap, greenfanDev, MathiasDeWeerdt and 815rx1.
     where a small push moves slowly and a full push moves at the chosen
     maximum. Switch between them in the pad's corner; the choice and the
     speed are remembered.
-  - **3D positioning**, like the phone app: click the video to centre that
+  - **3D positioning**: click the video to centre that
     spot, drag a box to zoom into it, double-click to zoom in, scroll to zoom.
     Works through an NVR.
   - **Zoom and focus** sliders with the lens's real position, hold-to-move
@@ -362,7 +542,7 @@ atripathy86, aalap, greenfanDev, MathiasDeWeerdt and 815rx1.
 - **Detection markers were missing from the playback timeline** on most days
   ([#31]). They only came from the app's own inbox, which keeps the last 100
   events and only sees what happens while the app runs. The timeline now reads
-  each day's detections from the device itself, as the official apps do, and
+  each day's detections from the device itself and
   shows each one as a coloured bar for its length: person, vehicle, animal or
   motion (and other types when there are any). Chips under the timeline show
   the day's count of each kind and switch it on or off; the choice is
@@ -484,7 +664,7 @@ atripathy86, aalap, greenfanDev, MathiasDeWeerdt and 815rx1.
 ### Added
 
 - **Synced multi-camera playback**: a 4-pane playback grid driven by one
-  calendar and one timeline, like the official client's split playback. The
+  calendar and one timeline. The
   timeline shows the union of every camera's recordings with a thin coverage
   lane per camera, and one playhead drives all panes to the same wall-clock
   moment; a camera with no footage there says so instead of looking broken.

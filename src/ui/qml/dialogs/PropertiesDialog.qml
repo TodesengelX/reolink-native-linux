@@ -8,11 +8,9 @@ import ReolinkApp.Core
 // facts, and quick actions (open settings, reboot, remove). Populated by Main
 // from Devices.hostInfo()/cameraInfo(). Actions that mutate the device are gated
 // on the admin flag.
-Dialog {
+AppDialog {
     id: dialog
-    modal: true
     width: 460
-    anchors.centerIn: Overlay.overlay
 
     property string heading: ""
     property string subheading: ""
@@ -26,7 +24,6 @@ Dialog {
     signal openSettings(int row)
 
     standardButtons: Dialog.Close
-    background: Rectangle { color: Theme.surface; border.color: Theme.border; radius: Theme.radius }
 
     header: Item {
         implicitHeight: hdr.implicitHeight + 22
@@ -63,7 +60,7 @@ Dialog {
         border.color: danger ? Theme.danger : Theme.border
         Text { id: abTxt; anchors.centerIn: parent; text: parent.label; color: Theme.text; font.pixelSize: 12 }
         HoverHandler { id: abHover; enabled: parent.enabledBtn }
-        TapHandler { enabled: parent.enabledBtn; onTapped: parent.clicked() }
+        TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; enabled: parent.enabledBtn; onTapped: parent.clicked() }
     }
 
     ColumnLayout {

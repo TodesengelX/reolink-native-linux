@@ -60,8 +60,8 @@ bool portOpen(const QString &ip, int port)
 }
 
 // Bridges and host-only networks for containers and VMs (Docker, libvirt,
-// VirtualBox, VMware, Waydroid…). A camera is never on one, and scanning them
-// doubled the time on a machine with Docker installed.
+// VMware, Waydroid…). A camera is never on one, and scanning them doubled the
+// time on a machine with Docker installed.
 bool isVirtualInterface(const QString &name)
 {
     static const char *const prefixes[] = {"docker", "br-", "virbr", "veth", "waydroid", "lxcbr",
@@ -144,8 +144,8 @@ void DeviceDiscovery::scan()
     }
     qCInfo(lcCore) << "discovery: scanning" << m_pending << "hosts for Reolink devices";
 
-    // A dedicated pool so 254 network probes run wide (I/O-bound, not CPU-bound)
-    // without starving the app's other worker tasks.
+    // A dedicated pool so 254 network probes run wide (I/O-bound, not
+    // CPU-bound) without starving the app's other worker tasks.
     static QThreadPool *pool = [] {
         auto *p = new QThreadPool;
         p->setMaxThreadCount(64);

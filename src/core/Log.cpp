@@ -160,8 +160,7 @@ void LogStore::setDetailed(bool on)
     emit detailedChanged();
 }
 
-// Our categories' debug lines follow the switch; Qt's own stay off. Rules set
-// here sit below QT_LOGGING_RULES, so a developer's environment still wins.
+// Our categories' debug lines follow the switch; Qt's own stay off.
 void LogStore::applyFilter()
 {
     QLoggingCategory::setFilterRules(m_detailed ? QStringLiteral("rl.*.debug=true")

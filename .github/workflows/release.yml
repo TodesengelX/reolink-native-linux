@@ -12,7 +12,7 @@ permissions:
 jobs:
   appimage:
     # Pinned, not ubuntu-latest: the AppImage needs a glibc old enough for the
-    # distros it runs on, and Qt 6.7 (below) doesn't link with 26.04's GCC 15.
+    # distros it runs on.
     runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
@@ -20,17 +20,20 @@ jobs:
       - name: Install Qt 6
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.7.2'
+          # The Flatpak runtime's Qt, so both packages behave the same. Not older
+          # than 6.8: 6.7 lays out text that appears later over its neighbours.
+          version: '6.11.3'
           modules: 'qtmultimedia qtshadertools'
       - name: System deps
         run: |
           sudo apt-get update
           sudo apt-get install -y libavformat-dev libavcodec-dev libavutil-dev \
-            libswscale-dev libcurl4-openssl-dev libsecret-1-dev libsqlite3-dev \
-            libfuse2 wget
+            libswscale-dev libcurl4-openssl-dev libsecret-1-dev libsqlite3-dev libqrencode-dev \
+            liblz4-dev libxrandr2 meson ninja-build libfuse2 wget
+          packaging/ci/build-webrtc-apm.sh
       - name: Build + install into AppDir
         run: |
-          cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+          cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DRL_REQUIRE_ALL_FEATURES=ON
           cmake --build build -j"$(nproc)"
           DESTDIR="$PWD/AppDir" cmake --install build
       - name: Package AppImage (linuxdeploy + qt plugin)
@@ -39,10 +42,11 @@ jobs:
           NO_STRIP: '1'
           QML_SOURCES_PATHS: ${{ github.workspace }}/src/ui/qml
           OUTPUT: reolink-native-linux-x86_64.AppImage
-          # Bundle Qt's Wayland platform plugins too (the qt plugin ships only the
+          # Bundle Qt's Wayland platform plugin too (the qt plugin ships only the
           # "best" platform = xcb by default), so the app runs natively on Wayland
-          # instead of falling back to XWayland.
-          EXTRA_PLATFORM_PLUGINS: 'libqwayland-egl.so;libqwayland-generic.so'
+          # instead of falling back to XWayland. One plugin since Qt 6.10; it was
+          # libqwayland-egl.so and libqwayland-generic.so before.
+          EXTRA_PLATFORM_PLUGINS: 'libqwayland.so'
         run: |
           # The qt plugin locates Qt via $QMAKE — without it, it finds no
           # modules ("Could not find Qt modules to deploy").

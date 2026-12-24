@@ -25,6 +25,21 @@ Item {
     property int speed: 0    // speed last sent
 
     readonly property var ops: ["Right", "RightDown", "Down", "LeftDown", "Left", "LeftUp", "Up", "RightUp"]
+    // As PtzPad.direction: the lens's directions; the knob only travels where
+    // the lens can.
+    property int direction: -1
+    property bool diagonal: true
+    readonly property bool vertical: direction === 9
+    readonly property bool horizontal: direction === 192
+    readonly property bool fourWay: direction === 201 || (direction < 0 && !diagonal)
+    function allowed(i) {
+        if (vertical) return i === 2 || i === 6;
+        if (horizontal) return i === 0 || i === 4;
+        if (fourWay) return i % 2 === 0;
+        return true;
+    }
+    onKxChanged: if (vertical && kx !== 0) kx = 0
+    onKyChanged: if (horizontal && ky !== 0) ky = 0
 
     // Gentle at first, so a small push is a fine adjustment.
     function speedFor(m) {
@@ -42,7 +57,15 @@ Item {
             if (Math.abs(((a - c) % 360 + 540) % 360 - 180) <= 30)
                 return op;
         }
-        return ops[((Math.round(a / 45) % 8) + 8) % 8];
+        // The nearest direction this lens takes.
+        var best = 0, bestOff = 999;
+        for (var i = 0; i < 8; ++i) {
+            if (!allowed(i))
+                continue;
+            var off = Math.abs(((a - i * 45) % 360 + 540) % 360 - 180);
+            if (off < bestOff) { bestOff = off; best = i; }
+        }
+        return ops[best];
     }
     function update() {
         if (deviceRow < 0)
@@ -97,6 +120,7 @@ Item {
             required property int index
             readonly property real angle: index * 45 * Math.PI / 180
             readonly property bool live: stick.op === modelData
+            visible: stick.allowed(index)
             width: live ? 8 : 5
             height: width
             radius: width / 2

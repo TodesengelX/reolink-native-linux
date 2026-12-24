@@ -4,8 +4,9 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import ReolinkApp
 import ReolinkApp.Core
+import "LiveGrid.js" as LiveGrid
 
-// The live grid: 1/2/4/6/9/12/16 presets, double-click a pane to maximize/restore,
+// The live grid: 1/2/4/6/8/9/12/16 presets, double-click a pane to maximize/restore,
 // fullscreen hides all chrome (handled by Main).
 Item {
     id: page
@@ -14,18 +15,55 @@ Item {
     property bool active: true      // true only while Live View is the shown page
     // Behind a tab that doesn't need the NVR's stream sessions: keep streaming.
     property bool keepStreams: false
+    // The main window can be seen (not minimized or on another desktop):
+    // out of sight, the panes stay connected but stop drawing.
+    property bool windowExposed: true
     signal fullscreenToggled()
     signal popOut(int deviceRow, string label)
+    // A pane's privacy-mode Disable button (admin) and its toast.
+    signal openSettings(int deviceRow)
+    signal toastRequested(string message)
 
     property int preset: layoutStore.preset
     property int maximizedIndex: -1
     // Detailed log (Settings → General): what the user did, so a log shows
     // which page or camera was up when something went wrong.
     function camName(row) { return row >= 0 ? (Devices.cameraInfo(row).name || ("row " + row)) : "none"; }
-    onPresetChanged: Logs.uiDebug(["live: layout", preset, "panes"].join(" "))
+    onPresetChanged: {
+        Logs.uiDebug(["live: layout", preset, "panes"].join(" "));
+        updateShape();
+    }
     onMaximizedIndexChanged: Logs.uiDebug(["live:", maximizedIndex >= 0
         ? "showing " + camName(maximizedIndex) + " alone" : "back to the grid"].join(" "))
     property int selectedIndex: -1
+
+    // Keyboard: Return shows the selected camera alone or goes back to the
+    // grid; Main's Escape calls restoreGrid. Both leave a pane alone while
+    // it steers PTZ or is in pinpoint (those keys are its own), and Return
+    // stays with a focused field or button.
+    // row: a device row, or lens2 + row for a split-out second lens.
+    function _paneBusy(row) {
+        var p = (row >= lens2 ? (lensPanes.itemAt(row - lens2) as Loader)?.item
+                              : devicePanes.itemAt(row)) as LivePane;
+        return !!p && (p.ptzOpen || p.pinpoint);
+    }
+    function restoreGrid() {
+        if (maximizedIndex >= 0 && !_paneBusy(maximizedIndex))
+            maximizedIndex = -1;
+    }
+    Shortcut {
+        sequences: ["Return", "Enter"]
+        autoRepeat: false
+        enabled: page.active && page.selectedIndex >= 0
+                 && !(page.Window.activeFocusItem instanceof TextInput)
+                 && !(page.Window.activeFocusItem instanceof TextEdit)
+                 && !(page.Window.activeFocusItem && page.Window.activeFocusItem.Accessible.role === Accessible.Button)
+        onActivated: {
+            if (page._paneBusy(page.selectedIndex))
+                return;
+            page.maximizedIndex = page.maximizedIndex === page.selectedIndex ? -1 : page.selectedIndex;
+        }
+    }
     property int audioIndex: -1  // device row being listened to (-1 = all muted)
 
     // A maximized pane is effectively the single ("1") view, so light that button
@@ -40,10 +78,64 @@ Item {
         maximizedIndex = row;
         selectedIndex = row;
     }
-    // Column/row counts per preset. 6 is 3x2; 12 is 3x4.
-    // 2 is two side by side (issue #51).
-    readonly property int cols: preset === 1 ? 1 : (preset === 2 || preset === 4) ? 2 : (preset === 6 || preset === 9 || preset === 12) ? 3 : 4
-    readonly property int rows: (preset === 1 || preset === 2) ? 1 : (preset === 4 || preset === 6) ? 2 : preset === 9 ? 3 : 4
+    // The camera alone with its PTZ panel open on `tab`: Playback's Auto
+    // Framing "Go to Settings" (openAutoTrackSettings) goes to Tracking, the
+    // settings' PTZ section to Tracking or Patrol.
+    // On a dual-lens camera the pane steers the lens that has it.
+    signal ptzRequested(int row, int lens, string tab)
+    function showTracking(row) { showPtz(row, "tracking"); }
+    function showPtz(row, tab) {
+        var ci = Devices.cameraInfo(row), lens = -1;
+        if ((ci.lensCount || 1) > 1) {
+            if (tab === "tracking" && ci.trackLimitLens >= 0)
+                lens = ci.trackLimitLens;
+            for (var i = 0; lens < 0 && i < (ci.lensPtz || []).length; i++)
+                if (tab === "patrol" ? ci.lensPtz[i].patrol === true : ci.lensPtz[i].direction === true)
+                    lens = i;
+        }
+        showCamera(row);
+        if (lens === 1 && isSplit(row))
+            maximizedIndex = selectedIndex = lens2 + row; // that lens's own pane
+        ptzRequested(row, lens, tab);
+    }
+    // Column/row counts: the preset's classic shape, widened when the window
+    // gives each 16:9 picture clearly more room that way (an ultrawide shows
+    // the 12-grid as 6x2, not 3x4). Only where each pane is drawn changes;
+    // paneSlots keeps the arrangement. 2 stays side by side (issue #51).
+    readonly property var presets: [1, 2, 4, 6, 8, 9, 12, 16]
+    // Kept between window sizes, so a size near the point where two shapes
+    // are equally good doesn't flip back and forth (LiveGrid hysteresis).
+    property var shape: LiveGrid.classicShape(preset)
+    property int shapePreset: preset
+    function updateShape() {
+        var keep = shapePreset === preset ? shape : null;
+        var next = LiveGrid.shapeFor(preset, gridArea.width, gridArea.height, gridArea.gap, keep);
+        shapePreset = preset;
+        if (!shape || next[0] !== shape[0] || next[1] !== shape[1])
+            shape = next;
+    }
+    readonly property int cols: shape[0]
+    readonly property int rows: shape[1]
+    // Grid cells beyond the preset (9 cameras in 5x2 leave one): drawn as
+    // empty panes, and a camera dropped there goes to the first free pane.
+    readonly property int cellCount: cols * rows
+    function dropOnCell(cell, row) {
+        if (cell >= preset) {
+            cell = -1;
+            for (var i = 0; i < preset; ++i)
+                if (rowAt(i) < 0) { cell = i; break; }
+            if (cell < 0)
+                return;
+        }
+        assignPane(cell, row);
+    }
+
+    // Settings → General → "HD in the 1- and 2-camera layouts": the single
+    // layout opens a camera like a maximized one (main stream, the saved
+    // "maximized" choice), and the 2-camera layout uses the main stream when
+    // its pictures are big enough for it. Panes fall back to the sub stream if
+    // the main one won't start (an NVR may not serve two at once).
+    readonly property bool hdFewPanes: App.hdFewPanes
 
     // ---- Which camera sits in which pane -----------------------------------
     // paneSlots[pane] = device row (-1 = empty). Without this the grid is a
@@ -61,7 +153,8 @@ Item {
     // Put `row` in `pane`. If it is already on the grid the two panes trade
     // places, so a drag can never quietly drop a camera off the layout.
     function assignPane(pane, row) {
-        if (pane < 0 || pane >= maxPanes || row < 0 || row >= Devices.count)
+        if (pane < 0 || pane >= maxPanes || row < 0
+            || (row >= lens2 ? !isSplit(row - lens2) : row >= Devices.count))
             return;
         var s = paneSlots.slice();
         while (s.length < maxPanes) s.push(-1);
@@ -84,15 +177,17 @@ Item {
         var seen = ({});
         for (var i = 0; i < maxPanes; ++i) {
             var r = i < paneSlots.length ? paneSlots[i] : -1;
-            if (r < 0 || r >= Devices.count || seen[r])
+            if (r < 0 || (r >= lens2 ? !isSplit(r - lens2) : r >= Devices.count) || seen[r])
                 r = -1;
             else
                 seen[r] = true;
             s.push(r);
         }
         var free = [];
-        for (var d = 0; d < Devices.count; ++d)
+        for (var d = 0; d < Devices.count; ++d) {
             if (!seen[d]) free.push(d);
+            if (isSplit(d) && !seen[lens2 + d]) free.push(lens2 + d);
+        }
         for (i = 0; i < s.length && free.length > 0; ++i)
             if (s[i] < 0) s[i] = free.shift();
         paneSlots = s;
@@ -110,6 +205,106 @@ Item {
         // The camera being listened to ("hostId:channel", "" = muted), restored
         // at the next start (issue #45). One camera at a time, as in the grid.
         property string audioCamera: ""
+        // How each dual-lens camera shows its lenses: JSON {"hostId:channel":
+        // "pip" | "side" | "split"}; absent = picture in picture.
+        property string lensModes: ""
+    }
+
+    // ---- Dual-lens cameras --------------------------------------------------
+    // A split-out second lens sits in the slots as 1000 + its camera's row.
+    readonly property int lens2: 1000
+    function rowOfSlot(id) { return id >= lens2 ? id - lens2 : id; }
+    property var lensModes: ({})
+    // Device row -> lens count, re-read when the model changes (cameraInfo is
+    // not a model role, so bindings can't follow it themselves).
+    property var lensCounts: ({})
+    property var pinpointLenses: ({}) // device row -> its pinpoint lens, -1 none
+    // Returns whether the lens counts changed. Each map is only replaced
+    // when something in it differs: a new object re-runs every pane's
+    // binding on it, and the model changes often (status, battery, ...).
+    function refreshLensCounts() {
+        var m = ({});
+        var pp = ({});
+        for (var r = 0; r < Devices.count; ++r) {
+            var info = Devices.cameraInfo(r);
+            m[r] = info.lensCount || 1;
+            pp[r] = info.pinpointLens !== undefined ? info.pinpointLens : -1;
+        }
+        var countsChanged = !sameRowMap(m, lensCounts);
+        if (countsChanged)
+            lensCounts = m;
+        if (!sameRowMap(pp, pinpointLenses))
+            pinpointLenses = pp;
+        return countsChanged;
+    }
+    function sameRowMap(a, b) {
+        var ka = Object.keys(a), kb = Object.keys(b);
+        if (ka.length !== kb.length)
+            return false;
+        for (var i = 0; i < ka.length; ++i)
+            if (a[ka[i]] !== b[ka[i]])
+                return false;
+        return true;
+    }
+    function lensModeOf(row) {
+        var mode = lensModes[keyOfRow(row)];
+        return mode === "side" || mode === "split" ? mode : "pip";
+    }
+    // Cameras in pinpoint mode (device row -> true): one state per camera,
+    // shared by both of its panes when its lenses are split.
+    property var pinpointRows: ({})
+    function setPinpoint(row, on) {
+        var m = Object.assign({}, pinpointRows);
+        if (on) m[row] = true; else delete m[row];
+        pinpointRows = m;
+    }
+    function isSplit(row) {
+        return row >= 0 && row < Devices.count && (lensCounts[row] || 1) > 1 && lensModeOf(row) === "split";
+    }
+    function setLensMode(row, mode) {
+        var k = keyOfRow(row);
+        if (k === "-")
+            return;
+        var m = Object.assign({}, lensModes);
+        m[k] = mode;
+        lensModes = m;
+        layoutStore.lensModes = JSON.stringify(m);
+        var s = paneSlots.slice();
+        var at = s.indexOf(lens2 + row);
+        if (mode === "split" && at < 0) {
+            refreshLensCounts();
+            // Right after its camera; whatever sat there moves to the first
+            // free cell (a free cell elsewhere was usually off the grid).
+            var own = s.indexOf(row);
+            var spot = own >= 0 && own + 1 < maxPanes ? own + 1 : s.indexOf(-1);
+            if (spot >= 0) {
+                var displaced = s[spot];
+                s[spot] = lens2 + row;
+                if (displaced >= 0) {
+                    var free = s.indexOf(-1);
+                    if (free >= 0)
+                        s[free] = displaced;
+                }
+            }
+        } else if (mode !== "split" && at >= 0) {
+            s[at] = -1;
+            if (maximizedIndex === lens2 + row)
+                maximizedIndex = -1;
+        }
+        paneSlots = s;
+        syncSlots();
+        saveLayout();
+        if (mode === "split") {
+            // Show both: leave the maximized view and grow the grid until
+            // the second lens's cell is in it.
+            if (rowOfSlot(maximizedIndex) === row)
+                maximizedIndex = -1;
+            var idx = paneSlots.indexOf(lens2 + row);
+            if (idx >= preset) {
+                for (var k = 0; k < presets.length; ++k)
+                    if (presets[k] > idx) { layoutStore.preset = presets[k]; break; }
+            }
+        }
     }
 
     // Audio follows a camera, not a row: rows are rebuilt at start-up and when
@@ -118,8 +313,8 @@ Item {
     // maximized camera); -1 in a multi-camera grid. With sound on, switching
     // that camera takes the sound along: the camera you were listening to is
     // no longer on screen.
-    readonly property int singleViewRow: maximizedIndex >= 0 ? maximizedIndex
-                                        : (preset === 1 ? rowAt(0) : -1)
+    readonly property int singleViewRow: maximizedIndex >= 0 ? rowOfSlot(maximizedIndex)
+                                        : (preset === 1 ? rowOfSlot(rowAt(0)) : -1)
     function followSingleView() {
         if (audioIndex >= 0 && singleViewRow >= 0 && singleViewRow !== audioIndex)
             setAudio(singleViewRow);
@@ -184,15 +379,23 @@ Item {
     // wipe the layout at every start.
     property var wantedKeys: []
     function keyOfRow(r) {
+        if (r >= lens2) {
+            var k = keyOfRow(r - lens2);
+            return k === "-" ? k : k + ":lens2";
+        }
         var c = r >= 0 ? Devices.cameraInfo(r) : null;
         return c && c.hostId !== undefined ? c.hostId + ":" + c.channel : "-";
     }
     function applyWanted() {
         var byKey = ({});
+        refreshLensCounts();
         for (var r = 0; r < Devices.count; ++r) {
             var k = keyOfRow(r);
-            if (k !== "-")
+            if (k !== "-") {
                 byKey[k] = r;
+                if (isSplit(r))
+                    byKey[k + ":lens2"] = lens2 + r;
+            }
         }
         var s = [];
         var used = ({});
@@ -222,6 +425,11 @@ Item {
             return;
         layoutRestored = true;
         pendingAudio = layoutStore.audioCamera;
+        try {
+            lensModes = layoutStore.lensModes ? JSON.parse(layoutStore.lensModes) : ({});
+        } catch (e) {
+            lensModes = ({});
+        }
         var saved = layoutStore.arrangement;
         wantedKeys = saved.length > 0 ? saved.split(",") : [];
         applyWanted();
@@ -234,14 +442,14 @@ Item {
         target: Devices
         function onRowsRemoved(parent, first, last) {
             const removed = last - first + 1;
-            if (page.maximizedIndex > last)
-                page.maximizedIndex -= removed;
-            else if (page.maximizedIndex >= first)
-                page.maximizedIndex = -1;
-            if (page.selectedIndex > last)
-                page.selectedIndex -= removed;
-            else if (page.selectedIndex >= first)
-                page.selectedIndex = -1;
+            // Slot ids: a row, or lens2 + row for a split-out second lens.
+            const shift = (id) => {
+                const base = id >= page.lens2 ? page.lens2 : 0;
+                const r = id - base;
+                return id < 0 ? id : r > last ? id - removed : r >= first ? -1 : id;
+            };
+            page.maximizedIndex = shift(page.maximizedIndex);
+            page.selectedIndex = shift(page.selectedIndex);
             if (page.audioIndex > last) {
                 page.audioIndex -= removed;
             } else if (page.audioIndex >= first) {
@@ -266,6 +474,11 @@ Item {
                 page.applyWanted();
             page.applyPendingAudio();
         }
+        // A camera's lens count arrives with its validation, after its row.
+        function onDataChanged() {
+            if (page.refreshLensCounts())
+                page.applyWanted();
+        }
         function onModelReset() {
             page.audioIndex = -1; // restoreLayout() picks the saved camera up again
             page.paneSlots = [];
@@ -287,7 +500,7 @@ Item {
             visible: !page.fullscreen
 
             Repeater {
-                model: [1, 2, 4, 6, 9, 12, 16]
+                model: page.presets
                 Rectangle {
                     required property int modelData
                     width: 34
@@ -336,6 +549,8 @@ Item {
             id: gridArea
             Layout.fillWidth: true
             Layout.fillHeight: true
+            onWidthChanged: page.updateShape()
+            onHeightChanged: page.updateShape()
 
             readonly property real cellWidth:
                 (width - gap * (page.cols - 1)) / page.cols
@@ -352,22 +567,23 @@ Item {
             // Empty slots: drawn under the camera panes so they are drop targets
             // for the cells no camera occupies.
             Repeater {
-                model: page.preset
+                model: page.cellCount
                 LivePane {
                     required property int index
-                    visible: page.maximizedIndex === -1 && page.rowAt(index) < 0
+                    visible: page.maximizedIndex === -1 && (index >= page.preset || page.rowAt(index) < 0)
                     width: gridArea.cellWidth
                     height: gridArea.cellHeight
                     x: gridArea.slotX(index)
                     y: gridArea.slotY(index)
                     paneIndex: index
                     deviceRow: -1
-                    onCameraDropped: (pane, row) => page.assignPane(pane, row)
+                    onCameraDropped: (pane, row) => page.dropOnCell(pane, row)
                 }
             }
 
             // Device-backed panes (model gives live name/status/caps updates).
             Repeater {
+                id: devicePanes
                 model: Devices
                 LivePane {
                     id: pane
@@ -382,10 +598,23 @@ Item {
                     required property string lightType
                     required property bool hasTalk
                     required property bool hasBattery
+                    required property bool isStandalone
+                    required property bool noVideo
+                    required property bool privacyOn
                     required property int rotationOverride
+                    required property bool online
 
                     readonly property int slot: page.paneOfRow(index)
                     readonly property bool isMaximized: page.maximizedIndex === index
+                    Connections {
+                        target: page
+                        function onPtzRequested(row, lens, tab) {
+                            if (row !== pane.index || (lens === 1 && page.isSplit(row)))
+                                return;
+                            pane.steerLens(lens);
+                            pane.openPtz(tab);
+                        }
+                    }
 
                     // A maximized pane shows even when its slot is beyond the grid
                     // preset (e.g. camera 5 clicked while in the 4-grid).
@@ -393,12 +622,14 @@ Item {
                               (page.maximizedIndex === -1 && slot >= 0 && slot < page.preset)
                     visible: inLayout
                     keepInBackground: page.keepStreams
+                    windowExposed: page.windowExposed
                     width: isMaximized ? gridArea.width : gridArea.cellWidth
                     height: isMaximized ? gridArea.height : gridArea.cellHeight
                     x: isMaximized || slot < 0 ? 0 : gridArea.slotX(slot)
                     y: isMaximized || slot < 0 ? 0 : gridArea.slotY(slot)
                     paneIndex: slot
                     deviceRow: index
+                    statusBubbleRoom: isMaximized || page.preset <= 2
                     label: name
                     viewRotation: rotationOverride
                     selected: page.selectedIndex === index
@@ -406,6 +637,11 @@ Item {
                     // Sub-stream in the grid, main stream when maximized (DESIGN §5.7)
                     // — unless the user picked otherwise for this camera before.
                     forceMain: isMaximized
+                    qualityBig: isMaximized || (page.hdFewPanes && page.preset === 1)
+                    fewPaneMain: page.hdFewPanes && page.preset <= 2
+                    fewPaneSizeGate: page.preset === 2
+                    mainAllowed: isMaximized || page.preset <= 2
+                    deviceOnline: online
                     qualityFor: (big) => page.savedQuality(index, big)
                     onQualityChosen: (big, main) => page.rememberQuality(index, big, main)
                     capPtz: hasPtz
@@ -417,6 +653,14 @@ Item {
                     lightType: lightType
                     capTalk: hasTalk
                     capBattery: hasBattery
+                    capNoVideo: noVideo
+                    inPrivacy: privacyOn
+                    onSettingsRequested: (row) => page.openSettings(row)
+                    onToastRequested: (message) => page.toastRequested(message)
+                    standalone: isStandalone
+                    lensCount: page.lensCounts[index] || 1
+                    dualMode: page.lensModeOf(index)
+                    onDualModeChosen: (row, mode) => page.setLensMode(row, mode)
                     audioOn: page.audioIndex === index
                     // idx is the device row: maximizedIndex/selectedIndex track
                     // cameras, not cells, so they survive a rearrange.
@@ -424,6 +668,9 @@ Item {
                         page.maximizedIndex = page.maximizedIndex === idx ? -1 : idx;
                     }
                     onClicked: (idx) => page.selectedIndex = idx
+                    pinpoint: !!page.pinpointRows[index]
+                    pinpointLens: page.pinpointLenses[index] !== undefined ? page.pinpointLenses[index] : -1
+                    onPinpointToggled: (row, on) => page.setPinpoint(row, on)
                     onAudioToggled: (idx) => page.setAudio(page.audioIndex === idx ? -1 : idx)
                     onPopOut: (row, lbl) => page.popOut(row, lbl)
                     onCameraDropped: (targetPane, row) => page.assignPane(targetPane, row)
@@ -437,6 +684,101 @@ Item {
                     Behavior on y {
                         enabled: !pane.isMaximized
                         NumberAnimation { duration: 130; easing.type: Easing.OutCubic }
+                    }
+                }
+            }
+
+            // A dual-lens camera's second lens in a pane of its own ("Separate
+            // panes" in its lens menu). Only the video controls apply here;
+            // the camera's own buttons (light, siren, talk) stay on its pane.
+            // Built only while its camera is split: most cameras have one lens,
+            // and a full pane per camera doubled the grid's start-up cost.
+            Repeater {
+                id: lensPanes
+                model: Devices
+                Loader {
+                    id: lensSlot
+                    required property int index
+                    required property string name
+                    required property int rotationOverride
+                    required property bool hasPtz
+                    required property bool hasZoom
+                    required property bool privacyOn
+                    required property bool online
+                    active: page.isSplit(index)
+                    sourceComponent: Component {
+                        LivePane {
+                            id: lensPane
+                            readonly property int index: lensSlot.index
+                            readonly property string name: lensSlot.name
+                            readonly property int rotationOverride: lensSlot.rotationOverride
+                            readonly property bool hasPtz: lensSlot.hasPtz
+                            readonly property bool hasZoom: lensSlot.hasZoom
+                            readonly property bool privacyOn: lensSlot.privacyOn
+                            readonly property bool online: lensSlot.online
+
+                            readonly property bool split: page.isSplit(index)
+                            readonly property int slot: split ? page.paneOfRow(page.lens2 + index) : -1
+                            readonly property bool isMaximized: split && page.maximizedIndex === page.lens2 + index
+
+                            inLayout: isMaximized ||
+                                      (split && page.maximizedIndex === -1 && slot >= 0 && slot < page.preset)
+                            visible: inLayout
+                            keepInBackground: page.keepStreams
+                            windowExposed: page.windowExposed
+                            width: isMaximized ? gridArea.width : gridArea.cellWidth
+                            height: isMaximized ? gridArea.height : gridArea.cellHeight
+                            x: isMaximized || slot < 0 ? 0 : gridArea.slotX(slot)
+                            y: isMaximized || slot < 0 ? 0 : gridArea.slotY(slot)
+                            paneIndex: slot
+                            // No stream at all unless this camera is split.
+                            deviceRow: split ? index : -1
+                            fixedLens: 1
+                            inPrivacy: privacyOn
+                            onSettingsRequested: (row) => page.openSettings(row)
+                            onToastRequested: (message) => page.toastRequested(message)
+                            capPtz: hasPtz
+                            capZoom: hasZoom
+                            lensCount: page.lensCounts[index] || 1
+                            dualMode: page.lensModeOf(index)
+                            onDualModeChosen: (row, mode) => page.setLensMode(row, mode)
+                            label: name
+                            viewRotation: rotationOverride
+                            selected: page.selectedIndex === page.lens2 + index
+                            pageActive: page.active && page.visible
+                            forceMain: isMaximized
+                            qualityBig: isMaximized || (page.hdFewPanes && page.preset === 1)
+                            fewPaneMain: page.hdFewPanes && page.preset <= 2
+                            fewPaneSizeGate: page.preset === 2
+                            mainAllowed: isMaximized || page.preset <= 2
+                            deviceOnline: online
+                            qualityFor: (big) => page.savedQuality(index, big)
+                            onQualityChosen: (big, main) => page.rememberQuality(index, big, main)
+                            onToggleMaximize: (idx) => {
+                                page.maximizedIndex = page.maximizedIndex === idx ? -1 : idx;
+                            }
+                            onClicked: (idx) => page.selectedIndex = idx
+                            pinpoint: !!page.pinpointRows[index]
+                            pinpointLens: page.pinpointLenses[index] !== undefined ? page.pinpointLenses[index] : -1
+                            onPinpointToggled: (row, on) => page.setPinpoint(row, on)
+                            onCameraDropped: (targetPane, row) => page.assignPane(targetPane, row)
+                            Connections {
+                                target: page
+                                function onPtzRequested(row, lens, tab) {
+                                    if (row === lensPane.index && lens === 1)
+                                        lensPane.openPtz(tab);
+                                }
+                            }
+
+                            Behavior on x {
+                                enabled: !lensPane.isMaximized
+                                NumberAnimation { duration: 130; easing.type: Easing.OutCubic }
+                            }
+                            Behavior on y {
+                                enabled: !lensPane.isMaximized
+                                NumberAnimation { duration: 130; easing.type: Easing.OutCubic }
+                            }
+                        }
                     }
                 }
             }

@@ -211,8 +211,6 @@ Json ptzCtrl(int channel, const QString &op, int speed, int presetId)
     return command(QStringLiteral("PtzCtrl"), std::move(param));
 }
 
-// PTZ command shapes below follow reolink_aio (MIT): set_zoom/set_focus,
-// set_ptz_guard and set_auto_tracking.
 Json startZoomFocus(int channel, const QString &op, int pos)
 {
     return command(QStringLiteral("StartZoomFocus"),
@@ -328,9 +326,9 @@ Capabilities parseAbility(const Json &value)
                             || capVer(chn, "supportFloodlightBrightness")
                             || capVer(chn, "supportFloodlightBrightnessCtrl")
                             || capVer(chn, "supportFloodlightMultiBrightness");
-        // Some HTTP firmwares may expose the same scalar that BCSDK calls
-        // lightType. Only consume an explicit scalar/value; importantly, never
-        // interpret an ability object's `ver` as the type.
+        // Some HTTP firmwares may expose the same light type. Only consume an
+        // explicit scalar/value; importantly, never interpret an ability
+        // object's `ver` as the type.
         const Json &lightType = jsonRef(chn, "lightType");
         if (lightType.is_number_integer() || lightType.is_number_unsigned()) {
             c.lightType = lightTypeFromInt(lightType.get<int>());
@@ -347,7 +345,7 @@ Capabilities parseAbility(const Json &value)
         }
         c.battery = capVer(chn, "battery") || capVer(chn, "supportBattery");
         c.doorbell = capVer(chn, "supportVisitor") || capVer(chn, "supportDoorbell");
-        // supportBalanced only; mainEncType is an encoder flag, NOT a third stream.
+        // supportBalanced only; is an encoder flag, NOT a third stream.
         c.supportsBalanced = capVer(chn, "supportBalanced");
         caps.talk = caps.talk || c.talk;
         caps.channels.append(c);
@@ -480,6 +478,7 @@ QVector<ChannelInfo> parseChannelStatus(const Json &value)
         ci.name = QString::fromStdString(jsonStr(c, "name"));
         ci.online = jsonBool(c, "online");
         ci.uid = QString::fromStdString(jsonStr(c, "uid"));
+        ci.model = QString::fromStdString(jsonStr(c, "typeInfo"));
         out.append(ci);
     }
     return out;
@@ -597,8 +596,7 @@ QString playbackFlvUrl(const QString &host, int port, bool https, int channel, b
     Q_UNUSED(port); // the flv endpoint is on the web port; app=bcs handles routing
     const QString scheme = https ? QStringLiteral("https") : QStringLiteral("http");
     const QString ts = start.toString(QStringLiteral("yyyyMMddHHmmss"));
-    // The official web client maps stream -> wire `type` via EnumRTMPStreamType:
-    // main (CLEAR) => 0, sub (FLUENT) => 1. (Our earlier 1/0 was inverted.)
+    // Main (CLEAR) => 0, sub (FLUENT) => 1. (Our earlier 1/0 was inverted.)
     QString base = QStringLiteral("%1://%2/flv?port=1935&app=bcs&stream=playback.bcs&channel=%3"
                                   "&type=%4&start=%5&seek=%6")
                        .arg(scheme, hostForUrl(host))

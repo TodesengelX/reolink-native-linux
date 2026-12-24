@@ -1,7 +1,13 @@
 #include "BaichuanSession.h"
 
+#include "core/Log.h"
+#include "protocol/BcLoginGuard.h"
+#include "protocol/BcLoginStatus.h"
+#include "protocol/BaichuanFeatures.h"
 #include "protocol/BcCrypto.h"
+#include "protocol/BcFrame.h"
 
+#include <QElapsedTimer>
 #include <QTcpSocket>
 #include <QXmlStreamReader>
 #include <QStringList>
@@ -85,8 +91,22 @@ QByteArray modernMessage(quint32 cmdId, quint8 chId, quint32 messId, const QByte
 
 bool parseMessage(QByteArray &buf, Msg &m)
 {
-    if (buf.size() < 20)
-        return false;
+    // Bytes that cannot start a frame (a corrupt or misaligned stream) are
+    // skipped up to the next magic, and a header with an impossible body
+    // length is dropped, instead of stalling or spinning the reader.
+    for (;;) {
+        if (bc::checkFrameStart(buf) == bc::FrameStart::Invalid) {
+            const qsizetype dropped = bc::resyncFrame(buf, 1);
+            qCWarning(lcProto) << "Baichuan: skipped" << dropped << "bytes that are not a message";
+        }
+        if (buf.size() < 20)
+            return false;
+        if (getLE32(buf.constData() + 8) <= bc::kMaxFrameBody)
+            break;
+        qCWarning(lcProto) << "Baichuan: dropped a header with body length"
+                           << getLE32(buf.constData() + 8);
+        bc::resyncFrame(buf, 1);
+    }
     const quint32 magic = getLE32(buf.constData());
     if (magic != kMagic && magic != kMagicRev)
         return false;
@@ -94,29 +114,40 @@ bool parseMessage(QByteArray &buf, Msg &m)
     const quint16 cls = getLE16(buf.constData() + 18);
     const bool modern = (cls == kClassModern || cls == 0x0000);
     const int headerLen = modern ? 24 : 20;
-    if (buf.size() < headerLen + static_cast<int>(bodyLen))
+    if (buf.size() < headerLen + qsizetype(bodyLen))
         return false;
     m.cmdId = getLE32(buf.constData() + 4);
     m.chId = static_cast<quint8>(buf[12]);
     m.status = getLE16(buf.constData() + 16);
     m.cls = cls;
     m.payloadOffset = modern ? getLE32(buf.constData() + 20) : 0;
-    m.body = buf.mid(headerLen, static_cast<int>(bodyLen));
-    buf.remove(0, headerLen + static_cast<int>(bodyLen));
+    m.body = buf.mid(headerLen, qsizetype(bodyLen));
+    buf.remove(0, headerLen + qsizetype(bodyLen));
     return true;
 }
 
-bool recvMatch(QTcpSocket &sock, QByteArray &netBuf, quint32 wantCmd, Msg &out)
+// Reads messages until one with the wanted cmd id arrives, for up to
+// `timeoutMs` in all (12 s, as the 40 x 300 ms reads it replaces).
+bool recvMatch(QTcpSocket &sock, QByteArray &netBuf, quint32 wantCmd, Msg &out,
+               int timeoutMs = 12000)
 {
-    for (int i = 0; i < 40; ++i) {
+    QElapsedTimer timer;
+    timer.start();
+    for (;;) {
         while (parseMessage(netBuf, out))
             if (out.cmdId == wantCmd)
                 return true;
-        if (!sock.waitForReadyRead(300))
+        const qint64 remaining = timeoutMs - timer.elapsed();
+        if (remaining <= 0)
+            return false;
+        if (!sock.waitForReadyRead(int(qMin<qint64>(300, remaining)))) {
+            // A closed socket answers at once: stop instead of spinning.
+            if (sock.state() != QAbstractSocket::ConnectedState && sock.bytesAvailable() == 0)
+                return false;
             continue;
+        }
         netBuf.append(sock.readAll());
     }
-    return false;
 }
 
 bool getNonce(QTcpSocket &sock, QByteArray &netBuf, QString *nonce)
@@ -140,6 +171,24 @@ QString currentName(const QXmlStreamReader &r)
     return r.name().toString();
 }
 
+// Matches each DeviceInfo child with strncasecmp(tag, literal, strlen(tag))
+// down this list and takes the first literal the tag is a prefix of (an empty
+// tag is the first). The list up to <sleep>, as the code tests them (the
+// first three from registers loaded before the loop).
+QLatin1String sdkDeviceInfoTag(QStringView tag)
+{
+    static const char *const kOrder[] = {
+        "firmVersion", "IOInputPortNum", "IOOutputPortNum", "diskNum", "type", "channelNum", "deviceNum", "analogChnNum", "audioNum", "resolution", "language",
+        "sdCard", "ptzMode", "typeInfo", "softVer", "hardVer", "panelVer", "norm", "osdFormat", "B485",
+        "supportAutoUpdate", "userVer", "rfNumber", "secretCode", "authMode", "networkState", "binoType",
+        "bootSecret", "adaptorDeviceNum", "IOTNum", "supportBatteryDevice", "operatingSystem",
+        "doorbellCoverCrop", "sleep"};
+    for (const char *lit : kOrder)
+        if (QLatin1String(lit).startsWith(tag, Qt::CaseInsensitive))
+            return QLatin1String(lit);
+    return {};
+}
+
 BaichuanSession::DeviceInfo parseLoginDeviceInfoImpl(const QByteArray &xml)
 {
     BaichuanSession::DeviceInfo out;
@@ -153,9 +202,18 @@ BaichuanSession::DeviceInfo parseLoginDeviceInfoImpl(const QByteArray &xml)
     int subW = 0;
     int subH = 0;
     QStringList elementStack;
+    // One failed read fails the whole DeviceInfo; here the state just stays
+    // 0.
+    bool sleepWaiting = false;
+    bool rfWaiting = false; // The same for <rfNumber>
 
     while (!r.atEnd()) {
         const auto token = r.readNext();
+        if (token == QXmlStreamReader::Comment || token == QXmlStreamReader::ProcessingInstruction
+            || token == QXmlStreamReader::EndElement || token == QXmlStreamReader::StartElement) {
+            sleepWaiting = false;
+            rfWaiting = false;
+        }
         if (token == QXmlStreamReader::StartElement) {
             const QString tag = currentName(r);
             elementStack.append(tag);
@@ -165,6 +223,10 @@ BaichuanSession::DeviceInfo parseLoginDeviceInfoImpl(const QByteArray &xml)
             } else {
                 if (inDeviceInfo)
                     ++deviceDepth;
+                if (inDeviceInfo && deviceDepth == 2 && sdkDeviceInfoTag(tag) == QLatin1String("sleep"))
+                    sleepWaiting = true;
+                if (inDeviceInfo && deviceDepth == 2 && sdkDeviceInfoTag(tag) == QLatin1String("rfNumber"))
+                    rfWaiting = true;
                 if (tag == QLatin1String("encodeTable")) {
                     inEncodeTable = true;
                     encodeType.clear();
@@ -173,7 +235,21 @@ BaichuanSession::DeviceInfo parseLoginDeviceInfoImpl(const QByteArray &xml)
         } else if (token == QXmlStreamReader::Characters && !r.isWhitespace()) {
             const QString tag = elementStack.isEmpty() ? QString() : elementStack.last();
             const QString text = r.text().toString().trimmed();
+            if (sleepWaiting) {
+                sleepWaiting = false;
+                int v = 0;
+                if (rl::bcfeatures::sdkXmlInt(r.text(), &v))
+                    out.sleep = v;
+            }
+            if (rfWaiting) {
+                rfWaiting = false;
+                int v = 0;
+                if (rl::bcfeatures::sdkXmlInt(r.text(), &v))
+                    out.rfNumber = v;
+            }
             if (inDeviceInfo) {
+                if (tag == QLatin1String("type") && !inEncodeTable && out.type.isEmpty())
+                    out.type = text.toLower();
                 if (tag == QLatin1String("type") || tag == QLatin1String("typeInfo")) {
                     const QString t = text.toLower();
                     if (t == QLatin1String("nvr") || t == QLatin1String("wifi_nvr")
@@ -190,6 +266,35 @@ BaichuanSession::DeviceInfo parseLoginDeviceInfoImpl(const QByteArray &xml)
                     out.channelNum = qMax(1, text.toInt());
                 else if (tag == QLatin1String("analogChnNum") && out.channelNum <= 1)
                     out.channelNum = qMax(1, text.toInt());
+                else if (tag == QLatin1String("userVer"))
+                    out.userVer = text.toInt();
+                else if (tag == QLatin1String("sdCard"))
+                    out.sdCard = text.toInt() != 0;
+                else if (tag == QLatin1String("diskNum"))
+                    out.diskNum = text.toInt();
+                else if (tag == QLatin1String("IOInputPortNum"))
+                    out.ioInputPorts = text.toInt();
+                else if (tag == QLatin1String("binoType"))
+                    out.binoType = text.toInt();
+                else if (tag == QLatin1String("operatingSystem")) {
+                    const QString os = text.trimmed().toLower();
+                    out.os = os == QLatin1String("rtosiot") ? 3 : os == QLatin1String("linuxiot") ? 1
+                           : os == QLatin1String("rtos") ? 2 : 0;
+                }
+                else if (tag == QLatin1String("ptzMode")) {
+                    static const QStringList modes{QStringLiteral("none"), QStringLiteral("af"),
+                                                   QStringLiteral("ptz"), QStringLiteral("pt"),
+                                                   QStringLiteral("p")};
+                    out.ptzMode = modes.indexOf(text.toLower());
+                }
+                else if (tag.compare(QLatin1String("AuthorizationType"), Qt::CaseInsensitive) == 0)
+                    out.authType = text.toInt();
+                else if (tag.compare(QLatin1String("authMode"), Qt::CaseInsensitive) == 0)
+                    out.authMode = text.toInt();
+                else if (tag.compare(QLatin1String("supportBatteryDevice"), Qt::CaseInsensitive) == 0)
+                    out.supportBatteryDevice = text.toInt();
+                if (tag == QLatin1String("channelNum"))
+                    out.rawChannelNum = text.toInt();
             }
             if (tag == QLatin1String("userLevel") || tag == QLatin1String("userType")
                 || tag == QLatin1String("privilege") || tag == QLatin1String("authority")) {
@@ -239,14 +344,20 @@ BaichuanSession::DeviceInfo parseLoginDeviceInfoImpl(const QByteArray &xml)
     return out;
 }
 
-BaichuanSession::FailKind loginFailKind(quint16 status, const QByteArray &body)
+// By the reply's status (bc::loginRefusal).
+BaichuanSession::FailKind loginFailKind(quint16 status)
 {
-    const QByteArray lower = body.toLower();
-    if (lower.contains("lock") || lower.contains("too many"))
-        return BaichuanSession::FailKind::Locked;
-    if (status == 401 || lower.contains("invalid") || lower.contains("password"))
+    switch (bc::loginRefusal(status)) {
+    case bc::LoginRefusal::Password:
         return BaichuanSession::FailKind::Auth;
-    return BaichuanSession::FailKind::Protocol;
+    case bc::LoginRefusal::Locked:
+        return BaichuanSession::FailKind::Locked;
+    case bc::LoginRefusal::Denied:
+        return BaichuanSession::FailKind::Denied;
+    default:
+        // A refusal worth a few more tries (e.g. 409, too many users online).
+        return BaichuanSession::FailKind::Refused;
+    }
 }
 
 QString failMessage(BaichuanSession::FailKind kind)
@@ -260,6 +371,9 @@ QString failMessage(BaichuanSession::FailKind kind)
         return QStringLiteral("Baichuan login is locked after too many failed attempts");
     case BaichuanSession::FailKind::Protocol:
         return QStringLiteral("unexpected Baichuan reply");
+    case BaichuanSession::FailKind::Denied:
+        return QStringLiteral("the device denied the Baichuan login (status 406)");
+    case BaichuanSession::FailKind::Refused:
     case BaichuanSession::FailKind::None:
         break;
     }
@@ -289,6 +403,10 @@ BaichuanSession::LoginResult BaichuanSession::login(const QString &host, int por
                                                     const QString &password)
 {
     LoginResult out;
+    // A validation always logs in (it is how a blocked account is tried
+    // again), but its answer counts like any other (bc::LoginGuard).
+    const auto guard = bc::LoginGuard::of(host, username);
+    const quint64 generation = guard->generation();
     QTcpSocket sock;
     sock.connectToHost(host, static_cast<quint16>(port));
     if (!sock.waitForConnected(5000)) {
@@ -325,9 +443,12 @@ BaichuanSession::LoginResult BaichuanSession::login(const QString &host, int por
     }
 
     const QByteArray replyXml = bc::xorCrypt(reply.body, reply.chId);
+    guard->report(bc::loginRefusal(reply.status), true, generation, password);
     if (reply.status != 200) {
-        out.failKind = loginFailKind(reply.status, replyXml);
-        out.error = failMessage(out.failKind);
+        out.failKind = loginFailKind(reply.status);
+        out.error = out.failKind == FailKind::Refused
+            ? QStringLiteral("the device refused the Baichuan login (status %1)").arg(reply.status)
+            : failMessage(out.failKind);
         return out;
     }
 

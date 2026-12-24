@@ -5,8 +5,12 @@
 #include "core/Paths.h"
 #include "core/SingleInstance.h"
 #include "core/Updater.h"
+#include "ui/SymbolFonts.h"
 #include "ui/AppControl.h"
 #include "ui/TrayIcon.h"
+#include "ui/WindowExposure.h"
+#include "ui/TimelineTrack.h"
+#include "ui/ToastQueue.h"
 #include "device/DeviceDiscovery.h"
 #include "device/DeviceManager.h"
 #include "device/EventManager.h"
@@ -53,12 +57,13 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("reolink-linux"));
     QCoreApplication::setApplicationName(QStringLiteral("reolink-client"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.3.6"));
+    QCoreApplication::setApplicationVersion(QStringLiteral("0.4.0"));
 
-    // Give the app a real identity in the taskbar/dock. setDesktopFileName lets
-    // Wayland compositors match the window to the installed .desktop file and
-    // pull its icon (the fix for the generic fallback glyph); setWindowIcon
-    // supplies the icon directly for X11 and environments without the install.
+    // Give the app a real identity in the taskbar/dock. setDesktopFileName
+    // lets Wayland compositors match the window to the installed .desktop
+    // file and pull its icon (the fix for the generic fallback glyph);
+    // setWindowIcon supplies the icon directly for X11 and environments
+    // without the install.
     QGuiApplication::setDesktopFileName(QStringLiteral("io.github.todesengelx.ReolinkLinux"));
     {
         QIcon icon;
@@ -70,14 +75,15 @@ int main(int argc, char *argv[])
 
     rl::installLogging();
     rl::StreamPlayer::routeFfmpegLogs();
+    rl::installSymbolFonts();
 
     // UI language: the one chosen in Settings → This PC → General, else the
-    // system locale (LANG / LC_MESSAGES). The .qm files are compiled from
-    // i18n/*.ts by qt_add_translations and embedded under :/i18n; without a
-    // match the English source strings are shown. Qt's own strings (standard
-    // dialog buttons etc.) come from the Qt installation. Both translators and
-    // the default locale must be set before the QML engine is created.
-    // The calendar's first weekday stays the system's either way (issue #46).
+    // system locale. The .qm files are compiled from i18n/*.ts by
+    // qt_add_translations and embedded under :/i18n; without a match the
+    // English source strings are shown. Qt's own strings (standard dialog
+    // buttons etc.) come from the Qt installation. Both translators and the
+    // default locale must be set before the QML engine is created. The
+    // calendar's first weekday stays the system's either way (issue #46).
     const QLocale systemLocale = QLocale::system();
     const QString languageChoice = rl::languageChoice();
     const QLocale uiLocale = rl::uiLocale(languageChoice, systemLocale);
@@ -178,11 +184,12 @@ int main(int argc, char *argv[])
     }
 
     // One client per session. Closing the window leaves the app monitoring in
-    // the tray, so relaunching from the launcher is routine — without this each
-    // relaunch built a second app (own tray icon, NVR login, decoder set) and
-    // they accumulated. Later launches raise the running window and exit.
-    // Skipped for --smoke so headless capture stays independent of any running
-    // client; RL_ALLOW_MULTI is the escape hatch for deliberately running two.
+    // the tray, so relaunching from the launcher is routine — without this
+    // each relaunch built a second app (own tray icon, NVR login, decoder
+    // set) and they accumulated. Later launches raise the running window and
+    // exit. Skipped for --smoke so headless capture stays independent of any
+    // running client; RL_ALLOW_MULTI is the escape hatch for deliberately
+    // running two.
     rl::SingleInstance instance;
     const bool guardInstance = !parser.isSet(smokeOption)
                                && !qEnvironmentVariableIsSet("RL_ALLOW_MULTI");
@@ -211,14 +218,20 @@ int main(int argc, char *argv[])
     rl::DeviceDiscovery discovery;
     rl::Updater updater;
     rl::TrayIcon tray;
+    rl::ToastQueue toasts;
     rl::AppControl appControl;
 
     qmlRegisterType<rl::StreamPlayer>("ReolinkApp.Core", 1, 0, "StreamPlayer");
+    qmlRegisterType<rl::WindowExposure>("ReolinkApp.Core", 1, 0, "WindowExposure");
+    qmlRegisterType<rl::TimelineTrack>("ReolinkApp.Core", 1, 0, "TimelineTrack");
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Devices", &devices);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Events", &events);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Discovery", &discovery);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Updater", &updater);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Tray", &tray);
+    // The main window's toast queue, shared so a page can claim a failure
+    // it shows itself (no catch-all toast on top).
+    qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Toasts", &toasts);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "App", &appControl);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Logs", rl::LogStore::instance());
 
@@ -236,16 +249,44 @@ int main(int argc, char *argv[])
     // ...and a specific Settings section (image, network, storage, app, ...).
     engine.rootContext()->setContextProperty(
         QStringLiteral("initialSettingsSection"), qEnvironmentVariable("RL_SETTINGS_SECTION"));
+    // ...on a given camera row (the Settings camera picker's index).
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("initialSettingsRow"), qEnvironmentVariableIntValue("RL_SETTINGS_ROW"));
+    // ...and Playback on a given camera row (the Playback camera picker's index).
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("initialPlaybackRow"), qEnvironmentVariableIntValue("RL_PLAYBACK_ROW"));
     engine.rootContext()->setContextProperty(
         QStringLiteral("mockRecordings"), qEnvironmentVariableIsSet("RL_MOCK_RECORDINGS"));
+    // ...and Playback's list mode (the cover grid) open.
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("playbackListMode"), qEnvironmentVariableIsSet("RL_PLAYBACK_LIST"));
+    // ...and the Events list scrolled to its end once loaded (paging check).
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("eventsScrollEnd"), qEnvironmentVariableIsSet("RL_EVENTS_SCROLL_END"));
+    // ...and the multi-day timeline's neighbour day (-1 / 1) loaded at start.
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("playbackAdjacentDay"), qEnvironmentVariableIntValue("RL_PLAYBACK_ADJACENT"));
     engine.rootContext()->setContextProperty(
         QStringLiteral("mockDoorbell"), qEnvironmentVariableIsSet("RL_MOCK_DOORBELL"));
     engine.rootContext()->setContextProperty(
         QStringLiteral("playbackAutoplay"), qEnvironmentVariableIsSet("RL_PLAYBACK_AUTOPLAY"));
     engine.rootContext()->setContextProperty(
         QStringLiteral("playbackGrid"), qEnvironmentVariableIsSet("RL_PLAYBACK_GRID"));
+    // The window's saved size and maximized state. A --smoke capture keeps
+    // the default size (and saves nothing) so screenshots don't depend on
+    // the copied profile; RL_RESTORE_GEOMETRY=1 restores it anyway, to test.
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("restoreWindowState"),
+        !parser.isSet(smokeOption) || qEnvironmentVariableIntValue("RL_RESTORE_GEOMETRY") == 1);
+    // Started hidden at login before the panel is up: stay hidden while
+    // waiting a little for the tray, then show the window if none came.
+    const bool wantHidden = parser.isSet(hiddenOption) && !parser.isSet(smokeOption);
+    if (wantHidden && !tray.available())
+        tray.waitForTray(10000);
+    engine.rootContext()->setContextProperty(
+        QStringLiteral("openDeviceDrawer"), qEnvironmentVariableIsSet("RL_OPEN_DRAWER"));
     engine.rootContext()->setContextProperty(QStringLiteral("startHidden"),
-                                             parser.isSet(hiddenOption) && tray.available());
+                                             wantHidden && (tray.available() || tray.waitingForTray()));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
                      [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.loadFromModule("ReolinkApp", "Main");
@@ -255,7 +296,9 @@ int main(int argc, char *argv[])
     // teardown (the destructors join them), leaving a process with no tray
     // icon and no window. An independent watchdog makes every quit exit:
     // the tray's Quit, a signal, and closing the last window when there is no
-    // tray (issue #59). SQLite/keyring writes are synchronous, so nothing is lost.
+    // tray (issue #59). SQLite writes are synchronous. Queued device writes
+    // and keyring saves run during teardown; if the watchdog has to cut them
+    // off it logs how many were left.
     static std::atomic_bool watchdogArmed{false};
     auto armQuitWatchdog = [] {
         if (watchdogArmed.exchange(true))
@@ -263,7 +306,10 @@ int main(int argc, char *argv[])
         std::thread([] {
             std::this_thread::sleep_for(std::chrono::seconds(3));
             // Reached only when graceful teardown stalled — worth knowing.
-            qCWarning(lcUi) << "shutdown stalled; forcing exit";
+            qCWarning(lcUi) << "shutdown stalled; forcing exit with"
+                            << rl::HostWriteQueue::outstanding() << "device writes and"
+                            << rl::DeviceManager::pendingKeyringWrites()
+                            << "keyring saves or removals not done";
             ::_exit(0);
         }).detach();
     };
@@ -316,6 +362,7 @@ int main(int argc, char *argv[])
         }
     };
     QObject::connect(&tray, &rl::TrayIcon::openRequested, &app, raiseWindow);
+    QObject::connect(&tray, &rl::TrayIcon::trayWaitTimedOut, &app, raiseWindow);
     // A second launch (launcher click, notification) reaches us here instead of
     // starting its own app; it forwarded its activation token so this raise is
     // allowed rather than suppressed as focus stealing.
@@ -332,11 +379,13 @@ int main(int argc, char *argv[])
     // Closing the window keeps the app in the tray only when the tray's "Keep
     // running when closed" is on; otherwise it quits. This used to follow the
     // tray alone, so with the setting off the window closed and the process
-    // stayed (issue #62). Main.qml hides instead of closing in the first case.
+    // stayed (issue #62). Main.qml hides instead of closing in the first
+    // case.
     auto syncQuitOnClose = [&app, &tray] {
         app.setQuitOnLastWindowClosed(!tray.available() || !tray.closeToTray());
     };
     syncQuitOnClose();
+    QObject::connect(&tray, &rl::TrayIcon::availableChanged, &app, syncQuitOnClose);
     QObject::connect(&tray, &rl::TrayIcon::closeToTrayChanged, &app, [&tray, syncQuitOnClose] {
         qCInfo(lcUi) << "keep running when closed:" << tray.closeToTray();
         syncQuitOnClose();
@@ -372,6 +421,16 @@ int main(int argc, char *argv[])
     if (parser.isSet(smokeOption)) {
         const QString outPath = parser.value(smokeOption);
         const int delayMs = parser.value(smokeDelayOption).toInt();
+        // RL_SMOKE_HEIGHT=<px>: a taller window, to capture cards below the fold.
+        if (const int h = qEnvironmentVariableIntValue("RL_SMOKE_HEIGHT"); h > 0)
+            if (!engine.rootObjects().isEmpty())
+                if (auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first()))
+                    window->resize(window->width(), h);
+        // RL_SMOKE_WIDTH=<px>: a narrower or wider window, for layout checks.
+        if (const int w = qEnvironmentVariableIntValue("RL_SMOKE_WIDTH"); w > 0)
+            if (!engine.rootObjects().isEmpty())
+                if (auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first()))
+                    window->resize(w, window->height());
         QTimer::singleShot(delayMs, &app, [&engine, outPath] {
             const QList<QObject *> roots = engine.rootObjects();
             int exitCode = 1;

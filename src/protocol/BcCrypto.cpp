@@ -112,4 +112,14 @@ QByteArray open(Cipher cipher, const QByteArray &in, const QByteArray &key, quin
     return seal(cipher, in, key, xorOffset); // XOR is its own inverse
 }
 
+int extEncryptLen(const QByteArray &ext)
+{
+    const QByteArray lower = ext.toLower();
+    const int p = lower.indexOf("<encryptlen>");
+    if (p < 0)
+        return 0;
+    const int q = lower.indexOf("</encryptlen>", p);
+    return q > p ? lower.mid(p + 12, q - p - 12).trimmed().toInt() : 0;
+}
+
 } // namespace rl::bc

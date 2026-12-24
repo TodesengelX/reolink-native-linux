@@ -22,25 +22,25 @@ concurrency:
 jobs:
   tests:
     name: build + tests (Ubuntu, pinned Qt)
-    # Pinned with the Qt below: Qt 6.7's headers don't link with GCC 15
-    # (duplicate QtPrivate::IsFloatType_v<_Float16>), and ubuntu-latest moved
-    # to 26.04 / GCC 15 in Nov 2026. 24.04 ships GCC 13, the last green setup.
+    # Pinned with the Qt below, the oldest one we support (Debian 13 has 6.8).
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install Qt 6
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.7.2'
+          version: '6.8.3'
           modules: 'qtmultimedia qtshadertools'
       - name: System deps
         run: |
           sudo apt-get update
           sudo apt-get install -y libavformat-dev libavcodec-dev libavutil-dev \
-            libswscale-dev libcurl4-openssl-dev libsecret-1-dev libsqlite3-dev
+            libswscale-dev libcurl4-openssl-dev libsecret-1-dev libsqlite3-dev libqrencode-dev \
+            liblz4-dev meson ninja-build
+          packaging/ci/build-webrtc-apm.sh
       - name: Configure + build
         run: |
-          cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DRL_REQUIRE_ALL_FEATURES=ON
           cmake --build build -j"$(nproc)"
       - name: Test
         # Qt needs a writable runtime dir; the single-instance test puts its
@@ -66,7 +66,7 @@ jobs:
           pacman -Syu --noconfirm --needed \
             base-devel cmake git ninja \
             qt6-base qt6-declarative qt6-multimedia qt6-shadertools qt6-tools \
-            ffmpeg curl libsecret sqlite
+            ffmpeg curl libsecret sqlite lz4 webrtc-audio-processing-1 qrencode
       - uses: actions/checkout@v4
       - name: Report the versions under test
         run: |

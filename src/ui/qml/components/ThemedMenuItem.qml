@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import ReolinkApp
 
-// A MenuItem matching the app theme; use inside ThemedMenu.
+// Use inside ThemedMenu.
 MenuItem {
     id: control
     implicitHeight: 32

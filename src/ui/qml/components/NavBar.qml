@@ -11,17 +11,63 @@ Rectangle {
 
     property int currentIndex: (typeof initialPage !== "undefined") ? initialPage : 0
     signal fullscreenRequested()
+    // Whether the device list beside the pages is shown; the button at the
+    // left end hides or shows it (Ctrl+B).
+    property bool sidebarShown: true
+    signal sidebarToggleRequested()
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: Theme.spacing * 2
+        anchors.leftMargin: Theme.spacing
         anchors.rightMargin: Theme.spacing * 2
         spacing: Theme.spacing
+
+        Rectangle {
+            width: 32
+            height: 32
+            radius: Theme.radius
+            color: sidebarArea.containsMouse ? Theme.surfaceAlt : "transparent"
+            // A window outline with its left column: filled while the list shows.
+            Rectangle {
+                id: sbFrame
+                anchors.centerIn: parent
+                width: 18; height: 14; radius: 2
+                color: "transparent"
+                border.color: Theme.textMuted
+                border.width: 1.5
+                Rectangle {
+                    x: 0; y: 0
+                    width: 6; height: parent.height
+                    radius: 2
+                    color: root.sidebarShown ? Theme.textMuted : "transparent"
+                    border.color: Theme.textMuted
+                    border.width: 1.5
+                }
+            }
+            MouseArea {
+                id: sidebarArea
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.sidebarToggleRequested()
+            }
+            ToolTip {
+                visible: sidebarArea.containsMouse
+                delay: 500
+                x: 0
+                y: parent.height + 6
+                contentItem: Text {
+                    text: root.sidebarShown ? qsTr("Hide device list (Ctrl+B)") : qsTr("Show device list (Ctrl+B)")
+                    color: Theme.text; font.pixelSize: Theme.fontCaption
+                }
+                background: Rectangle { color: Theme.surfaceAlt; border.color: Theme.border; radius: 4 }
+            }
+        }
 
         Text {
             text: qsTr("Reolink Client")
             color: Theme.accent
-            font.pixelSize: 16
+            font.pixelSize: Theme.fontHeading
             font.bold: true
         }
 
@@ -29,7 +75,7 @@ Rectangle {
         Text {
             text: "v" + Qt.application.version
             color: Theme.textMuted
-            font.pixelSize: 11
+            font.pixelSize: Theme.fontCaption
             Layout.alignment: Qt.AlignVCenter
             Layout.topMargin: 3
         }
@@ -44,7 +90,7 @@ Rectangle {
                 required property string modelData
                 Layout.fillHeight: true
                 implicitWidth: tabLabel.implicitWidth + Theme.spacing * 4
-                color: "transparent"
+                color: tabArea.containsMouse && root.currentIndex !== index ? Theme.navActive : "transparent"
 
                 Rectangle { // active-tab underline
                     anchors.bottom: parent.bottom
@@ -58,7 +104,7 @@ Rectangle {
                     anchors.centerIn: parent
                     text: parent.modelData
                     color: root.currentIndex === parent.index ? Theme.text : Theme.textMuted
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.fontTitle
                 }
                 // Unread badge on the Events tab (index 2).
                 Rectangle {
@@ -81,9 +127,19 @@ Rectangle {
                     }
                 }
                 MouseArea {
+                    id: tabArea
                     anchors.fill: parent
+                    hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: root.currentIndex = parent.index
+                }
+                ToolTip {
+                    visible: tabArea.containsMouse
+                    delay: 800
+                    x: (parent.width - width) / 2
+                    y: parent.height + 6
+                    contentItem: Text { text: "Ctrl+" + (index + 1); color: Theme.text; font.pixelSize: Theme.fontCaption }
+                    background: Rectangle { color: Theme.surfaceAlt; border.color: Theme.border; radius: 4 }
                 }
             }
         }
@@ -113,7 +169,7 @@ Rectangle {
                 delay: 500
                 x: (parent.width - width) / 2
                 y: parent.height + 6
-                contentItem: Text { text: qsTr("Fullscreen (F11)"); color: Theme.text; font.pixelSize: 11 }
+                contentItem: Text { text: qsTr("Fullscreen (F11)"); color: Theme.text; font.pixelSize: Theme.fontCaption }
                 background: Rectangle { color: Theme.surfaceAlt; border.color: Theme.border; radius: 4 }
             }
         }

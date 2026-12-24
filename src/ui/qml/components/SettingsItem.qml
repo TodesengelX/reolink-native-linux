@@ -10,6 +10,8 @@ Item {
     property string hint: ""
     property bool hintIsWarning: false
     property string tag: ""   // a small chip after the label, e.g. "This computer"
+    property color tagColor: Theme.scopeApp
+    property bool tagStrong: false // brighter fill, for status chips (On / Off)
     property int controlWidth: 0
     default property alias control: ctl.data
 
@@ -45,12 +47,13 @@ Item {
                 Rectangle {
                     visible: item.tag.length > 0
                     implicitWidth: tagText.implicitWidth + 14
-                    implicitHeight: 20
-                    radius: 10
-                    color: Qt.rgba(Theme.scopeApp.r, Theme.scopeApp.g, Theme.scopeApp.b, 0.14)
-                    border.color: Qt.rgba(Theme.scopeApp.r, Theme.scopeApp.g, Theme.scopeApp.b, 0.4)
+                    implicitHeight: item.tagStrong ? 22 : 20
+                    radius: implicitHeight / 2
+                    color: Qt.rgba(item.tagColor.r, item.tagColor.g, item.tagColor.b, item.tagStrong ? 0.85 : 0.14)
+                    border.color: Qt.rgba(item.tagColor.r, item.tagColor.g, item.tagColor.b, item.tagStrong ? 1 : 0.4)
                     Text { id: tagText; anchors.centerIn: parent; text: item.tag
-                           color: Theme.scopeApp; font.pixelSize: 11; font.weight: Font.DemiBold }
+                           color: item.tagStrong ? "white" : item.tagColor
+                           font.pixelSize: item.tagStrong ? 12 : 11; font.weight: item.tagStrong ? Font.Bold : Font.DemiBold }
                 }
                 Item { Layout.fillWidth: true }
             }

@@ -1,5 +1,7 @@
 #include "ReolinkHttpClient.h"
 
+#include "protocol/BcLoginGuard.h"
+
 #include "core/Log.h"
 
 #include <QElapsedTimer>
@@ -29,17 +31,17 @@ constexpr qsizetype kMaxResponseBytes = 8 * 1024 * 1024;
 
 void configureDeviceTls(void *curl)
 {
-    // Reolink devices ship self-signed certificates; the official client accepts
-    // them. TODO(security, DESIGN §10): trust-on-first-use certificate pinning.
+    // Reolink devices ship self-signed certificates; they are accepted.
+    // TODO(security, DESIGN §10): trust-on-first-use certificate pinning.
     curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0L);
     curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0L);
-    // Ubuntu/Debian build OpenSSL at SECLEVEL=2, which refuses the 1024-bit DH
-    // params of older firmware ("dh key too small" -> CURLE_SSL_CONNECT_ERROR),
-    // making such cameras unreachable over HTTPS. Level 1 accepts them; the
-    // negotiation still picks the strongest suite both ends support.
-    // "@SECLEVEL" is OpenSSL syntax: a libcurl on another TLS backend (Debian's
-    // libcurl4-gnutls-dev, say) rejects the whole list and every HTTPS
-    // connection fails, so set it only where it means something.
+    // Ubuntu/Debian build OpenSSL at SECLEVEL=2, which refuses the 1024-bit
+    // DH params of older firmware, making such cameras unreachable over
+    // HTTPS. Level 1 accepts them; the negotiation still picks the strongest
+    // suite both ends support. "@SECLEVEL" is OpenSSL syntax: a libcurl on
+    // another TLS backend (Debian's libcurl4-gnutls-dev, say) rejects the
+    // whole list and every HTTPS connection fails, so set it only where it
+    // means something.
     static const bool openssl = [] {
         const curl_version_info_data *v = curl_version_info(CURLVERSION_NOW);
         return v && v->ssl_version && std::strncmp(v->ssl_version, "OpenSSL/", 8) == 0;
@@ -60,7 +62,6 @@ size_t writeToByteArray(char *ptr, size_t size, size_t nmemb, void *userdata)
 {
     auto *out = static_cast<QByteArray *>(userdata);
     const qsizetype incoming = static_cast<qsizetype>(size * nmemb);
-    // Cap the buffer so a hostile/broken device can't drive us to bad_alloc.
     if (out->size() + incoming > kMaxResponseBytes)
         return 0; // signals an error to libcurl, aborting the transfer
     out->append(ptr, incoming);
@@ -321,6 +322,15 @@ QByteArray ReolinkHttpClient::fetchSnapshot(int channel, QString *error)
     return {};
 }
 
+void ReolinkHttpClient::dropToken(const QString &token)
+{
+    QMutexLocker lock(&m_mutex);
+    if (!token.isEmpty() && m_token == token) {
+        m_token.clear();
+        m_tokenExpiry = {};
+    }
+}
+
 QString ReolinkHttpClient::token()
 {
     QMutexLocker lock(&m_mutex);
@@ -344,13 +354,26 @@ void ReolinkHttpClient::setFailKind(FailKind kind)
     m_failKind = kind;
 }
 
-bool ReolinkHttpClient::loginLocked(QString *error)
+bool ReolinkHttpClient::loginNow(QString *error, bc::LoginTurn *turn)
 {
+    // Called with m_loginMutex held, m_mutex NOT held: the request can take
+    // up to kTotalTimeoutSec, and token() must not wait for it. State is
+    // written under m_mutex afterwards.
+    // The answer goes to the account's guard: through the turn when this
+    // login took one, directly otherwise (a validation's own client).
+    const auto guard = bc::LoginGuard::of(m_host, m_username);
+    const quint64 generation = guard->generation();
+    auto report = [&](bc::LoginRefusal result) {
+        if (turn)
+            turn->answer(result);
+        else
+            guard->report(result, true, generation, m_password);
+    };
     const QString url = api::apiUrl(m_host, m_port, m_https, QStringLiteral("Login"));
     const Json body = api::loginBody(m_username, m_password);
     const HttpResponse resp = post(url, QByteArray::fromStdString(body.dump()));
     if (!resp.ok) {
-        // Note: called with m_mutex already held — set the kind directly.
+        QMutexLocker lock(&m_mutex);
         m_failKind = FailKind::Transport;
         if (error)
             *error = resp.error;
@@ -367,30 +390,47 @@ bool ReolinkHttpClient::loginLocked(QString *error)
         if (login.wrongPassword && login.remainingAttempts >= 0)
             msg += QStringLiteral(" (%1 attempts left before lockout)")
                        .arg(login.remainingAttempts);
-        // Every rejection except a malformed response is a credentials problem
-        // (wrong password, unknown user). remain_times 0 means the firmware has
-        // locked the account.
+        // Only a wrong password (rspCode -502) is a credentials problem;
+        // remain_times 0 with it means the firmware has locked the account.
+        // Any other refusal is retried a few times only (bc::LoginGuard).
+        FailKind kind;
         if (login.error.contains(QLatin1String("response"), Qt::CaseInsensitive))
-            m_failKind = FailKind::Protocol;
+            kind = FailKind::Protocol;
         else if (login.wrongPassword && login.remainingAttempts == 0)
-            m_failKind = FailKind::Locked;
+            kind = FailKind::Locked;
+        else if (login.wrongPassword)
+            kind = FailKind::Auth;
         else
-            m_failKind = FailKind::Auth;
+            kind = FailKind::Refused;
+        {
+            QMutexLocker lock(&m_mutex);
+            m_failKind = kind;
+            if (kind == FailKind::Auth || kind == FailKind::Locked) {
+                m_loginLatched = true; // see ensureLogin
+                m_latchedError = msg;
+            }
+            if (m_loggedLoginError != msg) {
+                m_loggedLoginError = msg;
+                qCWarning(lcProto) << m_host << "login rejected:" << msg;
+            }
+        }
+        if (kind != FailKind::Protocol)
+            report(kind == FailKind::Locked ? bc::LoginRefusal::Locked
+                   : kind == FailKind::Auth  ? bc::LoginRefusal::Password
+                                             : bc::LoginRefusal::Other);
         if (error)
             *error = msg;
-        if (m_loggedLoginError != msg) {
-            m_loggedLoginError = msg;
-            qCWarning(lcProto) << m_host << "login rejected:" << msg;
-        }
         return false;
     }
-    m_failKind = FailKind::None;
-    m_token = login.token;
+    report(bc::LoginRefusal::None);
     // Fall back to the documented 3600s when firmware omits/zeros the lease, then
     // subtract the refresh margin and floor it so a session never expires instantly
     // (which would otherwise trigger a login storm).
     const int reported = login.leaseTimeSec > 0 ? login.leaseTimeSec : kDefaultLeaseSec;
     const int lease = qMax(kLeaseFloorSec, reported - kLeaseMarginSec);
+    QMutexLocker lock(&m_mutex);
+    m_failKind = FailKind::None;
+    m_token = login.token;
     m_tokenExpiry = QDateTime::currentDateTimeUtc().addSecs(lease);
     if (!m_loggedLoginError.isEmpty())
         qCInfo(lcProto) << m_host << "login works again";
@@ -399,12 +439,53 @@ bool ReolinkHttpClient::loginLocked(QString *error)
     return true;
 }
 
+bool ReolinkHttpClient::loginUsableLocked(QString *error) const
+{
+    if (m_loginLatched && error)
+        *error = m_latchedError;
+    return !m_loginLatched;
+}
+
 bool ReolinkHttpClient::ensureLogin(QString *error)
 {
-    QMutexLocker lock(&m_mutex);
-    if (tokenValidLocked())
-        return true;
-    return loginLocked(error);
+    {
+        QMutexLocker lock(&m_mutex);
+        if (tokenValidLocked())
+            return true;
+        // The device rejected this login: don't send it again (polls and
+        // settings would otherwise log in every 10 s towards a lockout).
+        if (!loginUsableLocked(error))
+            return false;
+    }
+    // One login at a time from this client. Neither this nor the turn below
+    // is waited for under m_mutex: token() (the GUI thread's playback URLs)
+    // only ever takes m_mutex briefly.
+    QMutexLocker loginLock(&m_loginMutex);
+    {
+        QMutexLocker lock(&m_mutex);
+        if (tokenValidLocked())
+            return true; // logged in by the thread this one waited for
+        if (!loginUsableLocked(error))
+            return false;
+    }
+    if (m_ignoreBlock)
+        return loginNow(error, nullptr); // a validation: no turn, never blocked
+    // The account's turn, shared with its native logins (bc::LoginGuard).
+    bc::LoginTurn turn(m_host, m_username, m_password);
+    if (!turn.mayLogIn()) {
+        const bc::LoginRefusal why = turn.why();
+        QMutexLocker lock(&m_mutex);
+        m_failKind = why == bc::LoginRefusal::Locked ? FailKind::Locked
+                   : why == bc::LoginRefusal::Other  ? FailKind::Refused
+                   : why == bc::LoginRefusal::None   ? FailKind::Transport // released
+                                                     : FailKind::Auth;
+        if (error)
+            *error = why == bc::LoginRefusal::None
+                         ? QStringLiteral("another login to the device got no answer; try again later")
+                         : QStringLiteral("the device refused this login; not logging in again");
+        return false;
+    }
+    return loginNow(error, &turn);
 }
 
 void ReolinkHttpClient::logout()

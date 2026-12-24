@@ -8,6 +8,9 @@
 #include <QLockFile>
 #include <QStandardPaths>
 
+#include <cerrno>
+#include <poll.h>
+#include <sys/socket.h>
 #include <unistd.h>
 
 namespace rl {
@@ -15,6 +18,28 @@ namespace {
 // Long enough to cover a loaded machine, short enough that a stale socket
 // doesn't visibly delay startup.
 constexpr int kConnectTimeoutMs = 500;
+// Longer than a quitting copy can take: its own watchdog ends it after 3 s.
+constexpr int kAnswerTimeoutMs = 5000;
+
+// True if the running copy went away without reading what was sent to it.
+// One that is quitting still accepts connections (the kernel does that) but
+// never reads them, and its exit resets this one. One that is alive reads the
+// message and then closes its end normally.
+bool closedUnread(int fd)
+{
+    if (fd < 0)
+        return false;
+    ::shutdown(fd, SHUT_WR);
+    pollfd p{fd, POLLIN, 0};
+    int n;
+    do {
+        n = ::poll(&p, 1, kAnswerTimeoutMs);
+    } while (n < 0 && errno == EINTR);
+    if (n <= 0)
+        return false; // alive but busy; it gets the message later
+    char c;
+    return ::recv(fd, &c, 1, 0) < 0 && errno == ECONNRESET;
+}
 } // namespace
 
 SingleInstance::SingleInstance(QObject *parent) : QObject(parent) {}
@@ -51,6 +76,14 @@ bool SingleInstance::acquire(bool startHidden)
             msg = QByteArray("ACTIVATE ") + qgetenv("XDG_ACTIVATION_TOKEN");
         sock.write(msg + '\n');
         sock.waitForBytesWritten(kConnectTimeoutMs);
+        lock.unlock(); // the wait below must not hold up other launches
+        // An update starts the new version while the old one is still closing.
+        // Handing over to that one would leave no app running at all.
+        if (closedUnread(static_cast<int>(sock.socketDescriptor()))) {
+            qCInfo(lcCore) << "the running copy was closing; starting instead";
+            sock.abort();
+            return acquire(startHidden);
+        }
         sock.disconnectFromServer();
         return false;
     }

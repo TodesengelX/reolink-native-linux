@@ -7,11 +7,9 @@ import ReolinkApp.Core
 // Progress window for a clip export. Closing it while the export runs only
 // hides the window: the export carries on and the page's status line reports
 // the result. When it finishes the saved file and its folder can be opened.
-Dialog {
+AppDialog {
     id: dialog
-    modal: true
     width: 460
-    anchors.centerIn: Overlay.overlay
     closePolicy: Popup.CloseOnEscape
 
     // "running" | "done" | "failed"
@@ -20,6 +18,7 @@ Dialog {
     property string summary: ""    // what is being saved, e.g. "Front Yard · 14:02–14:12 · HD"
     property string folder: ""     // where it goes
     property string filePath: ""   // the saved file, once done
+    property var morePaths: []     // a dual-lens camera's other file (Camera 2)
     property string error: ""
 
     signal cancelRequested()
@@ -30,13 +29,15 @@ Dialog {
         summary = summaryText;
         folder = folderPath;
         filePath = "";
+        morePaths = [];
         error = "";
         open();
     }
-    function finish(path) {
+    function finish(path, others) {
         phase = "done";
         progress = 1;
         filePath = path;
+        morePaths = others || [];
         var slash = path.lastIndexOf("/");
         if (slash > 0)
             folder = path.slice(0, slash);
@@ -48,16 +49,8 @@ Dialog {
     function fileUrl(p) { return "file://" + encodeURI(p); }
 
     title: phase === "running" ? qsTr("Exporting clip…")
-         : phase === "done" ? qsTr("Clip saved")
+         : phase === "done" ? (morePaths.length > 0 ? qsTr("Clips saved") : qsTr("Clip saved"))
          : qsTr("Export failed")
-
-    background: Rectangle { color: Theme.surface; border.color: Theme.border; radius: Theme.radius }
-    header: Text {
-        text: dialog.title
-        color: Theme.text; font.pixelSize: 14; font.bold: true
-        wrapMode: Text.WordWrap
-        topPadding: 16; leftPadding: 16; rightPadding: 16
-    }
 
     component DlgBtn: Rectangle {
         property string label: ""
@@ -70,7 +63,7 @@ Dialog {
         Text { id: btnTxt; anchors.centerIn: parent; text: parent.label
                color: parent.primary ? "white" : Theme.text; font.pixelSize: 12 }
         HoverHandler { id: btnHover }
-        TapHandler { onTapped: parent.clicked() }
+        TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: parent.clicked() }
     }
 
     ColumnLayout {
@@ -114,7 +107,9 @@ Dialog {
         Text {
             Layout.fillWidth: true
             text: dialog.phase === "done"
-                  ? qsTr("Saved to %1").arg(dialog.filePath)
+                  ? (dialog.morePaths.length > 0
+                     ? qsTr("Saved to %1 and %2").arg(dialog.filePath).arg(dialog.morePaths.join(", "))
+                     : qsTr("Saved to %1").arg(dialog.filePath))
                   : dialog.phase === "failed" ? dialog.error
                   : qsTr("Saving to %1. You can close this window; the export keeps going.")
                         .arg(dialog.folder)
@@ -139,9 +134,14 @@ Dialog {
             }
             DlgBtn {
                 visible: dialog.phase === "done"
-                label: qsTr("Open file")
+                label: dialog.morePaths.length > 0 ? qsTr("Open Camera 1") : qsTr("Open file")
                 primary: true
                 onClicked: Qt.openUrlExternally(dialog.fileUrl(dialog.filePath))
+            }
+            DlgBtn {
+                visible: dialog.phase === "done" && dialog.morePaths.length > 0
+                label: qsTr("Open Camera 2")
+                onClicked: Qt.openUrlExternally(dialog.fileUrl(dialog.morePaths[0]))
             }
             DlgBtn {
                 label: qsTr("Close")

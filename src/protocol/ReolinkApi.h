@@ -9,14 +9,15 @@
 
 namespace rl {
 
-// Pure request-building and response-parsing for the Reolink HTTP-CGI JSON API.
-// No I/O here — everything is unit-testable. Transport lives in ReolinkHttpClient.
-//
-// Wire shape (from the official API guide and reolink_aio):
+// Pure request-building and response-parsing for the Reolink HTTP-CGI JSON
+// API. No I/O here — everything is unit-testable. Transport lives in
+// ReolinkHttpClient.
+// Wire shape.
 //   POST http(s)://host:port/cgi-bin/api.cgi?cmd=<FirstCmd>&token=<token>
-//   body: JSON array of {"cmd": ..., "action": 0|1, "param": {...}}
-//   response: JSON array of {"cmd": ..., "code": 0, "value": {...}}
-//        or   {"cmd": ..., "code": 1, "error": {"rspCode": <neg>, "detail": "..."}}
+//   body: JSON array of {"cmd"..., "action": 0|1, "param": {...}} response:
+//   JSON array of {"cmd"..., "code": 0, "value": {...}}
+//        or {"cmd"..., "code": 1, "error": {"rspCode": <neg>, "detail":
+//        "..."}}
 namespace api {
 
 // rspCode values observed across firmware (behaviors validated against reolink_aio/HA;
@@ -69,8 +70,8 @@ struct LoginResult {
 };
 LoginResult parseLogin(const QByteArray &body);
 
-// rtsp://user:pass@host:554/<codec>Preview_<NN>_<main|sub>
-// channel is 0-based (as the HTTP API uses); the RTSP path is 1-based zero-padded.
+// rtsp://user:pass@host:554/<codec>Preview_<NN>_<main|sub> channel is 0-based
+// (as the HTTP API uses); the RTSP path is 1-based zero-padded.
 QString rtspUrl(const QString &host, const QString &username, const QString &password,
                 int channel = 0, bool mainStream = true, const QString &codec = QStringLiteral("h264"),
                 int port = 554);
@@ -107,7 +108,7 @@ Json startZoomFocus(int channel, const QString &op, int pos);
 Json setPtzPreset(int channel, int id, bool enable, const QString &name = QString());
 // Guard position: "toPos" goes there, "setPos" saves the current position.
 Json ptzGuardCommand(int channel, const QString &cmdStr);
-// (Its options go over Baichuan: BaichuanControl::ptzGuardOptionsXml.)
+// (Its options go over Baichuan: bcptz::guardXml, cmd 331.)
 // SetAiCfg with only the given fields (e.g. bSmartTrack, trackType) plus channel.
 Json setAiCfg(int channel, const Json &fields);
 
@@ -118,15 +119,14 @@ QString snapUrl(const QString &host, int port, bool https, int channel, const QS
 
 // ---- Capabilities (GetAbility) --------------------------------------------
 // Per-channel capability flags parsed from Ability.abilityChn[i]. Field names
-// follow reolink_aio. Physical visible-light support is tri-state because older
-// firmware frequently exposes generic WhiteLed configuration even when no lamp
-// exists. Unknown must never be promoted to Supported by such weak metadata.
-//
-// Reolink's own BCSDK models white illumination in two independent dimensions:
-// whether a controllable light exists, and what product/UI type that light is.
-// The transport still uses historical names such as WhiteLed/FloodlightManual for
-// BOTH spotlights and floodlights, so never infer the semantic type from a command
-// or support-flag name alone.
+// follow reolink_aio. Physical visible-light support is tri-state because
+// older firmware frequently exposes generic WhiteLed configuration even when
+// no lamp exists. Unknown must never be promoted to Supported by such weak
+// metadata.
+// Whether a controllable light exists, and what product/UI type that light
+// is. The transport still uses historical names such as
+// WhiteLed/FloodlightManual for BOTH spotlights and floodlights, so never
+// infer the semantic type from a command or support-flag name alone.
 enum class LightType : int {
     Unknown = -1,
     Spotlight = 0,
@@ -149,6 +149,30 @@ LightSupport resolvedLightSupport(LightSupport httpSupport, LightSupport nativeS
 LightType resolvedLightType(LightSupport support, LightType reportedType);
 inline bool hasVisibleLight(LightSupport support) { return support == LightSupport::Supported; }
 
+// One lens's PTZ abilities, from its cmd-199 <subItem> (see
+// bcptz::ptzAbility for the rules).
+struct LensPtz {
+    bool pt = false;       // pans and/or tilts
+    bool zoom = false;     // optical zoom and focus
+    bool speed = false;    // moves take a speed
+    bool preset = false;
+    bool patrol = false;
+    bool presetImage = false; // presets keep a picture on the device
+    bool patrolSettings = false; // The patrol settings page
+    bool pinpoint = false; // a click on its picture aims the other lens
+    bool selfTest = false;       // PTZ self test, "Calibrate" (bcptz::calibrationAbilities)
+    bool posCalibration = false; // pinpoint (position) calibration, cmd 834
+    bool panoramaStitch = false; // PTZ panorama stitch, wire 811 (bcptz::calibrationAbilities)
+    // Tap-to-focus on its picture and 3D location.
+    bool manualFocus = false;
+    bool location3D = false;
+    // Per-preset / home focus area (lenses 0 and 1 only).
+    bool roiConfig = false;
+    // Zoom by multiples, "Quick Zoom" + scale ruler (cmds 812/813).
+    bool zoomMultiple = false;
+    int direction = 0;     // 255 eight-way, 201 four-way, 9 up/down, 192 left/right, 0 none
+};
+
 struct ChannelCaps {
     bool ptz = false;
     bool ptzPreset = false;
@@ -156,10 +180,40 @@ struct ChannelCaps {
     bool focus = false;
     bool ptzSpeed = false;      // PtzCtrl honours `speed`
     bool ptzDiagonal = true;    // LeftUp etc.; off when native ptzControl says so
+    // Directions the pad offers, as LensPtz::direction; -1 = not reported
+    // (HTTP-only devices: eight-way unless ptzDiagonal is off).
+    int ptzDirection = -1;
     bool ptz3D = false;         // 3D positioning (Set3DPos / Baichuan 445)
     bool autoFocus = false;     // auto focus can be switched (Baichuan 224/225)
+    // Focus Settings rows (bcptz::focusAbilities): Default Focus Mode (cmds
+    // 707/708) and Night Mode Focus enhancement (cmds 453/454).
+    bool focusDefaultMode = false;
+    bool focusAlgorithm = false;
+    // Live tap-to-focus (cmd 709) on a single-lens channel: its own
+    // <ptzControl> bit 14; lenses: LensPtz.
+    bool ptzManualFocus = false;
+    // Per-preset / home focus area on a single-lens channel: its own
+    // <ptzControl> bit 13; lenses: LensPtz.
+    bool ptzRoiConfig = false;
+    // Zoom multiples on a single-lens channel: its own <ptzControl> bit 19;
+    // lenses: LensPtz.
+    bool ptzZoomMultiple = false;
+    bool trackShelter = false;
     bool zoomFocusPos = false;  // absolute zoom/focus positions (sliders)
     bool ptzPatrol = false;
+    bool ptzPresetImage = false; // see LensPtz::presetImage
+    bool ptzPatrolSettings = false; // see LensPtz::patrolSettings
+    bool ptzOneKeyCruise = false; // one-key sweep (<ptzPatrol> bit 4, channel or a lens)
+    bool hostIsIpc = false;      // a standalone camera (bcptz::isIpcHost), from cmd 199
+    // PTZ calibration (bcptz::calibrationAbilities): the self test
+    // ("Calibrate"), pinpoint calibration data (cmd 834) and auto
+    // calibration ("Pinpoint Calibration", cmds 842-844); per lens in lensPtz.
+    bool ptzSelfTest = false;
+    bool ptzPosCalibration = false;
+    // PTZ panorama stitch, wire 811: the channel record's own <ptzControl>
+    // bit 18; lenses: LensPtz.
+    bool ptzPanoramaStitch = false;
+    bool ptAutoCalibration = false;
     bool aiTrack = false;       // AI auto-tracking (SetAiCfg bSmartTrack)
     bool ai = false;
     bool aiPeople = false;
@@ -167,13 +221,77 @@ struct ChannelCaps {
     bool aiDogCat = false;
     bool audio = false;
     bool talk = false; // two-way audio (verified per-channel on real firmware)
+    bool voiceChanger = false; // cmd-199 <ipcAudioTalk> bit 1
     bool siren = false;
     LightSupport lightSupport = LightSupport::Unknown; // physical visible illuminator support
     LightType lightType = LightType::Unknown;
     bool lightBrightness = false; // valid for UI only when lightSupport is Supported
     bool battery = false;
+    // The host's cmd-199 <previewReplayLimit> bit 0, from login (the
+    // online-time timeout picks what to close by it).
+    bool previewReplayLimit = false;
+    // Privacy Mode: the channel's cmd-199 <remoteAbility> bit 0: the live
+    // view's privacy overlay and the device list's privacy button.
+    bool sleepMode = false;
+    // (bcfeatures::rfConfigAbility): the device's for a standalone camera's
+    // row, the channel's behind an NVR / hub. The device list's PIR switch.
+    bool rfConfig = false;
     bool doorbell = false;
     bool supportsBalanced = false; // exposes a third ("Balanced") stream
+    // Lenses served on this one channel: 2 for a dual-lens camera behind an
+    // NVR / Home Hub, else 1.
+    int lensCount = 1;
+    // The channel's cmd-199 <subItem> count. 0 = none / not read.
+    int subItems = 0;
+    // Per lens (index = sub-channel), when the device reports its subItems.
+    QVector<LensPtz> lensPtz;
+    // Each lens's type from cmd 738 (bcptz::effectiveLensType: "wide",
+    // "telephoto" or "track").
+    QStringList lensTypes;
+    // The second lens plays back in clear (externStream), not just fluent
+    // (mobileStream).
+    bool replayExternStream = false;
+    bool multiStreamReplay = false;
+    bool deleteRecord = false;
+    // The playback page's storage switch (NVR / Home Hub vs the camera's SD
+    // card).
+    bool replayIpc = false;
+    // Lenses whose recordings play in the tracking (featureTrack) stream:
+    // bcfeatures::replayFeatureTrackLenses (bit 0 lens 1, bit 1 an NVR
+    // binocular channel's lens 2). The playback page's "Auto Framing".
+    int replayFeatureTrack = 0;
+    // With a fisheye picture type in the frames, the playback page's "Modes"
+    // (fish mode) button and dewarped views.
+    bool fishEye = false;
+    // Playback covers (wire 298): bcfeatures::playbackCoverCaps, bit 0 the
+    // device (or a Home Hub / base station), bit 1 the channel's SD-card
+    // files.
+    int playbackCover = 0;
+    // The faster (zip) searches, wire 808/809: bcfeatures::evtFileFasterCaps,
+    // bit 0 the host (hub disk), bit 1 the channel (its SD card).
+    int evtFileFaster = 0;
+    // Playback speed-up (2x..16x): bcfeatures::replaySpeedCaps, bit 0 the
+    // host (its disk), bit 1 the channel (its SD card).
+    int replaySpeed = 0;
+    int replayV2 = 0;
+    // The host is a Home Hub (device type 13): its cameras' requests carry
+    // the camera's <uid>.
+    bool homeHubHost = false;
+    // A cover is fetched from the sub stream, else the main one.
+    bool previewSubStream = true;
+    // -1 when the device didn't report it. (The X16 on an NVR reports
+    // 0x1DFB7: people, vehicle and dog/cat.)
+    int aiTypes = -1;
+    // Where the horizontal tracking range lives (bcptz::trackLimitLens): a
+    // lens of this channel, -1 the channel itself, -2 not supported.
+    int trackLimitLens = -2;
+    // The cmd-199 half of Sports Mode support (bcfeatures::sportRecordAbilityBit):
+    // the live view listens for its status pushes (cmd 860) only then.
+    bool sportRecord = false;
+    // A standalone device's login DeviceInfo <type> as
+    // bcfeatures::deviceTypeCode (11 light, 14 repeater: no video). 0 =
+    // unknown, or a channel behind an NVR / hub.
+    int deviceType = 0;
 };
 struct Capabilities {
     bool valid = false;
@@ -215,6 +333,7 @@ struct ChannelInfo {
     QString name;
     bool online = false;
     QString uid; // per-camera UID (for P2P), may be empty
+    QString model; // "typeInfo": the camera's model, may be empty
 };
 QVector<ChannelInfo> parseChannelStatus(const Json &value);
 
@@ -228,6 +347,11 @@ struct DetectionState {
     bool person = false;
     bool vehicle = false;
     bool pet = false;
+    // Only the Baichuan alarm report (wire 33) has these; the HTTP poll
+    // leaves them off.
+    bool face = false;
+    bool package = false;
+    bool visitor = false;
 };
 bool parseMdState(const Json &value);              // GetMdState -> motion bool
 DetectionState parseAiState(const Json &value);    // GetAiState -> per-type flags
@@ -266,29 +390,29 @@ struct SearchResult {
 };
 SearchResult parseSearch(const Json &value);
 
-// HTTP-FLV playback stream for an NVR recording (verified on RLN8-410):
+// HTTP-FLV playback stream for an NVR recording (verified on RLN8-410).
 //   <scheme>://host/flv?port=1935&app=bcs&stream=playback.bcs&channel=N
-//     &type=0|1&start=YYYYMMDDHHMMSS&seek=0&user=U&password=P
-// `start` MUST be the PlaybackTime of a recording FILE BOUNDARY — the NVR rejects
-// an arbitrary mid-file start (empty response). Use `seekSecs` to play from an
-// offset into that file. `start` is the NVR's playback reference clock (leads
-// wall-clock StartTime by the device's UTC offset); passing wall-clock StartTime
-// also fails. PlaybackTime + `type` mapping confirmed against the NVR's own web
-// client (PlayerPlayback.constructH5Url + EnumRTMPStreamType).
-// mainStream picks type=0 (main) vs type=1 (sub). Credentials are embedded
-// (openable directly by libavformat) — callers must redact them from logs.
-// When token is non-empty it is used (reuses the app's session, avoiding a
-// second login the NVR may reject); otherwise user/password are embedded.
+//     &type=0|1&start=YYYYMMDDHHMMSS&seek=0&user=U&password=P `start` MUST be
+//     the PlaybackTime of a recording FILE BOUNDARY — the NVR rejects an
+//     arbitrary mid-file start (empty response). Use `seekSecs` to play from
+//     an offset into that file. `start` is the NVR's playback reference clock
+//     (leads wall-clock StartTime by the device's UTC offset); passing
+//     wall-clock StartTime also fails. PlaybackTime + `type` mapping
+//     confirmed against the NVR's own web client. mainStream picks type=0
+//     (main) vs type=1 (sub). Credentials are embedded (openable directly by
+//     libavformat) — callers must redact them from logs. When token is
+//     non-empty it is used (avoiding a second login the NVR may reject);
+//     otherwise user/password are embedded.
 QString playbackFlvUrl(const QString &host, int port, bool https, int channel,
                        bool mainStream, const QDateTime &start, const QString &username,
                        const QString &password, const QString &token = {}, int seekSecs = 0);
 
-// ---- Full-resolution clip download (NvrDownload + Download) ----------------
-// HTTP-FLV can't carry the HEVC main stream, so full-res playback goes through
-// the clip-download path the official client uses: NvrDownload enumerates the
-// clip(s) covering [start,end] (local time), then downloadUrl() fetches one.
-// The endpoint does NOT support HTTP range, so the whole clip must be fetched to
-// disk before a demuxer can open it (its moov box is at the end and unseekable).
+// ---- Full-resolution clip download (NvrDownload + Download) ---------------
+// HTTP-FLV can't carry the HEVC main stream, so full-res playback goes
+// through a clip download: NvrDownload enumerates the clip(s) covering
+// [start,end] (local time), then downloadUrl() fetches one. The endpoint does
+// NOT support HTTP range, so the whole clip must be fetched to disk before a
+// demuxer can open it (its moov box is at the end and unseekable).
 Json nvrDownloadBody(int channel, const QDateTime &start, const QDateTime &end,
                      const QString &streamType = QStringLiteral("main"));
 

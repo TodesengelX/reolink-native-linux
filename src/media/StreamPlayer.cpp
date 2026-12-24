@@ -2,6 +2,9 @@
 
 #include "core/Log.h"
 #include "core/Paths.h"
+#include "media/AvFrameVideoBuffer.h"
+#include "media/StreamRetry.h"
+#include "protocol/BcLoginGuard.h"
 
 #include <QMutex>
 #include <QMutexLocker>
@@ -10,6 +13,8 @@
 #include <QAudioSink>
 #include <QDateTime>
 #include <QDeadlineTimer>
+#include <QImage>
+#include <QRegularExpression>
 #include <QElapsedTimer>
 #include <QSettings>
 #include <QThread>
@@ -21,6 +26,7 @@
 
 #include <cmath>
 #include <cstring>
+#include <optional>
 #include <vector>
 
 extern "C" {
@@ -123,6 +129,10 @@ constexpr int kReadStallTimeoutMs = 10000; // §5.8 watchdog: no packet in 10s �
 constexpr qint64 kDecodedFrameStallTimeoutUs = 15000000; // packets but no usable frames → reconnect
 constexpr int kBackoffStartMs = 1000;
 constexpr int kBackoffCapMs = 30000;
+// A GPU-decoded stream hidden this long drops to keyframes too: a short hide
+// (a glance at another desktop) comes back on the very next frame, a long one
+// (minimized for the night) stops paying for full decoding.
+constexpr qint64 kLongHiddenUs = 20000000;
 // Time a stopping session gets to close politely (RTSP TEARDOWN).
 constexpr int kCloseTimeoutMs = 1000;
 
@@ -269,6 +279,11 @@ QVideoFrameFormat::PixelFormat mapPixelFormat(int avFormat)
 // then cancels itself if the player is destroyed before the event is delivered.
 void postState(const std::shared_ptr<Session> &s, State st, const QString &err)
 {
+    // A packet source whose native login was refused ends in whatever error
+    // the demuxer makes of the cut-off stream; runWorker reports the real
+    // reason (reportAuthFailure) instead.
+    if (st == State::Error && s->packetAuthError.load() && !s->authRejected.load())
+        return;
     QMutexLocker lock(&s->backMutex);
     if (!s->player)
         return;
@@ -287,19 +302,34 @@ void postFramesTick(const std::shared_ptr<Session> &s)
 }
 
 // Deliver a decoded frame to the QML-owned sink, on the GUI thread where the sink
-// lives and is destroyed (finding: cross-thread sink teardown race).
-void deliverFrame(const std::shared_ptr<Session> &s, const QVideoFrame &frame)
+// lives and is destroyed (finding: cross-thread sink teardown race). Frames go
+// through the session's one-place slot: while the GUI thread is busy, a newer
+// frame replaces the waiting one instead of queueing behind it, so a stall
+// holds one frame per stream (12 MB at 4K), not one per frame decoded.
+void deliverFrame(const std::shared_ptr<Session> &s, QVideoFrame frame)
 {
+    if (!s->frameSlot.put(std::move(frame)))
+        return; // a call is already queued; it will show this frame
     QMutexLocker lock(&s->backMutex);
     if (!s->player)
         return;
     StreamPlayer *p = s->player;
     QMetaObject::invokeMethod(
         p,
-        [s, frame] {
+        [s, p] {
+            std::optional<QVideoFrame> next = s->frameSlot.take();
+            if (!next)
+                return;
+            // A session the player has since stopped (or replaced) must not
+            // paint its last frame over the new stream.
+            {
+                QMutexLocker backLock(&s->backMutex);
+                if (s->player != p)
+                    return;
+            }
             QMutexLocker sinkLock(&s->sinkMutex);
             if (s->sink)
-                s->sink->setVideoFrame(frame);
+                s->sink->setVideoFrame(*next);
         },
         Qt::QueuedConnection);
 }
@@ -314,6 +344,24 @@ void postRecording(const std::shared_ptr<Session> &s, bool recording, const QStr
     QMetaObject::invokeMethod(
         p, [p, recording, path, error] { p->applyRecordingState(recording, path, error); },
         Qt::QueuedConnection);
+}
+
+// The device rejected the login: the player learns that first, then sees the
+// Error, so a handler of the Error already knows not to try again.
+void reportAuthFailure(const std::shared_ptr<Session> &s, int averror, const QString &err)
+{
+    const int kind = streamretry::authKind(averror);
+    s->authKind.store(kind);
+    s->authRejected.store(true);
+    {
+        QMutexLocker lock(&s->backMutex);
+        if (!s->player)
+            return;
+        StreamPlayer *p = s->player;
+        QMetaObject::invokeMethod(
+            p, [p, s, kind] { p->applyAuthFromWorker(s.get(), kind); }, Qt::QueuedConnection);
+    }
+    postState(s, State::Error, err);
 }
 
 void postHasAudio(const std::shared_ptr<Session> &s, bool hasAudio)
@@ -580,7 +628,9 @@ void abortableSleepUs(Session *s, qint64 waitUs)
 }
 
 // Convert one AVFrame to a QVideoFrame and hand it to the sink. Returns false on
-// an unrecoverable mapping failure (frame dropped).
+// an unrecoverable mapping failure (frame dropped). `out` may be left blank:
+// where Qt allows it, the QVideoFrame takes over the AVFrame's buffers instead
+// of copying the picture (saves a 12 MB allocation and copy per 4K frame).
 bool emitFrame(const std::shared_ptr<Session> &s, AVFrame *out,
                QVideoFrameFormat::PixelFormat outFormat, QtVideo::Rotation rotation)
 {
@@ -589,6 +639,18 @@ bool emitFrame(const std::shared_ptr<Session> &s, AVFrame *out,
     if (out->color_range == AVCOL_RANGE_JPEG || out->format == AV_PIX_FMT_YUVJ420P)
         format.setColorRange(QVideoFrameFormat::ColorRange_Full);
 
+    if (canWrapAvFrames()) {
+        QVideoFrame wrapped = wrapAvFrame(out, format);
+        if (wrapped.isValid()) {
+            if (rotation != QtVideo::Rotation::None)
+                wrapped.setRotation(rotation);
+            deliverFrame(s, std::move(wrapped));
+            return true;
+        }
+    }
+
+    // Copy path: Qt before 6.8, or a frame the wrapper won't take
+    // (bottom-up).
     QVideoFrame videoFrame(format);
     // Rotation is honored at the frame level by the sink/renderer (the format's
     // rotation is not); set it here so cameras that transmit the main stream
@@ -607,7 +669,7 @@ bool emitFrame(const std::shared_ptr<Session> &s, AVFrame *out,
                    out->data[plane] + y * out->linesize[plane], static_cast<size_t>(rowBytes));
     }
     videoFrame.unmap();
-    deliverFrame(s, videoFrame);
+    deliverFrame(s, std::move(videoFrame));
     return true;
 }
 
@@ -647,11 +709,10 @@ AVPixelFormat getHwFormat(AVCodecContext *ctx, const AVPixelFormat *fmts)
     return fmts[0];
 }
 
-// Error text for a decoder that won't open. Names the decoder, and for the
-// libopenh264 wrapper says what is actually wrong: FFmpeg builds without the
-// native H.264 decoder (Fedora's ffmpeg-free, the Flatpak runtime's LGPL build)
-// fall back to it, and it fails whenever the Cisco binary isn't installed —
-// a bare "could not open decoder" there sent people hunting in the wrong place.
+// Error text for a decoder that won't open. FFmpeg builds without the native
+// H.264 decoder (Fedora's ffmpeg-free, the Flatpak runtime's LGPL build) fall
+// back to it, and it fails whenever the Cisco binary isn't installed — a bare
+// "could not open decoder" there sent people hunting in the wrong place.
 QString decoderOpenError(const AVCodec *codec)
 {
     const QString name = QString::fromUtf8(codec->name);
@@ -712,10 +773,53 @@ int avioReadThunk(void *opaque, uint8_t *buf, int size)
     auto *s = static_cast<Session *>(opaque);
     if (s->abort.load())
         return AVERROR_EOF;
-    return s->readPacket(buf, size);
+    const int n = s->readPacket(buf, size);
+    if (streamretry::isAuthFailure(n)) {
+        // The native login was refused: the stream simply ends here, and
+        // runWorker reports it as a login failure, without retrying.
+        s->packetAuthError.store(n);
+        return AVERROR_EOF;
+    }
+    return n;
 }
 
 // One open→decode session. Returns true when the caller should retry (reconnect).
+// The login a URL carries (RTSP user:password@, FLV &user=&password=), for
+// the account's guard (bc::LoginGuard). None for a token URL: a token is not
+// the password, and a stale one is refreshed instead (refreshPlaybackToken).
+struct UrlLogin {
+    QString host, username, password;
+    bool valid() const { return !host.isEmpty() && !username.isEmpty(); }
+};
+UrlLogin urlLogin(const QString &source)
+{
+    const QUrl u(source);
+    UrlLogin out;
+    out.host = u.host();
+    out.username = u.userName();
+    out.password = u.password();
+    if (out.username.isEmpty()) {
+        const QUrlQuery q(u);
+        if (q.hasQueryItem(QStringLiteral("token")))
+            return {};
+        out.username = q.queryItemValue(QStringLiteral("user"), QUrl::FullyDecoded);
+        out.password = q.queryItemValue(QStringLiteral("password"), QUrl::FullyDecoded);
+    }
+    return out;
+}
+
+int refusalError(bc::LoginRefusal why)
+{
+    switch (why) {
+    case bc::LoginRefusal::Password: return AVERROR_HTTP_UNAUTHORIZED;
+    case bc::LoginRefusal::Locked: return streamretry::kLoginLocked;
+    case bc::LoginRefusal::Denied: return streamretry::kLoginDenied;
+    case bc::LoginRefusal::Other: return streamretry::kLoginRefused;
+    case bc::LoginRefusal::None: break;
+    }
+    return 0;
+}
+
 bool runSession(const std::shared_ptr<Session> &s)
 {
     t_sessionAbort = &s->abort;
@@ -729,6 +833,8 @@ bool runSession(const std::shared_ptr<Session> &s)
     const bool packetSource = static_cast<bool>(s->readPacket);
     const bool live = packetSource || isLiveUrl(source);
 
+    // The open's deadline starts once the login's turn is granted (below): a
+    // pane that waited for another login still gets its whole open timeout.
     InterruptContext interrupt{s.get(), QDeadlineTimer(kOpenTimeoutMs)};
     QElapsedTimer openTimer; // for the "opened" line: where startup time goes
     openTimer.start();
@@ -768,38 +874,87 @@ bool runSession(const std::shared_ptr<Session> &s)
         // adds seconds of startup latency on a realtime live stream (playback is
         // unaffected since its frames arrive faster than realtime).
         av_dict_set(&opts, "probesize", "4000000", 0);
-        av_dict_set(&opts, "analyzeduration", "300000", 0);
+        // Sped up, the first two pictures must do: there is about one a second.
+        av_dict_set(&opts, "analyzeduration", s->speed.load() > 1.0 ? "1" : "300000", 0);
+        // No frame-rate estimate either: the raw demuxer would read ~20
+        // frames for it, and sped-up playback (I-frames only, about two a
+        // second) took 5-10 s to show its first picture. The player paces by
+        // arrival, not by the stream's rate.
+        av_dict_set(&opts, "fpsprobesize", "0", 0);
     } else if (live) {
         av_dict_set(&opts, "rtsp_transport", "tcp", 0);
-        // Don't spend seconds estimating the framerate — the codec params arrive in
-        // the SDP/first IDR, so cap the probe to show live video sooner. Do NOT set
-        // fflags=nobuffer here: it discards the keyframe find_stream_info already
-        // read, forcing the decode loop to wait a whole extra GOP (~4s on the sub
-        // stream) for the next IDR before the first frame appears.
+        // Don't spend seconds estimating the framerate — the codec params
+        // arrive in the SDP/first IDR, so cap the probe to show live video
+        // sooner.
         av_dict_set(&opts, "analyzeduration", "500000", 0);
         av_dict_set(&opts, "probesize", "500000", 0);
     }
-    // Reolink devices serve HTTPS (playback FLV, snapshots) with a SELF-SIGNED
-    // certificate — there is no CA to validate against on a LAN appliance, and
-    // the HTTP-CGI transport has always accepted it (CURLOPT_SSL_VERIFYPEER 0).
-    // FFmpeg 8.0 flipped tls_verify's default from 0 to 1, so the media path
-    // started rejecting the same certificate the rest of the app accepts:
-    // playback died with "Peer certificate failed verification" and retried
-    // into a black screen. State the project's existing posture explicitly
-    // rather than depending on a library default that moved under us.
+    // Reolink devices serve HTTPS (playback FLV, snapshots) with a
+    // SELF-SIGNED certificate — there is no CA to validate against on a LAN
+    // appliance, and the HTTP-CGI transport has always accepted it
+    // (CURLOPT_SSL_VERIFYPEER 0). FFmpeg 8.0 flipped tls_verify's default
+    // from 0 to 1, so the media path started rejecting the same certificate
+    // the rest of the app accepts: playback died with "Peer certificate
+    // failed verification" and retried into a black screen. State the
+    // project's existing posture explicitly rather than depending on a
+    // library default that moved under us.
     if (!packetSource && (url.startsWith("https://") || url.startsWith("rtsps://")))
         av_dict_set(&opts, "tls_verify", "0", 0);
     // Qt Multimedia resets FFmpeg's logging when it loads, after main() ran:
     // claim it again before each open so FFmpeg's errors reach the app log.
     StreamPlayer::routeFfmpegLogs();
+    // A URL with the device's username and password is a login: it takes the
+    // account's turn (one login in flight, the gap after a refusal) and
+    // doesn't go at all once the account is blocked (bc::LoginGuard).
+    const UrlLogin login = packetSource ? UrlLogin{} : urlLogin(source);
+    std::optional<bc::LoginTurn> turn;
+    if (login.valid()) {
+        // Waits at most bc::kTurnWaitMs, and stop() ends the wait (s->abort).
+        turn.emplace(login.host, login.username, login.password, s->abort);
+        if (turn->pass() == bc::LoginGuard::Pass::Ended) {
+            av_dict_free(&opts);
+            if (turn->why() == bc::LoginRefusal::None)
+                return false; // stopped while waiting
+            const int code = refusalError(turn->why());
+            reportAuthFailure(s, code, QStringLiteral("not opened: the device refused this login already"));
+            return false;
+        }
+        if (turn->pass() == bc::LoginGuard::Pass::Released) {
+            // Another login got no answer (or the wait ran out): send nothing
+            // now, as the native paths do. The reconnect backoff tries again
+            // with a fresh turn, whose answer is reported.
+            av_dict_free(&opts);
+            qCDebug(lcMedia).noquote() << s->logName << "not opened: another login to the device got no answer";
+            return !s->abort.load();
+        }
+        interrupt.deadline = QDeadlineTimer(kOpenTimeoutMs);
+        openTimer.restart();
+    }
     int rc = avformat_open_input(&fmt, packetSource ? nullptr : url.constData(), ifmt, &opts);
     av_dict_free(&opts);
     connectMs = openTimer.elapsed();
+    bool countedAuth = true;
+    if (turn && turn->mayLogIn()) {
+        // A 401 is the login refused; an open is it accepted. Anything else
+        // (404, timeout, 403) says nothing about the login.
+        if (rc == AVERROR_HTTP_UNAUTHORIZED)
+            countedAuth = turn->answer(bc::LoginRefusal::Password);
+        else if (rc >= 0)
+            turn->answer(bc::LoginRefusal::None);
+        turn->finish();
+    }
     if (rc < 0) {
         char buf[AV_ERROR_MAX_STRING_SIZE]{};
         av_strerror(rc, buf, sizeof(buf));
+        // A 401 the guard ignored (from before a validated login, or for an
+        // old password) is a plain failure: it says nothing now.
+        if (streamretry::isAuthFailure(rc) && countedAuth) {
+            reportAuthFailure(s, rc, QString::fromUtf8(buf));
+            return false;
+        }
         postState(s, State::Error, QString::fromUtf8(buf));
-        return !packetSource && (live || s->retryOnError.load());
+        return streamretry::retryAfterOpenFailure(streamretry::isAuthFailure(rc) ? AVERROR(EAGAIN) : rc,
+                                                  live, packetSource, s->retryOnError.load());
     }
 
     // Closing sends RTSP TEARDOWN. Without it the camera only learns the session
@@ -938,6 +1093,45 @@ bool runSession(const std::shared_ptr<Session> &s)
         int lastSendError = 0;
     } stats;
 
+    // File pacing: map the stream clock onto the wall clock (live is paced
+    // by the network).
+    auto paceTo = [&](int64_t pts) {
+        if (live || pts == AV_NOPTS_VALUE)
+            return;
+        const qint64 ptsUs = av_rescale_q(pts, stream->time_base, AVRational{1, 1000000});
+        // A speed change re-anchors at this frame so the picture doesn't jump.
+        const double speed = s->speed.load();
+        if (firstPtsUs == static_cast<qint64>(AV_NOPTS_VALUE) || ptsUs < firstPtsUs
+            || speed != pacedSpeed) {
+            firstPtsUs = ptsUs;
+            playbackStartUs = av_gettime_relative();
+            pacedSpeed = speed;
+        }
+        const qint64 waitUs = (playbackStartUs + qint64((ptsUs - firstPtsUs) / speed))
+                              - av_gettime_relative();
+        if (waitUs > 0 && waitUs < 2000000)
+            abortableSleepUs(s.get(), waitUs);
+    };
+
+    // A frame made it through: to the sink, or decoded for a hidden window.
+    // Either way the stream is healthy, so the stall watchdog stays quiet and
+    // the state reads Streaming.
+    auto frameDone = [&]() {
+        lastGoodFrameUs = av_gettime_relative();
+        stats = Stats{};
+        const qint64 n = s->framesDecoded.fetch_add(1) + 1;
+        if (!streaming) {
+            streaming = true;
+            postState(s, State::Streaming, QString());
+            qCInfo(lcMedia).noquote() << s->logName << "first frame delivered"
+                            << openTimer.elapsed() << "ms after connecting";
+        }
+        // The first frame too, so a framesDecoded > 0 binding shows the
+        // picture at once rather than after 100 frames.
+        if (n == 1 || n % 100 == 0)
+            postFramesTick(s);
+    };
+
     // Drain one decoded frame at a time; shared by the normal and flush paths.
     bool swFallbackLogged = false;
     auto receiveFrames = [&]() {
@@ -959,6 +1153,17 @@ bool runSession(const std::shared_ptr<Session> &s)
                 swFallbackLogged = true;
                 qCInfo(lcMedia).noquote() << s->logName
                                 << "hardware decoder refused this stream; decoding in software";
+            }
+            // Nobody can see the window: the GPU keeps decoding, so the
+            // references stay valid and the picture is back on the next
+            // frame, but the frame is never copied out or drawn.
+            if (hwPixFmt != AV_PIX_FMT_NONE && frame->format == hwPixFmt
+                && s->hidden.load(std::memory_order_relaxed)) {
+                paceTo(frame->pts);
+                s->hiddenFrames.fetch_add(1, std::memory_order_relaxed);
+                frameDone();
+                av_frame_unref(frame);
+                continue;
             }
             if (hwPixFmt != AV_PIX_FMT_NONE && frame->format == hwPixFmt) {
                 if (av_hwframe_transfer_data(hwTransfer, frame, 0) < 0) {
@@ -1001,42 +1206,12 @@ bool runSession(const std::shared_ptr<Session> &s)
                 outFormat = QVideoFrameFormat::Format_YUV420P;
             }
 
-            // File pacing: map the stream clock onto the wall clock (live is paced
-            // by the network).
-            if (!live && decoded->pts != AV_NOPTS_VALUE) {
-                const qint64 ptsUs =
-                    av_rescale_q(decoded->pts, stream->time_base, AVRational{1, 1000000});
-                // A speed change re-anchors at this frame so the picture doesn't jump.
-                const double speed = s->speed.load();
-                if (firstPtsUs == static_cast<qint64>(AV_NOPTS_VALUE) || ptsUs < firstPtsUs
-                    || speed != pacedSpeed) {
-                    firstPtsUs = ptsUs;
-                    playbackStartUs = av_gettime_relative();
-                    pacedSpeed = speed;
-                }
-                const qint64 waitUs = (playbackStartUs + qint64((ptsUs - firstPtsUs) / speed))
-                                      - av_gettime_relative();
-                if (waitUs > 0 && waitUs < 2000000)
-                    abortableSleepUs(s.get(), waitUs);
-            }
+            paceTo(decoded->pts);
 
-            if (!emitFrame(s, out, outFormat, rotation)) {
+            if (!emitFrame(s, out, outFormat, rotation))
                 ++stats.unusable;
-            } else {
-                lastGoodFrameUs = av_gettime_relative();
-                stats = Stats{};
-                const qint64 n = s->framesDecoded.fetch_add(1) + 1;
-                if (!streaming) {
-                    streaming = true;
-                    postState(s, State::Streaming, QString());
-                    qCInfo(lcMedia).noquote() << s->logName << "first frame delivered"
-                                    << openTimer.elapsed() << "ms after connecting";
-                }
-                // The first frame too, so a framesDecoded > 0 binding shows the
-                // picture at once rather than after 100 frames.
-                if (n == 1 || n % 100 == 0)
-                    postFramesTick(s);
-            }
+            else
+                frameDone();
             if (out == converted)
                 av_frame_unref(converted);
             if (decoded == hwTransfer)
@@ -1047,6 +1222,16 @@ bool runSession(const std::shared_ptr<Session> &s)
 
     Recorder recorder;
     bool needKeyframe = false; // video packets skipped since the last keyframe
+    bool lastWasKey = false;   // the video packet before this one was a keyframe
+    bool sawInter = false;     // and whether the stream has had any others
+    // The keyframe the decoder was drained after: frames that build on it
+    // need it decoded again.
+    AVPacket *drainedKey = av_packet_alloc();
+    struct DrainedKeyGuard {
+        AVPacket *&p;
+        ~DrainedKeyGuard() { av_packet_free(&p); }
+    } drainedKeyGuard{drainedKey};
+    qint64 hiddenSinceUs = 0;  // when the window was last seen to go hidden
     // Opens/closes the recorder to match the requested state. Called each packet.
     auto syncRecording = [&]() {
         if (s->recordRequested.load() && !recorder.active()) {
@@ -1155,22 +1340,53 @@ bool runSession(const std::shared_ptr<Session> &s)
             recorder.write(packet); // stream-copy before the packet is consumed
         // In the background only keyframes are decoded; a P-frame decoded after
         // skipped ones would smear, so after any skip wait for the next keyframe.
+        // A hidden window counts as background for software decoding. A GPU
+        // decoder keeps decoding and skips the copy instead (see
+        // receiveFrames), until it has been hidden for kLongHiddenUs.
         bool backgroundKey = false;
+        bool fastKey = false;
         {
+            const bool hiddenNow = s->hidden.load(std::memory_order_relaxed);
+            if (!hiddenNow)
+                hiddenSinceUs = 0;
+            else if (hiddenSinceUs == 0)
+                hiddenSinceUs = av_gettime_relative();
+            const bool longHidden =
+                hiddenNow && av_gettime_relative() - hiddenSinceUs >= kLongHiddenUs;
+            const bool softwareFrames = hwPixFmt == AV_PIX_FMT_NONE || swFallbackLogged;
+            const bool keyframesOnly = s->background.load(std::memory_order_relaxed)
+                || (hiddenNow && (softwareFrames || longHidden));
             const bool keyPacket = packet->flags & AV_PKT_FLAG_KEY;
-            backgroundKey = keyPacket && s->background.load(std::memory_order_relaxed);
+            backgroundKey = keyPacket && keyframesOnly;
+            // Sped-up playback is mostly keyframes too, a second or more
+            // apart: held back, the first picture took over 10 s. A device
+            // that does send the frames between keeps them: only a run of
+            // keyframes is shown one by one.
+            fastKey = keyPacket && packetSource && softwareFrames
+                && s->speed.load() > 1.0 && (lastWasKey || !sawInter);
+            lastWasKey = keyPacket;
+            sawInter = sawInter || !keyPacket;
             ++stats.video;
             if (keyPacket) {
                 ++stats.keyframes;
                 needKeyframe = false;
             }
-            if (!keyPacket && (needKeyframe || s->background.load(std::memory_order_relaxed))) {
+            if (!keyPacket && (needKeyframe || keyframesOnly)) {
                 ++stats.skipped;
                 needKeyframe = true;
                 av_packet_unref(packet);
                 continue;
             }
         }
+        if (drainedKey->size > 0) {
+            if (!(packet->flags & AV_PKT_FLAG_KEY)) {
+                avcodec_send_packet(dec, drainedKey);
+                receiveFrames();
+            }
+            av_packet_unref(drainedKey);
+        }
+        if (fastKey)
+            av_packet_ref(drainedKey, packet);
         rc = avcodec_send_packet(dec, packet);
         av_packet_unref(packet);
         if (rc < 0 && rc != AVERROR(EAGAIN)) {
@@ -1183,13 +1399,13 @@ bool runSession(const std::shared_ptr<Session> &s)
         // about one frame per thread before it returns any. Fed only keyframes,
         // every 4 s or so, a stream that starts in the background showed
         // nothing and the 15 s watchdog reconnected it until it came into view.
-        // Drain each background keyframe out now, then reset the decoder; the
+        // Drain each such keyframe out now, then reset the decoder; the
         // next frame decoded is a keyframe again.
-        if (backgroundKey) {
+        if (backgroundKey || fastKey) {
             avcodec_send_packet(dec, nullptr);
             receiveFrames();
             avcodec_flush_buffers(dec);
-            needKeyframe = true;
+            needKeyframe = backgroundKey;
         }
     }
     finalizeRecording(); // clean stop
@@ -1213,6 +1429,15 @@ void runWorker(std::shared_ptr<Session> s)
     while (!s->abort.load()) {
         const qint64 framesBefore = s->framesDecoded.load();
         const bool retry = runSession(s);
+        if (const int code = s->packetAuthError.load(); code != 0 && !s->abort.load())
+            reportAuthFailure(s, code, streamretry::nativeLoginFailureText(code));
+        if (s->authRejected.load() && !s->abort.load()) {
+            // Each attempt counts towards the device's lockout: stop here
+            // until someone asks again (Retry, a reconnect, a new password).
+            qCWarning(lcMedia).noquote() << label
+                                         << "login rejected; not retrying until asked to";
+            break;
+        }
         if (s->abort.load() || !retry)
             break;
         if (s->framesDecoded.load() - framesBefore > 100) {
@@ -1229,11 +1454,15 @@ void runWorker(std::shared_ptr<Session> s)
             QThread::msleep(50);
         backoffMs = qMin(backoffMs * 2, kBackoffCapMs);
     }
-    if (!s->abort.load()) // terminal non-retryable end (EOF/no-video)
+    // A terminal non-retryable end (EOF/no-video) reads Stopped; a rejected
+    // login stays Error, so nothing takes Stopped as "reconnect now".
+    if (!s->abort.load() && !s->authRejected.load())
         postState(s, State::Stopped, QString());
     qCDebug(lcMedia).noquote() << label << (s->abort.load() ? "stopped" : "ended") << "after"
                                << running.elapsed() / 1000 << "s," << s->framesDecoded.load()
-                               << "frames," << reconnects << "reconnects";
+                               << "frames," << reconnects << "reconnects,"
+                               << s->frameSlot.dropped() << "frames dropped while the GUI was busy,"
+                               << s->hiddenFrames.load() << "not drawn while hidden";
 }
 
 // FFmpeg log callback; see StreamPlayer::routeFfmpegLogs. Runs on whatever
@@ -1481,6 +1710,19 @@ void StreamPlayer::setBackground(bool on)
     emit backgroundChanged();
 }
 
+void StreamPlayer::setHidden(bool on)
+{
+    if (m_hidden == on)
+        return;
+    m_hidden = on;
+    if (m_session) {
+        m_session->hidden.store(on);
+        qCDebug(lcMedia).noquote() << m_session->logName
+                                   << (on ? "window hidden: not drawing" : "window shown: drawing again");
+    }
+    emit hiddenChanged();
+}
+
 void StreamPlayer::setPacketSource(std::function<int(unsigned char *, int)> reader,
                                    const QString &format, std::function<void()> onStop,
                                    const QString &label)
@@ -1493,6 +1735,32 @@ void StreamPlayer::setPacketSource(std::function<int(unsigned char *, int)> read
     m_speedListener = nullptr;
     m_source.clear();
     emit sourceChanged();
+}
+
+QString StreamPlayer::saveFrame(const QString &name, const QString &path)
+{
+    // While the window is hidden no frames reach the sink, so what it holds
+    // is from before the hide: refuse rather than save an old picture as new.
+    if (m_hidden && m_session) {
+        qCInfo(lcMedia).noquote() << m_session->logName
+                                  << "snapshot refused: the window is hidden, so the picture is not current";
+        return {};
+    }
+    // The frame on screen: while streaming, or the picture a pause left.
+    QVideoSink *sink = videoSink();
+    if (!sink)
+        return {};
+    const QImage img = sink->videoFrame().toImage();
+    if (img.isNull())
+        return {};
+    QString out = path;
+    if (out.isEmpty()) {
+        QString safe = name.isEmpty() ? QStringLiteral("capture") : name;
+        safe.replace(QRegularExpression(QStringLiteral("[^\\w-]")), QStringLiteral("_"));
+        out = Paths::recordingsDir() + u'/' + safe + u'_'
+              + QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd_hhmmss")) + QStringLiteral(".jpg");
+    }
+    return img.save(out, "JPG", 95) ? out : QString();
 }
 
 QVideoSink *StreamPlayer::videoSink() const
@@ -1565,11 +1833,30 @@ void StreamPlayer::setSpeedListener(std::function<void(double)> listener)
         m_speedListener(m_speed);
 }
 
+void StreamPlayer::setPicType(int picType)
+{
+    if (picType == m_picType)
+        return;
+    m_picType = picType;
+    emit picTypeChanged();
+}
+
+void StreamPlayer::setEncryptInfo(const QVariantMap &info)
+{
+    if (info == m_encryptInfo)
+        return;
+    m_encryptInfo = info;
+    emit encryptInfoChanged();
+}
+
 void StreamPlayer::start()
 {
     if (m_source.isEmpty() && !m_pendingReader)
         return;
     stop();
+    setEncryptInfo({});
+    setPicType(0);
+    setAuthKind(0); // a new attempt, asked for
 
     auto s = std::make_shared<Session>();
     s->player = this;
@@ -1582,6 +1869,7 @@ void StreamPlayer::start()
     s->expectedSize = m_expectedSize;
     s->viewRotation.store(m_viewRotation);
     s->background.store(m_background);
+    s->hidden.store(m_hidden);
     s->loop.store(m_loop);
     s->retryOnError.store(m_retryOnError);
     s->speed.store(m_speed);
@@ -1602,7 +1890,8 @@ void StreamPlayer::start()
     m_pendingStop = nullptr;
     applyState(State::Connecting, QString());
     qCDebug(lcMedia).noquote() << "stream start" << s->logName
-                               + (m_background ? QStringLiteral(" (background)") : QString());
+                               + (m_background ? QStringLiteral(" (background)") : QString())
+                               + (m_hidden ? QStringLiteral(" (window hidden)") : QString());
     ++g_liveWorkers;
     std::thread(runWorker, s).detach();
 }
@@ -1642,6 +1931,35 @@ void StreamPlayer::setAudioEnabled(bool on)
         m_session->audioEnabled.store(on);
     updateAudioOutput();
     emit audioEnabledChanged();
+}
+
+void StreamPlayer::setAuthKind(int kind)
+{
+    if (m_authKind == kind)
+        return;
+    m_authKind = kind;
+    emit authRejectedChanged();
+}
+
+void StreamPlayer::applyAuthFromWorker(const Session *session, int kind)
+{
+    if (m_session.get() != session)
+        return;
+    setAuthKind(kind);
+}
+
+void StreamPlayer::rejectForLogin(int kind)
+{
+    stop();
+    setAuthKind(kind);
+    QString why;
+    switch (kind) {
+    case streamretry::AuthLocked: why = QStringLiteral("the device refused this login as locked"); break;
+    case streamretry::AuthDenied: why = QStringLiteral("the device denied this login"); break;
+    case streamretry::AuthRefused: why = QStringLiteral("the device keeps refusing this login"); break;
+    default: why = QStringLiteral("the device rejected this login"); break;
+    }
+    applyState(State::Error, QStringLiteral("not opened: ") + why);
 }
 
 void StreamPlayer::applyHasAudio(bool hasAudio)

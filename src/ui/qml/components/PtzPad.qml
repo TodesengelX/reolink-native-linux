@@ -3,19 +3,35 @@ import QtQuick.Controls
 import ReolinkApp
 import ReolinkApp.Core
 
-// Round PTZ pad: eight directions around a centre button. Press and hold to
-// move at `speed`; release stops. The centre returns the camera to its home
+// A round pad with eight directions (255) or four (201), or a two-way pill
+// for a lens that only tilts (9) or only pans (192). Press and hold to move
+// at `speed`; release stops. The centre returns the camera to its home
 // position when it has one (showHome).
 Item {
     id: pad
     property int deviceRow: -1
     property int speed: 32 // PtzCtrl speed, 1..64
     property bool showHome: false
+    // 255 eight-way, 201 four-way, 9 up/down, 192 left/right; -1 = not
+    // reported: eight-way, or four-way when `diagonal` is off.
+    property int direction: -1
+    property bool diagonal: true
+    readonly property bool vertical: direction === 9
+    readonly property bool horizontal: direction === 192
+    readonly property var allOps: [{ op: "Up", a: -90 }, { op: "RightUp", a: -45 }, { op: "Right", a: 0 },
+                                   { op: "RightDown", a: 45 }, { op: "Down", a: 90 }, { op: "LeftDown", a: 135 },
+                                   { op: "Left", a: 180 }, { op: "LeftUp", a: -135 }]
+    readonly property var shownOps: allOps.filter(function (d) {
+        if (vertical) return d.op === "Up" || d.op === "Down";
+        if (horizontal) return d.op === "Left" || d.op === "Right";
+        if (direction === 201 || (direction < 0 && !diagonal)) return d.a % 90 === 0;
+        return true;
+    })
     signal moved()
     signal homeRequested()
 
-    implicitWidth: 156
-    implicitHeight: 156
+    implicitWidth: vertical ? 64 : 156
+    implicitHeight: horizontal ? 64 : 156
 
     function move(op) {
         if (deviceRow < 0)
@@ -27,21 +43,18 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: width / 2
+        radius: Math.min(width, height) / 2
         color: Theme.surfaceAlt
         border.color: Theme.border
     }
 
     Repeater {
-        model: [{ op: "Up", a: -90 }, { op: "RightUp", a: -45 }, { op: "Right", a: 0 },
-                { op: "RightDown", a: 45 }, { op: "Down", a: 90 }, { op: "LeftDown", a: 135 },
-                { op: "Left", a: 180 }, { op: "LeftUp", a: -135 }]
+        model: pad.shownOps
         delegate: Item {
             required property var modelData
-            readonly property real reach: pad.width / 2 - 25
             width: 38; height: 38
-            x: pad.width / 2 + reach * Math.cos(modelData.a * Math.PI / 180) - width / 2
-            y: pad.height / 2 + reach * Math.sin(modelData.a * Math.PI / 180) - height / 2
+            x: pad.width / 2 + (pad.width / 2 - 25) * Math.cos(modelData.a * Math.PI / 180) - width / 2
+            y: pad.height / 2 + (pad.height / 2 - 25) * Math.sin(modelData.a * Math.PI / 180) - height / 2
             Rectangle {
                 anchors.fill: parent
                 radius: width / 2
@@ -89,7 +102,8 @@ Item {
 
     Rectangle {
         anchors.centerIn: parent
-        width: 54; height: 54
+        width: pad.vertical || pad.horizontal ? 40 : 54
+        height: width
         radius: width / 2
         color: homeArea.pressed ? Theme.accentDim
              : (homeArea.containsMouse && pad.showHome ? Theme.border : Theme.surface)

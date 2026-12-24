@@ -1,4 +1,5 @@
 import QtQuick
+import QtCore
 import QtQuick.Controls
 import QtQuick.Layouts
 import ReolinkApp
@@ -6,20 +7,102 @@ import ReolinkApp.Core
 
 ApplicationWindow {
     id: window
-    width: 1400
-    height: 860
+    width: Theme.windowDefaultWidth
+    height: Theme.windowDefaultHeight
+    minimumWidth: Theme.windowMinWidth
+    minimumHeight: Theme.windowMinHeight
     visible: typeof startHidden === "undefined" || !startHidden
     title: qsTr("Reolink Client")
     color: Theme.window
 
-    // Video fullscreen (official client: chrome disappears, grid fills the
-    // screen). F11 or the ⛶ buttons toggle; Esc always exits. The pre-fullscreen
-    // visibility is saved and restored so leaving fullscreen doesn't clobber a
-    // maximized window.
+    // Theme colours for any stock control that isn't one of ours, so it is
+    // never drawn in the Basic style's light palette.
+    palette {
+        window: Theme.surface; windowText: Theme.text
+        base: Theme.surfaceAlt; alternateBase: Theme.surface; text: Theme.text
+        button: Theme.surfaceAlt; buttonText: Theme.text
+        light: Theme.navActive; midlight: Theme.border; mid: Theme.border
+        dark: Theme.accentDim; shadow: Theme.paneBackground
+        highlight: Theme.accent; highlightedText: Theme.text; brightText: Theme.text
+        placeholderText: Theme.textMuted; toolTipBase: Theme.surfaceAlt; toolTipText: Theme.text
+        link: Theme.accent
+        disabled.text: Theme.textMuted; disabled.windowText: Theme.textMuted
+        disabled.buttonText: Theme.textMuted
+    }
+
+    // Video fullscreen (grid fills the screen). F11 or the ⛶ buttons toggle;
+    // Esc always exits. The pre-fullscreen visibility is saved and restored
+    // so leaving fullscreen doesn't clobber a maximized window.
     property bool videoFullscreen: false
     property int _preFsVisibility: Window.AutomaticVisibility
 
-    onVisibleChanged: Logs.uiDebug(["window", visible ? "shown" : "hidden"].join(" "))
+    onVisibleChanged: {
+        Logs.uiDebug(["window", visible ? "shown" : "hidden"].join(" "));
+        // Started hidden in the tray: maximize when it is first opened.
+        if (visible && _maximizeWhenShown) {
+            _maximizeWhenShown = false;
+            window.showMaximized();
+        }
+        if (visible && _keepWindowState && !_windowStateReady)
+            windowStateSettle.start();
+    }
+
+    // The window's size and maximized state, kept between runs. Size only:
+    // Wayland doesn't let an app place its window. Video fullscreen is never
+    // saved as the window's state.
+    Settings {
+        id: windowStore
+        category: "window"
+        property int width: 0
+        property int height: 0
+        property bool maximized: false
+    }
+    property bool _maximizeWhenShown: false
+    // Nothing is saved until the window has been up a moment: while it is
+    // first mapped the compositor reports a plain window before the
+    // maximize lands, which would otherwise clear the saved flag.
+    property bool _windowStateReady: false
+    Timer {
+        id: windowStateSettle
+        interval: 1500
+        onTriggered: window._windowStateReady = true
+    }
+    readonly property bool _keepWindowState: typeof restoreWindowState === "undefined" || restoreWindowState
+    function restoreWindowGeometry() {
+        // A saved size larger than the screen the window opens on (another
+        // monitor, a lower resolution) is shrunk to fit inside it, with a
+        // margin; never below the minimum.
+        const avail = App.screenAvailableSize(window);
+        const availW = avail.width > 0 ? avail.width - Theme.windowScreenMargin : 1e6;
+        const availH = avail.height > 0 ? avail.height - Theme.windowScreenMargin : 1e6;
+        const w = windowStore.width > 0 ? windowStore.width : Theme.windowDefaultWidth;
+        const h = windowStore.height > 0 ? windowStore.height : Theme.windowDefaultHeight;
+        window.width = Math.max(Theme.windowMinWidth, Math.min(w, availW));
+        window.height = Math.max(Theme.windowMinHeight, Math.min(h, availH));
+        Logs.uiDebug("window size " + window.width + "x" + window.height
+                     + (windowStore.maximized ? ", maximized" : ""));
+        if (windowStore.maximized) {
+            if (window.visible)
+                window.showMaximized();
+            else
+                _maximizeWhenShown = true;
+        }
+    }
+    // Size changes are saved a moment after they stop, and only while the
+    // window is a normal window, so a maximized or fullscreen size never
+    // replaces the size it goes back to.
+    Timer {
+        id: saveSizeTimer
+        interval: 500
+        onTriggered: {
+            if (window._windowStateReady && window.visibility === Window.Windowed) {
+                windowStore.width = window.width;
+                windowStore.height = window.height;
+            }
+        }
+    }
+    onWidthChanged: saveSizeTimer.restart()
+    onHeightChanged: saveSizeTimer.restart()
 
     onVideoFullscreenChanged: {
         Logs.uiDebug(["video fullscreen", videoFullscreen ? "on" : "off"].join(" "));
@@ -52,16 +135,87 @@ ApplicationWindow {
     onVisibilityChanged: () => {
         if (window.visibility !== Window.FullScreen && videoFullscreen)
             videoFullscreen = false;
+        if (!_windowStateReady)
+            return;
+        if (window.visibility === Window.Maximized)
+            windowStore.maximized = true;
+        else if (window.visibility === Window.Windowed)
+            windowStore.maximized = false;
+        // Minimized, hidden and fullscreen leave the saved state alone.
     }
 
+    // Keyboard close and quit (issue #74): on a desktop with no title-bar
+    // buttons and no tray (Sway), these were the only way out short of
+    // killing the process. Ctrl+W closes this window as its close button
+    // would (to the tray when "Keep running when closed" is on, else quit);
+    // Ctrl+Q quits from any of the app's windows. The device list can be
+    // hidden for more room for the video (issue #73); remembered between
+    // runs.
+    Settings {
+        id: layoutStore
+        category: "layout"
+        property bool sidebarHidden: false
+        property int sidebarWidth: Theme.sidebarWidth
+    }
+    // In a window too narrow for both, the device list steps aside so the
+    // page keeps the width its layout needs (Playback's calendar column);
+    // Ctrl+B and the nav button then open it as a drawer over the page.
+    readonly property bool sidebarFits: width >= Theme.sidebarMinWidth + Theme.splitHandleWidth
+                                                 + Theme.pageMinWidth
+    readonly property bool sidebarShown: !videoFullscreen && !layoutStore.sidebarHidden && sidebarFits
+    onSidebarFitsChanged: if (sidebarFits) deviceDrawer.close()
+    function toggleSidebar() {
+        if (!sidebarFits) {
+            if (deviceDrawer.opened)
+                deviceDrawer.close();
+            else
+                deviceDrawer.open();
+            return;
+        }
+        layoutStore.sidebarHidden = !layoutStore.sidebarHidden;
+        Logs.uiDebug("device list " + (layoutStore.sidebarHidden ? "hidden" : "shown"));
+    }
+    Shortcut {
+        sequence: "Ctrl+B"
+        onActivated: window.toggleSidebar()
+    }
+    Shortcut {
+        sequences: [StandardKey.Close]
+        onActivated: window.close()
+    }
+    Shortcut {
+        sequences: [StandardKey.Quit]
+        context: Qt.ApplicationShortcut
+        onActivated: {
+            console.info("quit from the keyboard");
+            Tray.quit();
+        }
+    }
     Shortcut {
         sequence: "F11"
         onActivated: window.videoFullscreen = !window.videoFullscreen
     }
+    // Escape leaves fullscreen first; on Live View it then brings a camera
+    // shown alone back to the grid.
     Shortcut {
         sequence: "Escape"
-        onActivated: if (window.videoFullscreen) window.videoFullscreen = false
+        onActivated: {
+            if (window.videoFullscreen)
+                window.videoFullscreen = false;
+            else if (nav.currentIndex === 0)
+                liveViewPage.restoreGrid();
+        }
     }
+    // Ctrl+1..4 switch pages, F1 or Ctrl+/ lists the keys.
+    Shortcut { sequence: "Ctrl+1"; onActivated: nav.currentIndex = 0 }
+    Shortcut { sequence: "Ctrl+2"; onActivated: nav.currentIndex = 1 }
+    Shortcut { sequence: "Ctrl+3"; onActivated: nav.currentIndex = 2 }
+    Shortcut { sequence: "Ctrl+4"; onActivated: nav.currentIndex = 3 }
+    Shortcut {
+        sequences: ["F1", "Ctrl+/"]
+        onActivated: shortcutsDialog.open()
+    }
+    ShortcutsDialog { id: shortcutsDialog }
 
     ColumnLayout {
         anchors.fill: parent
@@ -72,8 +226,14 @@ ApplicationWindow {
             Layout.fillWidth: true
             visible: !window.videoFullscreen
             onFullscreenRequested: window.videoFullscreen = true
-            onCurrentIndexChanged: Logs.uiDebug(["page:",
-                ["Live", "Playback", "Events", "Settings"][currentIndex] || currentIndex].join(" "))
+            sidebarShown: window.sidebarShown || deviceDrawer.visible
+            onSidebarToggleRequested: window.toggleSidebar()
+            onCurrentIndexChanged: {
+                Logs.uiDebug(["page:",
+                    ["Live", "Playback", "Events", "Settings"][currentIndex] || currentIndex].join(" "));
+                if (currentIndex === 3)
+                    settingsLoader.opened = true;
+            }
         }
 
         Rectangle { // divider
@@ -103,7 +263,7 @@ ApplicationWindow {
                 Text { text: "\u2b06"; color: Theme.text; font.pixelSize: 14 }
                 Text {
                     Layout.fillWidth: true
-                    color: Theme.text; font.pixelSize: 12; elide: Text.ElideRight
+                    color: Theme.text; font.pixelSize: Theme.fontSmall; elide: Text.ElideRight
                     text: Updater.downloading
                             ? qsTr("Downloading update\u2026 %1%").arg(Updater.progress)
                         : Updater.failed
@@ -117,7 +277,7 @@ ApplicationWindow {
                     signal clicked()
                     implicitWidth: bl.implicitWidth + 22; implicitHeight: 26; radius: Theme.radius
                     color: bh.hovered ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(1, 1, 1, 0.08)
-                    Text { id: bl; anchors.centerIn: parent; text: parent.label; color: Theme.text; font.pixelSize: 12 }
+                    Text { id: bl; anchors.centerIn: parent; text: parent.label; color: Theme.text; font.pixelSize: Theme.fontSmall }
                     HoverHandler { id: bh }
                     TapHandler { onTapped: parent.clicked() }
                 }
@@ -143,47 +303,66 @@ ApplicationWindow {
             }
         }
 
-        RowLayout {
+        // The device list and the pages, with a handle between them to
+        // drag the list wider for long camera names; the width is kept.
+        SplitView {
+            id: split
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 0
+            orientation: Qt.Horizontal
+
+            handle: Item {
+                implicitWidth: Theme.splitHandleWidth
+                Rectangle { // the divider line, lit across the handle while in use
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    height: parent.height
+                    width: parent.SplitHandle.hovered || parent.SplitHandle.pressed ? parent.width : 1
+                    color: parent.SplitHandle.pressed ? Theme.accent
+                         : parent.SplitHandle.hovered ? Theme.accentDim : Theme.border
+                }
+                HoverHandler { cursorShape: Qt.SplitHCursor }
+            }
+            // Save once a drag ends, not on every step of it.
+            onResizingChanged: {
+                if (!resizing && sideBar.visible) {
+                    layoutStore.sidebarWidth = Math.round(sideBar.width);
+                    Logs.uiDebug("device list width " + layoutStore.sidebarWidth);
+                }
+            }
 
             SideBar {
-                Layout.fillHeight: true
-                Layout.preferredWidth: Theme.sidebarWidth
-                Layout.minimumWidth: Theme.sidebarWidth
-                Layout.maximumWidth: Theme.sidebarWidth
-                visible: !window.videoFullscreen
+                id: sideBar
+                // Set once from the saved width: SplitView writes this itself
+                // while the handle is dragged, which would break a binding.
+                Component.onCompleted: SplitView.preferredWidth =
+                    Math.max(Theme.sidebarMinWidth, Math.min(Theme.sidebarMaxWidth, layoutStore.sidebarWidth))
+                SplitView.minimumWidth: Theme.sidebarMinWidth
+                SplitView.maximumWidth: Math.max(Theme.sidebarMinWidth,
+                    Math.min(Theme.sidebarMaxWidth, window.width * Theme.sidebarMaxShare,
+                             window.width - Theme.pageMinWidth - Theme.splitHandleWidth))
+                visible: window.sidebarShown
                 onAddRequested: addDeviceDialog.open()
                 // Clicking a camera jumps to Live View with it full-size.
                 onDeviceClicked: (row) => {
                     nav.currentIndex = 0;
                     liveViewPage.showCamera(row);
                 }
-                onOpenSettings: (row) => {
-                    nav.currentIndex = 3;
-                    settingsPage.showDevice(row);
-                }
+                onOpenSettings: (row) => window.openSettings(row)
                 onCameraProperties: (row) => window.showCameraProperties(row)
+                onToastRequested: (message) => toast.show(message, false)
                 onNvrProperties: (host) => window.showNvrProperties(host)
             }
 
-            Rectangle { // divider
-                Layout.fillHeight: true
-                width: 1
-                color: Theme.border
-                visible: !window.videoFullscreen
-            }
-
             StackLayout {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
+                SplitView.fillWidth: true
+                SplitView.minimumWidth: window.sidebarShown ? Theme.pageMinWidth : 0
                 currentIndex: nav.currentIndex
 
-                // Pages stream only while the window is actually shown: closed to
-                // the tray, the app keeps monitoring (events, notifications) but
-                // stops pulling and decoding video nobody can see, and frees the
-                // cameras' stream sessions. Reopening resumes Live View.
+                // Pages stream only while the window is actually shown:
+                // closed to the tray, the app keeps monitoring (events,
+                // notifications) but stops pulling and decoding video nobody
+                // can see, and frees the cameras' stream sessions. Reopening
+                // resumes Live View.
                 LiveViewPage {
                     id: liveViewPage
                     active: nav.currentIndex === 0 && window.visible
@@ -191,18 +370,45 @@ ApplicationWindow {
                     // so Live View stays connected behind them and comes back at
                     // once; Playback needs those sessions, so it still releases.
                     keepStreams: window.visible && (nav.currentIndex === 2 || nav.currentIndex === 3)
+                    // Minimized (or on another desktop): streams stay up, but
+                    // frames are no longer drawn. `visible` can't tell: it
+                    // stays true when minimized.
+                    windowExposed: mainExposure.exposed
                     fullscreen: window.videoFullscreen
                     onFullscreenToggled: window.videoFullscreen = !window.videoFullscreen
                     onPopOut: (row, lbl) => window.openPopout(row, lbl)
+                    onOpenSettings: (row) => window.openSettings(row)
+                    onToastRequested: (message) => toast.show(message, false)
                 }
-                PlaybackPage { id: playbackPage; active: nav.currentIndex === 1 && window.visible }
+                PlaybackPage {
+                    id: playbackPage
+                    active: nav.currentIndex === 1 && window.visible
+                    onOpenAutoTrackSettings: (row) => { nav.currentIndex = 0; liveViewPage.showTracking(row); }
+                    onToastRequested: (message) => toast.show(message, false)
+                }
                 EventsPage {
+                    active: nav.currentIndex === 2 && window.visible
                     onJumpToPlayback: (hostId, channel, timestamp) => {
                         nav.currentIndex = 1;
                         playbackPage.openAt(hostId, channel, timestamp);
                     }
                 }
-                DeviceSettingsPage { id: settingsPage }
+                // Device Settings is built the first time it's opened, then
+                // kept: building it at start-up cost a third of a second and
+                // sent the first camera's reads before anyone asked for them.
+                Loader {
+                    id: settingsLoader
+                    property bool opened: false
+                    active: opened
+                    Component.onCompleted: opened = nav.currentIndex === 3
+                    sourceComponent: Component {
+                        DeviceSettingsPage {
+                            onOpenLive: (row) => { nav.currentIndex = 0; liveViewPage.showCamera(row); }
+                            onOpenLivePtz: (row, tab) => { nav.currentIndex = 0; liveViewPage.showPtz(row, tab); }
+                            onToastRequested: (message) => toast.show(message, false)
+                        }
+                    }
+                }
             }
         }
     }
@@ -210,6 +416,39 @@ ApplicationWindow {
     AddDeviceDialog {
         id: addDeviceDialog
         anchors.centerIn: parent
+    }
+    // a hub just added, empty, with another hub to take devices from, is
+    // offered Device Migration (import) first.
+    DataMigrateDialog { id: importMigrateDialog }
+    Connections {
+        target: Devices
+        function onHostAdded(row) { Devices.dataMigrate(row, "canImport"); }
+        function onDataMigrateDone(row, action, r) {
+            if (action === "canImport" && r.ok === true && !importMigrateDialog.visible)
+                importMigrateDialog.openFor(row, Devices.hostInfo(Devices.cameraInfo(row).hostId).name, "import");
+        }
+    }
+
+    // Start on login couldn't be changed (file not writable, the Flatpak
+    // portal refused or failed).
+    Connections {
+        target: Tray
+        function onStartOnLoginFailed(message) { toast.show(message, true); }
+    }
+
+    // PTZ panorama results, wherever the PTZ panel is.
+    Connections {
+        target: Devices
+        function onPanoramaSessionEvent(row, lens, type, data) {
+            if (type === "completed")
+                toast.show(qsTr("Panorama generated"), false);
+            else if (type === "failed" || (type === "stopped" && data.cleared === true))
+                toast.show(qsTr("Generation failed"), true);
+        }
+        function onPanoramaStitchControlDone(row, lens, action, ok, status, error) {
+            if (!ok)
+                toast.show(qsTr("Operation failed."), true);
+        }
     }
 
     // Doorbell visitor-press surface (raised on a "visitor" detection).
@@ -266,6 +505,13 @@ ApplicationWindow {
     }
 
     Component.onCompleted: {
+        if (typeof openDeviceDrawer !== "undefined" && openDeviceDrawer)
+            drawerTestTimer.start();
+        if (_keepWindowState) {
+            restoreWindowGeometry();
+            if (window.visible)
+                windowStateSettle.start();
+        }
         if (typeof tabScript !== "undefined" && tabScript.length > 0) {
             tabScriptTimer.steps = tabScript.split(",").map((p) => {
                 var a = p.split("@");
@@ -278,12 +524,19 @@ ApplicationWindow {
             doorbell.camera = "Front Door";
             doorbell.active = true;
         }
-        // First run: no devices yet → open Add Device and scan the network, like
-        // the official client on install. Decide here (the DB count is stable at
-        // startup); don't re-check in the timer, where an NVR mid-fan-out briefly
-        // reports 0 as its placeholder row is swapped for channel rows.
+        // First run: no devices yet → open Add Device and scan the network.
+        // Decide here (the DB count is stable at startup); don't re-check in
+        // the timer, where an NVR mid-fan-out briefly reports 0 as its
+        // placeholder row is swapped for channel rows.
         if (Devices.count === 0)
             firstRunTimer.start();
+    }
+    // Test hook (RL_OPEN_DRAWER): open the device drawer once the window is
+    // up and sized, for screenshots of narrow windows.
+    Timer {
+        id: drawerTestTimer
+        interval: 1500
+        onTriggered: if (!window.sidebarFits) deviceDrawer.open()
     }
     // A short delay so the window is mapped before the modal + scan appear.
     Timer {
@@ -295,7 +548,7 @@ ApplicationWindow {
     // Device / camera "Properties" sheet, populated from the model.
     PropertiesDialog {
         id: propsDialog
-        onOpenSettings: (row) => { nav.currentIndex = 3; settingsPage.showDevice(row); }
+        onOpenSettings: (row) => window.openSettings(row)
     }
     function showCameraProperties(row) {
         var c = Devices.cameraInfo(row);
@@ -351,28 +604,100 @@ ApplicationWindow {
         propsDialog.open();
     }
 
+    // The device list as a drawer over the page, for windows too narrow to
+    // show it beside the page. Built the first time it opens and then kept,
+    // so a dialog it opened (credentials, privacy question) outlives the
+    // drawer closing under it.
+    Drawer {
+        id: deviceDrawer
+        edge: Qt.LeftEdge
+        y: nav.height + 1 // below the nav bar and its divider
+        height: window.height - y
+        width: Math.min(Math.max(Theme.sidebarMinWidth, layoutStore.sidebarWidth),
+                        Theme.sidebarMaxWidth, window.width * Theme.sidebarMaxShare)
+        focus: true // Escape closes it
+        interactive: !window.sidebarFits
+        property bool built: false
+        onAboutToShow: built = true
+        background: Rectangle {
+            color: Theme.rail
+            Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border }
+        }
+        Overlay.modal: Rectangle { color: Theme.modalDim }
+        Loader {
+            id: drawerSideBar
+            anchors.fill: parent
+            active: deviceDrawer.built
+            sourceComponent: Component {
+                SideBar {
+                    onAddRequested: { deviceDrawer.close(); addDeviceDialog.open(); }
+                    onDeviceClicked: (row) => {
+                        deviceDrawer.close();
+                        nav.currentIndex = 0;
+                        liveViewPage.showCamera(row);
+                    }
+                    onOpenSettings: (row) => { deviceDrawer.close(); window.openSettings(row); }
+                    onCameraProperties: (row) => { deviceDrawer.close(); window.showCameraProperties(row); }
+                    onToastRequested: (message) => toast.show(message, false)
+                    onNvrProperties: (host) => { deviceDrawer.close(); window.showNvrProperties(host); }
+                }
+            }
+        }
+    }
+
+    // Over the whole window, taking the clicks.
+    LoadingOverlay {
+        z: 250
+        busy: sideBar.switching || (drawerSideBar.item !== null && drawerSideBar.item.switching)
+        text: ""
+        MouseArea { anchors.fill: parent; enabled: parent.busy; hoverEnabled: true }
+    }
+
+    // Open Device Settings on a device row (building the page if needed).
+    function openSettings(row) {
+        // Pick the row before the page shows, so showing it loads that row
+        // once rather than the previous one first.
+        settingsLoader.opened = true;
+        if (settingsLoader.item)
+            settingsLoader.item.showDevice(row);
+        nav.currentIndex = 3;
+    }
+
+    WindowExposure { id: mainExposure; target: window }
+
     // Detached camera windows for multi-monitor viewing.
     Component { id: popoutComponent; PoppedWindow {} }
     function openPopout(row, label) {
-        popoutComponent.createObject(window, { deviceRow: row, label: label });
+        var info = Devices.cameraInfo(row);
+        if (info.hostId === undefined)
+            return;
+        var w = popoutComponent.createObject(window, {
+            hostId: info.hostId, channel: info.channel, label: label });
+        if (!w)
+            return;
+        w.settingsRequested.connect(function(r) {
+            window.openSettings(r);
+            window.raise();
+            window.requestActivate();
+        });
+        w.toastRequested.connect(function(message) { toast.show(message, false); });
     }
 
     // Transient status toast for one-shot camera actions (snapshot, siren,
-    // controllable light). These fire on the device but gave no on-screen confirmation,
-    // so they felt like dead buttons; this surfaces success/failure.
+    // controllable light) and failures. Messages queue (Toasts), so one
+    // arriving while another shows waits its turn instead of replacing it.
     Rectangle {
         id: toast
         z: 300
-        property bool isError: false
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 48
         radius: Theme.radius
-        color: isError ? Theme.danger : Theme.surfaceAlt
-        border.color: isError ? Theme.danger : Theme.border
+        color: Toasts.isError ? Theme.danger : Theme.surfaceAlt
+        border.color: Toasts.isError ? Theme.danger : Theme.border
         width: Math.min(toastLabel.implicitWidth + 28, window.width - 80)
         height: toastLabel.implicitHeight + 18
-        opacity: 0
+        opacity: Toasts.showing ? 1 : 0
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: 180 } }
         Text {
@@ -382,15 +707,10 @@ ApplicationWindow {
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
             color: Theme.text
-            font.pixelSize: 13
+            font.pixelSize: Theme.fontBody
+            text: Toasts.text
         }
-        Timer { id: toastTimer; interval: 2600; onTriggered: toast.opacity = 0 }
-        function show(msg, err) {
-            toastLabel.text = msg;
-            toast.isError = err === true;
-            toast.opacity = 1.0;
-            toastTimer.restart();
-        }
+        function show(msg, err) { Toasts.show(msg, err === true); }
     }
     // A way out of video fullscreen without a keyboard (#37: a wall-mounted
     // touchscreen has no Esc or F11). Any touch or pointer movement shows an
@@ -432,7 +752,7 @@ ApplicationWindow {
                 anchors.centerIn: parent
                 spacing: 8
                 Text { text: "✕"; color: Theme.text; font.pixelSize: 16; anchors.verticalCenter: parent.verticalCenter }
-                Text { text: qsTr("Exit full screen"); color: Theme.text; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: qsTr("Exit full screen"); color: Theme.text; font.pixelSize: Theme.fontTitle; anchors.verticalCenter: parent.verticalCenter }
             }
             // A MouseArea, not a TapHandler, so the press stops here instead of
             // also landing on the pane under the button.
@@ -449,7 +769,7 @@ ApplicationWindow {
         id: limitedNvrDialog
         title: qsTr("Some features are turned off on this NVR")
         steps: [
-            qsTr("On the NVR's screen, or in the official Reolink app, open Settings → Network → Advanced → Server Settings (called Port Settings on some firmware)."),
+            qsTr("On the NVR's own screen, open Settings → Network → Advanced → Server Settings (called Port Settings on some firmware)."),
             qsTr("Turn on HTTPS and RTSP, then save."),
             qsTr("Back here, right-click the NVR, choose Remove NVR, then add it again with the + button so it connects over HTTPS.")
         ]
@@ -484,8 +804,18 @@ ApplicationWindow {
                 toast.show(ok ? qsTr("%1 toggled").arg(lightName)
                               : qsTr("%1 failed: %2").arg(lightName).arg(error), !ok);
             }
-            else if (!ok)
-                toast.show(qsTr("%1 failed: %2").arg(command).arg(error), true);
+            else if (!ok) {
+                // The catch-all: the message users get everywhere else, with
+                // the reason when it is one they can act on; the raw details
+                // go to the log. It stays away when a page reports the same
+                // write itself (an error toast, or Device Settings' inline
+                // error claiming it).
+                Logs.uiDebug("write failed: " + command + ": " + error);
+                const reason = Toasts.reasonFor(error);
+                Toasts.showFallback(reason.length > 0 ? qsTr("Operation failed: %1").arg(reason)
+                                                      : qsTr("Operation failed."),
+                                    true, row, command);
+            }
         }
     }
 }

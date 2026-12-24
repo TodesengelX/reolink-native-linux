@@ -10,7 +10,6 @@ namespace rl {
 // service — the standard Linux notification surface (pop-ups shown near the
 // system tray / notification area). A no-op if the session bus or the service
 // isn't available, so it's always safe to call.
-//
 // Notifications carry a default click action: clicking one emits activated()
 // with the event context that was passed to notify(), so the app can jump
 // straight to that moment in Playback.

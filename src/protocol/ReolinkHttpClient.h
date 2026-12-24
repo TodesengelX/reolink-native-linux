@@ -1,5 +1,7 @@
 #pragma once
 
+#include <atomic>
+
 #include "ReolinkApi.h"
 
 #include <QDateTime>
@@ -7,6 +9,9 @@
 #include <QString>
 
 namespace rl {
+namespace bc {
+class LoginTurn;
+}
 
 // TLS settings for talking to a Reolink device over HTTPS (takes a CURL*):
 // accept its self-signed certificate, and allow the 1024-bit DH/RSA keys that
@@ -35,7 +40,9 @@ public:
     // right reaction differs: Transport (device off/wrong address) is safe to
     // retry; Auth/Locked must NOT be auto-retried — every rejected login burns
     // the firmware's 10-attempt counter toward locking the account out.
-    enum class FailKind { None, Transport, Auth, Locked, Protocol };
+    // Refused: the login was refused for another reason than a wrong
+    // password (retried a few times only, bc::LoginGuard).
+    enum class FailKind { None, Transport, Auth, Locked, Protocol, Refused };
     FailKind lastFailKind();
 
     // Sends a batch of commands (api::command(...)), handling login transparently.
@@ -58,6 +65,13 @@ public:
                         QString *error = nullptr);
 
     bool ensureLogin(QString *error = nullptr);
+    // While the account's logins are blocked (bc::LoginGuard), a client that
+    // needs a new token fails without logging in. A validation's own client
+    // ignores that (it is the one login that may find the password works).
+    void setIgnoreLoginBlock(bool on) { m_ignoreBlock = on; }
+    // Drop this token (a stream was refused with it) so the next call logs
+    // in again; another thread's newer token survives.
+    void dropToken(const QString &token);
     void logout();
 
     QString host() const { return m_host; }
@@ -78,7 +92,8 @@ private:
     // totalTimeoutSec == 0 uses the default; large clip downloads from a slow NVR
     // need a generous value.
     HttpResponse get(const QString &url, long totalTimeoutSec = 0);
-    bool loginLocked(QString *error);
+    bool loginNow(QString *error, bc::LoginTurn *turn); // m_loginMutex held, m_mutex not
+    bool loginUsableLocked(QString *error) const;
     bool tokenValidLocked() const;
 
     QString m_host;
@@ -87,15 +102,23 @@ private:
     QString m_username;
     QString m_password;
 
-    // Lock order: m_requestMutex (outer, held across a whole HTTP exchange)
-    // then m_mutex (inner, brief). Never the reverse.
+    // Lock order: m_requestMutex (outer, held across a whole HTTP exchange),
+    // then m_loginMutex (held across a login, its turn wait included), then
+    // m_mutex (inner, brief: never held while waiting or sending). Never the
+    // reverse.
     void setFailKind(FailKind kind);
 
     QMutex m_requestMutex; // serializes api.cgi requests to this device
+    QMutex m_loginMutex;   // one login at a time from this client
     QMutex m_mutex;        // guards token state
     QString m_token;
     QDateTime m_tokenExpiry;
     FailKind m_failKind = FailKind::None;
+    // A login rejected as Auth/Locked: this client logs in no more (each try
+    // burns a lockout attempt). A validation makes a new client.
+    bool m_loginLatched = false;
+    std::atomic<bool> m_ignoreBlock{false};
+    QString m_latchedError;
     // The last login failure logged: an offline device is retried every poll,
     // and logging each attempt would bury everything else in the log.
     QString m_loggedLoginError;

@@ -13,17 +13,35 @@ namespace rl {
 class BaichuanSession
 {
 public:
-    enum class FailKind { None, Transport, Auth, Locked, Protocol };
+    // Denied: 406, final. Refused: the credentials were sent and another
+    // status came back (bc::LoginRefusal::Other), retried a few times only.
+    enum class FailKind { None, Transport, Auth, Locked, Protocol, Denied, Refused };
 
     struct DeviceInfo {
         QString name;
         QString model;
         int channelNum = 1;
         bool isNvr = false; // <type> nvr/wifi_nvr/homehub (or <typeInfo> NVR…)
+        QString type;       // DeviceInfo <type>, lower case (ipc, wifi_ipc, nvr, …)
         QString mainCodec; // empty = let FFmpeg probe
         QSize mainSize;
         QSize subSize;
         bool isAdmin = false;
+        int userVer = 0; // DeviceInfo <userVer>
+        bool sdCard = false; // DeviceInfo <sdCard>
+        int diskNum = 0;    // DeviceInfo <diskNum>
+        int ioInputPorts = 0; // DeviceInfo <IOInputPortNum>
+        int binoType = 0; // DeviceInfo <binoType>
+        int os = 0; // DeviceInfo <operatingSystem> (3 = rtosIot)
+        int rawChannelNum = 0; // DeviceInfo <channelNum> as sent
+        int authType = 0; // DeviceInfo <AuthorizationType>
+        // DeviceInfo <authMode>.
+        int authMode = 0;
+        int supportBatteryDevice = 0; // DeviceInfo <supportBatteryDevice>
+        // DeviceInfo <sleep>: 1 = the device is in privacy mode.
+        int sleep = 0;
+        int rfNumber = 0;
+        int ptzMode = -1;
     };
 
     struct LoginResult {

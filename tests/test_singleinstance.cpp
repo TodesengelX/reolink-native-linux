@@ -2,8 +2,10 @@
 
 #include <QLocalSocket>
 #include <QTemporaryDir>
+#include <QThread>
 #include <QtTest>
 
+#include <memory>
 #include <unistd.h>
 
 using namespace rl;
@@ -137,6 +139,47 @@ private slots:
 
         SingleInstance second;
         QVERIFY(!second.acquire(false));
+    }
+
+    // An update starts the new version while the old one is still closing: its
+    // socket takes the connection but nobody reads it. The new one has to
+    // start once the old one is gone, not hand over to it and leave nothing.
+    void launchDuringQuitTakesOver()
+    {
+        auto old = std::make_unique<SingleInstance>();
+        QVERIFY(old->acquire(false));
+
+        bool started = false;
+        std::unique_ptr<QThread> launch(QThread::create([&started] {
+            SingleInstance next;
+            started = next.acquire(false);
+        }));
+        launch->start();
+        QThread::msleep(700); // no event loop here, as in a copy that is quitting
+        QVERIFY(launch->isRunning());
+        old.reset();
+        QVERIFY(launch->wait(8000));
+        QVERIFY(started);
+    }
+
+    // A running copy that answers must let the second launch go at once.
+    void answeredHandOffIsQuick()
+    {
+        SingleInstance primary;
+        QVERIFY(primary.acquire(false));
+        QSignalSpy raised(&primary, &SingleInstance::activationRequested);
+
+        bool started = true;
+        std::unique_ptr<QThread> launch(QThread::create([&started] {
+            SingleInstance second;
+            started = second.acquire(false);
+        }));
+        QSignalSpy done(launch.get(), &QThread::finished);
+        launch->start();
+        QVERIFY(done.wait(2000));
+        QVERIFY(launch->wait(1000));
+        QVERIFY(!started);
+        QCOMPARE(raised.count(), 1);
     }
 
 private:

@@ -158,7 +158,7 @@ struct ExportState {
         memcpy(par->extradata, ps.constData(), ps.size());
         par->extradata_size = ps.size();
 
-        // Upright like the app shows it. Must be in place before the header.
+        // Upright. Must be in place before the header.
         const int cw = ClipExporter::rotationCw(bitstreamSize(id, f.annexB), req->declaredSize,
                                                 req->rotationOverride);
         if (cw != 0) {
@@ -319,6 +319,16 @@ struct ExportState {
 
 } // namespace
 
+QByteArray ClipExporter::parameterSetsOf(const QByteArray &annexB, bool hevc)
+{
+    return parameterSets(annexB, hevc);
+}
+
+QSize ClipExporter::codedSizeOf(const QByteArray &annexB, bool hevc)
+{
+    return bitstreamSize(hevc ? AV_CODEC_ID_HEVC : AV_CODEC_ID_H264, annexB);
+}
+
 int ClipExporter::rotationCw(QSize coded, QSize declared, int overrideCw)
 {
     int autoCw = 0;
@@ -375,6 +385,7 @@ ClipExporter::Result ClipExporter::run(const Request &req, const std::atomic<boo
         }
     }
     client->stop();
+    const bool clientEncrypted = client->encrypted();
     client.reset(); // joins the worker: the sink is idle from here on
 
     s.finish();
@@ -385,8 +396,10 @@ ClipExporter::Result ClipExporter::run(const Request &req, const std::atomic<boo
         r.error = s.error;
         r.ok = r.frames > 0; // what was written before the failure is still a valid file
     } else if (r.frames == 0) {
+        // A 431: encrypted with a code this host hasn't been given.
         r.error = r.cancelled ? QStringLiteral("cancelled")
-                              : QStringLiteral("no recording in this range");
+                  : clientEncrypted ? QStringLiteral("The file is encrypted.")
+                                     : QStringLiteral("no recording in this range");
     } else {
         r.ok = true;
     }

@@ -2,10 +2,14 @@
 
 #include <QMutex>
 #include <QObject>
+#include <QVariantMap>
 #include <QPointer>
 #include <QSize>
 #include <QString>
+#include <QVideoFrame>
 #include <QVideoSink>
+
+#include "media/LatestFrameSlot.h"
 
 #include <atomic>
 #include <iterator>
@@ -50,6 +54,13 @@ class StreamPlayer : public QObject
     // fraction of the work. Back in the foreground, full decoding resumes at
     // the next keyframe. Recording is unaffected.
     Q_PROPERTY(bool background READ background WRITE setBackground NOTIFY backgroundChanged)
+    // The window showing this stream can't be seen (minimized, on another
+    // virtual desktop, closed to the tray): nothing is drawn, but the stream
+    // stays connected and its packets keep arriving, so recording, audio and
+    // the device session are untouched. GPU decoding keeps decoding (so the
+    // picture is back on the very next frame) but skips copying frames out
+    // of the GPU; software decoding drops to keyframes only, as `background`.
+    Q_PROPERTY(bool hidden READ hidden WRITE setHidden NOTIFY hiddenChanged)
     Q_PROPERTY(QVideoSink *videoSink READ videoSink WRITE setVideoSink NOTIFY videoSinkChanged)
     Q_PROPERTY(State state READ state NOTIFY stateChanged)
     Q_PROPERTY(QString errorString READ errorString NOTIFY errorStringChanged)
@@ -64,6 +75,19 @@ class StreamPlayer : public QObject
     Q_PROPERTY(bool audioEnabled READ audioEnabled WRITE setAudioEnabled NOTIFY audioEnabledChanged)
     // True once the running stream is known to carry a decodable audio track.
     Q_PROPERTY(bool hasAudio READ hasAudio NOTIFY hasAudioChanged)
+    // The device refused the login for this stream (RTSP/HTTP 401/403, or a
+    // native login refused for good). The player has stopped trying (state
+    // stays Error) and won't try again on its own; start() clears it.
+    // authKind says which (streamretry::AuthKind): 1 password, 2 locked,
+    // 3 denied (406), 4 refused too often, 5 RTSP/HTTP 403 (this stream only).
+    Q_PROPERTY(bool authRejected READ authRejected NOTIFY authRejectedChanged)
+    Q_PROPERTY(int authKind READ authKind NOTIFY authRejectedChanged)
+    // Recorded playback refused as encrypted: {prompt, fileName} of the 431
+    // reply; empty otherwise. Cleared by start().
+    Q_PROPERTY(QVariantMap encryptInfo READ encryptInfo NOTIFY encryptInfoChanged)
+    // The native stream's TLV picture type (BaichuanClient::setPicTypeHandler;
+    // 1-3 = fisheye). 0 until a frame says otherwise; reset with the source.
+    Q_PROPERTY(int picType READ picType NOTIFY picTypeChanged)
 
 public:
     enum class State { Idle, Connecting, Streaming, Error, Stopped };
@@ -81,6 +105,14 @@ public:
         QSize expectedSize; // declared size for rotation detection (see property)
         std::atomic<int> viewRotation{0}; // manual rotation, clockwise degrees (see property)
         std::atomic<bool> background{false}; // keyframes only (see property)
+        std::atomic<bool> hidden{false};     // window not visible (see property)
+        std::atomic<qint64> hiddenFrames{0}; // GPU frames decoded but not drawn (stats log)
+        // A rejected login: no more attempts this session (see authRejected).
+        std::atomic<bool> authRejected{false};
+        std::atomic<int> authKind{0}; // streamretry::AuthKind
+        // The packet source's reader reported a refused native login
+        // (AVERROR_HTTP_UNAUTHORIZED / streamretry::kLoginLocked); 0 otherwise.
+        std::atomic<int> packetAuthError{0};
 
         // Custom packet source (native Baichuan): when set, the demuxer reads the
         // raw elementary stream via this blocking callback instead of opening a URL.
@@ -110,6 +142,9 @@ public:
         // The sink is owned by QML; delivery hops to the GUI thread where it lives.
         QMutex sinkMutex;
         QPointer<QVideoSink> sink;
+        // The newest decoded frame waiting for the GUI thread. Only one call
+        // is queued at a time; a frame replaced before it ran is dropped.
+        LatestFrameSlot<QVideoFrame> frameSlot;
 
         // Audio: decoded + resampled PCM goes into audioRing (read by the
         // GUI-thread QAudioSink) only while audioEnabled.
@@ -122,9 +157,9 @@ public:
 
     QString source() const { return m_source; }
     // Send FFmpeg's own messages (connection failures, decode errors) to the
-    // app log instead of straight to stderr, so the log window has them. Cheap
-    // and repeatable: Qt Multimedia resets FFmpeg's logging when it loads, so
-    // this runs again before FFmpeg is used.
+    // app log instead of straight to stderr, so the log window has them.
+    // Cheap and repeatable: Qt Multimedia resets FFmpeg's logging when it
+    // loads, so this runs again before FFmpeg is used.
     static void routeFfmpegLogs();
 
     void setSource(const QString &source);
@@ -135,6 +170,8 @@ public:
     void setViewRotation(int degrees);
     bool background() const { return m_background; }
     void setBackground(bool on);
+    bool hidden() const { return m_hidden; }
+    void setHidden(bool on);
 
     // Drive playback from a blocking packet callback (native Baichuan) instead of a
     // URL. `reader` fills a buffer with elementary-stream bytes (returns count, 0/EOF
@@ -172,6 +209,16 @@ public:
     bool audioEnabled() const { return m_audioEnabled; }
     void setAudioEnabled(bool on);
     bool hasAudio() const { return m_hasAudio; }
+    bool authRejected() const { return m_authKind != 0; }
+    int authKind() const { return m_authKind; }
+    // Don't open at all: the device already refused this login (Devices
+    // keeps that per host). Shows as Error with authRejected set, without
+    // any connection. Not a QML API.
+    void rejectForLogin(int kind); // a streamretry::AuthKind
+    QVariantMap encryptInfo() const { return m_encryptInfo; }
+    void setEncryptInfo(const QVariantMap &info);
+    int picType() const { return m_picType; }
+    void setPicType(int picType);
 
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
@@ -186,18 +233,27 @@ public:
     // path auto-names a file in the recordings dir. Returns false if not streaming.
     Q_INVOKABLE bool startRecording(const QString &path = QString());
     Q_INVOKABLE void stopRecording();
+    // Save the picture on screen (the sink's current frame) as a JPEG, for
+    // the playback page's capture (not a device snapshot). An empty path
+    // auto-names a file in the recordings dir after `name`. Returns the path,
+    // or "".
+    Q_INVOKABLE QString saveFrame(const QString &name = QString(), const QString &path = QString());
 
     // Called on the GUI thread by the worker (via QMetaObject::invokeMethod).
     // Public so the worker helpers can reach it; not part of the QML API.
     void applyStateFromWorker(State state, const QString &error);
     void applyRecordingState(bool recording, const QString &path, const QString &error);
     void applyHasAudio(bool hasAudio);
+    // From the worker of `session`; ignored if that session is no longer
+    // this player's (a late event from a stopped stream).
+    void applyAuthFromWorker(const Session *session, int kind);
 
 signals:
     void sourceChanged();
     void expectedSizeChanged();
     void viewRotationChanged();
     void backgroundChanged();
+    void hiddenChanged();
     void videoSinkChanged();
     void stateChanged();
     void errorStringChanged();
@@ -208,6 +264,9 @@ signals:
     void recordingChanged();
     void audioEnabledChanged();
     void hasAudioChanged();
+    void authRejectedChanged();
+    void encryptInfoChanged();
+    void picTypeChanged();
     void recordingSaved(const QString &path);
     void recordingFailed(const QString &error);
 
@@ -219,6 +278,7 @@ private:
     QSize m_expectedSize;
     int m_viewRotation = 0;
     bool m_background = false;
+    bool m_hidden = false;
     std::function<int(unsigned char *, int)> m_pendingReader;
     QString m_pendingFormat;
     QString m_pendingLabel; // log name for the pending packet source
@@ -234,6 +294,10 @@ private:
     std::function<void(double)> m_speedListener;
     bool m_audioEnabled = false;
     bool m_hasAudio = false;
+    int m_authKind = 0;
+    void setAuthKind(int kind);
+    QVariantMap m_encryptInfo;
+    int m_picType = 0;
     std::shared_ptr<AudioRing> m_audioRing; // created on first start()
     QAudioSink *m_audioSink = nullptr;      // only while audio is playing
     QIODevice *m_audioDevice = nullptr;     // pull-mode reader over m_audioRing

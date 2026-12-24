@@ -31,8 +31,7 @@ QString Paths::thumbnailsDir()
     return ensured(dataDir() + QStringLiteral("/thumbnails"));
 }
 
-// Logs are state, not data (XDG): ~/.local/state. Resolved by hand because
-// QStandardPaths only knows StateLocation from Qt 6.7 and we support 6.5.
+// Logs are state, not data (XDG): ~/.local/state.
 QString Paths::logDir()
 {
     QString base = qEnvironmentVariable("XDG_STATE_HOME");

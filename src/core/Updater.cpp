@@ -184,8 +184,12 @@ void Updater::applyUpdate()
         }
         QFile::remove(bak);
 
-        // Relaunch the freshly-written AppImage and bow out.
-        QProcess::startDetached(appImage, QCoreApplication::arguments().mid(1));
+        // Relaunch the freshly-written AppImage and bow out. The new copy waits
+        // for this one to exit, or it would hand its launch to it and close.
+        // Not with our own arguments: --start-hidden would open it unseen.
+        QProcess::startDetached(appImage,
+                                {QStringLiteral("--wait-for-pid"),
+                                 QString::number(QCoreApplication::applicationPid())});
         QCoreApplication::quit();
     });
 }

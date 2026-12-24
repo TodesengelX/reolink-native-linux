@@ -1,10 +1,8 @@
 #pragma once
 
-// Single include point for the vendored nlohmann/json (MIT).
-// Exceptions are disabled repo-wide for parsing: use json::parse(..., nullptr, false)
-// and check is_discarded(). The typed accessors below NEVER throw — nlohmann's own
-// value()/operator[] still throw type_error on type-confused input, and this data
-// comes off the network, so protocol code must go through these helpers instead.
+// Single include point for the vendored nlohmann/json (MIT). Exceptions are
+// disabled repo-wide for parsing: use json::parse(..., nullptr, false) and
+// check is_discarded().
 #include <nlohmann/json.hpp>
 
 #include <string>

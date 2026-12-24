@@ -4,11 +4,16 @@ import QtQuick.Layouts
 import ReolinkApp
 import ReolinkApp.Core
 
-Dialog {
+AppDialog {
     id: dialog
     title: qsTr("Add Device")
-    modal: true
     width: 460
+    // Typing shouldn't be lost to a stray click outside; Escape or Cancel
+    // still close it, also while a device is being checked (closing drops
+    // the queue and a late result is ignored). Return adds.
+    form: true
+    initialFocus: tabs.currentIndex === 1 ? streamUrlField : addrField
+    defaultButton: addBtn
 
     // The device is probed BEFORE anything is persisted, so a typo'd address
     // or rejected password is an inline message here — not a phantom row stuck
@@ -94,6 +99,8 @@ Dialog {
         if (problem === "transport") return qsTr("not reachable");
         if (problem === "auth") return qsTr("sign-in rejected");
         if (problem === "locked") return qsTr("account locked");
+        if (problem === "denied") return qsTr("sign-in denied");
+        if (problem === "refused") return qsTr("sign-in refused");
         return message;
     }
 
@@ -157,6 +164,8 @@ Dialog {
                 dialog.errorText = qsTr("The device rejected the sign-in: %1").arg(message);
             } else if (problem === "locked") {
                 dialog.errorText = qsTr("The account is locked after too many failed sign-ins. Wait a few minutes (or reboot the device) before trying again. %1").arg(message);
+            } else if (problem === "denied" || problem === "refused") {
+                dialog.errorText = qsTr("The device refused the sign-in: %1").arg(message);
             } else {
                 dialog.errorText = qsTr("Unexpected reply from %1 — is this a Reolink device? %2")
                     .arg(addrField.text.trim()).arg(message);
@@ -169,12 +178,6 @@ Dialog {
         tabs.currentIndex = 0;
         open();
         Discovery.scan();
-    }
-
-    background: Rectangle {
-        color: Theme.surface
-        border.color: Theme.border
-        radius: Theme.radius
     }
 
     header: Item {
@@ -207,39 +210,19 @@ Dialog {
             anchors.rightMargin: Theme.spacing * 2
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.spacing
-            Rectangle {
-                implicitWidth: cancelLbl.implicitWidth + 28; implicitHeight: 34; radius: Theme.radius
-                color: cancelHov.hovered ? Theme.surfaceAlt : "transparent"
-                border.color: Theme.border
-                Text { id: cancelLbl; anchors.centerIn: parent; text: qsTr("Cancel"); color: Theme.text; font.pixelSize: 13 }
-                HoverHandler { id: cancelHov }
-                TapHandler { onTapped: dialog.reject() }
+            ActionButton {
+                text: qsTr("Cancel")
+                onClicked: dialog.reject()
             }
-            Rectangle {
-                implicitWidth: addRow.implicitWidth + 28; implicitHeight: 34; radius: Theme.radius
-                color: dialog.testing ? Theme.surfaceAlt
-                     : addHov.hovered ? Theme.accent : Theme.accentDim
-                border.color: dialog.testing ? Theme.border : Theme.accent
-                Row {
-                    id: addRow
-                    anchors.centerIn: parent
-                    spacing: 6
-                    BusyIndicator {
-                        visible: dialog.testing; running: visible
-                        width: 14; height: 14
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                    Text {
-                        text: dialog.bulkRunning
-                              ? qsTr("Adding %1 (%2/%3)…").arg(dialog.bulkCurrent)
-                                    .arg(dialog.bulkTotal - dialog.bulkQueue.length).arg(dialog.bulkTotal)
-                              : dialog.testing ? qsTr("Checking…") : qsTr("Add")
-                        color: Theme.text; font.pixelSize: 13
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                }
-                HoverHandler { id: addHov }
-                TapHandler { onTapped: dialog.tryAdd() }
+            ActionButton {
+                id: addBtn
+                primary: !dialog.testing
+                spinning: dialog.testing
+                text: dialog.bulkRunning
+                      ? qsTr("Adding %1 (%2/%3)…").arg(dialog.bulkCurrent)
+                            .arg(dialog.bulkTotal - dialog.bulkQueue.length).arg(dialog.bulkTotal)
+                      : dialog.testing ? qsTr("Checking…") : qsTr("Add")
+                onClicked: dialog.tryAdd()
             }
         }
     }
@@ -260,15 +243,8 @@ Dialog {
         }
     }
 
-    component ThemedField: TextField {
+    component ThemedField: AppTextField {
         Layout.fillWidth: true
-        color: Theme.text
-        placeholderTextColor: Theme.textMuted
-        background: Rectangle {
-            color: Theme.surfaceAlt
-            border.color: parent.activeFocus ? Theme.accent : Theme.border
-            radius: 4
-        }
     }
 
     ColumnLayout {
@@ -306,36 +282,11 @@ Dialog {
                 // ---- Auto-discovery ----
                 RowLayout {
                     Layout.fillWidth: true
-                    Rectangle {
-                        implicitWidth: scanText.implicitWidth + 24
-                        height: 30
-                        radius: Theme.radius
-                        color: scanArea.containsMouse && !Discovery.scanning
-                             ? Theme.accentDim : Theme.surfaceAlt
-                        border.color: Theme.border
-                        RowLayout {
-                            anchors.centerIn: parent
-                            spacing: 6
-                            BusyIndicator {
-                                running: Discovery.scanning
-                                visible: running
-                                implicitWidth: 16; implicitHeight: 16
-                            }
-                            Text {
-                                id: scanText
-                                text: Discovery.scanning ? qsTr("Scanning…") : qsTr("Scan network")
-                                color: Theme.text
-                                font.pixelSize: 12
-                            }
-                        }
-                        MouseArea {
-                            id: scanArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            enabled: !Discovery.scanning
-                            onClicked: Discovery.scan()
-                        }
+                    ActionButton {
+                        enabled: !Discovery.scanning
+                        spinning: Discovery.scanning
+                        text: Discovery.scanning ? qsTr("Scanning…") : qsTr("Scan network")
+                        onClicked: Discovery.scan()
                     }
                     Text {
                         Layout.fillWidth: true
@@ -400,6 +351,7 @@ Dialog {
                             }
                             HoverHandler { id: dHover }
                             TapHandler {
+                                gesturePolicy: TapHandler.ReleaseWithinBounds
                                 onTapped: {
                                     addrField.text = parent.ip;
                                     if (parent.info === "baichuan") {
@@ -421,28 +373,11 @@ Dialog {
                     readonly property int newCount: (discoveredModel.count, Devices.count,
                                                      dialog.newDiscovered().length)
                     visible: newCount > 1 && !Discovery.scanning
-                    Rectangle {
-                        implicitWidth: addAllText.implicitWidth + 24
-                        height: 30
-                        radius: Theme.radius
-                        color: dialog.testing ? Theme.surfaceAlt
-                             : addAllArea.containsMouse ? Theme.accent : Theme.accentDim
-                        border.color: Theme.accent
-                        Text {
-                            id: addAllText
-                            anchors.centerIn: parent
-                            text: qsTr("Add all %1").arg(parent.parent.newCount)
-                            color: Theme.text
-                            font.pixelSize: 12
-                        }
-                        MouseArea {
-                            id: addAllArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            enabled: !dialog.testing
-                            onClicked: dialog.addAllFound()
-                        }
+                    ActionButton {
+                        primary: true
+                        enabled: !dialog.testing
+                        text: qsTr("Add all %1").arg(parent.newCount)
+                        onClicked: dialog.addAllFound()
                     }
                     Text {
                         Layout.fillWidth: true
@@ -453,9 +388,9 @@ Dialog {
                     }
                 }
 
-                // Battery cameras are the usual "why isn't it listed" (#9): they
-                // sleep, and on their own speak only Baichuan over UDP, which the
-                // app doesn't do yet. Through a Home Hub they work.
+                // Battery cameras are the usual "why isn't it listed" (#9):
+                // they sleep, and on their own speak only Baichuan over UDP,
+                // which the app doesn't do yet. Through a Home Hub they work.
                 Text {
                     Layout.fillWidth: true
                     visible: dialog.scanFinished && !Discovery.scanning
@@ -480,29 +415,11 @@ Dialog {
                     echoMode: TextInput.Password
                 }
                 RowLayout {
-                    CheckBox {
+                    AppCheckBox {
                         id: httpsCheck
                         checked: true
+                        text: qsTr("Use HTTPS")
                         Layout.alignment: Qt.AlignVCenter
-                        indicator: Rectangle {
-                            implicitWidth: 18; implicitHeight: 18
-                            anchors.verticalCenter: parent.verticalCenter
-                            radius: 4
-                            color: httpsCheck.checked ? Theme.accent : Theme.surfaceAlt
-                            border.color: httpsCheck.checked ? Theme.accent : Theme.border
-                            Text {
-                                anchors.centerIn: parent
-                                text: "\u2713"; visible: httpsCheck.checked
-                                color: Theme.window; font.pixelSize: 12; font.bold: true
-                            }
-                        }
-                        contentItem: Text {
-                            text: qsTr("Use HTTPS")
-                            color: Theme.text
-                            font.pixelSize: 12
-                            leftPadding: httpsCheck.indicator.width + 8
-                            verticalAlignment: Text.AlignVCenter
-                        }
                     }
                     ThemedField {
                         id: portField

@@ -50,13 +50,18 @@ public:
     static Result run(const Request &req, const std::atomic<bool> &cancel,
                       const std::function<void(double)> &progress);
 
-    // Clockwise turn (0/90/180/270) that shows the clip the way the app shows
-    // the camera: the automatic fix for a stream sent transposed (the rule in
+    // The automatic fix for a stream sent transposed (the rule in
     // StreamPlayer's streamRotation: coded = declared size swapped, portrait;
     // with no declared size, extremely portrait) combined with the camera's
     // manual rotation. Written to the MP4 as a display matrix, so the picture
     // is still stream-copied.
     static int rotationCw(QSize coded, QSize declared, int overrideCw);
+
+    // An Annex-B access unit's parameter-set NAL units (H.264 SPS/PPS, H.265
+    // VPS/SPS/PPS) as Annex-B, and the picture size its SPS declares (via
+    // libavcodec's parser; empty when unknown). Shared with the time lapse muxer.
+    static QByteArray parameterSetsOf(const QByteArray &annexB, bool hevc);
+    static QSize codedSizeOf(const QByteArray &annexB, bool hevc);
 };
 
 } // namespace rl

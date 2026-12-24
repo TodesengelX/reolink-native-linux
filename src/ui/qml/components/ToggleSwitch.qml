@@ -40,6 +40,6 @@ Item {
         Behavior on x { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
     }
     HoverHandler { cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor }
-    TapHandler { onTapped: root.flip() }
+    TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: root.flip() }
     Keys.onSpacePressed: root.flip()
 }

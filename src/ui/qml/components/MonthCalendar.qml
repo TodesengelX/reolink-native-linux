@@ -35,7 +35,7 @@ Column {
             color: prevHover.hovered ? Theme.surfaceAlt : "transparent"
             Text { anchors.centerIn: parent; text: "‹"; color: Theme.text; font.pixelSize: 16 }
             HoverHandler { id: prevHover }
-            TapHandler { onTapped: root.month === 1 ? root.monthStepped(root.year - 1, 12)
+            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: root.month === 1 ? root.monthStepped(root.year - 1, 12)
                                                     : root.monthStepped(root.year, root.month - 1) }
         }
         Text {
@@ -51,7 +51,7 @@ Column {
             color: nextHover.hovered ? Theme.surfaceAlt : "transparent"
             Text { anchors.centerIn: parent; text: "›"; color: Theme.text; font.pixelSize: 16 }
             HoverHandler { id: nextHover }
-            TapHandler { onTapped: root.month === 12 ? root.monthStepped(root.year + 1, 1)
+            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: root.month === 12 ? root.monthStepped(root.year + 1, 1)
                                                      : root.monthStepped(root.year, root.month + 1) }
         }
     }
@@ -97,14 +97,16 @@ Column {
                     }
                     Rectangle { // recording marker
                         visible: root.markedDays.indexOf(parent.parent.dayNum) >= 0
-                        width: 4; height: 4; radius: 2
-                        color: Theme.accent
+                        width: 5; height: 5; radius: 2.5
+                        // On the selected (accent) cell an accent dot vanished.
+                        color: parent.parent.selected ? Theme.text : Theme.accent
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 2
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
                     HoverHandler { id: dayHover; enabled: parent.parent.valid }
                     TapHandler {
+                        gesturePolicy: TapHandler.ReleaseWithinBounds
                         enabled: parent.parent.valid
                         onTapped: root.dateSelected(root.year, root.month, parent.parent.dayNum)
                     }

@@ -1,17 +1,17 @@
 // Regression test for the media path's TLS posture.
-//
 // Reolink devices serve HTTPS with a SELF-SIGNED certificate; the app accepts
 // that everywhere (the HTTP-CGI transport sets CURLOPT_SSL_VERIFYPEER 0). The
 // media path used to rely on FFmpeg's old tls_verify=0 default instead of
 // saying so — and FFmpeg 8.0 flipped that default to 1, which broke playback
 // with "Peer certificate failed verification" on any system with a modern
-// FFmpeg (Arch/AUR today; the bundled builds whenever their base image moves).
-//
-// The assertion deliberately does NOT look at error strings or decode success:
-// it serves HTTPS from a self-signed cert and checks whether the server ever
-// receives the HTTP request. If certificate verification is on, FFmpeg aborts
-// during the TLS handshake and no request arrives. If it is off, the request
-// lands. That is a direct, wording-independent probe of the regression.
+// FFmpeg (Arch/AUR today; the bundled builds whenever their base image
+// moves).
+// The assertion deliberately does NOT look at error strings or decode
+// success: it serves HTTPS from a self-signed cert and checks whether the
+// server ever receives the HTTP request. If certificate verification is on,
+// FFmpeg aborts during the TLS handshake and no request arrives. If it is
+// off, the request lands. That is a direct, wording-independent probe of the
+// regression.
 #include "media/StreamPlayer.h"
 
 #include <QSslKey>

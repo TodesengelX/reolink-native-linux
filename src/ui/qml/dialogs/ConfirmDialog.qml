@@ -6,27 +6,29 @@ import ReolinkApp.Core
 
 // A themed confirmation sheet for destructive actions. The caller sets the text
 // and a `payload`, opens it, and handles `confirmed(payload)`.
-Dialog {
+// Keyboard: a destructive confirm opens with focus on Cancel, so Return can't
+// delete by accident (Tab or → moves to the action); a notice or a calm
+// confirm opens on OK and Return presses it. Escape cancels.
+AppDialog {
     id: dialog
-    modal: true
     width: 420
-    anchors.centerIn: Overlay.overlay
 
     property string message: ""
     property string detail: ""
     property string confirmLabel: qsTr("Confirm")
+    property string cancelLabel: qsTr("Cancel")
     property var payload: null
+    // A notice: one plain OK button, no Cancel.
+    property bool notice: false
+    // A plain (not destructive) confirmation: Cancel stays, OK in accent.
+    property bool calm: false
 
     signal confirmed(var payload)
+    onClosed: cancelLabel = qsTr("Cancel")
 
     title: qsTr("Are you sure?")
-    background: Rectangle { color: Theme.surface; border.color: Theme.border; radius: Theme.radius }
-    header: Text {
-        text: dialog.title
-        color: Theme.text; font.pixelSize: 14; font.bold: true
-        wrapMode: Text.WordWrap
-        topPadding: 16; leftPadding: 16; rightPadding: 16
-    }
+    initialFocus: notice || calm ? okBtn : cancelBtn
+    defaultButton: notice || calm ? okBtn : null
 
     ColumnLayout {
         anchors.fill: parent
@@ -35,6 +37,8 @@ Dialog {
             Layout.fillWidth: true
             text: dialog.message
             color: Theme.text; font.pixelSize: 13; wrapMode: Text.WordWrap
+            linkColor: Theme.accent
+            onLinkActivated: (link) => Qt.openUrlExternally(link)
         }
         Text {
             Layout.fillWidth: true
@@ -45,22 +49,22 @@ Dialog {
         RowLayout {
             Layout.fillWidth: true
             Layout.topMargin: Theme.spacing
+            spacing: Theme.spacing
             Item { Layout.fillWidth: true }
-            Rectangle {
-                implicitWidth: cxTxt.implicitWidth + 24; implicitHeight: 32; radius: Theme.radius
-                color: cxHover.hovered ? Theme.surfaceAlt : "transparent"
-                border.color: Theme.border
-                Text { id: cxTxt; anchors.centerIn: parent; text: qsTr("Cancel"); color: Theme.text; font.pixelSize: 12 }
-                HoverHandler { id: cxHover }
-                TapHandler { onTapped: dialog.close() }
+            ActionButton {
+                id: cancelBtn
+                visible: !dialog.notice
+                text: dialog.cancelLabel
+                KeyNavigation.right: okBtn
+                onClicked: dialog.close()
             }
-            Rectangle {
-                implicitWidth: okTxt.implicitWidth + 24; implicitHeight: 32; radius: Theme.radius
-                color: okHover.hovered ? Theme.danger : Theme.surfaceAlt
-                border.color: Theme.danger
-                Text { id: okTxt; anchors.centerIn: parent; text: dialog.confirmLabel; color: Theme.text; font.pixelSize: 12 }
-                HoverHandler { id: okHover }
-                TapHandler { onTapped: { dialog.confirmed(dialog.payload); dialog.close(); } }
+            ActionButton {
+                id: okBtn
+                text: dialog.confirmLabel
+                danger: !dialog.notice && !dialog.calm
+                primary: dialog.notice || dialog.calm
+                KeyNavigation.left: cancelBtn
+                onClicked: { dialog.confirmed(dialog.payload); dialog.close(); }
             }
         }
     }

@@ -2,8 +2,9 @@ import QtQuick
 import QtQuick.Controls
 import ReolinkApp
 
-// A Menu styled to the app palette. The default (Basic) Menu renders light/grey
-// and clashes with the dark UI, so every context menu uses this instead.
+// A Menu styled to the app palette. The default (Basic) Menu renders
+// light/grey and clashes with the dark UI, so every context menu uses this
+// instead.
 Menu {
     id: control
     padding: 5

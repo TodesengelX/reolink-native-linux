@@ -7,12 +7,13 @@
   <summary>Native Linux client for Reolink cameras and NVRs</summary>
   <description>
     <p>
-      A fully native Linux desktop client for Reolink cameras and NVRs — a 1:1
-      replica of the official Reolink Client. Live grid (1/4/6/9/12/16) with
-      hardware-accelerated H.264/H.265 decode and audio, double-click maximize
-      and fullscreen, a PTZ panel with 3D positioning, snapshots, manual
-      recording, a color-coded playback timeline, an events inbox, and the
-      full device-settings surface.
+      A fully native Linux desktop client for Reolink cameras, NVRs and Home
+      Hubs. A live grid of up to 16
+      cameras with hardware-accelerated H.264/H.265 decode, audio and two-way
+      talk; both lenses of dual-lens cameras; a PTZ panel with 3D positioning,
+      presets and patrols; playback with thumbnails, event filters and clip
+      export on a colour-coded timeline; the NVR's own event log; and the
+      camera, NVR and Home Hub settings.
     </p>
     <p>Not affiliated with or endorsed by Reolink.</p>
   </description>
@@ -28,6 +29,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.4.0" date="2026-12-24">
+      <description><p>The biggest release so far. Two-way talk with echo cancelling. Both lenses of dual-lens cameras in Live View, playback and exports. Events read from the NVR's own log, with a built-in player, so you also see what happened while the app was closed. Playback with thumbnails, a list view, event skip buttons and a timeline that runs past midnight. Many more settings for cameras, NVRs and the Home Hub, over the device's own protocol. One shared login per device, faster pages, and fixes for playback after changing the day, motion sensitivity that ran the wrong way round, and cameras that came back black in the grid. Two-way talk, Home Hub, battery cameras, doorbells and fisheye views are not yet tested on real devices: please report what doesn't work.</p></description>
+    </release>
     <release version="0.3.6" date="2026-12-05">
       <description><p>PTZ goes over the native protocol first, with HTTP as the fallback, so cameras without an HTTP API, such as the E1, can now be moved. Clearer logs for native streams and hardware decoding.</p></description>
     </release>

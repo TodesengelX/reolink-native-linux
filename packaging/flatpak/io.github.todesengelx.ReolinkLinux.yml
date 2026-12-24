@@ -22,6 +22,8 @@ finish-args:
   - --socket=pulseaudio
   - --device=dri                     # GPU for hardware decode
   - --talk-name=org.freedesktop.secrets  # keyring for credentials
+  - --talk-name=org.freedesktop.Notifications  # event notifications (Notifier calls it directly)
+  - --talk-name=org.kde.StatusNotifierWatcher  # tray icon, and waiting for it at login
   - --filesystem=xdg-videos          # snapshots / recordings
 modules:
   # The KDE SDK doesn't ship libsecret dev; build it (crypto disabled so it
@@ -71,6 +73,8 @@ modules:
     buildsystem: cmake-ninja
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
+      # The runtime has them all: lz4, qrencode, webrtc-audio-processing 2.
+      - -DRL_REQUIRE_ALL_FEATURES=ON
     sources:
       - type: dir
         path: ../..

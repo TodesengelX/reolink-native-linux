@@ -67,8 +67,11 @@ int BcMediaParser::append(const QByteArray &mediaBytes)
             const quint32 payloadSize = le32(b + 8);
             const quint32 addHdr = le32(b + 12);
             const quint32 micros = le32(b + 16);
-            // POSIX wall-clock time rides at offset 24 when the extra header is present.
-            const quint32 time = (addHdr >= 4) ? le32(b + 24) : 0;
+            // POSIX wall-clock time rides at offset 24 of an I-frame's extra
+            // header. A P-frame's extra header is all AI TLV data (see
+            // tlvSkip below), so a P-frame carries no time: reading one there
+            // gave junk such as 16799742.
+            const quint32 time = (keyFrame && addHdr >= 8) ? le32(b + 24) : 0;
             const int dataStart = 24 + static_cast<int>(addHdr);
             const int total = dataStart + static_cast<int>(payloadSize) + padFor(payloadSize);
             if (m_buf.size() < total)
@@ -80,6 +83,11 @@ int BcMediaParser::append(const QByteArray &mediaBytes)
             if (b[4] == 'H' && b[5] == '2' && b[6] == '6')
                 f.codec = (b[7] == '5') ? Codec::H265 : Codec::H264;
             f.annexB = m_buf.mid(dataStart, static_cast<int>(payloadSize));
+            // 8 bytes of an I-frame's extra header are skipped when it has at
+            // least 8; what is left before the payload is the AI TLV data.
+            const int tlvSkip = (keyFrame && addHdr >= 8) ? 8 : 0;
+            if (int(addHdr) > tlvSkip)
+                f.tlv = m_buf.mid(24 + tlvSkip, int(addHdr) - tlvSkip);
             m_buf.remove(0, total);
             if (onVideo)
                 onVideo(f);

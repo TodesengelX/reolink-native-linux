@@ -18,7 +18,24 @@ Window {
     color: Theme.window
     title: qsTr("Log — Reolink Client")
 
+    // Theme colours for any stock control that isn't one of ours, so it is
+    // never drawn in the Basic style's light palette.
+    palette {
+        window: Theme.surface; windowText: Theme.text
+        base: Theme.surfaceAlt; alternateBase: Theme.surface; text: Theme.text
+        button: Theme.surfaceAlt; buttonText: Theme.text
+        light: Theme.navActive; midlight: Theme.border; mid: Theme.border
+        dark: Theme.accentDim; shadow: Theme.paneBackground
+        highlight: Theme.accent; highlightedText: Theme.text; brightText: Theme.text
+        placeholderText: Theme.textMuted; toolTipBase: Theme.surfaceAlt; toolTipText: Theme.text
+        link: Theme.accent
+        disabled.text: Theme.textMuted; disabled.windowText: Theme.textMuted
+        disabled.buttonText: Theme.textMuted
+    }
+
     property string status: ""
+
+    Shortcut { sequences: [StandardKey.Close]; onActivated: win.close() }
 
     // Lines past this are dropped from the view and reloaded from the store,
     // which keeps only its last 5,000 anyway.

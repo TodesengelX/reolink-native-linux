@@ -1,7 +1,10 @@
 #pragma once
 
 #include <QObject>
+#include <QSize>
 #include <QString>
+
+class QWindow;
 
 namespace rl {
 
@@ -16,6 +19,9 @@ class AppControl : public QObject
     // Hardware decoding as this run started: video already open keeps its
     // decoder, so a change shows "Restart now" until the next start.
     Q_PROPERTY(bool startHardwareDecode READ startHardwareDecode CONSTANT)
+    // Live view: the 1- and 2-camera layouts use the main (HD) stream when
+    // their panes are big enough. Read by LiveViewPage, set in General.
+    Q_PROPERTY(bool hdFewPanes READ hdFewPanes WRITE setHdFewPanes NOTIFY hdFewPanesChanged)
 
 public:
     explicit AppControl(QObject *parent = nullptr);
@@ -25,17 +31,24 @@ public:
     // The language this run started with; differs from `language` until a restart.
     QString startLanguage() const { return m_startLanguage; }
     bool startHardwareDecode() const { return m_startHardwareDecode; }
+    bool hdFewPanes() const { return m_hdFewPanes; }
+    void setHdFewPanes(bool on);
 
     Q_INVOKABLE void restart() { emit restartRequested(); }
+    // The usable size (without panels) of the screen `window` is on; an
+    // empty size when unknown. QML's Screen only has the whole desktop's.
+    Q_INVOKABLE QSize screenAvailableSize(QWindow *window) const;
 
 signals:
     void languageChanged();
+    void hdFewPanesChanged();
     void restartRequested();
 
 private:
     QString m_language;
     QString m_startLanguage;
     bool m_startHardwareDecode = true;
+    bool m_hdFewPanes = true;
 };
 
 } // namespace rl

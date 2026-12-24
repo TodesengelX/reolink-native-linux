@@ -8,11 +8,10 @@ import ReolinkApp.Core
 // Shapes verified against reolink_aio: AddUser {User:{userName,password,level}},
 // ModifyUser {User:{userName,newPassword,oldPassword}}. Admin-only (the caller
 // gates the entry points); the write itself is also rejected server-side if not.
-Dialog {
+AppDialog {
     id: dialog
-    modal: true
+    form: true
     width: 420
-    anchors.centerIn: Overlay.overlay
 
     property int deviceRow: -1
     property string mode: "add"        // "add" | "password"
@@ -20,17 +19,9 @@ Dialog {
 
     title: mode === "add" ? qsTr("Add user") : qsTr("Change password")
     standardButtons: Dialog.Ok | Dialog.Cancel
-    background: Rectangle { color: Theme.surface; border.color: Theme.border; radius: Theme.radius }
 
-    component Field: TextField {
+    component Field: AppTextField {
         Layout.fillWidth: true
-        color: Theme.text
-        placeholderTextColor: Theme.textMuted
-        background: Rectangle {
-            color: Theme.surfaceAlt
-            border.color: parent.activeFocus ? Theme.accent : Theme.border
-            radius: 4
-        }
     }
 
     ColumnLayout {
@@ -58,7 +49,7 @@ Dialog {
             visible: dialog.mode === "add"
             Layout.fillWidth: true
             Text { text: qsTr("Privilege"); color: Theme.textMuted; font.pixelSize: 12 }
-            ComboBox {
+            AppComboBox {
                 id: levelBox
                 Layout.preferredWidth: 160
                 model: ["guest", "admin"]

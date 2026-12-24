@@ -1,19 +1,20 @@
 # Maintainer: TodesengelX
 pkgname=reolink-native-linux
-pkgver=0.3.6
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Native Linux desktop client for Reolink cameras and NVRs (Qt6, no Wine/Electron)"
 arch=('x86_64')
 url="https://github.com/TodesengelX/reolink-native-linux"
 license=('MIT')
-depends=('qt6-base' 'qt6-declarative' 'qt6-multimedia' 'ffmpeg' 'curl' 'libsecret' 'sqlite')
+depends=('qt6-base' 'qt6-declarative' 'qt6-multimedia' 'ffmpeg' 'curl' 'libsecret' 'sqlite' 'lz4' 'webrtc-audio-processing-1' 'qrencode')
 makedepends=('cmake' 'qt6-shadertools' 'qt6-tools')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build -G "Unix Makefiles" \
-    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+    -DRL_REQUIRE_ALL_FEATURES=ON
   cmake --build build -j"$(nproc)"
 }
 
