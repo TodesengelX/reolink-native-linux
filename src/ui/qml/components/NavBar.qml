@@ -10,6 +10,8 @@ Rectangle {
     color: Theme.surface
 
     property int currentIndex: (typeof initialPage !== "undefined") ? initialPage : 0
+    property bool sidebarHidden: false
+    signal sidebarToggleRequested()
     signal fullscreenRequested()
 
     RowLayout {
@@ -17,6 +19,59 @@ Rectangle {
         anchors.leftMargin: Theme.spacing * 2
         anchors.rightMargin: Theme.spacing * 2
         spacing: Theme.spacing
+
+        // Show/hide the Devices sidebar; sits above it, at the left edge.
+        Rectangle {
+            width: 32
+            height: 32
+            radius: Theme.radius
+            color: sidebarArea.containsMouse ? Theme.surfaceAlt : "transparent"
+            // A window with a left panel, filled while the sidebar is shown.
+            // Drawn here because no font glyph for it is reliably installed.
+            Rectangle {
+                anchors.centerIn: parent
+                width: 18
+                height: 14
+                radius: 2
+                color: "transparent"
+                border.color: Theme.textMuted
+                Rectangle {
+                    x: 6
+                    width: 1
+                    height: parent.height
+                    color: Theme.textMuted
+                }
+                Rectangle {
+                    x: 2
+                    y: 2
+                    width: 3
+                    height: parent.height - 4
+                    color: Theme.textMuted
+                    visible: !root.sidebarHidden
+                }
+            }
+            MouseArea {
+                id: sidebarArea
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.sidebarToggleRequested()
+            }
+            ToolTip {
+                visible: sidebarArea.containsMouse
+                delay: 500
+                // Left-aligned, not centred: centred would run off the window.
+                x: 0
+                y: parent.height + 6
+                contentItem: Text {
+                    text: root.sidebarHidden ? qsTr("Show devices sidebar (Ctrl+B)")
+                                             : qsTr("Hide devices sidebar (Ctrl+B)")
+                    color: Theme.text
+                    font.pixelSize: 11
+                }
+                background: Rectangle { color: Theme.surfaceAlt; border.color: Theme.border; radius: 4 }
+            }
+        }
 
         Text {
             text: qsTr("Reolink Client")

@@ -2226,6 +2226,16 @@
 <context>
     <name>NavBar</name>
     <message>
+        <location filename="../src/ui/qml/components/NavBar.qml" line="67"/>
+        <source>Show devices sidebar (Ctrl+B)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/NavBar.qml" line="68"/>
+        <source>Hide devices sidebar (Ctrl+B)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/qml/components/NavBar.qml" line="22"/>
         <source>Reolink Client</source>
         <translation type="unfinished"></translation>

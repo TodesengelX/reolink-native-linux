@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [Unreleased]
+
+### Added
+
+- **Hide the Devices sidebar** with the new button at the left of the top
+  bar, or Ctrl+B, to give the cameras the full window width. The choice
+  is remembered across restarts ([#73]).
+
+[#73]: https://github.com/TodesengelX/reolink-native-linux/issues/73
+
 ## [0.3.6] — 2026-12-05
 
 ### Added
