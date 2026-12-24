@@ -1,3 +1,4 @@
+import QtCore
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -18,6 +19,14 @@ ApplicationWindow {
     // maximized window.
     property bool videoFullscreen: false
     property int _preFsVisibility: Window.AutomaticVisibility
+
+    // The user's choice to hide the Devices sidebar (#73). Fullscreen hides it
+    // on top of this without changing it.
+    property bool sidebarHidden: false
+    Settings {
+        category: "window"
+        property alias sidebarHidden: window.sidebarHidden
+    }
 
     onVisibleChanged: Logs.uiDebug(["window", visible ? "shown" : "hidden"].join(" "))
 
@@ -63,6 +72,14 @@ ApplicationWindow {
         onActivated: if (window.videoFullscreen) window.videoFullscreen = false
     }
 
+    // Off in fullscreen: the sidebar isn't on screen, so a press would only
+    // change what comes back on exit, unseen.
+    Shortcut {
+        sequence: "Ctrl+B"
+        enabled: !window.videoFullscreen
+        onActivated: window.sidebarHidden = !window.sidebarHidden
+    }
+
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
@@ -71,6 +88,8 @@ ApplicationWindow {
             id: nav
             Layout.fillWidth: true
             visible: !window.videoFullscreen
+            sidebarHidden: window.sidebarHidden
+            onSidebarToggleRequested: window.sidebarHidden = !window.sidebarHidden
             onFullscreenRequested: window.videoFullscreen = true
             onCurrentIndexChanged: Logs.uiDebug(["page:",
                 ["Live", "Playback", "Events", "Settings"][currentIndex] || currentIndex].join(" "))
@@ -153,7 +172,7 @@ ApplicationWindow {
                 Layout.preferredWidth: Theme.sidebarWidth
                 Layout.minimumWidth: Theme.sidebarWidth
                 Layout.maximumWidth: Theme.sidebarWidth
-                visible: !window.videoFullscreen
+                visible: !window.videoFullscreen && !window.sidebarHidden
                 onAddRequested: addDeviceDialog.open()
                 // Clicking a camera jumps to Live View with it full-size.
                 onDeviceClicked: (row) => {
@@ -172,7 +191,7 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 width: 1
                 color: Theme.border
-                visible: !window.videoFullscreen
+                visible: !window.videoFullscreen && !window.sidebarHidden
             }
 
             StackLayout {
