@@ -1689,6 +1689,13 @@ Item {
                     onClicked: { videoStore.sync(); App.restart(); } }
             }
             SettingsCard {
+                title: qsTr("Events")
+                SwitchRow { label: qsTr("Check cameras for events")
+                    hint: qsTr("Off stops detection checks, the event list and notifications for every camera. Nothing changes on the cameras themselves.")
+                    checked: Events.enabled
+                    onCommit: (v) => Events.enabled = v }
+            }
+            SettingsCard {
                 title: qsTr("Closing the window")
                 // Also in the tray menu, which is easy to miss on GNOME (#59).
                 visible: Tray.available

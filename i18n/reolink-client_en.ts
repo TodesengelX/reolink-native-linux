@@ -267,6 +267,21 @@
 <context>
     <name>DeviceSettingsPage</name>
     <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1694"/>
+        <source>Off stops detection checks, the event list and notifications for every camera. Nothing changes on the cameras themselves.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1693"/>
+        <source>Check cameras for events</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1692"/>
+        <source>Events</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="68"/>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1019"/>
         <source>Picture</source>
@@ -1485,6 +1500,16 @@
 </context>
 <context>
     <name>EventsPage</name>
+    <message>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="250"/>
+        <source>Turn on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="237"/>
+        <source>Events are off. Cameras aren&apos;t checked for detections.</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <location filename="../src/ui/qml/pages/EventsPage.qml" line="29"/>
         <location filename="../src/ui/qml/pages/EventsPage.qml" line="227"/>

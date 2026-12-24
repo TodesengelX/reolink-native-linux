@@ -179,6 +179,7 @@ Item {
             }
             // Desktop pop-ups on/off (events are still recorded here either way).
             Rectangle {
+                visible: Events.enabled
                 implicitWidth: popupsText.implicitWidth + 20
                 height: 30
                 radius: Theme.radius
@@ -214,6 +215,45 @@ Item {
                 }
                 HoverHandler { id: clearHover }
                 TapHandler { onTapped: Events.clear() }
+            }
+        }
+
+        // ---- Events turned off (Settings → This computer) ----
+        Rectangle {
+            Layout.fillWidth: true
+            visible: !Events.enabled
+            implicitHeight: offRow.implicitHeight + 20
+            radius: Theme.radius
+            color: Theme.surface
+            border.color: Theme.border
+            RowLayout {
+                id: offRow
+                anchors.fill: parent
+                anchors.margins: 10
+                spacing: Theme.spacing
+                Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: qsTr("Events are off. Cameras aren't checked for detections.")
+                    color: Theme.text
+                    font.pixelSize: 13
+                }
+                Rectangle {
+                    implicitWidth: onText.implicitWidth + 24
+                    implicitHeight: 30
+                    radius: Theme.radius
+                    color: onHover.hovered ? Theme.accent : Theme.accentDim
+                    border.color: Theme.accent
+                    Text {
+                        id: onText
+                        anchors.centerIn: parent
+                        text: qsTr("Turn on")
+                        color: Theme.text
+                        font.pixelSize: 12
+                    }
+                    HoverHandler { id: onHover }
+                    TapHandler { onTapped: Events.enabled = true }
+                }
             }
         }
 
@@ -406,7 +446,7 @@ Item {
             // Empty state
             Column {
                 anchors.centerIn: parent
-                visible: Events.count === 0
+                visible: Events.count === 0 && Events.enabled
                 spacing: 8
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter

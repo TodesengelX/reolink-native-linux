@@ -307,9 +307,16 @@ void DeviceManager::applyConnectivity(qint64 hostId, bool transportOk,
     }
 }
 
+void DeviceManager::setEventsEnabled(bool on)
+{
+    m_eventsEnabled = on;
+    if (!on) // whatever is active when events come back counts as new
+        m_lastDetection.clear();
+}
+
 void DeviceManager::pollDetections()
 {
-    if (!m_pushWarmed)
+    if (m_eventsEnabled && !m_pushWarmed)
         warmPushCache();
 
     // Recovery probes ride the poll tick: hosts that failed with a TRANSPORT
@@ -361,12 +368,13 @@ void DeviceManager::pollDetections()
         m_pollInFlight[key] = true;
         const HostPoll hp = byHost.value(hostId);
 
-        m_pending.addFuture(QtConcurrent::run([this, hostId, key, hp] {
+        m_pending.addFuture(QtConcurrent::run([this, hostId, key, hp,
+                                               detect = m_eventsEnabled] {
             // Build one ordered batch; remember what each entry maps to.
             struct Item { int channel; bool isAi; };
             QVector<Item> items;
             Json cmds = Json::array();
-            for (int i = 0; i < hp.channels.size(); ++i) {
+            for (int i = 0; detect && i < hp.channels.size(); ++i) {
                 const int ch = hp.channels[i];
                 items.append({ch, false});
                 cmds.push_back(api::command(QStringLiteral("GetMdState"), Json{{"channel", ch}}));
@@ -381,6 +389,8 @@ void DeviceManager::pollDetections()
             const bool wantStatus = hp.channels.size() > 1;
             if (wantStatus)
                 cmds.push_back(api::command(QStringLiteral("GetChannelstatus"), Json::object()));
+            else if (!detect) // events off: still one request, to know it's reachable
+                cmds.push_back(api::command(QStringLiteral("GetDevInfo"), Json::object()));
             const api::BatchResult batch = hp.client->call(cmds, /*quietWhenOk=*/true);
 
             QHash<int, bool> chanOnline; // parsed channel -> online (NVRs only)
@@ -416,10 +426,11 @@ void DeviceManager::pollDetections()
             const bool transportOk = batch.transportOk;
             QMetaObject::invokeMethod(
                 this,
-                [this, hostId, key, hp, states, transportOk, chanOnline] {
+                [this, hostId, key, hp, states, transportOk, chanOnline, detect] {
                     m_pollInFlight[key] = false;
                     applyConnectivity(hostId, transportOk, chanOnline);
-                    if (!transportOk)
+                    // Also drops a reply that was in flight when events went off.
+                    if (!transportOk || !detect || !m_eventsEnabled)
                         return;
                     for (int i = 0; i < hp.channels.size(); ++i) {
                         const int channel = hp.channels[i];

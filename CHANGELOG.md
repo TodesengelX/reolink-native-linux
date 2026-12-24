@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [Unreleased]
+
+### Added
+
+- **Events can be turned off** for all cameras, in Settings → This
+  computer → General. The app then stops asking cameras about detections,
+  records no events and shows no event notifications, including
+  online/offline ones. Events already listed are kept, and nothing changes
+  on the cameras.
+
 ## [0.3.6] — 2026-12-05
 
 ### Added

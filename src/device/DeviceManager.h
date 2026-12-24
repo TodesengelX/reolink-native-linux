@@ -357,6 +357,11 @@ signals:
     // keyring (issue #49). reason is the keyring's own message.
     void keyringProblem(const QString &reason);
 
+public:
+    // Off stops asking devices about motion and AI detections (and reading
+    // their push setting); the poll keeps watching that they are reachable.
+    void setEventsEnabled(bool on);
+
 private slots:
     void pollDetections();
 
@@ -503,6 +508,7 @@ private:
     QHash<qint64, int> m_hostFails; // consecutive poll transport failures per host
     QMutex m_bcWriteMutex;
     bool m_pushWarmed = false;      // one-time warm of the push cache after priming
+    bool m_eventsEnabled = true;    // owned and persisted by EventManager
 
     // Auto-retry of Unreachable hosts, driven by the poll tick. Backoff doubles
     // 15s -> 300s cap; cleared on success or when the failure is Auth/Locked
