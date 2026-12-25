@@ -7,6 +7,7 @@ import QtQuick.Window
 import QtMultimedia
 import ReolinkApp
 import ReolinkApp.Core
+import "ZoomPan.js" as ZoomPan
 
 // One cell of the live grid: video + name overlay + connection-state overlay +
 // a hover floating toolbar and an optional PTZ joystick. Double-click toggles
@@ -1033,13 +1034,20 @@ Rectangle {
             property real lastX: 0
             property real lastY: 0
 
-            // Keep the zoomed footage pinned to the viewport edges — panning must
-            // not drag it off into empty space, and zooming out reels it back in.
+            // The zoomed footage always covers the area it had unzoomed (no panning
+            // it off into empty space; zooming out reels it back in).
             function clampPan() {
-                var mx = Math.max(0, (video.contentRect.width * root.zoom - video.width) / 2);
-                var my = Math.max(0, (video.contentRect.height * root.zoom - video.height) / 2);
-                root.panX = Math.max(-mx, Math.min(mx, root.panX));
-                root.panY = Math.max(-my, Math.min(my, root.panY));
+                root.panX = ZoomPan.clampPan(root.panX, video.contentRect.width, root.zoom);
+                root.panY = ZoomPan.clampPan(root.panY, video.contentRect.height, root.zoom);
+            }
+            // Zoom by `factor` around (x, y): the spot there stays where it is.
+            function zoomAt(factor, x, y) {
+                var c = mapFromItem(video.parent, video.x + video.width / 2, video.y + video.height / 2);
+                var s = ZoomPan.zoomBy(root.zoom, root.panX, root.panY, factor, x - c.x, y - c.y,
+                                       video.contentRect.width, video.contentRect.height);
+                root.zoom = s.zoom;
+                root.panX = s.panX;
+                root.panY = s.panY;
             }
             // Drag state. A pane is picked up only when it isn't zoomed in —
             // while zoomed, dragging pans the image, which is the older and more
@@ -1120,10 +1128,16 @@ Rectangle {
             onWheel: (w) => {
                 if (root.pinpoint) return; // the view stays unzoomed (fractions)
                 if (!root.capZoom && !root.hasSource) return;
-                var z = root.zoom * (w.angleDelta.y > 0 ? 1.15 : 0.87);
-                root.zoom = Math.max(1.0, Math.min(8.0, z));
-                if (root.zoom <= 1.0) { root.panX = 0; root.panY = 0; }
-                else clampPan();
+                zoomAt(ZoomPan.wheelFactor(w.angleDelta.y), w.x, w.y);
+            }
+            // Touchpad (or touchscreen) pinch: zoom around the fingers.
+            PinchHandler {
+                target: null
+                rotationAxis.enabled: false
+                xAxis.enabled: false
+                yAxis.enabled: false
+                enabled: !root.pinpoint && (root.capZoom || root.hasSource) && !root.threeD
+                onScaleChanged: (delta) => parent.zoomAt(delta, centroid.position.x, centroid.position.y)
             }
         }
     }

@@ -8,6 +8,7 @@ import QtMultimedia
 import ReolinkApp
 import ReolinkApp.Core
 import "../components/TimeText.js" as TimeText
+import "../components/ZoomPan.js" as ZoomPan
 
 // Playback: pick a device + date, search the day's recordings, scrub the
 // two-tone timeline, and play a segment. Frame-accurate in-file seeking is a
@@ -2710,13 +2711,21 @@ Item {
                         property real lastX: 0
                         property real lastY: 0
                         cursorShape: videoBox.zoom > 1.0 ? Qt.OpenHandCursor : Qt.ArrowCursor
-                        // Pin the zoomed footage to the viewport edges (no panning
-                        // it off into empty space; zooming out reels it back in).
+                        // The zoomed footage always covers the area it had unzoomed
+                        // (no panning it off into empty space; zooming out reels it
+                        // back in).
                         function clampPan() {
-                            var mx = Math.max(0, (video.contentRect.width * videoBox.zoom - video.width) / 2);
-                            var my = Math.max(0, (video.contentRect.height * videoBox.zoom - video.height) / 2);
-                            videoBox.panX = Math.max(-mx, Math.min(mx, videoBox.panX));
-                            videoBox.panY = Math.max(-my, Math.min(my, videoBox.panY));
+                            videoBox.panX = ZoomPan.clampPan(videoBox.panX, video.contentRect.width, videoBox.zoom);
+                            videoBox.panY = ZoomPan.clampPan(videoBox.panY, video.contentRect.height, videoBox.zoom);
+                        }
+                        // Zoom by `factor` around (x, y): the spot there stays where it is.
+                        function zoomAt(factor, x, y) {
+                            var c = mapFromItem(video.parent, video.x + video.width / 2, video.y + video.height / 2);
+                            var s = ZoomPan.zoomBy(videoBox.zoom, videoBox.panX, videoBox.panY, factor, x - c.x, y - c.y,
+                                                   video.contentRect.width, video.contentRect.height);
+                            videoBox.zoom = s.zoom;
+                            videoBox.panX = s.panX;
+                            videoBox.panY = s.panY;
                         }
                         onPressed: (m) => { lastX = m.x; lastY = m.y; }
                         onPositionChanged: (m) => {
@@ -2728,10 +2737,15 @@ Item {
                             }
                         }
                         onWheel: (w) => {
-                            var z = videoBox.zoom * (w.angleDelta.y > 0 ? 1.15 : 0.87);
-                            videoBox.zoom = Math.max(1.0, Math.min(8.0, z));
-                            if (videoBox.zoom <= 1.0) { videoBox.panX = 0; videoBox.panY = 0; }
-                            else clampPan();
+                            zoomAt(ZoomPan.wheelFactor(w.angleDelta.y), w.x, w.y);
+                        }
+                        // Touchpad (or touchscreen) pinch: zoom around the fingers.
+                        PinchHandler {
+                            target: null
+                            rotationAxis.enabled: false
+                            xAxis.enabled: false
+                            yAxis.enabled: false
+                            onScaleChanged: (delta) => parent.zoomAt(delta, centroid.position.x, centroid.position.y)
                         }
                         enabled: !page.fishMode // the fish views take the gestures
                     }
