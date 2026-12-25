@@ -227,6 +227,7 @@ set(APP_QML_FILES
     src/ui/qml/components/SettingsItem.qml
     src/ui/qml/components/SettingsSubHeader.qml
     src/ui/qml/components/TimeText.js
+    src/ui/qml/components/ZoomPan.js
     src/ui/qml/components/ToggleSwitch.qml
     src/ui/qml/components/ActionButton.qml
     src/ui/qml/components/AppDialog.qml
@@ -498,6 +499,11 @@ qt_add_executable(test_live_grid tests/test_live_grid.cpp)
 target_link_libraries(test_live_grid PRIVATE Qt6::Qml Qt6::Test)
 target_compile_definitions(test_live_grid PRIVATE RL_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
 add_test(NAME test_live_grid COMMAND test_live_grid)
+# Digital zoom on the video views: wheel and pinch zoom, pan limits (ZoomPan.js).
+qt_add_executable(test_zoom_pan tests/test_zoom_pan.cpp)
+target_link_libraries(test_zoom_pan PRIVATE Qt6::Qml Qt6::Test)
+target_compile_definitions(test_zoom_pan PRIVATE RL_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
+add_test(NAME test_zoom_pan COMMAND test_zoom_pan)
 # The playback timeline's drawn layer: visible range, click hit-testing,
 # bar merging, ticks, and the C++ item against the old QML logic.
 qt_add_executable(test_timeline_track tests/test_timeline_track.cpp
