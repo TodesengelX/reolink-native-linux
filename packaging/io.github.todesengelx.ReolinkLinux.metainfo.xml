@@ -29,6 +29,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.4.1" date="2026-12-26">
+      <description><p>Fix: some recorders hold back the newest SD recording, so a fresh event said "The recording didn't load". Events and playback from the last hour now play in HD when SD isn't ready yet, and their thumbnails show. HD live view of the camera you listen to no longer breaks up on some recorders. Digital zoom works around the mouse pointer, a touchpad pinch zooms too, and each picture of a dual-lens camera zooms on its own.</p></description>
+    </release>
     <release version="0.4.0" date="2026-12-24">
       <description><p>The biggest release so far. Two-way talk with echo cancelling. Both lenses of dual-lens cameras in Live View, playback and exports. Events read from the NVR's own log, with a built-in player, so you also see what happened while the app was closed. Playback with thumbnails, a list view, event skip buttons and a timeline that runs past midnight. Many more settings for cameras, NVRs and the Home Hub, over the device's own protocol. One shared login per device, faster pages, and fixes for playback after changing the day, motion sensitivity that ran the wrong way round, and cameras that came back black in the grid. Two-way talk, Home Hub, battery cameras, doorbells and fisheye views are not yet tested on real devices: please report what doesn't work.</p></description>
     </release>

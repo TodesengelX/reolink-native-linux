@@ -7,6 +7,7 @@ import QtQuick.Window
 import QtMultimedia
 import ReolinkApp
 import ReolinkApp.Core
+import "ZoomPan.js" as ZoomPan
 
 // One cell of the live grid: video + name overlay + connection-state overlay +
 // a hover floating toolbar and an optional PTZ joystick. Double-click toggles
@@ -256,9 +257,11 @@ Rectangle {
         talkVoice = 0;
     }
     // This pane's camera is the one being listened to (the page keeps it to
-    // one at a time). HD then plays over RTSP main, which carries the audio
-    // track; the native Baichuan path is video-only.
+    // one at a time). It stays on the native stream, which carries AAC sound.
     property bool audioOn: false
+    // This camera's native sound is in a format we can't play (ADPCM): while
+    // it is listened to, HD plays over RTSP instead.
+    property bool nativeSoundless: false
     property bool lightOn: false // actual WhiteLed state from the device model
 
     // User stream-quality preference: false = Fluent (sub), true = Clear (main).
@@ -517,7 +520,7 @@ Rectangle {
     function lensName(lens) { return lensCount > 0 ? Devices.lensName(deviceRow, lens) : ""; }
     onPrimaryLensChanged: updateSource()
     onShowsBothChanged: updateSource()
-    onSideBySideChanged: if (sizeGated()) decideSizeFresh()
+    onSideBySideChanged: { zoom2.reset(); if (sizeGated()) decideSizeFresh(); }
     onOtherMainChanged: updateSource()
     onPrimaryMainChanged: { bcFallback = false; updateSource(); }
     // PTZ on a dual-lens camera steers the lens whose view is big here.
@@ -647,7 +650,7 @@ Rectangle {
                 key = "bc:" + deviceRow + ":" + (primaryMain ? "main" : "sub") + ":lens1";
             else if (Devices.transportAt(deviceRow) === "baichuan" && !bcFallback)
                 key = "bc:" + deviceRow + ":" + (primaryMain ? "main" : "sub");
-            else if (primaryMain && !bcFallback && !audioOn)
+            else if (primaryMain && !bcFallback && !(audioOn && nativeSoundless))
                 key = "bc:" + deviceRow;
             else if (!primaryMain && subViaBc)
                 key = "bcsub:" + deviceRow;
@@ -702,7 +705,7 @@ Rectangle {
         capPrivacy = deviceRow >= 0 && Devices.cameraInfo(deviceRow).capPrivacyMode === true;
         if (wantPrivacyWatch) setPrivacyWatch(true);
         bcFallback = false; subViaBc = false; rtspDelivered = false; threeD = false;
-        batteryAwake = false; hadPicture = false; pipSwap = false;
+        batteryAwake = false; hadPicture = false; pipSwap = false; nativeSoundless = false;
         resetFewPane(); decideSizeFresh(); releaseStream(); updateSource();
     }
     onInLayoutChanged: updateSource()
@@ -845,6 +848,12 @@ Rectangle {
         background: !root.pageActive
         hidden: !root.windowExposed
         onStateChanged: if (state === StreamPlayer.Streaming) root.hadPicture = true
+        onSideAudioUnplayable: {
+            if (root.isBaichuanKey(root.streamKey)) {
+                root.nativeSoundless = true;
+                root.updateSource();
+            }
+        }
     }
 
     StreamPlayer {
@@ -942,6 +951,10 @@ Rectangle {
     property real zoom: 1.0
     property real panX: 0
     property real panY: 0
+    // Side by side: the second lens's picture zooms on its own.
+    LensZoom { id: zoom2; view: video2 }
+    readonly property bool zoomed: zoom > 1.01 || zoom2.zoom > 1.01
+    function resetZoom() { zoom = 1; panX = 0; panY = 0; zoom2.reset(); }
 
     Item {
         id: videoArea
@@ -981,48 +994,54 @@ Rectangle {
         readonly property rect rect2: stacked ? Qt.rect(0, rect1.y + rect1.height, width, width * sV / a2)
                                               : Qt.rect(rect1.x + rect1.width, 0, height * sH * a2, height)
 
-        VideoOutput {
-            id: video
+        Item { // clipped, so the zoomed picture stays off the other lens's
+            id: lens1Box
             x: videoArea.rect1.x
             y: videoArea.rect1.y
             width: videoArea.rect1.width
             height: videoArea.rect1.height
-            fillMode: VideoOutput.PreserveAspectFit
-            // While a lens swap or HD/SD flip reconnects, the last frame stays.
-            visible: root.bigPlayer.state === StreamPlayer.Streaming || root.showingStale
-                     || (root.bigIsSecond && root.bigPlayer.state === StreamPlayer.Connecting)
-            opacity: root.showingStale && !root.bigIsSecond ? 0.45 : 1
-            Behavior on opacity { NumberAnimation { duration: 200 } }
-            orientation: root.viewRotation
-            // The pan is in pixels: when the pane resizes (a maximized pane
-            // going back into the grid, a window resize) scale it with the
-            // picture so the same spot stays in view, then keep it inside
-            // the new edges. Left alone, a pan made full-size pushed the
-            // picture right out of the smaller grid cell (issue #69).
-            property real panBaseW: 0
-            property real panBaseH: 0
-            function rescalePan() {
-                var w = contentRect.width, h = contentRect.height;
-                if (root.zoom > 1.0 && w > 0 && h > 0) {
-                    if (panBaseW > 0 && panBaseH > 0) {
-                        root.panX *= w / panBaseW;
-                        root.panY *= h / panBaseH;
+            clip: true
+
+            VideoOutput {
+                id: video
+                anchors.fill: parent
+                fillMode: VideoOutput.PreserveAspectFit
+                // While a lens swap or HD/SD flip reconnects, the last frame stays.
+                visible: root.bigPlayer.state === StreamPlayer.Streaming || root.showingStale
+                         || (root.bigIsSecond && root.bigPlayer.state === StreamPlayer.Connecting)
+                opacity: root.showingStale && !root.bigIsSecond ? 0.45 : 1
+                Behavior on opacity { NumberAnimation { duration: 200 } }
+                orientation: root.viewRotation
+                // The pan is in pixels: when the pane resizes (a maximized pane
+                // going back into the grid, a window resize) scale it with the
+                // picture so the same spot stays in view, then keep it inside
+                // the new edges. Left alone, a pan made full-size pushed the
+                // picture right out of the smaller grid cell (issue #69).
+                property real panBaseW: 0
+                property real panBaseH: 0
+                function rescalePan() {
+                    var w = contentRect.width, h = contentRect.height;
+                    if (root.zoom > 1.0 && w > 0 && h > 0) {
+                        if (panBaseW > 0 && panBaseH > 0) {
+                            root.panX *= w / panBaseW;
+                            root.panY *= h / panBaseH;
+                        }
+                        videoMouse.clampPan();
                     }
-                    videoMouse.clampPan();
+                    panBaseW = w;
+                    panBaseH = h;
                 }
-                panBaseW = w;
-                panBaseH = h;
+                onContentRectChanged: rescalePan()
+                transform: [
+                    Scale {
+                        origin.x: video.width / 2
+                        origin.y: video.height / 2
+                        xScale: root.zoom
+                        yScale: root.zoom
+                    },
+                    Translate { x: root.panX; y: root.panY }
+                ]
             }
-            onContentRectChanged: rescalePan()
-            transform: [
-                Scale {
-                    origin.x: video.width / 2
-                    origin.y: video.height / 2
-                    xScale: root.zoom
-                    yScale: root.zoom
-                },
-                Translate { x: root.panX; y: root.panY }
-            ]
         }
 
         MouseArea {
@@ -1033,21 +1052,37 @@ Rectangle {
             property real lastX: 0
             property real lastY: 0
 
-            // Keep the zoomed footage pinned to the viewport edges — panning must
-            // not drag it off into empty space, and zooming out reels it back in.
+            // The zoomed footage always covers the area it had unzoomed (no panning
+            // it off into empty space; zooming out reels it back in).
             function clampPan() {
-                var mx = Math.max(0, (video.contentRect.width * root.zoom - video.width) / 2);
-                var my = Math.max(0, (video.contentRect.height * root.zoom - video.height) / 2);
-                root.panX = Math.max(-mx, Math.min(mx, root.panX));
-                root.panY = Math.max(-my, Math.min(my, root.panY));
+                root.panX = ZoomPan.clampPan(root.panX, video.contentRect.width, root.zoom);
+                root.panY = ZoomPan.clampPan(root.panY, video.contentRect.height, root.zoom);
             }
+            // Zoom by `factor` around (x, y): the spot there stays where it is.
+            function zoomAt(factor, x, y) {
+                if (onSecond(x, y)) {
+                    zoom2.zoomAt(factor, videoMouse, x, y);
+                    return;
+                }
+                var c = mapFromItem(video.parent, video.x + video.width / 2, video.y + video.height / 2);
+                var s = ZoomPan.zoomBy(root.zoom, root.panX, root.panY, factor, x - c.x, y - c.y,
+                                       video.contentRect.width, video.contentRect.height);
+                root.zoom = s.zoom;
+                root.panX = s.panX;
+                root.panY = s.panY;
+            }
+            // Whether (x, y) is on the second lens's half of a side-by-side pane.
+            function onSecond(x, y) {
+                return root.sideBySide && root.lensAt(videoMouse, x, y) === root.otherLens;
+            }
+            property bool pressedSecond: false // where the current press started
             // Drag state. A pane is picked up only when it isn't zoomed in —
             // while zoomed, dragging pans the image, which is the older and more
             // frequent gesture.
             property real pressX: 0
             property real pressY: 0
             property bool dragging: false
-            readonly property bool canDrag: root.hasSource && root.zoom <= 1.0
+            readonly property bool canDrag: root.hasSource && (pressedSecond ? zoom2.zoom : root.zoom) <= 1.0
 
             cursorShape: root.pinpoint ? Qt.CrossCursor : Qt.ArrowCursor
             onClicked: (m) => {
@@ -1080,12 +1115,18 @@ Rectangle {
                 focusRing.dismiss();
                 lastX = m.x; lastY = m.y;
                 pressX = m.x; pressY = m.y;
+                pressedSecond = onSecond(m.x, m.y);
                 dragging = false;
             }
             onPositionChanged: (m) => {
                 if (root.pinpoint) // no panning or pane dragging while aiming
                     return;
-                if (root.zoom > 1.0 && (m.buttons & Qt.LeftButton)) {
+                if (pressedSecond && zoom2.zoom > 1.0 && (m.buttons & Qt.LeftButton)) {
+                    zoom2.panBy(m.x - lastX, m.y - lastY);
+                    lastX = m.x; lastY = m.y;
+                    return;
+                }
+                if (!pressedSecond && root.zoom > 1.0 && (m.buttons & Qt.LeftButton)) {
                     root.panX += (m.x - lastX);
                     root.panY += (m.y - lastY);
                     lastX = m.x; lastY = m.y;
@@ -1120,10 +1161,16 @@ Rectangle {
             onWheel: (w) => {
                 if (root.pinpoint) return; // the view stays unzoomed (fractions)
                 if (!root.capZoom && !root.hasSource) return;
-                var z = root.zoom * (w.angleDelta.y > 0 ? 1.15 : 0.87);
-                root.zoom = Math.max(1.0, Math.min(8.0, z));
-                if (root.zoom <= 1.0) { root.panX = 0; root.panY = 0; }
-                else clampPan();
+                zoomAt(ZoomPan.wheelFactor(w.angleDelta.y), w.x, w.y);
+            }
+            // Touchpad (or touchscreen) pinch: zoom around the fingers.
+            PinchHandler {
+                target: null
+                rotationAxis.enabled: false
+                xAxis.enabled: false
+                yAxis.enabled: false
+                enabled: !root.pinpoint && (root.capZoom || root.hasSource) && !root.threeD
+                onScaleChanged: (delta) => parent.zoomAt(delta, centroid.position.x, centroid.position.y)
             }
         }
     }
@@ -1146,6 +1193,7 @@ Rectangle {
         y: pip ? videoArea.y + videoArea.height - height - 8 : videoArea.y + videoArea.rect2.y
         width: pip ? insetW : videoArea.rect2.width
         height: pip ? insetW / videoArea.a2 : videoArea.rect2.height
+        clip: true // its zoomed picture stays off the first lens's
         color: pip ? "#000000" : "transparent"
         border.color: pip ? (insetHover.hovered ? Theme.accent : Theme.border) : "transparent"
         border.width: pip ? 1 : 0
@@ -1160,6 +1208,15 @@ Rectangle {
             fillMode: VideoOutput.PreserveAspectFit
             visible: root.smallPlayer.state === StreamPlayer.Streaming
                      || root.smallPlayer.state === StreamPlayer.Connecting && root.hadPicture
+            transform: [
+                Scale {
+                    origin.x: video2.width / 2
+                    origin.y: video2.height / 2
+                    xScale: zoom2.zoom
+                    yScale: zoom2.zoom
+                },
+                Translate { x: zoom2.panX; y: zoom2.panY }
+            ]
         }
         Text {
             anchors.centerIn: parent
@@ -1180,6 +1237,7 @@ Rectangle {
                 id: lens2Txt
                 anchors.centerIn: parent
                 text: root.lensName(root.bigIsSecond ? root.primaryLens : root.otherLens)
+                      + (zoom2.zoom > 1.01 ? "  " + zoom2.zoom.toFixed(1) + "×" : "")
                 color: "white"
                 font.pixelSize: 11
             }
@@ -1214,8 +1272,8 @@ Rectangle {
     readonly property bool showPtzHalf: sideBySide && hasSource && (ptzOpen || threeD)
     readonly property bool ptzOnFirst: sidePtzLens === primaryLens
     // A view's picture in pane coordinates (letterbox bars excluded).
-    readonly property rect pic1: Qt.rect(videoArea.x + video.x + video.contentRect.x,
-                                         videoArea.y + video.y + video.contentRect.y,
+    readonly property rect pic1: Qt.rect(videoArea.x + lens1Box.x + video.contentRect.x,
+                                         videoArea.y + lens1Box.y + video.contentRect.y,
                                          video.contentRect.width, video.contentRect.height)
     readonly property rect pic2: Qt.rect(lens2Box.x + video2.x + video2.contentRect.x,
                                          lens2Box.y + video2.y + video2.contentRect.y,
@@ -1524,7 +1582,7 @@ Rectangle {
             return;
         }
         threeD = false;
-        zoom = 1; panX = 0; panY = 0;
+        root.resetZoom();
         pinpointStatus = "";
         root.forceActiveFocus();
     }
@@ -2603,10 +2661,9 @@ Rectangle {
                 onActivated: root.audioToggled(root.deviceRow)
             }
             ToolButton {
-                icon: "zoom"; active: root.zoom > 1.01
-                tip: root.zoom > 1.01 ? qsTr("Reset zoom") : qsTr("Digital zoom (scroll to adjust)")
-                onActivated: { if (root.zoom > 1.01) { root.zoom = 1; root.panX = 0; root.panY = 0; }
-                               else root.zoom = 2; }
+                icon: "zoom"; active: root.zoomed
+                tip: root.zoomed ? qsTr("Reset zoom") : qsTr("Digital zoom (scroll to adjust)")
+                onActivated: { if (root.zoomed) root.resetZoom(); else root.zoom = 2; }
             }
             ToolButton {
                 icon: "ptz"; active: root.ptzOpen; enabledTool: root.capPtz

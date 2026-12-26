@@ -1608,6 +1608,8 @@ private slots:
         QList<QByteArray> audio;
         int video = 0;
         mp.onAudio = [&](const QByteArray &a) { audio.append(a); };
+        int otherAudio = 0;
+        mp.onOtherAudio = [&] { ++otherAudio; };
         mp.onVideo = [&](const rl::BcMediaParser::VideoFrame &) { ++video; };
 
         // AAC is delivered byte-exact (even split mid-frame); ADPCM is skipped
@@ -1618,6 +1620,7 @@ private slots:
         mp.append(stream.mid(11));
         QCOMPARE(audio.size(), 1);
         QCOMPARE(audio[0], adts);
+        QCOMPARE(otherAudio, 1);
         QCOMPARE(video, 1);
     }
     // Native PTZ (issue #65): an E1 has no HTTP API, so its abilities and

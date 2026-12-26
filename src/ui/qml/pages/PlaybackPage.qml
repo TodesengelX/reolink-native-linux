@@ -8,6 +8,7 @@ import QtMultimedia
 import ReolinkApp
 import ReolinkApp.Core
 import "../components/TimeText.js" as TimeText
+import "../components/ZoomPan.js" as ZoomPan
 
 // Playback: pick a device + date, search the day's recordings, scrub the
 // two-tone timeline, and play a segment. Frame-accurate in-file seeking is a
@@ -1482,6 +1483,66 @@ Item {
         }
     }
 
+    // A recorder can hold back the last hour's sub recording while the main
+    // one plays: the request is refused, or accepted with no picture. When
+    // nothing arrives for a recent moment that has footage, play it in HD, and
+    // go back to SD for older ones.
+    property bool _hdForRecent: false
+    function _isRecent(sec) { return Date.now() / 1000 - page.epochAt(sec) < 7200; }
+    Timer {
+        property int frames: -1
+        property int waited: 0
+        interval: 500
+        repeat: true
+        running: page.active && page.visible && page.paneCount === 1 && !page.playingHd
+                 && (player.state === StreamPlayer.Connecting || player.state === StreamPlayer.Streaming
+                     || player.state === StreamPlayer.Error)
+        onRunningChanged: { frames = -1; waited = 0; }
+        onTriggered: {
+            if (player.framesDecoded !== frames) {
+                frames = player.framesDecoded;
+                waited = 0;
+                return;
+            }
+            waited += interval;
+            if (waited < (player.state === StreamPlayer.Error ? 500 : 4000)
+                    || !page._sdMissing())
+                return;
+            waited = 0;
+            page._recentToHd();
+        }
+    }
+    property bool _gotPicture: false // since the player last connected
+    // Whether SD is what is missing here, and HD could have it.
+    function _sdMissing() {
+        return page.paneCount === 1 && !page.playingHd && !page.hdLocked && !page.trackStream
+            && !(page.lens === 1 && page.dualLens) && !page.playerEncrypted && !player.authRejected
+            && !page.sdCard && page._isRecent(page.playheadSecs) && page.inRecording(page.playheadSecs + 2);
+    }
+    function _recentToHd() {
+        Logs.uiDebug("playback: no sub recording at " + page.hms(page.playheadSecs) + ", switching to HD");
+        page.hdMode = true;
+        page._hdForRecent = true;
+        if (page.binocular) {
+            page.switchTimelineLens();
+        } else {
+            page._suppressResume = true;
+            player.stop();
+            page.playAt(page.playheadSecs);
+        }
+    }
+    Connections {
+        target: player
+        function onFramesDecodedChanged() {
+            if (player.framesDecoded > 0)
+                page._gotPicture = true;
+        }
+        function onStateChanged() {
+            if (player.state === StreamPlayer.Connecting)
+                page._gotPicture = false;
+        }
+    }
+
     Connections {
         target: player
         function onStateChanged() {
@@ -1520,6 +1581,11 @@ Item {
                 if (player.state !== StreamPlayer.Stopped || !page.active
                     || page.paneCount !== 1 || page._suppressResume || page.playerEncrypted)
                     return;
+                // Refused, or ended with no picture at all.
+                if (!page._gotPicture && page._sdMissing()) {
+                    page._recentToHd();
+                    return;
+                }
                 // The +1 nudge lands inside the NEXT file — replaying the exact
                 // boundary second would resolve to the file that just ended.
                 if (!page.inRecording(page.playheadSecs + 1)) {
@@ -1708,6 +1774,12 @@ Item {
 
     // Move the playhead and, if a recording covers that moment, play from it.
     function playAt(sec) {
+        if (page._hdForRecent && page.paneCount === 1 && !page.binocular && !page._isRecent(sec)) {
+            page._hdForRecent = false;
+            page.hdMode = false;
+            page._suppressResume = true;
+            player.stop(); // an in-place seek would stay on the main stream
+        }
         page._suppressResume = false;
         page._pausedBySystem = false;
         page.missedEvent = null;
@@ -2111,7 +2183,7 @@ Item {
     onFishModeChanged: {
         if (!fishMode)
             fishDrag = false; // Drag mode off when unavailable
-        videoBox.zoom = 1; videoBox.panX = 0; videoBox.panY = 0;
+        zoom0.reset();
     }
     function fishExpandType() {
         var it = fishTypes.install, ex = fishTypes.expand;
@@ -2632,9 +2704,9 @@ Item {
 
                 // Digital zoom on the footage: wheel to zoom, drag to pan when
                 // zoomed — the same interaction as a live pane's video.
-                property real zoom: 1.0
-                property real panX: 0
-                property real panY: 0
+                // Each lens of a binocular pair zooms on its own.
+                LensZoom { id: zoom0; view: video }
+                LensZoom { id: zoom1; view: video2 }
 
                 Item {
                     anchors.fill: parent
@@ -2669,69 +2741,85 @@ Item {
                     }
                     readonly property var rect0: cellRect(0)
                     readonly property var rect1: cellRect(1)
-                    VideoOutput {
-                        id: video2
-                        visible: page.binocular && page.hasPicture && page.cellHasFile(1) && !page.privacyCell
+                    // The zoom of the picture at (x, y).
+                    function zoomOf(x, y) {
+                        if (!page.binocular)
+                            return zoom0;
+                        const second = cellsWide ? x >= width / 2 : y >= stackTop + hFirst;
+                        return second !== page.lensSwap ? zoom1 : zoom0;
+                    }
+                    readonly property bool pair: page.binocular
+                    onPairChanged: zoom1.reset()
+                    Item { // clipped, so a zoomed picture stays off the other lens's
                         x: cellBox.rect1.x; y: cellBox.rect1.y
                         width: cellBox.rect1.w; height: cellBox.rect1.h
-                        fillMode: VideoOutput.PreserveAspectFit
-                        orientation: page.camRotation
-                        transform: [
-                            Scale {
-                                origin.x: video2.width / 2
-                                origin.y: video2.height / 2
-                                xScale: videoBox.zoom
-                                yScale: videoBox.zoom
-                            },
-                            Translate { x: videoBox.panX; y: videoBox.panY }
-                        ]
+                        clip: true
+                        VideoOutput {
+                            id: video2
+                            anchors.fill: parent
+                            fillMode: VideoOutput.PreserveAspectFit
+                            visible: page.binocular && page.hasPicture && page.cellHasFile(1) && !page.privacyCell
+                            orientation: page.camRotation
+                            transform: [
+                                Scale {
+                                    origin.x: video2.width / 2
+                                    origin.y: video2.height / 2
+                                    xScale: zoom1.zoom
+                                    yScale: zoom1.zoom
+                                },
+                                Translate { x: zoom1.panX; y: zoom1.panY }
+                            ]
+                        }
                     }
-                    VideoOutput {
-                        id: video
+                    Item { // clipped, so a zoomed picture stays off the other lens's
                         x: cellBox.rect0.x; y: cellBox.rect0.y
                         width: cellBox.rect0.w; height: cellBox.rect0.h
-                        fillMode: VideoOutput.PreserveAspectFit
-                        visible: page.hasPicture && (!page.binocular || page.cellHasFile(0)) && !page.privacyCell
-                        orientation: page.camRotation
-                        transform: [
-                            Scale {
-                                origin.x: video.width / 2
-                                origin.y: video.height / 2
-                                xScale: videoBox.zoom
-                                yScale: videoBox.zoom
-                            },
-                            Translate { x: videoBox.panX; y: videoBox.panY }
-                        ]
+                        clip: true
+                        VideoOutput {
+                            id: video
+                            anchors.fill: parent
+                            fillMode: VideoOutput.PreserveAspectFit
+                            visible: page.hasPicture && (!page.binocular || page.cellHasFile(0)) && !page.privacyCell
+                            orientation: page.camRotation
+                            transform: [
+                                Scale {
+                                    origin.x: video.width / 2
+                                    origin.y: video.height / 2
+                                    xScale: zoom0.zoom
+                                    yScale: zoom0.zoom
+                                },
+                                Translate { x: zoom0.panX; y: zoom0.panY }
+                            ]
+                        }
                     }
 
                     MouseArea {
+                        id: zoomMouse
                         anchors.fill: parent
                         acceptedButtons: Qt.LeftButton
                         property real lastX: 0
                         property real lastY: 0
-                        cursorShape: videoBox.zoom > 1.0 ? Qt.OpenHandCursor : Qt.ArrowCursor
-                        // Pin the zoomed footage to the viewport edges (no panning
-                        // it off into empty space; zooming out reels it back in).
-                        function clampPan() {
-                            var mx = Math.max(0, (video.contentRect.width * videoBox.zoom - video.width) / 2);
-                            var my = Math.max(0, (video.contentRect.height * videoBox.zoom - video.height) / 2);
-                            videoBox.panX = Math.max(-mx, Math.min(mx, videoBox.panX));
-                            videoBox.panY = Math.max(-my, Math.min(my, videoBox.panY));
-                        }
-                        onPressed: (m) => { lastX = m.x; lastY = m.y; }
+                        property var grabbed: zoom0 // the picture a drag started on
+                        cursorShape: zoom0.zoom > 1.0 || zoom1.zoom > 1.0 ? Qt.OpenHandCursor : Qt.ArrowCursor
+                        // Zoom by `factor` around (x, y): the spot there stays where it is.
+                        function zoomAt(factor, x, y) { cellBox.zoomOf(x, y).zoomAt(factor, zoomMouse, x, y); }
+                        onPressed: (m) => { lastX = m.x; lastY = m.y; grabbed = cellBox.zoomOf(m.x, m.y); }
                         onPositionChanged: (m) => {
-                            if (videoBox.zoom > 1.0 && (m.buttons & Qt.LeftButton)) {
-                                videoBox.panX += (m.x - lastX);
-                                videoBox.panY += (m.y - lastY);
+                            if (grabbed.zoom > 1.0 && (m.buttons & Qt.LeftButton)) {
+                                grabbed.panBy(m.x - lastX, m.y - lastY);
                                 lastX = m.x; lastY = m.y;
-                                clampPan();
                             }
                         }
                         onWheel: (w) => {
-                            var z = videoBox.zoom * (w.angleDelta.y > 0 ? 1.15 : 0.87);
-                            videoBox.zoom = Math.max(1.0, Math.min(8.0, z));
-                            if (videoBox.zoom <= 1.0) { videoBox.panX = 0; videoBox.panY = 0; }
-                            else clampPan();
+                            zoomAt(ZoomPan.wheelFactor(w.angleDelta.y), w.x, w.y);
+                        }
+                        // Touchpad (or touchscreen) pinch: zoom around the fingers.
+                        PinchHandler {
+                            target: null
+                            rotationAxis.enabled: false
+                            xAxis.enabled: false
+                            yAxis.enabled: false
+                            onScaleChanged: (delta) => parent.zoomAt(delta, centroid.position.x, centroid.position.y)
                         }
                         enabled: !page.fishMode // the fish views take the gestures
                     }
@@ -2795,16 +2883,23 @@ Item {
                     }
                 }
 
-                // Zoom badge
-                Rectangle {
-                    visible: videoBox.zoom > 1.01 && player.state === StreamPlayer.Streaming
-                    anchors.top: parent.top; anchors.left: parent.left; anchors.margins: 6
-                    radius: 3; color: "#80000000"
-                    width: zoomBadge.implicitWidth + 12; height: zoomBadge.implicitHeight + 6
-                    Text {
-                        id: zoomBadge; anchors.centerIn: parent
-                        text: videoBox.zoom.toFixed(1) + "×"
-                        color: Theme.accent; font.pixelSize: 11
+                // Zoom badge, one per picture
+                Repeater {
+                    model: page.binocular ? [0, 1] : [0]
+                    Rectangle {
+                        required property int modelData
+                        readonly property var lensZoom: modelData === 1 ? zoom1 : zoom0
+                        readonly property var r: modelData === 1 ? cellBox.rect1 : cellBox.rect0
+                        visible: lensZoom.zoom > 1.01
+                                 && (modelData === 1 ? player2 : player).state === StreamPlayer.Streaming
+                        x: r.x + 6; y: r.y + 6
+                        radius: 3; color: "#80000000"
+                        width: zoomBadge.implicitWidth + 12; height: zoomBadge.implicitHeight + 6
+                        Text {
+                            id: zoomBadge; anchors.centerIn: parent
+                            text: parent.lensZoom.zoom.toFixed(1) + "×"
+                            color: Theme.accent; font.pixelSize: 11
+                        }
                     }
                 }
 
@@ -3746,6 +3841,7 @@ Item {
                     TapHandler {
                         enabled: !hdBtn.locked
                         onTapped: {
+                            page._hdForRecent = false;
                             page.hdMode = !page.hdMode;
                             // Re-play the current moment in the newly selected quality.
                             if ((page.lens === 1 && page.dualLens) || page.binocular)

@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [0.4.1] — 2026-12-26
+
+### Changed
+
+- Digital zoom works around the mouse pointer: scroll and the spot under it
+  stays put. Pinch on a touchpad zooms too, and smooth-scrolling mice no
+  longer jump several steps at once. In Live View, pop-out windows and
+  Playback. Thanks to @jr01 (#92).
+- With a dual-lens camera's pictures side by side, each one zooms on its own
+  and no longer covers the other.
+
+### Fixed
+
+- HD live view of the camera you're listening to broke up and kept
+  reconnecting on some recorders. Its sound now comes with the clean HD
+  stream, so turning sound on no longer switches to the damaged one.
+- Events and playback from the last hour: some recorders hold back the
+  newest SD recording, so a fresh event said "The recording didn't load".
+  It plays in HD now, and its thumbnail shows.
+
 ## [0.4.0] — 2026-12-24
 
 The biggest release so far. Settings, playback, PTZ and the Events page now

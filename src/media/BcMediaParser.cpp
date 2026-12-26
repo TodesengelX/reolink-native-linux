@@ -102,8 +102,12 @@ int BcMediaParser::append(const QByteArray &mediaBytes)
             const int total = 8 + static_cast<int>(size) + padFor(size);
             if (m_buf.size() < total)
                 break;
-            if (onAudio && b[1] == '5') // "05wb" = AAC; ADPCM ("01wb") unsupported
-                onAudio(m_buf.mid(8, static_cast<int>(size)));
+            if (b[1] == '5') { // "05wb" = AAC; ADPCM ("01wb") unsupported
+                if (onAudio)
+                    onAudio(m_buf.mid(8, static_cast<int>(size)));
+            } else if (onOtherAudio) {
+                onOtherAudio();
+            }
             m_buf.remove(0, total);
             continue;
         }

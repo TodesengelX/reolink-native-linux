@@ -820,6 +820,10 @@ void BaichuanClient::pumpMedia(QTcpSocket &sock, const QByteArray &aesKey, quint
             if (started) // not before the first I-frame (or a seek's old-position audio)
                 m_audioSink(adts);
         };
+        parser.onOtherAudio = [&] {
+            if (started)
+                m_audioSink(QByteArray());
+        };
     }
 
     QByteArray netBuf = m_streamTail;

@@ -417,19 +417,26 @@ void DeviceManager::runCoverQueue(std::shared_ptr<CoverState> c)
                 if (!img.isNull())
                     images << (img.height() != height ? img.scaledToHeight(height, Qt::SmoothTransformation) : img);
             };
-            bc->transactStream(298, job.destination,
-                               bcfeatures::buildCoverPreview(job.channel, job.destination, job.uid,
-                                                             job.streamType, job.start, job.end,
-                                                             job.desc, job.frames),
-                               [&](const BaichuanControl::StreamReply &r) {
-                                   status = r.status;
-                                   if (r.status != 200)
-                                       return false; // 300 ends the stream; 431 encrypted
-                                   if (!r.binary.isEmpty())
-                                       parser.append(r.binary);
-                                   return true;
-                               },
-                               15000);
+            // The last hour's sub recording can be held back by the recorder while
+            // the main one is there: no sub picture, ask for a main one.
+            for (;;) {
+                bc->transactStream(298, job.destination,
+                                   bcfeatures::buildCoverPreview(job.channel, job.destination, job.uid,
+                                                                 job.streamType, job.start, job.end,
+                                                                 job.desc, job.frames),
+                                   [&](const BaichuanControl::StreamReply &r) {
+                                       status = r.status;
+                                       if (r.status != 200)
+                                           return false; // 300 ends the stream; 431 encrypted
+                                       if (!r.binary.isEmpty())
+                                           parser.append(r.binary);
+                                       return true;
+                                   },
+                                   15000);
+                if (!images.isEmpty() || status == 431 || job.streamType != 1 || !bc->isOpen())
+                    break;
+                job.streamType = 0;
+            }
         }
         const bool locked = status == 431;
         // The device couldn't be reached, refused the login or dropped the

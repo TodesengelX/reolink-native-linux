@@ -4,6 +4,7 @@ import QtQuick.Window
 import QtMultimedia
 import ReolinkApp
 import ReolinkApp.Core
+import "ZoomPan.js" as ZoomPan
 
 // One cell of the synced playback grid: sub-stream FLV video for a single
 // camera, its own recordings for the selected day, and an honest per-camera
@@ -205,6 +206,10 @@ Rectangle {
                 if (player.state !== StreamPlayer.Stopped || !root.visible
                     || !root.hasSource || root._suppressResume || root.encrypted)
                     return;
+                if (!root._gotPicture && root._sdMissing()) {
+                    root._recentSdMissing();
+                    return;
+                }
                 if (!root.covered(root.playheadSecs + 1))
                     return;
                 if (root.playheadSecs <= root._lastAutoResume + 2)
@@ -221,6 +226,7 @@ Rectangle {
         if (!hasSource)
             return;
         _suppressResume = false;
+        noRecentSd = false;
         if (!covered(sec)) {
             player.stop();
             return;
@@ -352,14 +358,77 @@ Rectangle {
         onView: root.encryptedView(player.encryptInfo)
     }
 
+    // No sub recording for a recent moment that has footage (see PlaybackPage):
+    // the pane says so, as four main streams are more than a recorder sends.
+    // Maximized, it plays HD.
+    property bool noRecentSd: false
+    Timer {
+        property int frames: -1
+        property int waited: 0
+        interval: 500
+        repeat: true
+        running: root.visible && root.hasSource && !root.hdActive && root.lens === 0 && !root.encrypted
+                 && !player.authRejected && (root.streaming || player.state === StreamPlayer.Connecting
+                                             || player.state === StreamPlayer.Error)
+        onRunningChanged: { frames = -1; waited = 0; }
+        onTriggered: {
+            if (player.framesDecoded !== frames) {
+                frames = player.framesDecoded;
+                waited = 0;
+                root.noRecentSd = false;
+                return;
+            }
+            waited += interval;
+            if (waited >= 4000 && root._sdMissing())
+                root._recentSdMissing();
+        }
+    }
+    property bool _gotPicture: false // since the player last connected
+    function _sdMissing() {
+        return !hdActive && lens === 0 && !encrypted && !player.authRejected
+            && Date.now() / 1000 - epochOf(playheadSecs) < 7200 && covered(playheadSecs + 2);
+    }
+    function _recentSdMissing() {
+        if (!showHdToggle) {
+            noRecentSd = true;
+            return;
+        }
+        hdActive = true;
+        _suppressResume = true;
+        player.stop();
+        playAtSecs(playheadSecs, epochOf(playheadSecs));
+    }
+    // Maximizing such a pane is what its text asks for.
+    onNoRecentSdChanged: if (noRecentSd && showHdToggle) _recentSdMissing()
+    Connections {
+        target: root
+        function onShowHdToggleChanged() {
+            if (root.showHdToggle && root.noRecentSd)
+                root._recentSdMissing();
+        }
+    }
+    Connections {
+        target: player
+        function onFramesDecodedChanged() {
+            if (player.framesDecoded > 0) {
+                root._gotPicture = true;
+                root.noRecentSd = false;
+            }
+        }
+        function onStateChanged() {
+            if (player.state === StreamPlayer.Connecting)
+                root._gotPicture = false;
+        }
+    }
+
     // Per-camera state at the shared playhead.
     Column {
         anchors.centerIn: parent
         spacing: Theme.spacing
-        visible: !root.streaming && !root.privacyCell
+        visible: (!root.streaming || root.noRecentSd) && !root.privacyCell
         BusyIndicator {
             anchors.horizontalCenter: parent.horizontalCenter
-            running: player.state === StreamPlayer.Connecting
+            running: player.state === StreamPlayer.Connecting && !root.noRecentSd
             visible: running; width: 28; height: 28
         }
         Text {
@@ -367,10 +436,11 @@ Rectangle {
             width: Math.min(implicitWidth, root.width - 20)
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
-            color: player.state === StreamPlayer.Error ? Theme.danger : Theme.textMuted
+            color: player.state === StreamPlayer.Error && !root.noRecentSd ? Theme.danger : Theme.textMuted
             font.pixelSize: 11
             text: {
                 if (!root.hasSource) return qsTr("No camera");
+                if (root.noRecentSd) return qsTr("The SD recording isn't ready yet. Maximize the camera to play it in HD.");
                 if (player.state === StreamPlayer.Connecting) return qsTr("Connecting…");
                 if (player.state === StreamPlayer.Error) return player.errorString;
                 if (!root.covered(root.playheadSecs))
@@ -499,12 +569,20 @@ Rectangle {
         // gesture — so a pane can only be picked up at 1× (same rule as live).
         readonly property bool canDrag: root.hasSource && root.zoom <= 1.0
 
-        // Keep the zoomed footage pinned to the viewport edges.
+        // The zoomed footage always covers the area it had unzoomed (no panning
+        // it off into empty space; zooming out reels it back in).
         function clampPan() {
-            var mx = Math.max(0, (video.contentRect.width * root.zoom - video.width) / 2);
-            var my = Math.max(0, (video.contentRect.height * root.zoom - video.height) / 2);
-            root.panX = Math.max(-mx, Math.min(mx, root.panX));
-            root.panY = Math.max(-my, Math.min(my, root.panY));
+            root.panX = ZoomPan.clampPan(root.panX, video.contentRect.width, root.zoom);
+            root.panY = ZoomPan.clampPan(root.panY, video.contentRect.height, root.zoom);
+        }
+        // Zoom by `factor` around (x, y): the spot there stays where it is.
+        function zoomAt(factor, x, y) {
+            var c = mapFromItem(video.parent, video.x + video.width / 2, video.y + video.height / 2);
+            var s = ZoomPan.zoomBy(root.zoom, root.panX, root.panY, factor, x - c.x, y - c.y,
+                                   video.contentRect.width, video.contentRect.height);
+            root.zoom = s.zoom;
+            root.panX = s.panX;
+            root.panY = s.panY;
         }
 
         onClicked: {
@@ -556,10 +634,16 @@ Rectangle {
         onWheel: (w) => {
             if (!root.hasSource)
                 return;
-            var z = root.zoom * (w.angleDelta.y > 0 ? 1.15 : 0.87);
-            root.zoom = Math.max(1.0, Math.min(8.0, z));
-            if (root.zoom <= 1.0) { root.panX = 0; root.panY = 0; }
-            else clampPan();
+            zoomAt(ZoomPan.wheelFactor(w.angleDelta.y), w.x, w.y);
+        }
+        // Touchpad (or touchscreen) pinch: zoom around the fingers.
+        PinchHandler {
+            target: null
+            rotationAxis.enabled: false
+            xAxis.enabled: false
+            yAxis.enabled: false
+            enabled: root.hasSource
+            onScaleChanged: (delta) => parent.zoomAt(delta, centroid.position.x, centroid.position.y)
         }
     }
 

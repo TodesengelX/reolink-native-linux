@@ -5,6 +5,7 @@ import QtQuick.Controls.impl // IconImage
 import QtMultimedia
 import ReolinkApp
 import ReolinkApp.Core
+import "ZoomPan.js" as ZoomPan
 
 // A detached live-view window for one camera — drag it to a second monitor for
 // multi-screen viewing (DESIGN §6.2). Plays the main ("Clear") stream over
@@ -79,13 +80,20 @@ Window {
             property real lastX: 0
             property real lastY: 0
             cursorShape: win.zoom > 1.0 ? Qt.OpenHandCursor : Qt.ArrowCursor
-            // Pin the zoomed footage to the window edges (no panning it off into
-            // empty space; zooming out reels it back in).
+            // The zoomed footage always covers the area it had unzoomed (no panning
+            // it off into empty space; zooming out reels it back in).
             function clampPan() {
-                var mx = Math.max(0, (video.contentRect.width * win.zoom - video.width) / 2);
-                var my = Math.max(0, (video.contentRect.height * win.zoom - video.height) / 2);
-                win.panX = Math.max(-mx, Math.min(mx, win.panX));
-                win.panY = Math.max(-my, Math.min(my, win.panY));
+                win.panX = ZoomPan.clampPan(win.panX, video.contentRect.width, win.zoom);
+                win.panY = ZoomPan.clampPan(win.panY, video.contentRect.height, win.zoom);
+            }
+            // Zoom by `factor` around (x, y): the spot there stays where it is.
+            function zoomAt(factor, x, y) {
+                var c = mapFromItem(video.parent, video.x + video.width / 2, video.y + video.height / 2);
+                var s = ZoomPan.zoomBy(win.zoom, win.panX, win.panY, factor, x - c.x, y - c.y,
+                                       video.contentRect.width, video.contentRect.height);
+                win.zoom = s.zoom;
+                win.panX = s.panX;
+                win.panY = s.panY;
             }
             onPressed: (m) => { lastX = m.x; lastY = m.y; }
             onPositionChanged: (m) => {
@@ -97,10 +105,15 @@ Window {
                 }
             }
             onWheel: (w) => {
-                var z = win.zoom * (w.angleDelta.y > 0 ? 1.15 : 0.87);
-                win.zoom = Math.max(1.0, Math.min(8.0, z));
-                if (win.zoom <= 1.0) { win.panX = 0; win.panY = 0; }
-                else clampPan();
+                zoomAt(ZoomPan.wheelFactor(w.angleDelta.y), w.x, w.y);
+            }
+            // Touchpad (or touchscreen) pinch: zoom around the fingers.
+            PinchHandler {
+                target: null
+                rotationAxis.enabled: false
+                xAxis.enabled: false
+                yAxis.enabled: false
+                onScaleChanged: (delta) => parent.zoomAt(delta, centroid.position.x, centroid.position.y)
             }
         }
     }

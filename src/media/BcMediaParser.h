@@ -40,6 +40,8 @@ public:
     std::function<void(const VideoFrame &)> onVideo;
     // Called for each AAC audio frame's payload (ADTS-framed), in stream order.
     std::function<void(const QByteArray &adts)> onAudio;
+    // Called for each audio frame in another format (ADPCM), which is skipped.
+    std::function<void()> onOtherAudio;
 
     // Append decrypted media bytes from one BC message and parse any now-complete
     // frames (invoking onVideo). Returns the number of video frames emitted.

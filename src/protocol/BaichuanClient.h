@@ -86,7 +86,8 @@ public:
     ~BaichuanClient();
 
     // Receive the stream's AAC audio (ADTS frames), on the worker thread. Set
-    // before start(). Without one, audio is dropped as before.
+    // before start(). Without one, audio is dropped as before. An empty array
+    // stands for a frame in a format we can't play (ADPCM).
     void setAudioSink(std::function<void(const QByteArray &adts)> sink) { m_audioSink = std::move(sink); }
 
     // Spawn the worker (connect + login + start the stream). Non-blocking.

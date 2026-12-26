@@ -61,13 +61,57 @@ ColumnLayout {
     readonly property real length: Math.max(1, t1 - t0)
     readonly property real progress: Math.max(0, Math.min(1, (cur - t0) / length))
     readonly property bool encrypted: Object.keys(player.encryptInfo).length > 0
-    readonly property bool failed: player.state === StreamPlayer.Error && !encrypted
+    readonly property bool failed: (player.state === StreamPlayer.Error || _empty) && !encrypted
     // Seek, sound, stream and playback only while the stream is open or after
     // it was closed.
     readonly property bool barEnabled: !encrypted
         && (player.state === StreamPlayer.Streaming || (!playing && !failed))
     // Fluent only with a sub stream; the switch shows when both exist.
     property bool hasSub: true
+    // A recorder can hold back the last hour's sub recording (it refuses the
+    // clip, or sends nothing) while the main one plays. Such an event plays
+    // Clear, once, without changing the kept choice.
+    property bool _clearOnly: false
+    readonly property bool _clear: prefs.stream === "CLEAR" || _clearOnly
+    function _tryClear() {
+        if (_clear || encrypted || player.authRejected || deviceRow < 0)
+            return false;
+        Logs.uiDebug("event clip: no sub recording at " + Math.floor(cur) + ", playing the main one");
+        _clearOnly = true;
+        player.stop();
+        start_();
+        return true;
+    }
+    property bool _gotPicture: false // since the stream was opened
+    property bool _empty: false      // it ended without one
+    // The stream ended by itself: refused, failed, or out of footage.
+    function _streamEnded() {
+        if (!playing || encrypted || player.authRejected
+                || (player.state !== StreamPlayer.Error && player.state !== StreamPlayer.Stopped))
+            return;
+        if ((!_gotPicture || t1 - cur > 3) && _tryClear())
+            return;
+        if (player.state === StreamPlayer.Error)
+            return;
+        if (_gotPicture) {
+            clipOver(t1 - cur <= 3);
+            return;
+        }
+        _empty = true;
+        playing = false;
+    }
+    Connections {
+        target: player
+        function onFramesDecodedChanged() {
+            if (player.framesDecoded > 0)
+                ecp._gotPicture = true;
+        }
+        // Deferred: stop() reports from inside our own stop-then-start.
+        function onStateChanged() {
+            if (player.state === StreamPlayer.Error || player.state === StreamPlayer.Stopped)
+                Qt.callLater(ecp._streamEnded);
+        }
+    }
 
     Settings {
         id: prefs
@@ -160,6 +204,8 @@ ColumnLayout {
     }
     function load_(row, ev, start, end, name) {
         deviceRow = row;
+        _clearOnly = false;
+        _empty = false;
         event = ev || {};
         cameraName = name || "";
         t0 = start;
@@ -178,7 +224,9 @@ ColumnLayout {
         player.loop = false;
         _lastFrames = player.framesDecoded;
         _lastFrameAt = Date.now();
-        Devices.startBaichuanPlayback(deviceRow, Math.floor(cur), player, prefs.stream === "CLEAR");
+        _gotPicture = false;
+        _empty = false;
+        Devices.startBaichuanPlayback(deviceRow, Math.floor(cur), player, _clear);
         playing = true;
     }
     function stop_() {
@@ -218,9 +266,10 @@ ColumnLayout {
         start_();
     }
     function setStream(s) {
-        if (prefs.stream === s)
+        if (prefs.stream === s && !_clearOnly)
             return;
         prefs.stream = s;
+        _clearOnly = false;
         player.stop();
         start_();
     }
@@ -242,6 +291,9 @@ ColumnLayout {
                 ecp._lastFrameAt = Date.now();
             } else if (player.state === StreamPlayer.Streaming && player.framesDecoded > 0
                        && Date.now() - ecp._lastFrameAt > 2000) {
+                // The sub recording ends inside the event: the rest in Clear.
+                if (ecp.t1 - ecp.cur > 3 && ecp._tryClear())
+                    return;
                 ecp.clipOver(false);
                 return;
             }
@@ -273,7 +325,7 @@ ColumnLayout {
             id: video
             anchors.fill: parent
             fillMode: VideoOutput.PreserveAspectFit
-            visible: player.framesDecoded > 0
+            visible: player.framesDecoded > 0 && !ecp.failed
         }
         BusyIndicator {
             anchors.centerIn: parent
@@ -372,7 +424,7 @@ ColumnLayout {
             visible: ecp.barEnabled && ecp.hasSub
             implicitWidth: 110
             model: [qsTr("Fluent"), qsTr("Clear")]
-            currentIndex: prefs.stream === "CLEAR" ? 1 : 0
+            currentIndex: ecp._clear ? 1 : 0
             onActivated: (i) => ecp.setStream(i === 1 ? "CLEAR" : "FLUENT")
         }
     }

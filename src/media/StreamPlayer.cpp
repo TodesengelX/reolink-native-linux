@@ -1583,6 +1583,7 @@ public:
         QMutexLocker lock(&m_mutex);
         m_session = s;
         m_announced = false;
+        m_unplayable = false;
     }
 
     void feed(const QByteArray &adts)
@@ -1591,6 +1592,15 @@ public:
         const std::shared_ptr<Session> s = m_session.lock();
         if (!s || !s->audioRing || s->abort.load())
             return;
+        if (adts.isEmpty()) {
+            if (!m_unplayable) {
+                m_unplayable = true;
+                QMutexLocker back(&s->backMutex);
+                if (StreamPlayer *p = s->player)
+                    QMetaObject::invokeMethod(p, &StreamPlayer::sideAudioUnplayable, Qt::QueuedConnection);
+            }
+            return;
+        }
         if (!m_announced) { // the speaker toggle now has something to play
             m_announced = true;
             postHasAudio(s, true);
@@ -1636,6 +1646,7 @@ private:
     bool m_opened = false;
     bool m_failed = false;
     bool m_announced = false;
+    bool m_unplayable = false;
 };
 
 StreamPlayer::StreamPlayer(QObject *parent) : QObject(parent) {}

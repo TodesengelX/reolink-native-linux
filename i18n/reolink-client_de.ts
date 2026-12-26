@@ -7665,42 +7665,42 @@ Darf dieses Konto Dateien hochladen?</translation>
 <context>
     <name>EventClipPlayer</name>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="290"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="316"/>
         <source>The recording didn&apos;t load. Try once more.</source>
         <translation>Die Aufnahme wurde nicht geladen. Versuche es noch einmal.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="295"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="321"/>
         <source>Retry</source>
         <translation>Erneut versuchen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="329"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="355"/>
         <source>Stop</source>
         <translation>Stopp</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="329"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="355"/>
         <source>Play</source>
         <translation>Abspielen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="369"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="395"/>
         <source>Sound on</source>
         <translation>Ton an</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="369"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="395"/>
         <source>Sound off</source>
         <translation>Ton aus</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="374"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="400"/>
         <source>Fluent</source>
         <translation>Flüssig</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="374"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="400"/>
         <source>Clear</source>
         <translation>Klar</translation>
     </message>
@@ -7849,72 +7849,72 @@ Darf dieses Konto Dateien hochladen?</translation>
         <translation>Kameraübergreifende Ereignisse</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="991"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="990"/>
         <source>No more files available</source>
         <translation>Keine weiteren Dateien</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1004"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1003"/>
         <source>Failed to load. Click to try again.</source>
         <translation>Laden fehlgeschlagen. Zum erneuten Versuchen klicken.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1025"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1024"/>
         <source>Event Not Found</source>
         <translation>Ereignis nicht gefunden</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1025"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1024"/>
         <source>No Events</source>
         <translation>Keine Ereignisse</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1032"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1031"/>
         <source>Nothing matches these filters</source>
         <translation>Nichts passt zu diesen Filtern</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1039"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1038"/>
         <source>Reset Filters</source>
         <translation>Filter zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1065"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1064"/>
         <source>New events · click to load</source>
         <translation>Neue Ereignisse · zum Laden klicken</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1136"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1135"/>
         <source>Event player</source>
         <translation>Ereignis-Player</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1159"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1158"/>
         <source>‹ Newer</source>
         <translation>‹ Neuer</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1165"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1164"/>
         <source>Older ›</source>
         <translation>Älter ›</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1171"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1170"/>
         <source>Open in Playback</source>
         <translation>In Wiedergabe öffnen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1177"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1176"/>
         <source>Pop out</source>
         <translation>Abdocken</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1207"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1206"/>
         <source>Select an event to play it here.</source>
         <translation>Wähle ein Ereignis, um es hier abzuspielen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1214"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1213"/>
         <source>↑ / ↓ next event  ·  Space play / stop  ·  ← / → 5 s  ·  Enter open in Playback</source>
         <translation>↑ / ↓ nächstes Ereignis  ·  Leertaste Wiedergabe / Stopp  ·  ← / → 5 s  ·  Enter in Wiedergabe öffnen</translation>
     </message>
@@ -7975,27 +7975,27 @@ Darf dieses Konto Dateien hochladen?</translation>
         <translation>Dieses Ereignis wird in der Wiedergabe geöffnet.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="877"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="876"/>
         <source>From %1</source>
         <translation>Von %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="878"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="877"/>
         <source>Recording deleted</source>
         <translation>Aufnahme gelöscht</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="879"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="878"/>
         <source>No recording</source>
         <translation>Keine Aufnahme</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="946"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="945"/>
         <source>Play ›</source>
         <translation>Abspielen ›</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="947"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="946"/>
         <source>View ›</source>
         <translation>Ansehen ›</translation>
     </message>
@@ -14023,17 +14023,17 @@ Jetzt starten?</translation>
 <context>
     <name>PlaybackPage</name>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1751"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1808"/>
         <source>%1 · HD</source>
         <translation>%1 · HD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="572"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="582"/>
         <source>Camera %1</source>
         <translation>Kamera %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="583"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="593"/>
         <source>Synced playback — %n camera(s)</source>
         <translation>
             <numerusform>Synchrone Wiedergabe — %n Kamera</numerusform>
@@ -14041,774 +14041,774 @@ Jetzt starten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1800"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3717"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1857"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3774"/>
         <source>HD</source>
         <translation>HD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="297"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1552"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="307"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1603"/>
         <source>Person</source>
         <translation>Person</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="298"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1552"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="308"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1603"/>
         <source>Vehicle</source>
         <translation>Fahrzeug</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="300"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1552"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1553"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="310"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1603"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1604"/>
         <source>Animal</source>
         <translation>Tier</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1553"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1604"/>
         <source>Motion</source>
         <translation>Bewegung</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="318"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="328"/>
         <source>Other</source>
         <translation>Sonstiges</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="293"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="303"/>
         <source>Ring</source>
         <translation>Klingeln</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="294"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="304"/>
         <source>Answered Call</source>
         <translation>Angenommener Anruf</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="295"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="305"/>
         <source>Unanswered Call</source>
         <translation>Verpasster Anruf</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="296"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="306"/>
         <source>Any Motion</source>
         <translation>Jede Bewegung</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="298"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="308"/>
         <source>Motor Vehicles</source>
         <translation>Kraftfahrzeuge</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="299"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="309"/>
         <source>Non-motorized Vehicles</source>
         <translation>Fahrräder &amp; Co.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="301"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="311"/>
         <source>Package</source>
         <translation>Paket</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="302"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="312"/>
         <source>Crying Sound</source>
         <translation>Weinen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="303"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="313"/>
         <source>Line Crossing Alert</source>
         <translation>Linienüberschreitung</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="304"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="314"/>
         <source>Zone Intrusion Alert</source>
         <translation>Eindringen in Bereich</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="305"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="315"/>
         <source>Zone Loitering Alert</source>
         <translation>Herumlungern im Bereich</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="306"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="316"/>
         <source>Forgotten Object</source>
         <translation>Zurückgelassener Gegenstand</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="307"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="317"/>
         <source>Object Removal</source>
         <translation>Entfernter Gegenstand</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="308"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="318"/>
         <source>Tamper Alert</source>
         <translation>Sabotagealarm</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="309"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="319"/>
         <source>Unlock</source>
         <translation>Entriegeln</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="310"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="320"/>
         <source>Visitor Message</source>
         <translation>Besuchernachricht</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="311"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="321"/>
         <source>Others</source>
         <translation>Sonstige</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="314"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="324"/>
         <source>Buck</source>
         <translation>Hirsch</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="314"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="324"/>
         <source>Bear</source>
         <translation>Bär</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="315"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="325"/>
         <source>Wild Boar</source>
         <translation>Wildschwein</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="315"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="325"/>
         <source>Fox</source>
         <translation>Fuchs</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="316"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="326"/>
         <source>Antlerless Deer</source>
         <translation>Hirschkuh</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="316"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="326"/>
         <source>Raccoon</source>
         <translation>Waschbär</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="317"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="327"/>
         <source>Turkey</source>
         <translation>Truthahn</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="317"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="327"/>
         <source>Wolf</source>
         <translation>Wolf</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1103"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1113"/>
         <source>Operation failed. Please try again.</source>
         <translation>Vorgang fehlgeschlagen. Bitte erneut versuchen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1348"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1358"/>
         <source>This is the last event loaded here.</source>
         <translation>Das ist das letzte hier geladene Ereignis.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1349"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1359"/>
         <source>This is the first event loaded here.</source>
         <translation>Das ist das erste hier geladene Ereignis.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1456"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3320"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1466"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3377"/>
         <source>Fast forward %1</source>
         <translation>%1 vorspulen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1456"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3298"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1466"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3355"/>
         <source>Rewind %1</source>
         <translation>%1 zurückspulen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1553"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1604"/>
         <source>Visitor</source>
         <translation>Besucher</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1554"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1605"/>
         <source>Went offline</source>
         <translation>Offline gegangen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1554"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1605"/>
         <source>Back online</source>
         <translation>Wieder online</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1561"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2949"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1612"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3006"/>
         <source>No recording available</source>
         <translation>Keine Aufnahme verfügbar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1729"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1786"/>
         <source>Both lenses · HD</source>
         <translation>Beide Objektive · HD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1729"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3760"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1786"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3818"/>
         <source>Both lenses</source>
         <translation>Beide Objektive</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1851"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1908"/>
         <source>Please select a file to delete.</source>
         <translation>Bitte wähle eine Datei zum Löschen aus.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1861"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1918"/>
         <source>Deleted recordings cannot be recovered. Are you sure you want to delete the recording from %1 to %2?</source>
         <translation>Gelöschte Aufnahmen lassen sich nicht wiederherstellen. Aufnahme von %1 bis %2 wirklich löschen?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1882"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3483"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1939"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3540"/>
         <source>Deleting…</source>
         <translation>Wird gelöscht…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1900"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1957"/>
         <source>Choose a recording first.</source>
         <translation>Wähle zuerst eine Aufnahme.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1910"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1967"/>
         <source>Nothing in this recording left a track. Try another one.</source>
         <translation>In dieser Aufnahme hat nichts eine Spur hinterlassen. Versuche eine andere.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1914"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1971"/>
         <source>This recording is too long for one picture. Filter by event first.</source>
         <translation>Diese Aufnahme ist zu lang für ein Bild. Filtere zuerst nach Ereignissen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1919"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1976"/>
         <source>%1  ·  %2 – %3</source>
         <translation>%1  ·  %2 – %3</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1928"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1955"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1985"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2012"/>
         <source>Operation failed.</source>
         <translation>Vorgang fehlgeschlagen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1937"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1938"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1994"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1995"/>
         <source>Generation canceled.</source>
         <translation>Erstellung abgebrochen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1966"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2023"/>
         <source>Downloading not supported.</source>
         <translation>Herunterladen nicht unterstützt.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1970"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2017"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2027"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2074"/>
         <source>An export is already running</source>
         <translation>Es läuft bereits ein Export</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1975"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2032"/>
         <source>The file is encrypted.</source>
         <translation>Die Datei ist verschlüsselt.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1993"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2050"/>
         <source>Nothing was recorded between %1 and %2.</source>
         <translation>Zwischen %1 und %2 wurde nichts aufgenommen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2005"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2062"/>
         <source>Exporting %1 (%2)…</source>
         <translation>%1 wird exportiert (%2)…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2008"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2065"/>
         <source>%1  ·  %2 – %3 (%4)  ·  %5</source>
         <translation>%1  ·  %2 – %3 (%4)  ·  %5</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2010"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2067"/>
         <source> (Camera 1 and Camera 2)</source>
         <translation> (Kamera 1 und Kamera 2)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2023"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2080"/>
         <source>Export failed</source>
         <translation>Export fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2045"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2102"/>
         <source>Auto Framing</source>
         <translation>Auto-Framing</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2046"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2103"/>
         <source>Follows the person, vehicle or animal up close instead of showing the whole wide picture. If you can&apos;t turn it on, Auto Framing is off in the camera&apos;s settings, %1.</source>
         <translation>Folgt der Person, dem Fahrzeug oder Tier aus der Nähe, statt das ganze Weitwinkelbild zu zeigen. Lässt es sich nicht einschalten, ist Auto-Framing in den Kameraeinstellungen aus, %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2047"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2104"/>
         <source>Go to Settings</source>
         <translation>Zu den Einstellungen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2048"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2105"/>
         <source>On</source>
         <translation>Ein</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2048"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2105"/>
         <source>Off</source>
         <translation>Aus</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2059"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2116"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2073"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2130"/>
         <source>Save exported clips to</source>
         <translation>Exportierte Clips speichern in</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2204"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2261"/>
         <source>Deleted.</source>
         <translation>Gelöscht.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2207"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2264"/>
         <source>Failed to delete. Please try again.</source>
         <translation>Löschen fehlgeschlagen. Bitte erneut versuchen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2213"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2270"/>
         <source>Clips saved: %1 and %2</source>
         <translation>Clips gespeichert: %1 und %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2214"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2271"/>
         <source>Clip saved: %1</source>
         <translation>Clip gespeichert: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2219"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2276"/>
         <source>Export failed: %1</source>
         <translation>Export fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2257"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2351"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2314"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2408"/>
         <source> recordings</source>
         <translation> Aufnahmen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2520"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2577"/>
         <source>Camera:</source>
         <translation>Kamera:</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2572"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2629"/>
         <source>Single camera</source>
         <translation>Einzelne Kamera</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2573"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2630"/>
         <source>Synced 4-camera grid</source>
         <translation>Synchrones 4er-Raster</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2584"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2641"/>
         <source>Select a date</source>
         <translation>Datum auswählen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2841"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2892"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2898"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2949"/>
         <source>Nothing was recorded in this time.</source>
         <translation>In dieser Zeit wurde nichts aufgenommen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2848"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2905"/>
         <source>Switch</source>
         <translation>Umstellen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2866"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2923"/>
         <source>No footage at this time</source>
         <translation>Zu dieser Zeit keine Aufnahmen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2893"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2950"/>
         <source>Failed to load.</source>
         <translation>Laden fehlgeschlagen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2894"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2951"/>
         <source>Loading stream...</source>
         <translation>Stream wird geladen…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2903"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2960"/>
         <source>Retry</source>
         <translation>Erneut versuchen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2960"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3017"/>
         <source>Showing the snapshot taken at the event</source>
         <translation>Schnappschuss vom Ereignis wird angezeigt</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2975"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3032"/>
         <source>✓ Saved</source>
         <translation>✓ Gespeichert</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2976"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3033"/>
         <source>◉ Save snapshot</source>
         <translation>◉ Schnappschuss speichern</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2986"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3043"/>
         <source>Snapshot saved: %1</source>
         <translation>Schnappschuss gespeichert: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2987"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3044"/>
         <source>Couldn&apos;t save the snapshot</source>
         <translation>Schnappschuss konnte nicht gespeichert werden</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3026"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3083"/>
         <source>Click a recording on the timeline to play</source>
         <translation>Zum Abspielen eine Aufnahme in der Zeitleiste anklicken</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3242"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3299"/>
         <source>Clip %1 – %2  ·  %3   (drag across the timeline, or drag an edge)</source>
         <translation>Clip %1 – %2  ·  %3   (über die Zeitleiste ziehen oder einen Rand ziehen)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3245"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3302"/>
         <source>Drag across the timeline to pick the clip</source>
         <translation>Über die Zeitleiste ziehen, um den Clip zu wählen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3247"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3304"/>
         <source>Save to: %1</source>
         <translation>Speichern in: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3252"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3309"/>
         <source>Save clip</source>
         <translation>Clip speichern</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3259"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3316"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3296"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3353"/>
         <source>Previous event</source>
         <translation>Vorheriges Ereignis</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3309"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3366"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3309"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3366"/>
         <source>Play</source>
         <translation>Abspielen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3322"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3379"/>
         <source>Next event</source>
         <translation>Nächstes Ereignis</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3324"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3381"/>
         <source>Stop</source>
         <translation>Stopp</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3330"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3387"/>
         <source>Sound (from the maximized camera, else the top-left one)</source>
         <translation>Ton (von der maximierten Kamera, sonst von der oben links)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3331"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3388"/>
         <source>Sound</source>
         <translation>Ton</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3333"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3390"/>
         <source>This recording has no audio</source>
         <translation>Diese Aufnahme hat keinen Ton</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3334"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3391"/>
         <source>Mute</source>
         <translation>Stumm</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3342"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3399"/>
         <source>Playback speed</source>
         <translation>Wiedergabegeschwindigkeit</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3343"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3400"/>
         <source>Playback speed (sound only at 1×)</source>
         <translation>Wiedergabegeschwindigkeit (Ton nur bei 1×)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3367"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3424"/>
         <source>Save snapshot</source>
         <translation>Schnappschuss speichern</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3393"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3450"/>
         <source>Snapshot saved</source>
         <translation>Schnappschuss gespeichert</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3394"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3451"/>
         <source>Failed to snapshot.</source>
         <translation>Schnappschuss fehlgeschlagen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3400"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3457"/>
         <source>Stop recording</source>
         <translation>Aufnahme beenden</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3400"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3457"/>
         <source>Record video</source>
         <translation>Video aufnehmen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3406"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3463"/>
         <source>Go back to 1x speed to record.</source>
         <translation>Wechsle zum Aufnehmen auf 1x-Geschwindigkeit.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3407"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3464"/>
         <source>Record failed.</source>
         <translation>Aufnahme fehlgeschlagen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3412"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3469"/>
         <source>The video is saved on this computer.</source>
         <translation>Das Video ist auf diesem Computer gespeichert.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3413"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3470"/>
         <source>Recording failed: %1</source>
         <translation>Aufnahme fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3422"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3479"/>
         <source>Motion Track</source>
         <translation>Bewegungsspur</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3483"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3540"/>
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3499"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3513"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3556"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3570"/>
         <source>microSD Card</source>
         <translation>microSD-Karte</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3499"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3511"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3556"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3568"/>
         <source>Home Hub</source>
         <translation>Home Hub</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3509"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3566"/>
         <source>Which storage to look at.</source>
         <translation>Welcher Speicher angezeigt wird.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3526"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3583"/>
         <source>Modes</source>
         <translation>Modi</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3542"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3599"/>
         <source>Drag: On</source>
         <translation>Ziehen: an</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3542"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3599"/>
         <source>Drag: Off</source>
         <translation>Ziehen: aus</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3546"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3603"/>
         <source>Drag to turn the view, wheel to zoom, double-click to reset</source>
         <translation>Ziehen zum Drehen der Ansicht, Mausrad zum Zoomen, Doppelklick zum Zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3557"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3614"/>
         <source>Auto Framing: On</source>
         <translation>Auto-Framing: an</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3557"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3614"/>
         <source>Auto Framing: Off</source>
         <translation>Auto-Framing: aus</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3577"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3634"/>
         <source>Event Type ▴</source>
         <translation>Ereignisart ▴</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3577"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3634"/>
         <source>Event Type (filtered) ▴</source>
         <translation>Ereignisart (gefiltert) ▴</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3616"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3673"/>
         <source>Event Type</source>
         <translation>Ereignisart</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3619"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3676"/>
         <source>Select All</source>
         <translation>Alle auswählen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3627"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3684"/>
         <source>Remove All</source>
         <translation>Alle entfernen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3636"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3693"/>
         <source>No detections this day.</source>
         <translation>An diesem Tag keine Erkennungen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3771"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3829"/>
         <source>Show one lens at a time</source>
         <translation>Jeweils ein Objektiv anzeigen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3771"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3829"/>
         <source>Show both lenses side by side</source>
         <translation>Beide Objektive nebeneinander anzeigen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3802"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3860"/>
         <source>Switch to %1</source>
         <translation>Zu %1 wechseln</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3813"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3871"/>
         <source>Showing %1</source>
         <translation>Angezeigt: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3866"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3924"/>
         <source>Timeline</source>
         <translation>Zeitleiste</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3866"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3924"/>
         <source>List</source>
         <translation>Liste</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3448"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3505"/>
         <source>Exporting %1%  ✕</source>
         <translation>Export %1%  ✕</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3449"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3506"/>
         <source>Export clip</source>
         <translation>Clip exportieren</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3460"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3517"/>
         <source>15 seconds</source>
         <translation>15 Sekunden</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3461"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3518"/>
         <source>30 seconds</source>
         <translation>30 Sekunden</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3462"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3519"/>
         <source>1 minute</source>
         <translation>1 Minute</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3463"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3520"/>
         <source>2 minutes</source>
         <translation>2 Minuten</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3464"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3521"/>
         <source>5 minutes</source>
         <translation>5 Minuten</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3465"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3522"/>
         <source>10 minutes</source>
         <translation>10 Minuten</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3467"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3524"/>
         <source>Select range…</source>
         <translation>Bereich auswählen…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3469"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3526"/>
         <source>Save to: %1…</source>
         <translation>Speichern in: %1…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3717"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3774"/>
         <source>SD</source>
         <translation>SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3728"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3785"/>
         <source>This camera plays back in SD only</source>
         <translation>Diese Kamera wird nur in SD wiedergegeben</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3729"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3786"/>
         <source>This camera plays camera 2 back in SD only</source>
         <translation>Bei dieser Kamera wird Kamera 2 nur in SD wiedergegeben</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3730"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3787"/>
         <source>Switch to SD (light scrubbing)</source>
         <translation>Auf SD umschalten (flüssiges Spulen)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3731"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3788"/>
         <source>Switch to HD (full resolution)</source>
         <translation>Auf HD umschalten (volle Auflösung)</translation>
     </message>
@@ -14816,52 +14816,57 @@ Jetzt starten?</translation>
 <context>
     <name>PlaybackPane</name>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="373"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="404"/>
         <source>No camera</source>
         <translation>Keine Kamera</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="374"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="405"/>
+        <source>The SD recording isn&apos;t ready yet. Maximize the camera to play it in HD.</source>
+        <translation>Die SD-Aufnahme ist noch nicht bereit. Maximiere die Kamera, um sie in HD abzuspielen.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="406"/>
         <source>Connecting…</source>
         <translation>Verbinde…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="377"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="409"/>
         <source>No footage at this time</source>
         <translation>Keine Aufnahme zu diesem Zeitpunkt</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="378"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="410"/>
         <source>Ready</source>
         <translation>Bereit</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="460"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="492"/>
         <source>HD</source>
         <translation>HD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="460"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="492"/>
         <source>SD</source>
         <translation>SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="478"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="510"/>
         <source>Switch to SD (light scrubbing)</source>
         <translation>Auf SD umschalten (flüssiges Spulen)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="479"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="511"/>
         <source>Switch to HD (full resolution)</source>
         <translation>Auf HD umschalten (volle Auflösung)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="610"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="642"/>
         <source>Switch to camera 1 (lens 1)</source>
         <translation>Zu Kamera 1 wechseln (Objektiv 1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="610"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="642"/>
         <source>Switch to camera 2 (lens 2)</source>
         <translation>Zu Kamera 2 wechseln (Objektiv 2)</translation>
     </message>

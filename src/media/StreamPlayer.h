@@ -183,7 +183,8 @@ public:
                          std::function<void()> onStop, const QString &label = QString());
     // Feed for a packet source's audio, which arrives apart from the video
     // elementary stream: takes AAC (ADTS) frames from any thread and plays them
-    // through this player's audio output while audioEnabled. Not a QML API.
+    // through this player's audio output while audioEnabled. An empty frame
+    // stands for sound in a format we can't play. Not a QML API.
     std::function<void(const QByteArray &adts)> sideAudioSink();
 
     QVideoSink *videoSink() const;
@@ -264,6 +265,8 @@ signals:
     void recordingChanged();
     void audioEnabledChanged();
     void hasAudioChanged();
+    // The packet source carries sound we can't play (once per session).
+    void sideAudioUnplayable();
     void authRejectedChanged();
     void encryptInfoChanged();
     void picTypeChanged();
