@@ -965,5 +965,16 @@ bool previewSubStream(const QHash<QString, int> &item, const QHash<QString, int>
 // True when `after` (a fresh read) holds every value `wanted` asked for.
 // Only keys present in `wanted` are compared; lists are compared item by item.
 bool readBackMatches(const QString &feature, const QVariantMap &wanted, const QVariantMap &after);
+// encodeCfg: the change sets a stream's resolution.
+bool encodeResized(const QVariantMap &wanted);
+// encodeCfg: what an accepted change left the camera with. `after` is the
+// read that followed it; without streams in it (no answer, or an empty one)
+// the camera is restarting for a new resolution, or a new video format where
+// the device restarts for those, so that is what was sent. Any other change
+// is then unconfirmed: empty.
+QVariantMap encodeReadBack(const QVariantMap &wanted, const QVariantMap &sent, const QVariantMap &after);
+// encodeCfg: a stream still has its old size after a change to another one.
+// (A size the camera adjusted is neither.)
+bool encodeSizeIgnored(const QVariantMap &wanted, const QVariantMap &before, const QVariantMap &after);
 
 } // namespace rl::bcfeatures

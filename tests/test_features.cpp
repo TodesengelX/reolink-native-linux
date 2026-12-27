@@ -788,6 +788,43 @@ private slots:
                             "<level>2</level></smartH265></subStream></Compression></body>\n"));
         QVERIFY(readBackMatches("encodeCfg", {{"mainStream/frameRate", 20}}, m));
         QVERIFY(!readBackMatches("encodeCfg", {{"mainStream/bitRate", 8192}}, m));
+        // With a new resolution the camera picks its own format, and may
+        // adjust the size; the frame rate and bitrate still have to stick.
+        const int format = m.value("mainStream/videoEncType").toInt() == 1 ? 0 : 1;
+        const QVariantMap resize{{"mainStream/width", 2560}, {"mainStream/height", 1440},
+                                 {"mainStream/videoEncType", format}, {"mainStream/frameRate", 20}};
+        QVERIFY(readBackMatches("encodeCfg", resize, m));
+        QVERIFY(!readBackMatches("encodeCfg", {{"mainStream/videoEncType", format}}, m));
+        QVERIFY(!readBackMatches("encodeCfg", {{"mainStream/width", 2560}, {"mainStream/frameRate", 7}}, m));
+
+        // No streams in the read after a change: fine while the camera
+        // restarts for a new resolution (of any stream), unconfirmed else.
+        const QVariantMap sent{{"mainStream/present", true}, {"mainStream/frameRate", 20}};
+        const QVariantMap noStreams{{"isNoTranslateFrame", 1}};
+        QCOMPARE(encodeReadBack(resize, sent, m), m);
+        for (const char *stream : {"mainStream", "subStream", "thirdStream"}) {
+            const QVariantMap wanted{{QString::fromLatin1(stream) + "/width", 640}};
+            QCOMPARE(encodeReadBack(wanted, sent, {}), sent);
+            QCOMPARE(encodeReadBack(wanted, sent, noStreams), sent);
+        }
+        QVERIFY(encodeReadBack({{"mainStream/frameRate", 20}}, sent, {}).isEmpty());
+        QVERIFY(encodeReadBack({{"mainStream/frameRate", 20}}, sent, noStreams).isEmpty());
+        // A new format alone: only where the device restarts for it.
+        QVariantMap restarting = sent;
+        restarting.insert("restartWhenResChanged", true);
+        QVERIFY(encodeReadBack({{"mainStream/videoEncType", 1}}, sent, {}).isEmpty());
+        QCOMPARE(encodeReadBack({{"mainStream/videoEncType", 1}}, restarting, {}), restarting);
+        QVERIFY(encodeReadBack({{"mainStream/frameRate", 20}}, restarting, {}).isEmpty());
+
+        // Still the old size: not saved. The new or an adjusted one: saved.
+        const auto size = [](int w, int h) {
+            return QVariantMap{{"mainStream/width", w}, {"mainStream/height", h}};
+        };
+        QVERIFY(encodeSizeIgnored(size(2560, 1440), size(3840, 2160), size(3840, 2160)));
+        QVERIFY(!encodeSizeIgnored(size(2560, 1440), size(3840, 2160), size(2560, 1440)));
+        QVERIFY(!encodeSizeIgnored(size(1920, 1080), size(3840, 2160), size(1920, 1088)));
+        QVERIFY(!encodeSizeIgnored(size(3840, 2160), size(3840, 2160), size(3840, 2160)));
+        QVERIFY(!encodeSizeIgnored({{"mainStream/frameRate", 20}}, size(3840, 2160), size(3840, 2160)));
 
         const QHash<QString, int> ab{{"encCtrl", 3}, {"previewVersion", 0x10}};
         const QVariantMap r = encodeCfgRange(&ab);

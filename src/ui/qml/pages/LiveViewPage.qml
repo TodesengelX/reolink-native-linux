@@ -227,7 +227,7 @@ Item {
         var pp = ({});
         for (var r = 0; r < Devices.count; ++r) {
             var info = Devices.cameraInfo(r);
-            m[r] = info.lensCount || 1;
+            m[r] = info.viewLensCount || 1;
             pp[r] = info.pinpointLens !== undefined ? info.pinpointLens : -1;
         }
         var countsChanged = !sameRowMap(m, lensCounts);

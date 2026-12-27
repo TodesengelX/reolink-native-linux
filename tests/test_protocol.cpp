@@ -2205,6 +2205,28 @@ private slots:
     // The per-record PTZ rules, and a dual-lens channel's subItems as lenses.
     // The lenses' ptzType/ptzControl are the X16's probed values (NVR ch 6);
     // the item's ptzControl is filler.
+    // A TrackMix P760 on its own: login type "ipc" with two channels, a plain
+    // cmd-199 item each, while HTTP's GetDevInfo says one channel.
+    void secondLensOnItsOwnChannel()
+    {
+        using Items = QHash<int, QHash<QString, int>>;
+        const QHash<QString, int> lens{{QStringLiteral("ptzType"), 3}, {QStringLiteral("aitype"), 65463}};
+        const Items both{{0, lens}, {1, lens}};
+        QCOMPARE(rl::bcptz::secondLensChannel(QStringLiteral("ipc"), 2, both), 1);
+
+        // One lens; an NVR's two cameras; a channel cmd 199 doesn't describe.
+        QCOMPARE(rl::bcptz::secondLensChannel(QStringLiteral("ipc"), 1, Items{{0, lens}}), -1);
+        QCOMPARE(rl::bcptz::secondLensChannel(QStringLiteral("nvr"), 2, both), -1);
+        QCOMPARE(rl::bcptz::secondLensChannel(QStringLiteral("base"), 2, both), -1);
+        QCOMPARE(rl::bcptz::secondLensChannel(QStringLiteral("ipc"), 2, Items{{0, lens}}), -1);
+        // Cmd 199 wasn't read (port 9000 closed).
+        QCOMPARE(rl::bcptz::secondLensChannel(QString(), 0, {}), -1);
+        // Both lenses on one channel, the way an NVR lists them.
+        QHash<QString, int> pair = lens;
+        pair[QStringLiteral("@subItems")] = 2;
+        QCOMPARE(rl::bcptz::secondLensChannel(QStringLiteral("ipc"), 2, Items{{0, pair}, {1, lens}}), -1);
+    }
+
     void ptzAbilitiesPerLens()
     {
         const QByteArray xml =

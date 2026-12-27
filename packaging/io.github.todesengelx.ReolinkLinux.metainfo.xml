@@ -29,6 +29,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.4.2" date="2026-12-27">
+      <description><p>Both lenses of a TrackMix added on its own, in Live View, Playback and exports. On a dual-lens camera the PTZ panel has a switch for which lens it moves. Fixes: a camera that stayed black after the app started, until you changed pages; empty resolution, frame rate and bitrate lists on some NVRs, and saved resolutions reported as failed; Ctrl+W in the log, PTZ and pop-out windows.</p></description>
+    </release>
     <release version="0.4.1" date="2026-12-26">
       <description><p>Fix: some recorders hold back the newest SD recording, so a fresh event said "The recording didn't load". Events and playback from the last hour now play in HD when SD isn't ready yet, and their thumbnails show. HD live view of the camera you listen to no longer breaks up on some recorders. Digital zoom works around the mouse pointer, a touchpad pinch zooms too, and each picture of a dual-lens camera zooms on its own.</p></description>
     </release>

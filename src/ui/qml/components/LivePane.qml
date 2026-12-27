@@ -467,7 +467,8 @@ Rectangle {
     readonly property int slotId: fixedLens === 1 && deviceRow >= 0 ? 1000 + deviceRow : deviceRow
 
     // ---- Dual-lens cameras ------------------------------------------------
-    // lensCount 2 (cameraInfo): a dual-lens camera such as the X16 behind an
+    // lensCount 2 (cameraInfo viewLensCount): a dual-lens camera, either on
+    // its own with a channel per lens (TrackMix), or such as the X16 behind an
     // NVR, whose second lens comes on the same channel as streams 2/4
     // (DeviceManager::startBaichuan). Both lenses show at once. Here a pane
     // shows them as picture in picture or side by side, or the owner splits
@@ -494,7 +495,20 @@ Rectangle {
     // lens.
     readonly property bool sideBySide: showsBoth && dualMode === "side"
     property int sidePtzLens: 1
-    readonly property int ptzLens: sideBySide ? sidePtzLens : bigLens
+    readonly property int ptzLens: !perLensPtz ? 0 : sideBySide ? sidePtzLens : bigLens
+    // Each lens has PTZ and focus of its own. Not on a dual-lens camera on its
+    // own (TrackMix): it moves as one, and a click aims in the first lens's
+    // picture only.
+    readonly property bool perLensPtz: dualLens && lensCount > 0 // (re-read with it)
+                                       && (Devices.cameraInfo(deviceRow).lensCount || 1) > 1
+    readonly property bool canAim3D: perLensPtz || bigLens === 0
+    onCanAim3DChanged: if (!canAim3D) threeD = false
+    // Both lenses move or zoom, so the PTZ panel offers a choice.
+    readonly property bool ptzChoice: showsBoth && perLensPtz && lensHasPtz(0) && lensHasPtz(1)
+    function lensHasPtz(lens) {
+        const l = (Devices.cameraInfo(deviceRow).lensPtz || [])[lens];
+        return !!l && (l.pt === true || l.zoom === true);
+    }
     // Makes `lens` the one PTZ steers (-1: as it is).
     function steerLens(lens) {
         if (lens < 0 || !showsBoth)
@@ -608,6 +622,8 @@ Rectangle {
         if (hostAuth !== 0)
             key = ""; // the host refused this login: open nothing new, and stop a lens-2
                       // session still running on the old login (as the main streams stop)
+        if (key !== stream2Key && !Devices.nativeReady(deviceRow))
+            key = ""; // as in updatePrimary
         if (key === stream2Key)
             return;
         releaseSecond();
@@ -616,6 +632,26 @@ Rectangle {
         stream2Key = key;
         player2.loop = false;
         Devices.startBaichuanLive(deviceRow, player2, otherMain, otherLens);
+    }
+
+    // Detailed log: why the pane streams or not. updateSource() runs on every
+    // status change, so a line is written only when something in it differs.
+    property string _loggedSource: ""
+    function logSource(action, key) {
+        if (deviceRow < 0)
+            return;
+        // Never the key itself when it is a URL: it carries the login.
+        var shown = key === "" ? "none" : isBaichuanKey(key) ? key : key.split(":")[0] + " url";
+        var line = ["live:", label, action, "- stream", shown, "main", primaryMain,
+                    "online", deviceOnline, "nativeReady", Devices.nativeReady(deviceRow),
+                    "inLayout", inLayout, "pageActive", pageActive,
+                    "sizePending", sizePending, "sleeping", batterySleeping, "noVideo", capNoVideo,
+                    "privacy", showsPrivacy, "auth", hostAuth, "bcFallback", bcFallback,
+                    "player", player.state].join(" ");
+        if (line === _loggedSource)
+            return;
+        _loggedSource = line;
+        Logs.uiDebug(line);
     }
 
     function updatePrimary() {
@@ -642,8 +678,10 @@ Rectangle {
                    && !showsPrivacy;
         // Entering the 2-camera layout: wait for the laid-out size, then open
         // (or keep) the right stream once, instead of reopening it after.
-        if (want && sizePending)
+        if (want && sizePending) {
+            logSource("waiting for the pane size", streamKey);
             return;
+        }
         var key = "";
         if (want) {
             if (primaryLens === 1) // the second lens is native-only
@@ -666,8 +704,16 @@ Rectangle {
         refreshHostAuth();
         if (hostAuth !== 0 && key !== streamKey)
             key = "";
-        if (key === streamKey)
+        // The password isn't loaded yet (start-up): a native start would do
+        // nothing, and with its key kept here the pane would never try again.
+        // The model change that brings the login runs this once more.
+        if (isBaichuanKey(key) && key !== streamKey && !Devices.nativeReady(deviceRow))
+            key = "";
+        if (key === streamKey) {
+            logSource(key === "" ? "nothing to open" : "keeps its stream", key);
             return;
+        }
+        logSource(key === "" ? "stops" : "opens", key);
         streamKey = key;
         if (key !== "")
             lastError = ""; // a fresh start; a stop keeps the reason on screen
@@ -1269,7 +1315,7 @@ Rectangle {
     // Side by side with PTZ in use: the lens the controls steer is outlined
     // tight around its picture (an outline of the whole half lined up with
     // the pane's selection border, the same accent).
-    readonly property bool showPtzHalf: sideBySide && hasSource && (ptzOpen || threeD)
+    readonly property bool showPtzHalf: sideBySide && perLensPtz && hasSource && (ptzOpen || threeD)
     readonly property bool ptzOnFirst: sidePtzLens === primaryLens
     // A view's picture in pane coordinates (letterbox bars excluded).
     readonly property rect pic1: Qt.rect(videoArea.x + lens1Box.x + video.contentRect.x,
@@ -1284,7 +1330,58 @@ Rectangle {
         x: r.x - 1; y: r.y - 1; width: r.width + 2; height: r.height + 2
         color: "transparent"
         border.color: Theme.accent
-        border.width: 3
+        border.width: 5
+    }
+    // On each picture: whether PTZ steers it, or a button to steer it. In the
+    // top-left corner, below the lens name when that is over the picture.
+    Repeater {
+        model: root.showPtzHalf && root.ptzChoice ? [root.primaryLens, root.otherLens] : []
+        delegate: Rectangle {
+            id: ptzTag
+            required property int modelData
+            readonly property bool steered: root.sidePtzLens === modelData
+            readonly property rect r: modelData === root.primaryLens ? root.pic1 : root.pic2
+            readonly property real cellTop: modelData === root.primaryLens ? videoArea.y + lens1Box.y : lens2Box.y
+            x: r.x + 10
+            y: Math.max(r.y + 10, cellTop + 32)
+            width: Math.min(tagRow.implicitWidth + 20, r.width - 20)
+            height: 28
+            radius: 14
+            visible: r.width > 60
+            clip: true
+            color: steered ? Theme.accent : tagArea.containsMouse ? Theme.accentDim : "#c0101820"
+            border.color: Theme.accent
+            border.width: steered ? 0 : 1
+            Accessible.role: Accessible.Button
+            Accessible.name: tagText.text
+            Row {
+                id: tagRow
+                x: 10
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 6
+                IconImage {
+                    anchors.verticalCenter: parent.verticalCenter
+                    source: "qrc:/icons/ui/ptz.png"
+                    sourceSize: Qt.size(16, 16)
+                    color: tagText.color
+                }
+                Text {
+                    id: tagText
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: ptzTag.steered ? qsTr("PTZ controls this picture") : qsTr("Use PTZ here")
+                    color: ptzTag.steered ? "#06121c" : "white"
+                    font.pixelSize: 12
+                    font.bold: ptzTag.steered
+                }
+            }
+            MouseArea {
+                id: tagArea
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: ptzTag.steered ? Qt.ArrowCursor : Qt.PointingHandCursor
+                onClicked: { root.forceActiveFocus(); root.steerLens(ptzTag.modelData); }
+            }
+        }
     }
 
     // ---- Name + zoom badge -------------------------------------------------
@@ -1774,10 +1871,10 @@ Rectangle {
         return { info: info, lens: (info.lensPtz || [])[lens] };
     }
     function canFocusLens(lens) {
-        if (!hasSource)
+        if (!hasSource || (dualLens && !perLensPtz && lens !== 0))
             return false;
         const r = lensPtzInfo(lens);
-        return dualLens && r.lens ? r.lens.manualFocus === true : r.info.ptzManualFocus === true;
+        return perLensPtz && r.lens ? r.lens.manualFocus === true : r.info.ptzManualFocus === true;
     }
     function lensHas3D(lens) {
         const r = lensPtzInfo(lens);
@@ -1803,7 +1900,7 @@ Rectangle {
     }
     function cancelFocus() { focusDelay.stop(); pendingFocus = null; }
     function sendFocus(q) {
-        Devices.ptzManualFocus(deviceRow, dualLens ? q.lens : -1, q.x, q.y);
+        Devices.ptzManualFocus(deviceRow, perLensPtz ? q.lens : -1, q.x, q.y);
         focusRing.show(q.atX, q.atY);
     }
     Timer {
@@ -2096,7 +2193,13 @@ Rectangle {
         onPressed: (m) => {
             root.forceActiveFocus();
             sx = m.x; sy = m.y; boxing = false;
-            if (root.sideBySide) {
+            if (root.sideBySide && !root.perLensPtz) {
+                if (root.lensAt(threeDArea, m.x, m.y) !== 0) {
+                    m.accepted = false; // can't aim from this picture
+                    return;
+                }
+                view = video;
+            } else if (root.sideBySide) {
                 root.sidePtzLens = root.lensAt(threeDArea, m.x, m.y);
                 view = root.sidePtzLens === root.primaryLens ? video : video2;
             } else {
@@ -2299,9 +2402,11 @@ Rectangle {
         wantedTab: root.ptzTabWanted
         tabAsk: root.ptzTabAsk
         deviceRow: root.deviceRow
-        lens: root.dualLens ? root.ptzLens : -1
+        lens: root.perLensPtz ? root.ptzLens : -1
+        lensChoice: root.ptzChoice
+        onLensPicked: (l) => { root.cancelFocus(); root.steerLens(l); }
         threeD: root.threeD
-        threeDAvailable: root.viewRotation === 0
+        threeDAvailable: root.viewRotation === 0 && root.canAim3D
         // In binocular mode (both lenses on the page) the two page streams
         // must both be open; otherwise the selected stream.
         previewReady: root.showsBoth
@@ -2503,7 +2608,7 @@ Rectangle {
             color: Theme.paneBackground
             visible: true
             onClosing: root.ptzOpen = false
-            Shortcut { sequences: [StandardKey.Close]; onActivated: ptzWin.close() }
+            Shortcut { sequences: [StandardKey.Close]; enabled: App.focusWindow === ptzWin; onActivated: ptzWin.close() }
             Component.onDestruction: root.savePtzPlace({ x: ptzWin.x, y: ptzWin.y, w: ptzWin.width, h: ptzWin.height })
             PtzBody {
                 id: winPanel

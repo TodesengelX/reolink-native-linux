@@ -4361,13 +4361,13 @@ No desenchufes el %2 hasta que termine.</translation>
         <translation>Confirmar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ConfirmDialog.qml" line="29"/>
+        <location filename="../src/ui/qml/dialogs/ConfirmDialog.qml" line="37"/>
         <source>Are you sure?</source>
         <translation>¿Seguro?</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/dialogs/ConfirmDialog.qml" line="19"/>
-        <location filename="../src/ui/qml/dialogs/ConfirmDialog.qml" line="27"/>
+        <location filename="../src/ui/qml/dialogs/ConfirmDialog.qml" line="31"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -5762,258 +5762,258 @@ No desenchufes el %2 hasta que termine.</translation>
 <context>
     <name>DeviceSettingsPage</name>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="286"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="299"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="340"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="344"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="287"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="300"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="341"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="345"/>
         <source>Light</source>
         <translation>Luz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="303"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="304"/>
         <source>Recording</source>
         <translation>Grabación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="312"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="313"/>
         <source>Network</source>
         <translation>Red</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="315"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="316"/>
         <source>Storage</source>
         <translation>Almacenamiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="317"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="318"/>
         <source>Users</source>
         <translation>Usuarios</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="318"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="319"/>
         <source>Date &amp; time</source>
         <translation>Fecha y hora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="319"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="320"/>
         <source>About &amp; maintenance</source>
         <translation>Información y mantenimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="320"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="321"/>
         <source>General</source>
         <translation>General</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="339"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="343"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3312"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="340"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="344"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3366"/>
         <source>Floodlight</source>
         <translation>Foco</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="338"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="344"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3312"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="339"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="345"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3366"/>
         <source>Spotlight</source>
         <translation>Reflector</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="284"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="285"/>
         <source>Repeater</source>
         <translation>Repetidor</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="288"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="289"/>
         <source>Motion Detection</source>
         <translation>Detección de movimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="290"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="298"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="291"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="299"/>
         <source>Sounds</source>
         <translation>Sonidos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="291"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="292"/>
         <source>Privacy Mode</source>
         <translation>Modo privacidad</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="292"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="293"/>
         <source>Scenes</source>
         <translation>Escenas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="295"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="296"/>
         <source>PIR Motion Sensor</source>
         <translation>Sensor de movimiento PIR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="296"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="331"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="297"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="332"/>
         <source>Battery</source>
         <translation>Batería</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="297"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="298"/>
         <source>Display</source>
         <translation>Pantalla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="300"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="301"/>
         <source>Chime</source>
         <translation>Timbre interior</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="302"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="303"/>
         <source>PTZ</source>
         <translation>PTZ</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="306"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="307"/>
         <source>Surveillance Rule</source>
         <translation>Regla de vigilancia</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="308"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="309"/>
         <source>Smart Linking</source>
         <translation>Vinculación inteligente</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="310"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="311"/>
         <source>Cameras</source>
         <translation>Cámaras</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="313"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="314"/>
         <source>Notifications</source>
         <translation>Notificaciones</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="314"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="315"/>
         <source>ReoNeura</source>
         <translation>ReoNeura</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="316"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="317"/>
         <source>Record</source>
         <translation>Grabar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="331"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="332"/>
         <source>Power</source>
         <translation>Alimentación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="334"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="335"/>
         <source>Auto Framing</source>
         <translation>Encuadre automático</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="338"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="339"/>
         <source>Infrared Lights</source>
         <translation>Luces infrarrojas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="339"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="340"/>
         <source>Status LED</source>
         <translation>LED de estado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="340"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="341"/>
         <source>Indicator light</source>
         <translation>Luz indicadora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="340"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="341"/>
         <source>Button Ring Light</source>
         <translation>Anillo de luz del botón</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="579"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="783"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="580"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="784"/>
         <source>Motor Vehicles</source>
         <translation>Vehículos motorizados</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="580"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="782"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="581"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="783"/>
         <source>Person</source>
         <translation>Persona</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="580"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="784"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="581"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="785"/>
         <source>Vehicle</source>
         <translation>Vehículo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="580"/>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="581"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="786"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="582"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="787"/>
         <source>Animal</source>
         <translation>Animal</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="581"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="785"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="582"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="786"/>
         <source>Non-motorized Vehicles</source>
         <translation>Vehículos no motorizados</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="582"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="583"/>
         <source>Out of View Event</source>
         <translation>Fuera de vista</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="582"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="786"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="583"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="787"/>
         <source>Package</source>
         <translation>Paquete</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="583"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="584"/>
         <source>Line Crossing Alert</source>
         <translation>Cruce de línea</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="583"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="584"/>
         <source>Zone Intrusion Alert</source>
         <translation>Intrusión en zona</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="584"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="585"/>
         <source>Zone Loitering Alert</source>
         <translation>Merodeo en zona</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="584"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="585"/>
         <source>Forgotten Object</source>
         <translation>Objeto abandonado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="585"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="586"/>
         <source>Object Removal</source>
         <translation>Objeto retirado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="627"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="628"/>
         <source>Baby Mode is on and locks these settings. Turn it off or change to another scene.</source>
         <translation>El modo bebé está activado y bloquea estos ajustes. Desactívalo o cambia de escena.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="628"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="629"/>
         <source>A scene is in charge of these settings. Change them on the Scene Mode page, or turn the scene off.</source>
         <translation>Una escena controla estos ajustes. Cámbialos en la página del modo de escena o desactiva la escena.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="642"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="643"/>
         <source>No rules</source>
         <translation>Sin reglas</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="642"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="643"/>
         <source>%n rule(s)</source>
         <translation>
             <numerusform>%n regla</numerusform>
@@ -6021,175 +6021,175 @@ No desenchufes el %2 hasta que termine.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="692"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="693"/>
         <source>Switched to Custom Mode.</source>
         <translation>Se ha cambiado al modo personalizado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="734"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="735"/>
         <source>Low: reports only what is clearly a person.</source>
         <translation>Baja: avisa solo de lo que es claramente una persona.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="735"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="736"/>
         <source>Medium: reports what looks a good deal like a person.</source>
         <translation>Media: avisa de lo que se parece bastante a una persona.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="736"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="737"/>
         <source>High: also reports things that only look a little like a person.</source>
         <translation>Alta: avisa también de lo que apenas se parece a una persona.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="737"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="738"/>
         <source>Low: reports only what is clearly a vehicle, so there are fewer false alarms.</source>
         <translation>Baja: avisa solo de lo que es claramente un vehículo, con menos falsas alarmas.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="738"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="739"/>
         <source>Medium: reports what looks a good deal like a vehicle.</source>
         <translation>Media: avisa de lo que se parece bastante a un vehículo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="739"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="740"/>
         <source>High: also reports things that only look a little like a vehicle.</source>
         <translation>Alta: avisa también de lo que apenas se parece a un vehículo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="740"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="741"/>
         <source>Low: reports only what is clearly an animal, so there are fewer false alarms.</source>
         <translation>Baja: avisa solo de lo que es claramente un animal, con menos falsas alarmas.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="741"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="742"/>
         <source>Medium: reports what looks a good deal like an animal.</source>
         <translation>Media: avisa de lo que se parece bastante a un animal.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="742"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="743"/>
         <source>High: also reports things that only look a little like an animal.</source>
         <translation>Alta: avisa también de lo que apenas se parece a un animal.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="743"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="744"/>
         <source>Low: reports only what looks fairly like a package.</source>
         <translation>Baja: avisa solo de lo que se parece bastante a un paquete.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="744"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="745"/>
         <source>Medium: reports what looks a good deal like a package.</source>
         <translation>Media: avisa de lo que se parece bastante a un paquete.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="745"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="746"/>
         <source>High: also reports things that only look a little like a package.</source>
         <translation>Alta: avisa también de lo que apenas se parece a un paquete.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="750"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="751"/>
         <source>Low: reacts only to large movements, such as passing cars or people close by.</source>
         <translation>Baja: reacciona solo a movimientos grandes, como coches que pasan o personas cercanas.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="751"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="752"/>
         <source>Medium: also reacts to things like pets, or a person a little way off.</source>
         <translation>Media: también reacciona a mascotas o a una persona a cierta distancia.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="752"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="753"/>
         <source>High: reacts even to small movements, such as someone creeping about far away.</source>
         <translation>Alta: reacciona incluso a movimientos pequeños, como alguien que se mueve con sigilo a lo lejos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="941"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="942"/>
         <source>Loading…</source>
         <translation>Cargando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1399"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1400"/>
         <source>Some settings couldn&apos;t be read from the device.</source>
         <translation>No se pudieron leer algunos ajustes del dispositivo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1404"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1405"/>
         <source>Couldn&apos;t read these settings: %1</source>
         <translation>No se pudieron leer estos ajustes: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1476"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1479"/>
         <source>Failed to set. Please try again.</source>
         <translation>No se pudo aplicar. Inténtalo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1481"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1486"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1484"/>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1489"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1493"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1499"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1503"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1510"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1492"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1496"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1502"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1506"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1513"/>
         <source>Operation failed. Please try again.</source>
         <translation>La operación ha fallado. Inténtalo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1493"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1496"/>
         <source>Reboot command sent.</source>
         <translation>Orden de reinicio enviada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1499"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1502"/>
         <source>Reset Successful</source>
         <translation>Restablecimiento completado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1510"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1513"/>
         <source>Storage ejected</source>
         <translation>Almacenamiento expulsado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1517"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1520"/>
         <source>Format succeeded.</source>
         <translation>Formateo completado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1517"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1520"/>
         <source>Format failed.</source>
         <translation>Error al formatear.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1538"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1541"/>
         <source>FTP</source>
         <translation>FTP</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1540"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1543"/>
         <source>Test email sent. It should reach the recipient&apos;s inbox shortly.</source>
         <translation>Correo de prueba enviado. Debería llegar pronto a la bandeja del destinatario.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1541"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1544"/>
         <source>FTP upload test succeeded!</source>
         <translation>¡La prueba de subida FTP se ha completado!</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1544"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1559"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1570"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1547"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1562"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1573"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1553"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1556"/>
         <source>Something went wrong. Another email address may work.</source>
         <translation>Algo ha fallado. Quizá funcione otra dirección de correo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1554"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1557"/>
         <source>The mail server didn&apos;t answer. Check its SMTP address and port.</source>
         <translation>El servidor de correo no ha respondido. Revisa su dirección SMTP y el puerto.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1555"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1558"/>
         <source>The mail server refused the login. Two things to check:
 1. SMTP must be turned on for your mailbox. Your email provider&apos;s help pages say how.
 2. The address and password must be right. Some providers want a separate app password here, which you create in your email account.</source>
@@ -6198,27 +6198,27 @@ No desenchufes el %2 hasta que termine.</translation>
 2. La dirección y la contraseña deben ser correctas. Algunos proveedores piden aquí una contraseña de aplicación, que se crea en la cuenta de correo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1556"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1559"/>
         <source>The device has a network problem. Try once more.</source>
         <translation>El dispositivo tiene un problema de red. Inténtalo otra vez.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1557"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1560"/>
         <source>Is the email address spelled right? If so, try a different one.</source>
         <translation>¿Está bien escrita la dirección de correo? Si es así, prueba con otra.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1558"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1561"/>
         <source>The device can&apos;t send email at the moment. Try again in a while.</source>
         <translation>El dispositivo no puede enviar correos ahora. Prueba dentro de un rato.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1565"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1568"/>
         <source>Unknown error. Please try again.</source>
         <translation>Error desconocido. Inténtalo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1566"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1569"/>
         <source>The server refused the login.
 Are the username and password right?
 May this account log in?</source>
@@ -6227,7 +6227,7 @@ May this account log in?</source>
 ¿Esta cuenta puede iniciar sesión?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1567"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1570"/>
         <source>The FTP server wouldn&apos;t create the folder.
 Is it out of space?
 May this account create folders?</source>
@@ -6236,7 +6236,7 @@ May this account create folders?</source>
 ¿Esta cuenta puede crear carpetas?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1568"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1571"/>
         <source>The FTP server wouldn&apos;t take the file.
 Is it out of space?
 May this account upload files?</source>
@@ -6245,620 +6245,620 @@ May this account upload files?</source>
 ¿Esta cuenta puede subir archivos?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1569"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1572"/>
         <source>Connection failed. Please check your network connection.</source>
         <translation>Error de conexión. Revisa tu conexión de red.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1835"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1853"/>
         <source>CAMERA</source>
         <translation>CÁMARA</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1886"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1904"/>
         <source>Select a camera</source>
         <translation>Selecciona una cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1894"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1912"/>
         <source>Channel %1 · %2</source>
         <translation>Canal %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1927"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1945"/>
         <source>NVR</source>
         <translation>NVR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1988"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2006"/>
         <source>THIS COMPUTER</source>
         <translation>ESTE EQUIPO</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2068"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2086"/>
         <source>This computer</source>
         <translation>Este equipo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2069"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2087"/>
         <source>NVR · %1</source>
         <translation>NVR · %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2070"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2088"/>
         <source>Camera · %1</source>
         <translation>Cámara · %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2086"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2104"/>
         <source>Saved in Reolink Client on this computer. Doesn&apos;t change any camera or NVR.</source>
         <translation>Se guarda en Reolink Client en este equipo. No cambia ninguna cámara ni NVR.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2088"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2106"/>
         <source>Changes apply to the NVR and its camera.</source>
         <translation>Los cambios se aplican al NVR y a su cámara.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2089"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2107"/>
         <source>Changes apply to the NVR and all %1 of its cameras.</source>
         <translation>Los cambios se aplican al NVR y a sus %1 cámaras.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2090"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2108"/>
         <source>Changes apply to %1 only.</source>
         <translation>Los cambios se aplican solo a %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2119"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2137"/>
         <source>Saving…</source>
         <translation>Guardando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2120"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2138"/>
         <source>Saved</source>
         <translation>Guardado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2121"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2139"/>
         <source>Couldn&apos;t save: %1</source>
         <translation>No se pudo guardar: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2122"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2140"/>
         <source>Changes save as you make them</source>
         <translation>Los cambios se guardan al hacerlos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2181"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2199"/>
         <source>This account isn&apos;t an administrator, so these settings are read-only.</source>
         <translation>Esta cuenta no es de administrador, así que estos ajustes son de solo lectura.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2191"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2209"/>
         <source>Failed to load. Click to try again.</source>
         <translation>No se pudo cargar. Haz clic para volver a intentarlo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2192"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2210"/>
         <source>Retry</source>
         <translation>Reintentar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2287"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2305"/>
         <source>Low Frame Rate</source>
         <translation>Baja velocidad de fotogramas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2299"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2317"/>
         <source>Fewer frames per second save battery. More make the video smoother.</source>
         <translation>Menos fotogramas por segundo ahorran batería; más hacen el vídeo más fluido.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2312"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2330"/>
         <source>Enable Pre-Recording</source>
         <translation>Activar pregrabación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2313"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2331"/>
         <source>The seconds before motion will be recorded too, which uses more battery. Turn it on?</source>
         <translation>También se grabarán los segundos previos al movimiento, lo que gasta más batería. ¿Activarlo?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2361"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2379"/>
         <source>Channel %1</source>
         <translation>Canal %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2363"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2381"/>
         <source>Schedule saved. %1 is now on Custom.</source>
         <translation>Programación guardada. %1 está ahora en Personalizado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2403"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2421"/>
         <source>Choose the hours when the camera records without a break.</source>
         <translation>Elige las horas en las que la cámara graba sin pausa.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2404"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2422"/>
         <source>Timer Schedule</source>
         <translation>Programación horaria</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2404"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2422"/>
         <source>Use a schedule</source>
         <translation>Usar programación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2406"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2424"/>
         <source>Copy the nonstop recording hours to other cameras.</source>
         <translation>Copia el horario de grabación continua a otras cámaras.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2415"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2433"/>
         <source>Choose which events are recorded, and when.</source>
         <translation>Elige qué eventos se graban y cuándo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2417"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2435"/>
         <source>Motion Recording</source>
         <translation>Grabación por movimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2420"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2438"/>
         <source>Records motion during the hours you choose.</source>
         <translation>Graba el movimiento en las horas que elijas.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2421"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2439"/>
         <source>Records nonstop during the hours you choose, and marks where something moved.</source>
         <translation>Graba sin parar en las horas que elijas y marca dónde hubo movimiento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2422"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2440"/>
         <source>Record differently at different times.</source>
         <translation>Graba de forma distinta según la hora.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2423"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2441"/>
         <source>Copy this schedule to other cameras.</source>
         <translation>Copia esta programación a otras cámaras.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2424"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2442"/>
         <source>Copy this schedule and its detection types to other cameras.</source>
         <translation>Copia esta programación y sus tipos de detección a otras cámaras.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2472"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2490"/>
         <source>OK</source>
         <translation>Aceptar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2484"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2502"/>
         <source>Email testing...</source>
         <translation>Probando el correo…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2485"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2503"/>
         <source>Testing...</source>
         <translation>Probando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2501"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2519"/>
         <source>Server Port</source>
         <translation>Puerto del servidor</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2513"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2531"/>
         <source>Can&apos;t be blank</source>
         <translation>No puede estar vacío</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2517"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2535"/>
         <source>You can only type %1 here.</source>
         <translation>Aquí solo puedes escribir %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2518"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2536"/>
         <source>Number ranging from 1 to 65535</source>
         <translation>Número entre 1 y 65535</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2525"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2543"/>
         <source>Port is already in use.</source>
         <translation>El puerto ya está en uso.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2555"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2678"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2844"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2573"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2696"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2862"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2556"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2679"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2574"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2697"/>
         <source>Save</source>
         <translation>Guardar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2583"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2601"/>
         <source>Certificate Setup</source>
         <translation>Configuración del certificado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2595"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2613"/>
         <source>Certificates (*.crt *.cer *.pem *.der)</source>
         <translation>Certificados (*.crt *.cer *.pem *.der)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2595"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2596"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2613"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2614"/>
         <source>All files (*)</source>
         <translation>Todos los archivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2603"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2608"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2621"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2626"/>
         <source>Upload failed.</source>
         <translation>Error al subir.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2608"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2626"/>
         <source>The file name is too long.</source>
         <translation>El nombre del archivo es demasiado largo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2615"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2633"/>
         <source>Uploaded.</source>
         <translation>Subido.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2638"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2656"/>
         <source>The device made its own certificate. You can replace it with yours.</source>
         <translation>El dispositivo creó su propio certificado. Puedes cambiarlo por el tuyo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2640"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2658"/>
         <source>Default</source>
         <translation>Predeterminado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2640"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2658"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2651"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2669"/>
         <source>Keyfile</source>
         <translation>Archivo de clave</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2651"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2669"/>
         <source>Certificate</source>
         <translation>Certificado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2663"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2681"/>
         <source>Invalid Format</source>
         <translation>Formato no válido</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2665"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2683"/>
         <source>Change</source>
         <translation>Cambiar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2665"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2683"/>
         <source>Upload</source>
         <translation>Subir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2670"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2688"/>
         <source>Remove All</source>
         <translation>Quitar todo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2693"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2711"/>
         <source>Optimize Storage</source>
         <translation>Optimizar almacenamiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2706"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2724"/>
         <source>This device records to an SD card. Recording only motion saves space, so you can look further back. (This removes the recording schedule of every channel and records nothing but motion.)</source>
         <translation>Este dispositivo graba en una tarjeta SD. Grabar solo el movimiento ahorra espacio y te deja ver más días atrás. (Se borra la programación de todos los canales y solo se graba el movimiento.)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2709"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2727"/>
         <source>Don&apos;t remind me again</source>
         <translation>No volver a recordármelo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2713"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2731"/>
         <source>Apply</source>
         <translation>Aplicar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2722"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2740"/>
         <source>Later</source>
         <translation>Más tarde</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2750"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2753"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2785"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2838"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2768"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2771"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2803"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2856"/>
         <source>Restore</source>
         <translation>Restaurar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2751"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2769"/>
         <source>You have 5 minutes to finish this. After that you&apos;ll be asked to confirm who you are.</source>
         <translation>Tienes 5 minutos para terminar. Después habrá que confirmar tu identidad.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2768"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2786"/>
         <source>Home Hub</source>
         <translation>Home Hub</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2769"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2787"/>
         <source>%1 forgets everything stored on it, passwords and file encryption codes included. Only the Wi-Fi details, recordings and event history stay.</source>
         <translation>%1 olvida todo lo guardado, incluidas las contraseñas y los códigos de cifrado. Solo se conservan los datos del Wi-Fi, las grabaciones y el historial de eventos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2770"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2788"/>
         <source>The cameras on %1 lose their connection when it&apos;s reset.</source>
         <translation>Al restablecerlo, las cámaras de %1 pierden la conexión.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2773"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2791"/>
         <source>Wi-Fi Info</source>
         <translation>Datos de Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2774"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2792"/>
         <source>video recording</source>
         <translation>grabaciones de vídeo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2775"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2793"/>
         <source>A reset wipes every setting apart from </source>
         <translation>Al restablecerlo se borran todos los ajustes excepto </translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2776"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2794"/>
         <source>A reset wipes every setting on the device.</source>
         <translation>Al restablecerlo se borran todos los ajustes del dispositivo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2781"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2799"/>
         <source>Give the device 30 seconds to 3 minutes to come back, then log in.</source>
         <translation>Dale al dispositivo entre 30 segundos y 3 minutos y luego inicia sesión.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2782"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2800"/>
         <source>Give it 30 seconds to 3 minutes. Then set the device up again and log in.</source>
         <translation>Espera entre 30 segundos y 3 minutos. Después configura el dispositivo de nuevo e inicia sesión.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2821"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2839"/>
         <source>Loading…Please wait...</source>
         <translation>Cargando… Espera, por favor…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2830"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2848"/>
         <source>Reset &amp; Keep Device Password</source>
         <translation>Restablecer y conservar la contraseña</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2886"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2910"/>
         <source>Format %1?</source>
         <translation>¿Formatear %1?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2887"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2911"/>
         <source>Every recording on this drive will be erased.</source>
         <translation>Se borrarán todas las grabaciones de esta unidad.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2888"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2912"/>
         <source>This can&apos;t be undone.</source>
         <translation>No se puede deshacer.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2889"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2913"/>
         <source>Format drive</source>
         <translation>Formatear unidad</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2896"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2920"/>
         <source>Reboot Device?</source>
         <translation>¿Reiniciar el dispositivo?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2899"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2923"/>
         <source>Reboot</source>
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3160"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3214"/>
         <source>Restart the device?</source>
         <translation>¿Reiniciar el dispositivo?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3161"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3215"/>
         <source>A new resolution or video format needs a restart of the device. Go ahead?</source>
         <translation>Cambiar la resolución o el formato de vídeo requiere reiniciar el dispositivo. ¿Seguir?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3162"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3216"/>
         <source>Continue</source>
         <translation>Continuar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3198"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3252"/>
         <source>Top left</source>
         <translation>Arriba a la izquierda</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3199"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3253"/>
         <source>Top center</source>
         <translation>Arriba en el centro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3200"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3254"/>
         <source>Top right</source>
         <translation>Arriba a la derecha</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3201"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3255"/>
         <source>Bottom left</source>
         <translation>Abajo a la izquierda</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3202"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3256"/>
         <source>Bottom center</source>
         <translation>Abajo en el centro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3203"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3257"/>
         <source>Bottom right</source>
         <translation>Abajo a la derecha</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3204"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3258"/>
         <source>Hide</source>
         <translation>Ocultar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3205"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3259"/>
         <source>Custom (%1)</source>
         <translation>Personalizado (%1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3244"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3298"/>
         <source>%1 (timestamp)</source>
         <translation>%1 (marca de tiempo)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3244"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3298"/>
         <source>%1 (camera name)</source>
         <translation>%1 (nombre de la cámara)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3273"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3327"/>
         <source>Use 1-31 letters, digits, spaces or [ ] { } = + ( ) -, with no leading, trailing or double spaces.</source>
         <translation>Usa de 1 a 31 letras, números, espacios o [ ] { } = + ( ) -, sin espacios al principio o al final ni espacios dobles.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3338"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3392"/>
         <source>Enter a time as HH:MM, for example 06:30.</source>
         <translation>Introduce una hora con el formato HH:MM, por ejemplo 06:30.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3355"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3409"/>
         <source>50 Hz</source>
         <translation>50 Hz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3356"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3410"/>
         <source>60 Hz</source>
         <translation>60 Hz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3358"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3412"/>
         <source>Other</source>
         <translation>Otros</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2905"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2929"/>
         <source>Turn off %1?</source>
         <translation>¿Desactivar %1?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2907"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2931"/>
         <source>The live grid and live audio use RTSP. Without it, cameras on this NVR show only in HD.</source>
         <translation>La cuadrícula en directo y el audio en directo usan RTSP. Sin él, las cámaras de este NVR solo se ven en HD.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2908"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2932"/>
         <source>Reolink Client uses HTTPS for PTZ, audio and several settings on this device.</source>
         <translation>Reolink Client usa HTTPS para PTZ, audio y varios ajustes de este dispositivo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2910"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="2934"/>
         <source>Turn off</source>
         <translation>Desactivar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3117"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3141"/>
         <source>No preview: this camera&apos;s live picture isn&apos;t available over RTSP.</source>
         <translation>Sin vista previa: la imagen en directo de esta cámara no está disponible por RTSP.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3119"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3143"/>
         <source>Connecting…</source>
         <translation>Conectando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3130"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3154"/>
         <source>Stream URLs have no device settings.</source>
         <translation>Las URL de stream no tienen ajustes de dispositivo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3131"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3155"/>
         <source>Add a camera or NVR to see its settings.</source>
         <translation>Añade una cámara o un NVR para ver sus ajustes.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3357"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3411"/>
         <source>Off</source>
         <translation>Apagado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3170"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3224"/>
         <source>%1 Mbps</source>
         <translation>%1 Mbps</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3170"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3224"/>
         <source>%1 kbps</source>
         <translation>%1 kbps</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="311"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="312"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="293"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="294"/>
         <source>Smart detection</source>
         <translation>Detección inteligente</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1538"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="1541"/>
         <source>Email</source>
         <translation>Correo electrónico</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3399"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3453"/>
         <source>1 camera</source>
         <translation>1 cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3399"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3453"/>
         <source>%1 cameras</source>
         <translation>%1 cámaras</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3406"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3460"/>
         <source>%1 TB</source>
         <translation>%1 TB</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3406"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3460"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
@@ -7665,42 +7665,42 @@ May this account upload files?</source>
 <context>
     <name>EventClipPlayer</name>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="316"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="342"/>
         <source>The recording didn&apos;t load. Try once more.</source>
         <translation>La grabación no se ha cargado. Inténtalo otra vez.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="321"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="347"/>
         <source>Retry</source>
         <translation>Reintentar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="355"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="381"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="355"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="381"/>
         <source>Play</source>
         <translation>Reproducir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="395"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="421"/>
         <source>Sound on</source>
         <translation>Sonido activado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="395"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="421"/>
         <source>Sound off</source>
         <translation>Sonido desactivado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="400"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="426"/>
         <source>Fluent</source>
         <translation>Fluido</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="400"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="426"/>
         <source>Clear</source>
         <translation>Nítido</translation>
     </message>
@@ -11188,370 +11188,380 @@ Una cámara con batería vuelve sola a su Wi-Fi anterior en unos 3 minutos.</tra
 <context>
     <name>LivePane</name>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1345"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1500"/>
         <source>Battery camera, asleep to save its battery</source>
         <translation>Cámara de batería, en reposo para ahorrar batería</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1352"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1507"/>
         <source>Click to view</source>
         <translation>Haz clic para ver</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1410"/>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1475"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1565"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1630"/>
         <source>Reconnecting…</source>
         <translation>Reconectando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1474"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1629"/>
         <source>No camera</source>
         <translation>Sin cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1167"/>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1476"/>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1479"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1270"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1631"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1634"/>
         <source>Connecting…</source>
         <translation>Conectando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1167"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1270"/>
         <source>No video</source>
         <translation>Sin vídeo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1272"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1371"/>
+        <source>PTZ controls this picture</source>
+        <translation>PTZ controla esta imagen</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1371"/>
+        <source>Use PTZ here</source>
+        <translation>Usar PTZ aquí</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1427"/>
         <source>This device has no video. Open its settings to manage it.</source>
         <translation>Este dispositivo no tiene vídeo. Abre sus ajustes para gestionarlo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1304"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1459"/>
         <source>Privacy Mode</source>
         <translation>Modo privacidad</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1312"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1467"/>
         <source>Disable</source>
         <translation>Desactivar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1320"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1475"/>
         <source>Only the device&apos;s owner can turn this off.</source>
         <translation>Solo el propietario del dispositivo puede desactivarlo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1381"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1536"/>
         <source>You&apos;ve watched %1 for %2 min. To save its battery, the picture stops in %3s.</source>
         <translation>Llevas %2 min viendo %1. Para ahorrar batería, la imagen se detendrá en %3 s.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1385"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1540"/>
         <source>Continue viewing</source>
         <translation>Seguir viendo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1428"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1583"/>
         <source>Login rejected</source>
         <translation>Inicio de sesión rechazado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1431"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1586"/>
         <source>Camera not reachable</source>
         <translation>Cámara no accesible</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1433"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1588"/>
         <source>Video stopped arriving</source>
         <translation>Ha dejado de llegar vídeo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1436"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1591"/>
         <source>This stream can&apos;t be played</source>
         <translation>No se puede reproducir este stream</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1437"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1592"/>
         <source>Stream interrupted</source>
         <translation>Stream interrumpido</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1480"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1635"/>
         <source>Stopped</source>
         <translation>Detenido</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1486"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1641"/>
         <source>%1 · retrying automatically</source>
         <translation>%1 · reintentando automáticamente</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1636"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1791"/>
         <source>The Bullet Camera was moved, so tracking may miss. Run auto-calibration once more.</source>
         <translation>Se ha movido la cámara bullet y el seguimiento puede fallar. Repite la calibración automática.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1691"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1846"/>
         <source>Pinpoint failed: %1</source>
         <translation>Error al apuntar: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1812"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1967"/>
         <source>Operation failed</source>
         <translation>La operación ha fallado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1924"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2079"/>
         <source>Pinpoint · click %1 to aim %2 there · click %2 to centre it · Esc to leave</source>
         <translation>Apuntar · haz clic en %1 para dirigir %2 allí · haz clic en %2 para centrar · Esc para salir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1927"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2082"/>
         <source>Pinpoint · click to aim %1 there · Esc to leave</source>
         <translation>Apuntar · haz clic para dirigir %1 allí · Esc para salir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1928"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2083"/>
         <source>Pinpoint · click to centre %1 · Esc to leave</source>
         <translation>Apuntar · haz clic para centrar %1 · Esc para salir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2120"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2281"/>
         <source>3D · click to centre · drag a box to zoom · double-click to zoom in · Esc to leave</source>
         <translation>3D · clic para centrar · arrastra un recuadro para ampliar · doble clic para acercar · Esc para salir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2267"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2430"/>
         <source>Patrol must be on for this schedule to do anything.</source>
         <translation>Esta programación solo sirve si la patrulla está activada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2268"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2431"/>
         <source>Patrol Schedule</source>
         <translation>Programación de patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2274"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2437"/>
         <source>Schedule</source>
         <translation>Programación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2295"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2458"/>
         <source>Open the live picture first.</source>
         <translation>Abre antes la imagen en directo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2301"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2464"/>
         <source>Operation failed.</source>
         <translation>La operación ha fallado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2431"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2594"/>
         <source>PTZ — %1</source>
         <translation>PTZ — %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2540"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2703"/>
         <source>Switch to Fluent (SD)</source>
         <translation>Cambiar a Fluido (SD)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2540"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2703"/>
         <source>Switch to Clear (HD)</source>
         <translation>Cambiar a Nítido (HD)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2553"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2716"/>
         <source>Lens layout</source>
         <translation>Disposición de objetivos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2558"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2721"/>
         <source>Picture in picture</source>
         <translation>Imagen en imagen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2563"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2726"/>
         <source>Side by side</source>
         <translation>En paralelo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2568"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2731"/>
         <source>Separate panes</source>
         <translation>Paneles separados</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2576"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2739"/>
         <source>Swap lenses</source>
         <translation>Intercambiar objetivos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2585"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2748"/>
         <source>Save snapshot</source>
         <translation>Guardar captura</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2591"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2754"/>
         <source>Stop recording</source>
         <translation>Detener grabación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2591"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2754"/>
         <source>Record video</source>
         <translation>Grabar vídeo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2599"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2762"/>
         <source>Listen</source>
         <translation>Escuchar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2601"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2764"/>
         <source>No audio on this camera&apos;s stream — enable Audio in its Encoding settings</source>
         <translation>El stream de esta cámara no tiene audio: activa Audio en sus ajustes de codificación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2602"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2765"/>
         <source>Mute</source>
         <translation>Silenciar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2607"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2770"/>
         <source>Reset zoom</source>
         <translation>Restablecer zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2607"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2770"/>
         <source>Digital zoom (scroll to adjust)</source>
         <translation>Zoom digital (desplaza para ajustar)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2613"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2775"/>
         <source>PTZ controls</source>
         <translation>Controles PTZ</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2618"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2780"/>
         <source>Leave pinpoint</source>
         <translation>Salir del modo apuntar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2619"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2781"/>
         <source>Pinpoint: click %1 to aim %2</source>
         <translation>Apuntar: haz clic en %1 para dirigir %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2628"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2790"/>
         <source>Starting two-way talk…</source>
         <translation>Iniciando el audio bidireccional…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2629"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2791"/>
         <source>Talking — click to stop</source>
         <translation>Hablando: haz clic para terminar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2630"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2792"/>
         <source>Two-way talk: %1</source>
         <translation>Audio bidireccional: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2631"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2793"/>
         <source>Two-way talk</source>
         <translation>Audio bidireccional</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2647"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2809"/>
         <source>Unmute microphone</source>
         <translation>Activar micrófono</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2647"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2809"/>
         <source>Mute microphone</source>
         <translation>Silenciar micrófono</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2657"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2819"/>
         <source>Change your voice</source>
         <translation>Cambiar tu voz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2661"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2823"/>
         <source>My own voice</source>
         <translation>Mi propia voz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2662"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2824"/>
         <source>Deep</source>
         <translation>Grave</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2664"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2826"/>
         <source>Squeaky</source>
         <translation>Agudo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2665"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2827"/>
         <source>Walkie-talkie</source>
         <translation>Walkie-talkie</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2666"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2828"/>
         <source>Cave</source>
         <translation>Cueva</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2663"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2825"/>
         <source>Robot</source>
         <translation>Robot</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2671"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2833"/>
         <source>Sound siren</source>
         <translation>Hacer sonar la sirena</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2679"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2841"/>
         <source>Turn floodlight off</source>
         <translation>Apagar el foco</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2679"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2841"/>
         <source>Turn floodlight on</source>
         <translation>Encender el foco</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2681"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2843"/>
         <source>Turn spotlight off</source>
         <translation>Apagar el reflector</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2681"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2843"/>
         <source>Turn spotlight on</source>
         <translation>Encender el reflector</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2682"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2844"/>
         <source>Turn light off</source>
         <translation>Apagar la luz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2682"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2844"/>
         <source>Turn light on</source>
         <translation>Encender la luz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2688"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2850"/>
         <source>Pop out to a window</source>
         <translation>Abrir en una ventana</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2693"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2855"/>
         <source>Restore grid</source>
         <translation>Volver a la cuadrícula</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2693"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2855"/>
         <source>Maximize</source>
         <translation>Maximizar</translation>
     </message>
@@ -11643,288 +11653,288 @@ Una cámara con batería vuelve sola a su Wi-Fi anterior en unos 3 minutos.</tra
         <translation>Reolink Client</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="268"/>
+        <location filename="../src/ui/qml/Main.qml" line="273"/>
         <source>Downloading update… %1%</source>
         <translation>Descargando actualización… %1%</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="270"/>
+        <location filename="../src/ui/qml/Main.qml" line="275"/>
         <source>Update failed: %1</source>
         <translation>Error al actualizar: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="271"/>
+        <location filename="../src/ui/qml/Main.qml" line="276"/>
         <source>Version %1 is available — you have %2</source>
         <translation>Está disponible la versión %1; tienes la %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="287"/>
+        <location filename="../src/ui/qml/Main.qml" line="292"/>
         <source>Retry</source>
         <translation>Reintentar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="287"/>
+        <location filename="../src/ui/qml/Main.qml" line="292"/>
         <source>What&apos;s new</source>
         <translation>Novedades</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="292"/>
+        <location filename="../src/ui/qml/Main.qml" line="297"/>
         <source>Update now</source>
         <translation>Actualizar ahora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="292"/>
+        <location filename="../src/ui/qml/Main.qml" line="297"/>
         <source>Download</source>
         <translation>Descargar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="444"/>
+        <location filename="../src/ui/qml/Main.qml" line="449"/>
         <source>Panorama generated</source>
         <translation>Panorámica generada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="446"/>
+        <location filename="../src/ui/qml/Main.qml" line="451"/>
         <source>Generation failed</source>
         <translation>Error al generar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="450"/>
-        <location filename="../src/ui/qml/Main.qml" line="816"/>
+        <location filename="../src/ui/qml/Main.qml" line="455"/>
+        <location filename="../src/ui/qml/Main.qml" line="821"/>
         <source>Operation failed.</source>
         <translation>La operación ha fallado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="558"/>
+        <location filename="../src/ui/qml/Main.qml" line="563"/>
         <source>PTZ</source>
         <translation>PTZ</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="559"/>
+        <location filename="../src/ui/qml/Main.qml" line="564"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="560"/>
+        <location filename="../src/ui/qml/Main.qml" line="565"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="561"/>
+        <location filename="../src/ui/qml/Main.qml" line="566"/>
         <source>Two-way talk</source>
         <translation>Audio bidireccional</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="562"/>
+        <location filename="../src/ui/qml/Main.qml" line="567"/>
         <source>Siren</source>
         <translation>Sirena</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="564"/>
-        <location filename="../src/ui/qml/Main.qml" line="802"/>
+        <location filename="../src/ui/qml/Main.qml" line="569"/>
+        <location filename="../src/ui/qml/Main.qml" line="807"/>
         <source>Floodlight</source>
         <translation>Foco</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="565"/>
-        <location filename="../src/ui/qml/Main.qml" line="803"/>
+        <location filename="../src/ui/qml/Main.qml" line="570"/>
+        <location filename="../src/ui/qml/Main.qml" line="808"/>
         <source>Spotlight</source>
         <translation>Reflector</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="565"/>
-        <location filename="../src/ui/qml/Main.qml" line="803"/>
+        <location filename="../src/ui/qml/Main.qml" line="570"/>
+        <location filename="../src/ui/qml/Main.qml" line="808"/>
         <source>Light</source>
         <translation>Luz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="566"/>
+        <location filename="../src/ui/qml/Main.qml" line="571"/>
         <source>Battery</source>
         <translation>Batería</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="568"/>
+        <location filename="../src/ui/qml/Main.qml" line="573"/>
         <source>Camera on %1</source>
         <translation>Cámara en %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="569"/>
-        <location filename="../src/ui/qml/Main.qml" line="590"/>
+        <location filename="../src/ui/qml/Main.qml" line="574"/>
+        <location filename="../src/ui/qml/Main.qml" line="595"/>
         <source>Camera</source>
         <translation>Cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="571"/>
+        <location filename="../src/ui/qml/Main.qml" line="576"/>
         <source>Status</source>
         <translation>Estado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="571"/>
+        <location filename="../src/ui/qml/Main.qml" line="576"/>
         <source>Online</source>
         <translation>En línea</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="571"/>
+        <location filename="../src/ui/qml/Main.qml" line="576"/>
         <source>Offline</source>
         <translation>Desconectada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="572"/>
+        <location filename="../src/ui/qml/Main.qml" line="577"/>
         <source>Channel</source>
         <translation>Canal</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="573"/>
+        <location filename="../src/ui/qml/Main.qml" line="578"/>
         <source>Main stream</source>
         <translation>Stream principal</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="575"/>
+        <location filename="../src/ui/qml/Main.qml" line="580"/>
         <source>Sub stream</source>
         <translation>Substream</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="576"/>
+        <location filename="../src/ui/qml/Main.qml" line="581"/>
         <source>Features</source>
         <translation>Funciones</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="577"/>
+        <location filename="../src/ui/qml/Main.qml" line="582"/>
         <source>UID</source>
         <translation>UID</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="583"/>
-        <location filename="../src/ui/qml/Main.qml" line="603"/>
+        <location filename="../src/ui/qml/Main.qml" line="588"/>
+        <location filename="../src/ui/qml/Main.qml" line="608"/>
         <source>Remove device</source>
         <translation>Eliminar dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="590"/>
+        <location filename="../src/ui/qml/Main.qml" line="595"/>
         <source>Reolink NVR</source>
         <translation>NVR Reolink</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="592"/>
+        <location filename="../src/ui/qml/Main.qml" line="597"/>
         <source>Model</source>
         <translation>Modelo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="593"/>
+        <location filename="../src/ui/qml/Main.qml" line="598"/>
         <source>Address</source>
         <translation>Dirección</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="594"/>
+        <location filename="../src/ui/qml/Main.qml" line="599"/>
         <source> (HTTPS)</source>
         <translation> (HTTPS)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="595"/>
+        <location filename="../src/ui/qml/Main.qml" line="600"/>
         <source>Account</source>
         <translation>Cuenta</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="595"/>
+        <location filename="../src/ui/qml/Main.qml" line="600"/>
         <source> · admin</source>
         <translation> · admin</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="596"/>
+        <location filename="../src/ui/qml/Main.qml" line="601"/>
         <source>Cameras</source>
         <translation>Cámaras</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="597"/>
+        <location filename="../src/ui/qml/Main.qml" line="602"/>
         <source> online</source>
         <translation> en línea</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="603"/>
+        <location filename="../src/ui/qml/Main.qml" line="608"/>
         <source>Remove NVR</source>
         <translation>Eliminar NVR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="755"/>
+        <location filename="../src/ui/qml/Main.qml" line="760"/>
         <source>Exit full screen</source>
         <translation>Salir de pantalla completa</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="770"/>
+        <location filename="../src/ui/qml/Main.qml" line="775"/>
         <source>Some features are turned off on this NVR</source>
         <translation>Algunas funciones están desactivadas en este NVR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="772"/>
+        <location filename="../src/ui/qml/Main.qml" line="777"/>
         <source>On the NVR&apos;s own screen, open Settings → Network → Advanced → Server Settings (called Port Settings on some firmware).</source>
         <translation>En la pantalla del propio NVR, abre Ajustes → Red → Avanzado → Configuración del servidor (Configuración de puertos en algunos firmwares).</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="773"/>
+        <location filename="../src/ui/qml/Main.qml" line="778"/>
         <source>Turn on HTTPS and RTSP, then save.</source>
         <translation>Activa HTTPS y RTSP y guarda.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="774"/>
+        <location filename="../src/ui/qml/Main.qml" line="779"/>
         <source>Back here, right-click the NVR, choose Remove NVR, then add it again with the + button so it connects over HTTPS.</source>
         <translation>De vuelta aquí, haz clic derecho en el NVR, elige Eliminar NVR y vuelve a añadirlo con el botón + para que se conecte por HTTPS.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="779"/>
+        <location filename="../src/ui/qml/Main.qml" line="784"/>
         <source>Passwords can&apos;t be saved</source>
         <translation>No se pueden guardar las contraseñas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="781"/>
+        <location filename="../src/ui/qml/Main.qml" line="786"/>
         <source>Make sure a keyring service is running and unlocked: GNOME Keyring on most desktops, or KDE Wallet on KDE Plasma (turn it on in System Settings → KDE Wallet).</source>
         <translation>Asegúrate de que hay un servicio de llavero en marcha y desbloqueado: GNOME Keyring en la mayoría de escritorios, o KDE Wallet en KDE Plasma (actívalo en Preferencias del sistema → KDE Wallet).</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="782"/>
+        <location filename="../src/ui/qml/Main.qml" line="787"/>
         <source>Restart Reolink Client, then right-click each device and choose Update credentials… to save its password again.</source>
         <translation>Reinicia Reolink Client y luego haz clic derecho en cada dispositivo y elige Actualizar credenciales… para volver a guardar su contraseña.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="788"/>
+        <location filename="../src/ui/qml/Main.qml" line="793"/>
         <source>Reolink Client stores device passwords in your system keyring, and the keyring isn&apos;t working (%1). Devices work for now, but you&apos;ll have to enter their passwords again after a restart.</source>
         <translation>Reolink Client guarda las contraseñas de los dispositivos en el llavero del sistema, y el llavero no funciona (%1). Los dispositivos funcionan por ahora, pero tendrás que volver a introducir sus contraseñas tras reiniciar.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="792"/>
+        <location filename="../src/ui/qml/Main.qml" line="797"/>
         <source>%1 has its HTTPS and/or RTSP ports turned off, so PTZ controls and audio won&apos;t work for its cameras. Live view and playback still work.</source>
         <translation>%1 tiene desactivados los puertos HTTPS y/o RTSP, así que los controles PTZ y el audio no funcionarán en sus cámaras. La vista en directo y la reproducción siguen funcionando.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="795"/>
+        <location filename="../src/ui/qml/Main.qml" line="800"/>
         <source>Snapshot saved</source>
         <translation>Captura guardada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="796"/>
+        <location filename="../src/ui/qml/Main.qml" line="801"/>
         <source>Snapshot failed: %1</source>
         <translation>Error en la captura: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="799"/>
+        <location filename="../src/ui/qml/Main.qml" line="804"/>
         <source>Siren triggered</source>
         <translation>Sirena activada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="799"/>
+        <location filename="../src/ui/qml/Main.qml" line="804"/>
         <source>Siren failed: %1</source>
         <translation>Error en la sirena: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="804"/>
+        <location filename="../src/ui/qml/Main.qml" line="809"/>
         <source>%1 toggled</source>
         <translation>%1 cambiado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="805"/>
+        <location filename="../src/ui/qml/Main.qml" line="810"/>
         <source>%1 failed: %2</source>
         <translation>Error en %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="815"/>
+        <location filename="../src/ui/qml/Main.qml" line="820"/>
         <source>Operation failed: %1</source>
         <translation>La operación ha fallado: %1</translation>
     </message>
@@ -14023,171 +14033,171 @@ El mejor momento es justo después de montarla.
 <context>
     <name>PlaybackPage</name>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1808"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1876"/>
         <source>%1 · HD</source>
         <translation>%1 · HD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="307"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1603"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="351"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1671"/>
         <source>Person</source>
         <translation>Persona</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="308"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1603"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="352"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1671"/>
         <source>Vehicle</source>
         <translation>Vehículo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="310"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1603"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1604"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="354"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1671"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1672"/>
         <source>Animal</source>
         <translation>Animal</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1604"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1672"/>
         <source>Motion</source>
         <translation>Movimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="328"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="372"/>
         <source>Other</source>
         <translation>Otro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="303"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="347"/>
         <source>Ring</source>
         <translation>Timbre</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="304"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="348"/>
         <source>Answered Call</source>
         <translation>Llamada atendida</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="305"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="349"/>
         <source>Unanswered Call</source>
         <translation>Llamada perdida</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="306"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="350"/>
         <source>Any Motion</source>
         <translation>Cualquier movimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="308"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="352"/>
         <source>Motor Vehicles</source>
         <translation>Vehículos motorizados</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="309"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="353"/>
         <source>Non-motorized Vehicles</source>
         <translation>Vehículos no motorizados</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="311"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="355"/>
         <source>Package</source>
         <translation>Paquete</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="312"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="356"/>
         <source>Crying Sound</source>
         <translation>Llanto</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="313"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="357"/>
         <source>Line Crossing Alert</source>
         <translation>Cruce de línea</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="314"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="358"/>
         <source>Zone Intrusion Alert</source>
         <translation>Intrusión en zona</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="315"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="359"/>
         <source>Zone Loitering Alert</source>
         <translation>Merodeo en zona</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="316"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="360"/>
         <source>Forgotten Object</source>
         <translation>Objeto abandonado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="317"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="361"/>
         <source>Object Removal</source>
         <translation>Objeto retirado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="318"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="362"/>
         <source>Tamper Alert</source>
         <translation>Alerta de manipulación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="319"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="363"/>
         <source>Unlock</source>
         <translation>Desbloquear</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="320"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="364"/>
         <source>Visitor Message</source>
         <translation>Mensaje de visita</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="321"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="365"/>
         <source>Others</source>
         <translation>Otros</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="324"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="368"/>
         <source>Buck</source>
         <translation>Ciervo macho</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="324"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="368"/>
         <source>Bear</source>
         <translation>Oso</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="325"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="369"/>
         <source>Wild Boar</source>
         <translation>Jabalí</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="325"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="369"/>
         <source>Fox</source>
         <translation>Zorro</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="326"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="370"/>
         <source>Antlerless Deer</source>
         <translation>Cierva</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="326"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="370"/>
         <source>Raccoon</source>
         <translation>Mapache</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="327"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="371"/>
         <source>Turkey</source>
         <translation>Pavo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="327"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="371"/>
         <source>Wolf</source>
         <translation>Lobo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="582"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="626"/>
         <source>Camera %1</source>
         <translation>Cámara %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="593"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="637"/>
         <source>Synced playback — %n camera(s)</source>
         <translation>
             <numerusform>Reproducción sincronizada: %n cámara</numerusform>
@@ -14195,620 +14205,625 @@ El mejor momento es justo después de montarla.
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1113"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1157"/>
         <source>Operation failed. Please try again.</source>
         <translation>La operación ha fallado. Inténtalo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1358"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1402"/>
         <source>This is the last event loaded here.</source>
         <translation>Este es el último evento cargado aquí.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1359"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1403"/>
         <source>This is the first event loaded here.</source>
         <translation>Este es el primer evento cargado aquí.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1466"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3377"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1510"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3482"/>
         <source>Fast forward %1</source>
         <translation>Avanzar %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1466"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3355"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1510"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3460"/>
         <source>Rewind %1</source>
         <translation>Retroceder %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1604"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1672"/>
         <source>Visitor</source>
         <translation>Visitante</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1605"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1673"/>
         <source>Went offline</source>
         <translation>Se desconectó</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1605"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1673"/>
         <source>Back online</source>
         <translation>Vuelve a estar en línea</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1612"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3006"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1680"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3109"/>
         <source>No recording available</source>
         <translation>No hay grabación disponible</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1786"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1854"/>
         <source>Both lenses · HD</source>
         <translation>Ambos objetivos · HD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1786"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3818"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1854"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3923"/>
         <source>Both lenses</source>
         <translation>Ambos objetivos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1857"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3774"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1925"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3879"/>
         <source>HD</source>
         <translation>HD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1908"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1979"/>
         <source>Please select a file to delete.</source>
         <translation>Selecciona un archivo para eliminar.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1918"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1989"/>
         <source>Deleted recordings cannot be recovered. Are you sure you want to delete the recording from %1 to %2?</source>
         <translation>Las grabaciones eliminadas no se pueden recuperar. ¿Seguro que quieres eliminar la grabación de %1 a %2?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1939"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3540"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1992"/>
+        <source>Both lenses&apos; recordings are deleted.</source>
+        <translation>Se eliminan las grabaciones de ambas lentes.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2014"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3645"/>
         <source>Deleting…</source>
         <translation>Eliminando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1957"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2032"/>
         <source>Choose a recording first.</source>
         <translation>Elige antes una grabación.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1967"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2042"/>
         <source>Nothing in this recording left a track. Try another one.</source>
         <translation>Nada dejó una trayectoria en esta grabación. Prueba con otra.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1971"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2046"/>
         <source>This recording is too long for one picture. Filter by event first.</source>
         <translation>Esta grabación es demasiado larga para una imagen. Filtra antes por evento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1976"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2051"/>
         <source>%1  ·  %2 – %3</source>
         <translation>%1  ·  %2 – %3</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1985"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2012"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2060"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2087"/>
         <source>Operation failed.</source>
         <translation>La operación ha fallado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1994"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1995"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2069"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2070"/>
         <source>Generation canceled.</source>
         <translation>Generación cancelada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2023"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2098"/>
         <source>Downloading not supported.</source>
         <translation>No se admite la descarga.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2027"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2074"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2102"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2149"/>
         <source>An export is already running</source>
         <translation>Ya hay una exportación en curso</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2032"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2107"/>
         <source>The file is encrypted.</source>
         <translation>El archivo está cifrado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2050"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2125"/>
         <source>Nothing was recorded between %1 and %2.</source>
         <translation>No se grabó nada entre %1 y %2.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2062"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2137"/>
         <source>Exporting %1 (%2)…</source>
         <translation>Exportando %1 (%2)…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2065"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2140"/>
         <source>%1  ·  %2 – %3 (%4)  ·  %5</source>
         <translation>%1  ·  %2 – %3 (%4)  ·  %5</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2067"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2142"/>
         <source> (Camera 1 and Camera 2)</source>
         <translation> (cámara 1 y cámara 2)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2080"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2155"/>
         <source>Export failed</source>
         <translation>Error al exportar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2102"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2177"/>
         <source>Auto Framing</source>
         <translation>Encuadre automático</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2103"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2178"/>
         <source>Follows the person, vehicle or animal up close instead of showing the whole wide picture. If you can&apos;t turn it on, Auto Framing is off in the camera&apos;s settings, %1.</source>
         <translation>Sigue de cerca a la persona, vehículo o animal en vez de mostrar toda la imagen amplia. Si no puedes activarlo, el encuadre automático está desactivado en los ajustes de la cámara, %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2104"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2179"/>
         <source>Go to Settings</source>
         <translation>Ir a Ajustes</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2105"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2180"/>
         <source>On</source>
         <translation>Activado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2105"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2180"/>
         <source>Off</source>
         <translation>Apagado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2116"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2191"/>
         <source>OK</source>
         <translation>Aceptar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2130"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2205"/>
         <source>Save exported clips to</source>
         <translation>Guardar los clips exportados en</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2261"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2336"/>
         <source>Deleted.</source>
         <translation>Eliminado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2264"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2339"/>
         <source>Failed to delete. Please try again.</source>
         <translation>No se pudo eliminar. Inténtalo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2270"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2345"/>
         <source>Clips saved: %1 and %2</source>
         <translation>Clips guardados: %1 y %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2271"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2346"/>
         <source>Clip saved: %1</source>
         <translation>Clip guardado: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2276"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2351"/>
         <source>Export failed: %1</source>
         <translation>Error al exportar: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2314"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2408"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2389"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2483"/>
         <source> recordings</source>
         <translation> grabaciones</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2577"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2657"/>
         <source>Camera:</source>
         <translation>Cámara:</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2629"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2709"/>
         <source>Single camera</source>
         <translation>Una cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2630"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2710"/>
         <source>Synced 4-camera grid</source>
         <translation>Cuadrícula sincronizada de 4 cámaras</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2641"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2721"/>
         <source>Select a date</source>
         <translation>Selecciona una fecha</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2898"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2949"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3001"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3052"/>
         <source>Nothing was recorded in this time.</source>
         <translation>No se grabó nada en este tiempo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2905"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3008"/>
         <source>Switch</source>
         <translation>Cambiar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2923"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3026"/>
         <source>No footage at this time</source>
         <translation>No hay imágenes a esta hora</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2950"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3053"/>
         <source>Failed to load.</source>
         <translation>No se pudo cargar.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2951"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3054"/>
         <source>Loading stream...</source>
         <translation>Cargando stream…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2960"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3063"/>
         <source>Retry</source>
         <translation>Reintentar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3017"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3120"/>
         <source>Showing the snapshot taken at the event</source>
         <translation>Mostrando la captura tomada en el evento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3032"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3135"/>
         <source>✓ Saved</source>
         <translation>✓ Guardada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3033"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3136"/>
         <source>◉ Save snapshot</source>
         <translation>◉ Guardar captura</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3043"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3146"/>
         <source>Snapshot saved: %1</source>
         <translation>Captura guardada: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3044"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3147"/>
         <source>Couldn&apos;t save the snapshot</source>
         <translation>No se pudo guardar la captura</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3083"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3186"/>
         <source>Click a recording on the timeline to play</source>
         <translation>Haz clic en una grabación de la línea de tiempo para reproducirla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3299"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3404"/>
         <source>Clip %1 – %2  ·  %3   (drag across the timeline, or drag an edge)</source>
         <translation>Clip %1 – %2  ·  %3   (arrastra por la línea de tiempo o arrastra un borde)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3302"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3407"/>
         <source>Drag across the timeline to pick the clip</source>
         <translation>Arrastra por la línea de tiempo para elegir el clip</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3304"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3409"/>
         <source>Save to: %1</source>
         <translation>Guardar en: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3309"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3414"/>
         <source>Save clip</source>
         <translation>Guardar clip</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3316"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3421"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3353"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3458"/>
         <source>Previous event</source>
         <translation>Evento anterior</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3366"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3471"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3366"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3471"/>
         <source>Play</source>
         <translation>Reproducir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3379"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3484"/>
         <source>Next event</source>
         <translation>Evento siguiente</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3381"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3486"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3387"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3492"/>
         <source>Sound (from the maximized camera, else the top-left one)</source>
         <translation>Sonido (de la cámara maximizada, si no, de la de arriba a la izquierda)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3388"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3493"/>
         <source>Sound</source>
         <translation>Sonido</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3390"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3495"/>
         <source>This recording has no audio</source>
         <translation>Esta grabación no tiene audio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3391"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3496"/>
         <source>Mute</source>
         <translation>Silenciar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3399"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3504"/>
         <source>Playback speed</source>
         <translation>Velocidad de reproducción</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3400"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3505"/>
         <source>Playback speed (sound only at 1×)</source>
         <translation>Velocidad de reproducción (sonido solo a 1×)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3424"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3529"/>
         <source>Save snapshot</source>
         <translation>Guardar captura</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3450"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3555"/>
         <source>Snapshot saved</source>
         <translation>Captura guardada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3451"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3556"/>
         <source>Failed to snapshot.</source>
         <translation>No se pudo hacer la captura.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3457"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3562"/>
         <source>Stop recording</source>
         <translation>Detener grabación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3457"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3562"/>
         <source>Record video</source>
         <translation>Grabar vídeo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3463"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3568"/>
         <source>Go back to 1x speed to record.</source>
         <translation>Vuelve a la velocidad 1x para grabar.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3464"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3569"/>
         <source>Record failed.</source>
         <translation>Error al grabar.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3469"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3574"/>
         <source>The video is saved on this computer.</source>
         <translation>El vídeo está guardado en este ordenador.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3470"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3575"/>
         <source>Recording failed: %1</source>
         <translation>Error al grabar: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3479"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3584"/>
         <source>Motion Track</source>
         <translation>Trayectoria de movimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3540"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3645"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3556"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3570"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3661"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3675"/>
         <source>microSD Card</source>
         <translation>Tarjeta microSD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3556"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3568"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3661"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3673"/>
         <source>Home Hub</source>
         <translation>Home Hub</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3566"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3671"/>
         <source>Which storage to look at.</source>
         <translation>Qué almacenamiento mirar.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3583"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3688"/>
         <source>Modes</source>
         <translation>Modos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3599"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3704"/>
         <source>Drag: On</source>
         <translation>Arrastrar: activado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3599"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3704"/>
         <source>Drag: Off</source>
         <translation>Arrastrar: desactivado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3603"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3708"/>
         <source>Drag to turn the view, wheel to zoom, double-click to reset</source>
         <translation>Arrastra para girar la vista, usa la rueda para hacer zoom y haz doble clic para restablecer</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3614"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3719"/>
         <source>Auto Framing: On</source>
         <translation>Encuadre automático: activado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3614"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3719"/>
         <source>Auto Framing: Off</source>
         <translation>Encuadre automático: desactivado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3634"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3739"/>
         <source>Event Type ▴</source>
         <translation>Tipo de evento ▴</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3634"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3739"/>
         <source>Event Type (filtered) ▴</source>
         <translation>Tipo de evento (filtrado) ▴</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3673"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3778"/>
         <source>Event Type</source>
         <translation>Tipo de evento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3676"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3781"/>
         <source>Select All</source>
         <translation>Seleccionar todo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3684"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3789"/>
         <source>Remove All</source>
         <translation>Quitar todo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3693"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3798"/>
         <source>No detections this day.</source>
         <translation>No hay detecciones este día.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3829"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3934"/>
         <source>Show one lens at a time</source>
         <translation>Mostrar un objetivo cada vez</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3829"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3934"/>
         <source>Show both lenses side by side</source>
         <translation>Mostrar ambos objetivos en paralelo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3860"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3965"/>
         <source>Switch to %1</source>
         <translation>Cambiar a %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3871"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3976"/>
         <source>Showing %1</source>
         <translation>Mostrando %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3924"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="4029"/>
         <source>Timeline</source>
         <translation>Línea de tiempo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3924"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="4029"/>
         <source>List</source>
         <translation>Lista</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3505"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3610"/>
         <source>Exporting %1%  ✕</source>
         <translation>Exportando %1%  ✕</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3506"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3611"/>
         <source>Export clip</source>
         <translation>Exportar clip</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3517"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3622"/>
         <source>15 seconds</source>
         <translation>15 segundos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3518"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3623"/>
         <source>30 seconds</source>
         <translation>30 segundos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3519"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3624"/>
         <source>1 minute</source>
         <translation>1 minuto</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3520"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3625"/>
         <source>2 minutes</source>
         <translation>2 minutos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3521"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3626"/>
         <source>5 minutes</source>
         <translation>5 minutos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3522"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3627"/>
         <source>10 minutes</source>
         <translation>10 minutos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3524"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3629"/>
         <source>Select range…</source>
         <translation>Seleccionar intervalo…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3526"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3631"/>
         <source>Save to: %1…</source>
         <translation>Guardar en: %1…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3774"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3879"/>
         <source>SD</source>
         <translation>SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3785"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3890"/>
         <source>This camera plays back in SD only</source>
         <translation>Esta cámara solo se reproduce en SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3786"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3891"/>
         <source>This camera plays camera 2 back in SD only</source>
         <translation>En esta cámara, la cámara 2 solo se reproduce en SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3787"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3892"/>
         <source>Switch to SD (light scrubbing)</source>
         <translation>Cambiar a SD (desplazamiento ligero)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3788"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3893"/>
         <source>Switch to HD (full resolution)</source>
         <translation>Cambiar a HD (resolución completa)</translation>
     </message>
@@ -14816,57 +14831,57 @@ El mejor momento es justo después de montarla.
 <context>
     <name>PlaybackPane</name>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="404"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="442"/>
         <source>No camera</source>
         <translation>Sin cámara</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="405"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="443"/>
         <source>The SD recording isn&apos;t ready yet. Maximize the camera to play it in HD.</source>
         <translation>La grabación en SD aún no está lista. Maximiza la cámara para reproducirla en HD.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="406"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="444"/>
         <source>Connecting…</source>
         <translation>Conectando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="409"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="447"/>
         <source>No footage at this time</source>
         <translation>No hay grabación en este momento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="410"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="448"/>
         <source>Ready</source>
         <translation>Listo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="492"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="530"/>
         <source>HD</source>
         <translation>HD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="492"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="530"/>
         <source>SD</source>
         <translation>SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="510"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="548"/>
         <source>Switch to SD (light scrubbing)</source>
         <translation>Cambiar a SD (desplazamiento ligero)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="511"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="549"/>
         <source>Switch to HD (full resolution)</source>
         <translation>Cambiar a HD (resolución completa)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="642"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="694"/>
         <source>Switch to camera 1 (lens 1)</source>
         <translation>Cambiar a la cámara 1 (objetivo 1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="642"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="694"/>
         <source>Switch to camera 2 (lens 2)</source>
         <translation>Cambiar a la cámara 2 (objetivo 2)</translation>
     </message>
@@ -14938,22 +14953,22 @@ El mejor momento es justo después de montarla.
 <context>
     <name>PoppedWindow</name>
     <message>
-        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="287"/>
+        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="300"/>
         <source>Connecting…</source>
         <translation>Conectando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="316"/>
+        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="329"/>
         <source>Privacy Mode</source>
         <translation>Modo privacidad</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="326"/>
+        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="339"/>
         <source>Disable</source>
         <translation>Desactivar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="334"/>
+        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="347"/>
         <source>Only the device&apos;s owner can turn this off.</source>
         <translation>Solo el propietario del dispositivo puede desactivarlo.</translation>
     </message>
@@ -15701,313 +15716,313 @@ El mejor momento es justo después de montarla.
 <context>
     <name>PtzPanel</name>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="526"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="528"/>
         <source>%1 failed: %2</source>
         <translation>Error en %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="560"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="562"/>
         <source>Presets</source>
         <translation>Posiciones guardadas</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="561"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="563"/>
         <source>Patrol</source>
         <translation>Patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="562"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="564"/>
         <source>Home</source>
         <translation>Inicio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="563"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="565"/>
         <source>Tracking</source>
         <translation>Seguimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1024"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1108"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2620"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1026"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1158"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2670"/>
         <source>PTZ</source>
         <translation>PTZ</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1043"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1045"/>
         <source>3D positioning: click the video to centre that spot, drag a box to zoom into it, double-click to zoom in. Esc leaves.</source>
         <translation>Posicionamiento 3D: haz clic en el vídeo para centrar ese punto, arrastra un recuadro para ampliarlo o haz doble clic para acercar. Esc para salir.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1044"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1046"/>
         <source>3D positioning isn&apos;t available while the view is rotated</source>
         <translation>El posicionamiento 3D no está disponible con la vista girada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1231"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1281"/>
         <source>Arrows: hold one to move at the set speed</source>
         <translation>Flechas: mantén una pulsada para moverte a la velocidad fijada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1232"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1282"/>
         <source>Joystick: push further to move faster</source>
         <translation>Joystick: empuja más para moverte más rápido</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1270"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2149"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1320"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2199"/>
         <source>Return to home</source>
         <translation>Volver a la posición inicial</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1278"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1328"/>
         <source>Max speed</source>
         <translation>Velocidad máxima</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1278"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1328"/>
         <source>Speed</source>
         <translation>Velocidad</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1313"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1363"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1318"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1368"/>
         <source>Focus</source>
         <translation>Enfoque</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1325"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1375"/>
         <source>Focusing…</source>
         <translation>Enfocando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1325"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1375"/>
         <source>Auto focus</source>
         <translation>Enfoque automático</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1333"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1383"/>
         <source>Refocus now. The camera also refocuses by itself after every move.</source>
         <translation>Volver a enfocar ahora. La cámara también se enfoca sola después de cada movimiento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="295"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="296"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1409"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1679"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="297"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="298"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1459"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1729"/>
         <source>Preset %1</source>
         <translation>Posición %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="64"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2679"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="66"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2729"/>
         <source>Center Focus</source>
         <translation>Enfoque central</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="64"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="66"/>
         <source>Area Focus</source>
         <translation>Enfoque por zona</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="64"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2679"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="66"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2729"/>
         <source>Global Focus</source>
         <translation>Enfoque global</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="299"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="301"/>
         <source>Slow</source>
         <translation>Lenta</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="299"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="301"/>
         <source>Medium</source>
         <translation>Media</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="300"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="302"/>
         <source>Fast</source>
         <translation>Rápida</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="300"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="302"/>
         <source>Very Fast</source>
         <translation>Muy rápida</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="314"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="316"/>
         <source>%1min</source>
         <translation>%1 min</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="322"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="324"/>
         <source>Patrol Route %1</source>
         <translation>Ruta de patrulla %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="322"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="324"/>
         <source>Patrol Route</source>
         <translation>Ruta de patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="485"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="487"/>
         <source>Pinpoint Calibration completed</source>
         <translation>Calibración de apuntado completada</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="507"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="509"/>
         <source>Setting succeeded.</source>
         <translation>Ajuste aplicado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="507"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="509"/>
         <source>Operation failed. Please try again.</source>
         <translation>La operación ha fallado. Inténtalo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="564"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="566"/>
         <source>Advanced</source>
         <translation>Avanzado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1065"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1067"/>
         <source>Dock in the live view</source>
         <translation>Acoplar en la vista en directo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1065"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1067"/>
         <source>Pop out into its own window</source>
         <translation>Abrir en una ventana aparte</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1107"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1157"/>
         <source>Calibrating...</source>
         <translation>Calibrando…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1108"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1158"/>
         <source>Calibrating. %1 is temporarily unavailable.</source>
         <translation>Calibrando. %1 no está disponible temporalmente.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1113"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1163"/>
         <source>Calibrate again whenever the camera has been moved.</source>
         <translation>Vuelve a calibrar cada vez que se mueva la cámara.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1118"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1138"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1168"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1188"/>
         <source>Finish</source>
         <translation>Finalizar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1131"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1181"/>
         <source>Stop Pinpoint Calibration?</source>
         <translation>¿Detener la calibración de apuntado?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1133"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1183"/>
         <source>If you stop now, the calibration is lost. Stop anyway?</source>
         <translation>Si paras ahora, se pierde la calibración. ¿Parar de todos modos?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1493"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1543"/>
         <source>Rename</source>
         <translation>Cambiar nombre</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1505"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1555"/>
         <source>Focus Mode: %1</source>
         <translation>Modo de enfoque: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1509"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1556"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2058"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1559"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1606"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2108"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1547"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1597"/>
         <source>Delete “%1”?</source>
         <translation>¿Eliminar «%1»?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1565"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2063"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1615"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2113"/>
         <source>Keep</source>
         <translation>Conservar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1599"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1643"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1649"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1693"/>
         <source>Save view</source>
         <translation>Guardar vista</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1606"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1656"/>
         <source>as a new preset</source>
         <translation>como nueva posición</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1643"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1693"/>
         <source>Rename preset</source>
         <translation>Cambiar nombre de la posición</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1650"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1700"/>
         <source>Name this view</source>
         <translation>Nombre de esta vista</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1650"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1700"/>
         <source>New name</source>
         <translation>Nombre nuevo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1667"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1914"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2514"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1717"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1964"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2564"/>
         <source>Save</source>
         <translation>Guardar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1694"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1744"/>
         <source>Add to patrol (the patrol is full)</source>
         <translation>Añadir a la patrulla (la patrulla está llena)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1694"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1698"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1744"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1748"/>
         <source>Add to patrol</source>
         <translation>Añadir a la patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1706"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1756"/>
         <source>No presets yet. Frame a view and save it.</source>
         <translation>Aún no hay posiciones. Encuadra una vista y guárdala.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1764"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1814"/>
         <source>Patrol “%1”</source>
         <translation>Patrulla «%1»</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1765"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1815"/>
         <source>Patrol %1</source>
         <translation>Patrulla %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1772"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1822"/>
         <source>Running</source>
         <translation>En marcha</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1773"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1823"/>
         <source>%n stop(s)</source>
         <translation>
             <numerusform>%n parada</numerusform>
@@ -16015,329 +16030,329 @@ El mejor momento es justo después de montarla.
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1781"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1831"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1781"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2305"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2651"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1831"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2355"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2701"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1934"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1984"/>
         <source>Pick the presets the camera should visit, in order.</source>
         <translation>Elige los preajustes que la cámara debe recorrer, en orden.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1997"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2047"/>
         <source>&quot;%2&quot; needs &quot;%1&quot;, which is off.</source>
         <translation>«%2» necesita «%1», que está desactivado.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2275"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2278"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2325"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2328"/>
         <source>Auto Framing</source>
         <translation>Encuadre automático</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2270"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2320"/>
         <source>Got It</source>
         <translation>Entendido</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2292"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2342"/>
         <source>Run Auto-Calibration?</source>
         <translation>¿Ejecutar la calibración automática?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2294"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2344"/>
         <source>The camera has to calibrate itself first. You can&apos;t steer it for about a minute. 
 The best time is right after mounting it.</source>
         <translation>La cámara tiene que calibrarse antes. No podrás moverla durante un minuto más o menos. 
 El mejor momento es justo después de montarla.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2298"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2348"/>
         <source>Later</source>
         <translation>Más tarde</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2327"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2377"/>
         <source>The Bullet Camera was moved, so tracking may miss. Run auto-calibration once more.</source>
         <translation>Se ha movido la cámara bullet y el seguimiento puede fallar. Repite la calibración automática.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2328"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2378"/>
         <source>Dismiss</source>
         <translation>Descartar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2336"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2386"/>
         <source>Tracking Type</source>
         <translation>Tipo de seguimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2355"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2405"/>
         <source>Tracking Priority (what&apos;s at the top is followed first)</source>
         <translation>Prioridad de seguimiento (primero se sigue lo que está arriba)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2386"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2436"/>
         <source>Tracking Method</source>
         <translation>Método de seguimiento</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2399"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2449"/>
         <source>Horizontal Tracking Range</source>
         <translation>Rango de seguimiento horizontal</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2404"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2454"/>
         <source>Follow only between a left and a right limit.</source>
         <translation>Seguir solo entre un límite izquierdo y uno derecho.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2405"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2455"/>
         <source>Switch to the %1 to set its tracking range.</source>
         <translation>Cambia a %1 para fijar su rango de seguimiento.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2439"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2489"/>
         <source>No picture</source>
         <translation>Sin imagen</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2459"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2509"/>
         <source>Settings</source>
         <translation>Ajustes</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2465"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2483"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2515"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2533"/>
         <source>Clear</source>
         <translation>Nítido</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2477"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2527"/>
         <source>Remove the left and right tracking limits?</source>
         <translation>¿Quitar los límites de seguimiento a izquierda y derecha?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2507"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2557"/>
         <source>Turn the camera to the left end of the range.</source>
         <translation>Gira la cámara hasta el extremo izquierdo del rango.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2508"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2558"/>
         <source>Turn the camera to the right end of the range.</source>
         <translation>Gira la cámara hasta el extremo derecho del rango.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2514"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2564"/>
         <source>Confirm. Next.</source>
         <translation>Confirmar y seguir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2528"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2578"/>
         <source>Back</source>
         <translation>Atrás</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2548"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2552"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2598"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2602"/>
         <source>Schedule</source>
         <translation>Programación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2562"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2612"/>
         <source>Time to Stop Tracking</source>
         <translation>Dejar de seguir cuando</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2565"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2615"/>
         <source>Object Stops</source>
         <translation>El objeto se detiene</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2570"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2582"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2620"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2632"/>
         <source>%1 Seconds</source>
         <translation>%1 segundos</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2577"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2627"/>
         <source>Object Disappears</source>
         <translation>El objeto desaparece</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2598"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2618"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2648"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2668"/>
         <source>Calibrate</source>
         <translation>Calibrar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2604"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2654"/>
         <source>Pinpoint Calibration</source>
         <translation>Calibración de apuntado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2620"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2670"/>
         <source>The camera turns to measure its angles, then comes back. Until then you can&apos;t use %1.</source>
         <translation>La cámara gira para medir sus ángulos y luego vuelve. Hasta entonces no podrás usar %1.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2625"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2675"/>
         <source>Done</source>
         <translation>Listo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2644"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2694"/>
         <source>Start Pinpoint Calibration?</source>
         <translation>¿Iniciar la calibración de apuntado?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2646"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2696"/>
         <source>Makes the camera turn more exactly to where you click. For about a minute you can&apos;t steer it, and it won&apos;t track.</source>
         <translation>Hace que la cámara se gire con más precisión hacia donde haces clic. Durante un minuto más o menos no podrás moverla ni seguirá nada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2666"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2716"/>
         <source>Focus Settings</source>
         <translation>Ajustes de enfoque</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2675"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2725"/>
         <source>Default Focus Mode</source>
         <translation>Modo de enfoque predeterminado</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2685"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2735"/>
         <source>Keeps the middle of the picture sharp.</source>
         <translation>Mantiene nítido el centro de la imagen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2686"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2736"/>
         <source>Keeps the whole picture as sharp as possible.</source>
         <translation>Mantiene toda la imagen lo más nítida posible.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2692"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2742"/>
         <source>Auto Focus</source>
         <translation>Enfoque automático</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2702"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2752"/>
         <source>Focuses again by itself after a power cut or an empty battery.</source>
         <translation>Vuelve a enfocar sola tras un corte de luz o quedarse sin batería.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2707"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2757"/>
         <source>Night Mode Focus enhancement</source>
         <translation>Mejora de enfoque en modo noche</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2717"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2767"/>
         <source>Better focus when it&apos;s half dark</source>
         <translation>Mejor enfoque a media luz</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2748"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2798"/>
         <source>Automatic pinpoint calibration is done.
 Reolink&apos;s PC program can calibrate it even more exactly.</source>
         <translation>La calibración automática de apuntado ha terminado.
 El programa de Reolink para PC puede afinarla aún más.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2754"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2804"/>
         <source>Do not show again</source>
         <translation>No volver a mostrar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2157"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2207"/>
         <source>Set current view as home</source>
         <translation>Usar la vista actual como inicio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2164"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2214"/>
         <source>Replace the home position with what the camera sees now?</source>
         <translation>¿Sustituir la posición inicial por lo que ve ahora la cámara?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2170"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2220"/>
         <source>Replace home</source>
         <translation>Sustituir inicio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1136"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1688"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1919"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1186"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1738"/>
         <location filename="../src/ui/qml/components/PtzPanel.qml" line="1969"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2025"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2179"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2488"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2528"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2623"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2649"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2019"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2075"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2229"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2538"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2578"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2673"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2699"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1792"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1842"/>
         <source>Collapse</source>
         <translation>Contraer</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1792"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1842"/>
         <source>Edit route</source>
         <translation>Editar ruta</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1853"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1903"/>
         <source>%1 s · %2</source>
         <translation>%1 s · %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1860"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2372"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1910"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2422"/>
         <source>Move up</source>
         <translation>Subir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1865"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2377"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1915"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2427"/>
         <source>Move down</source>
         <translation>Bajar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1870"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1920"/>
         <source>Pause and speed</source>
         <translation>Pausa y velocidad</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1875"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1925"/>
         <source>Remove</source>
         <translation>Quitar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1884"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1934"/>
         <source>How long the camera waits here before it moves on.</source>
         <translation>Cuánto espera aquí la cámara antes de seguir.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1892"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1942"/>
         <source>s</source>
         <translation>s</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1894"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1944"/>
         <source>Speed for approaching this Patrol Point from the previous one.</source>
         <translation>Velocidad para llegar a este punto desde el anterior.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1935"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1985"/>
         <source>%n more can be added.</source>
         <translation>
             <numerusform>Puedes añadir %n más.</numerusform>
@@ -16345,105 +16360,105 @@ El programa de Reolink para PC puede afinarla aún más.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1964"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2014"/>
         <source>Add</source>
         <translation>Añadir</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1976"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2026"/>
         <source>Add presets</source>
         <translation>Añadir posiciones</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1977"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2027"/>
         <source>Cannot Add Patrol Point (the route is full)</source>
         <translation>No se puede añadir el punto (la ruta está llena)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1983"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2033"/>
         <source>To create a Patrol Route, you first need to set up Preset Points (saved camera positions).</source>
         <translation>Para crear una ruta de patrulla, primero tienes que configurar posiciones guardadas de la cámara.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1994"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2003"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2044"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2053"/>
         <source>Track During Patrol</source>
         <translation>Seguimiento durante la patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1999"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2049"/>
         <source>%1 may interrupt a patrol. The patrol goes on once it&apos;s done.</source>
         <translation>%1 puede interrumpir una patrulla. Después, la patrulla sigue.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="1998"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2000"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2020"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2048"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2050"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2070"/>
         <source>Auto Tracking</source>
         <translation>Seguimiento automático</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2019"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2069"/>
         <source>This needs &quot;%1&quot; and the settings that belong to it. Turn them on?</source>
         <translation>Esto necesita «%1» y sus ajustes. ¿Activarlos?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2024"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2074"/>
         <source>Enable</source>
         <translation>Activar</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2032"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2082"/>
         <source>Patrol Schedule</source>
         <translation>Programación de patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2033"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2083"/>
         <source>Patrol must be on for this schedule to do anything.</source>
         <translation>Esta programación solo sirve si la patrulla está activada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2036"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2086"/>
         <source>Edit…</source>
         <translation>Editar…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2047"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2097"/>
         <source>Delete this patrol route?</source>
         <translation>¿Eliminar esta ruta de patrulla?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2053"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2103"/>
         <source>Delete route</source>
         <translation>Eliminar ruta</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2073"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2123"/>
         <source>New patrol route</source>
         <translation>Nueva ruta de patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2079"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2129"/>
         <source>Patrol Settings</source>
         <translation>Ajustes de patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2085"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2135"/>
         <source>Patrol Interval</source>
         <translation>Intervalo de patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2099"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2149"/>
         <source>About Patrol</source>
         <translation>Acerca de la patrulla</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2114"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2164"/>
         <source>Feature Description</source>
         <translation>Descripción de la función</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2117"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2167"/>
         <source>The camera goes from preset to preset, by itself or the way you set it up.
 
 If it sees something, it alerts you and follows. Afterward it turns back and the patrol goes on. Between rounds it rests for %1 minutes.</source>
@@ -16452,7 +16467,7 @@ If it sees something, it alerts you and follows. Afterward it turns back and the
 Si ve algo, te avisa y lo sigue. Después vuelve y la patrulla continúa. Entre rondas descansa %1 minutos.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2118"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2168"/>
         <source>The camera goes from preset to preset and looks around. 
 
 If something happens, it raises an alarm and follows. Once it loses sight of it, the patrol goes on.</source>
@@ -16461,64 +16476,64 @@ If something happens, it raises an alarm and follows. Once it loses sight of it,
 Si pasa algo, da la alarma y lo sigue. Cuando lo pierde de vista, la patrulla continúa.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2120"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2170"/>
         <source>Usage Warning</source>
         <translation>Advertencia de uso</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2122"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2172"/>
         <source>Patrol keeps the motor running and wears it out sooner. Turn it off when you don&apos;t need it.</source>
         <translation>La patrulla mantiene el motor en marcha y lo desgasta antes. Desactívala cuando no la necesites.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2129"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2179"/>
         <source>No patrol is set up on this camera.</source>
         <translation>Esta cámara no tiene ninguna patrulla configurada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2140"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2207"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2190"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2257"/>
         <source>Home position</source>
         <translation>Posición de inicio</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2141"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2191"/>
         <source>Where the camera rests when it&apos;s not following anything.</source>
         <translation>Donde se queda la cámara cuando no sigue nada.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2142"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2192"/>
         <source>No home position is set yet.</source>
         <translation>Aún no hay posición de inicio.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2192"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2242"/>
         <source>Saving the home position…</source>
         <translation>Guardando la posición inicial…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2193"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2243"/>
         <source>Home position set to the current view</source>
         <translation>Posición inicial fijada en la vista actual</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2201"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2251"/>
         <source>Options</source>
         <translation>Opciones</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2205"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2255"/>
         <source>Focus Mode</source>
         <translation>Modo de enfoque</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2220"/>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2223"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2270"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2273"/>
         <source>Return home when idle</source>
         <translation>Volver al inicio en reposo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2231"/>
+        <location filename="../src/ui/qml/components/PtzPanel.qml" line="2281"/>
         <source>After</source>
         <translation>Después de</translation>
     </message>
@@ -16953,29 +16968,29 @@ Si pasa algo, da la alarma y lo sigue. Cuando lo pierde de vista, la patrulla co
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2093"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2095"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2107"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2109"/>
         <source>no reply</source>
         <translation>sin respuesta</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2098"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2112"/>
         <source>device error %1</source>
         <translation>error del dispositivo %1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2113"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2127"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="129"/>
         <source>device refused (status %1)</source>
         <translation>el dispositivo lo rechazó (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2114"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2128"/>
         <source>no answer over the native protocol</source>
         <translation>sin respuesta por el protocolo nativo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2123"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2137"/>
         <source>device not ready</source>
         <translation>el dispositivo no está listo</translation>
     </message>
@@ -20549,79 +20564,79 @@ Para cambiar un disco duro, apaga antes el dispositivo.</translation>
 <context>
     <name>StreamCard</name>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="70"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="73"/>
         <source>%1 (Default)</source>
         <translation>%1 (predeterminado)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="74"/>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="156"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="77"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="168"/>
         <source>Intelligent H.265+</source>
         <translation>H.265+ inteligente</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="102"/>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="123"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="105"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="134"/>
         <source>%1 fps</source>
         <translation>%1 fps</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="108"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="119"/>
         <source>Resolution</source>
         <translation>Resolución</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="109"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="120"/>
         <source>A higher resolution shows more detail.</source>
         <translation>Una resolución más alta muestra más detalle.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="118"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="129"/>
         <source>Frame rate</source>
         <translation>Fotogramas por segundo</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="119"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="130"/>
         <source>More frames per second make movement look smoother.</source>
         <translation>Con más fotogramas por segundo el movimiento se ve más fluido.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="129"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="140"/>
         <source>Max bitrate</source>
         <translation>Tasa de bits máxima</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="130"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="141"/>
         <source>At the same resolution and frame rate, a higher bitrate looks better but needs more bandwidth.</source>
         <translation>Con la misma resolución y velocidad de fotogramas, una tasa de bits más alta se ve mejor, pero usa más ancho de banda.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="139"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="151"/>
         <source>Encoding format</source>
         <translation>Formato de codificación</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="140"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="152"/>
         <source>Compared with H.264, H.265 compresses better for higher-quality video, and needs more computing power and newer hardware to play.</source>
         <translation>Frente a H.264, H.265 comprime mejor y ofrece más calidad, pero necesita más potencia y hardware más reciente para reproducirse.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="157"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="169"/>
         <source>A lower bitrate saves space but can cost picture quality.</source>
         <translation>Una tasa de bits más baja ahorra espacio, pero puede empeorar la imagen.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="164"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="176"/>
         <source>I-frame interval</source>
         <translation>Intervalo de fotogramas I</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="165"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="177"/>
         <source>Intelligent H.265+ uses a 4x interval.</source>
         <translation>El H.265+ inteligente usa un intervalo 4×.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="166"/>
+        <location filename="../src/ui/qml/pages/settings/StreamCard.qml" line="178"/>
         <source>A smaller interval gives a sharper picture and bigger files; a larger one, a softer picture and smaller files.</source>
         <translation>Un intervalo menor da una imagen más nítida y archivos más grandes; uno mayor, una imagen más suave y archivos más pequeños.</translation>
     </message>
@@ -24026,27 +24041,27 @@ Para cambiar un disco duro, apaga antes el dispositivo.</translation>
 <context>
     <name>rl::DeviceManager</name>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4596"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4635"/>
         <source>Wide-Angle Image</source>
         <translation>Imagen de gran angular</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4598"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4637"/>
         <source>Telephoto Image</source>
         <translation>Imagen de teleobjetivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4600"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4639"/>
         <source>Tracking Image</source>
         <translation>Imagen de seguimiento</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4601"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4640"/>
         <source>Camera 1</source>
         <translation>Cámara 1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4601"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4640"/>
         <source>Camera 2</source>
         <translation>Cámara 2</translation>
     </message>
@@ -24109,34 +24124,34 @@ Para cambiar un disco duro, apaga antes el dispositivo.</translation>
         <translation>El NVR no indica ninguna cámara conectada</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2442"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2463"/>
         <source>not available without the device&apos;s HTTP API</source>
         <translation>no disponible sin la API HTTP del dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2443"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2667"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2674"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2747"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2763"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2777"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2904"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2906"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2935"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2942"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2944"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2984"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2986"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3297"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3299"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3628"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3868"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3958"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4470"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4525"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4726"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4820"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4953"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2464"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2688"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2695"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2768"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2784"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2798"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2925"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2927"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2956"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2963"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2965"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3007"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3009"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3320"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3322"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3651"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3892"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3982"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4509"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4564"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4768"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4862"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4995"/>
         <location filename="../src/device/DeviceManagerMotionTrack.cpp" line="67"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="555"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="596"/>
@@ -24144,13 +24159,13 @@ Para cambiar un disco duro, apaga antes el dispositivo.</translation>
         <translation>el dispositivo no está listo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2614"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2635"/>
         <source>couldn&apos;t read the lens position</source>
         <translation>no se pudo leer la posición de la lente</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2680"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2766"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2701"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2787"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="167"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="256"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="348"/>
@@ -24159,13 +24174,13 @@ Para cambiar un disco duro, apaga antes el dispositivo.</translation>
         <translation>no se pudo conectar al puerto nativo del dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3675"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3699"/>
         <source>couldn&apos;t open a Baichuan session</source>
         <translation>no se pudo abrir una sesión Baichuan</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2679"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2765"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2700"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2786"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="309"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="598"/>
         <source>device refused (status %1)</source>
@@ -24184,101 +24199,101 @@ Para cambiar un disco duro, apaga antes el dispositivo.</translation>
         <translation>no se ha encontrado ninguna contraseña guardada en el llavero; vuelve a introducirla con Actualizar credenciales</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2803"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2824"/>
         <source>snapshot failed</source>
         <translation>error en la captura</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2956"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2958"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2979"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2981"/>
         <source>this camera has one lens</source>
         <translation>esta cámara tiene un solo objetivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3058"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3081"/>
         <source>couldn&apos;t connect to the Baichuan device</source>
         <translation>no se pudo conectar con el dispositivo Baichuan</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3117"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3140"/>
         <source>camera returned no recording search handle (status %1)</source>
         <translation>la cámara no devolvió ningún identificador de búsqueda de grabaciones (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3123"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3146"/>
         <source>recording search failed</source>
         <translation>error en la búsqueda de grabaciones</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3402"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3425"/>
         <source>search failed</source>
         <translation>error en la búsqueda</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3762"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3786"/>
         <source>the device refused the event search (status %1)</source>
         <translation>el dispositivo rechazó la búsqueda de eventos (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3873"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3897"/>
         <source>no recordings on this device</source>
         <translation>no hay grabaciones en este dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3906"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3930"/>
         <source>no clip available for this moment</source>
         <translation>no hay ningún clip para este momento</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3920"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3944"/>
         <source>clip download failed</source>
         <translation>error al descargar el clip</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3923"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3947"/>
         <source>clip request failed</source>
         <translation>error al solicitar el clip</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3951"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3975"/>
         <source>nothing to export</source>
         <translation>nada que exportar</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3998"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4022"/>
         <source>can&apos;t write to %1</source>
         <translation>no se puede escribir en %1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4043"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4074"/>
         <source>Camera %1: %2</source>
         <translation>Cámara %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4052"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4083"/>
         <source>export cancelled</source>
         <translation>exportación cancelada</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4503"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4542"/>
         <source>settings fetch failed</source>
         <translation>error al obtener los ajustes</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4529"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4730"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4825"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4957"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4997"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5079"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5131"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5177"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5317"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5461"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5501"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5817"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5927"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5972"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4568"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4772"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4867"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4999"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5039"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5121"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5173"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5219"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5359"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5503"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5543"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5859"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5984"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6029"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="56"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="125"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="61"/>
@@ -24289,38 +24304,38 @@ Para cambiar un disco duro, apaga antes el dispositivo.</translation>
         <translation>requiere una cuenta de administrador</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4536"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4771"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4872"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4575"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4813"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4914"/>
         <source>failed</source>
         <translation>error</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4734"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4776"/>
         <source>visible light not supported</source>
         <translation>luz visible no compatible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4760"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4802"/>
         <source>light state unavailable</source>
         <translation>estado de la luz no disponible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4780"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4829"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4822"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4871"/>
         <source>light not supported</source>
         <translation>luz no compatible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4801"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4980"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4843"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5022"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="141"/>
         <source>the device refused the change (%1)</source>
         <translation>el dispositivo rechazó el cambio (%1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4802"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4979"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4844"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5021"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="88"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="136"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="54"/>
@@ -24337,67 +24352,72 @@ Para cambiar un disco duro, apaga antes el dispositivo.</translation>
         <translation>no se pudo conectar con el dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4836"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4878"/>
         <source>brightness must not be negative</source>
         <translation>el brillo no puede ser negativo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4875"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4917"/>
         <source>brightness control not supported</source>
         <translation>control de brillo no compatible</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5004"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5046"/>
         <source>no audio to play</source>
         <translation>no hay audio que reproducir</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5073"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5115"/>
         <source>device not found</source>
         <translation>dispositivo no encontrado</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5117"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5159"/>
         <source>no session</source>
         <translation>sin sesión</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5117"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5159"/>
         <source>device rejected the change (status %1)</source>
         <translation>el dispositivo rechazó el cambio (estado %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5226"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5268"/>
         <source>factory reset: set the device up again, then update its credentials</source>
         <translation>restablecido de fábrica: vuelve a configurar el dispositivo y actualiza sus credenciales</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5333"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5375"/>
         <source>couldn&apos;t reach the device</source>
         <translation>no se pudo conectar con el dispositivo</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5466"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5508"/>
         <source>invalid detection area</source>
         <translation>zona de detección no válida</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5876"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5923"/>
+        <source>the camera isn&apos;t answering; it may be restarting. Try again in a minute</source>
+        <translation>la cámara no responde; puede que se esté reiniciando. Inténtalo de nuevo en un minuto</translation>
+    </message>
+    <message>
+        <location filename="../src/device/DeviceManager.cpp" line="5927"/>
         <source>Unavailable while High Frame Rate is active.</source>
         <translation>No disponible mientras esté activa la alta velocidad de fotogramas.</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5895"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5952"/>
         <source>the camera didn&apos;t keep the new setting</source>
         <translation>la cámara no ha conservado el nuevo ajuste</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="6566"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6623"/>
         <source>Couldn&apos;t read the file.</source>
         <translation>No se pudo leer el archivo.</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="6570"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6627"/>
         <source>The file is too large.</source>
         <translation>El archivo es demasiado grande.</translation>
     </message>

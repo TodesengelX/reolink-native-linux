@@ -24,7 +24,15 @@ AppDialog {
     property bool calm: false
 
     signal confirmed(var payload)
-    onClosed: cancelLabel = qsTr("Cancel")
+    // Closed any other way: Cancel, Escape or a click outside.
+    signal canceled(var payload)
+    property bool wasConfirmed: false
+    onClosed: {
+        cancelLabel = qsTr("Cancel");
+        if (!wasConfirmed)
+            canceled(payload);
+        wasConfirmed = false;
+    }
 
     title: qsTr("Are you sure?")
     initialFocus: notice || calm ? okBtn : cancelBtn
@@ -64,7 +72,7 @@ AppDialog {
                 danger: !dialog.notice && !dialog.calm
                 primary: dialog.notice || dialog.calm
                 KeyNavigation.left: cancelBtn
-                onClicked: { dialog.confirmed(dialog.payload); dialog.close(); }
+                onClicked: { dialog.wasConfirmed = true; dialog.confirmed(dialog.payload); dialog.close(); }
             }
         }
     }

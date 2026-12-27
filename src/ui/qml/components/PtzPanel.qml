@@ -47,6 +47,8 @@ Rectangle {
     // Dual-lens camera: the lens being steered, whose own abilities shape the
     // panel; -1 = the camera as a whole.
     property int lens: -1
+    property bool lensChoice: false // both lenses have PTZ: offer the switch
+    signal lensPicked(int lens)
     readonly property var lensAb: lens >= 0 && cam.lensPtz && cam.lensPtz.length > lens ? cam.lensPtz[lens] : null
     readonly property bool canPanTilt: lensAb ? lensAb.pt : true
     readonly property int direction: lensAb ? lensAb.direction : (cam.ptzDirection !== undefined ? cam.ptzDirection : -1)
@@ -1074,6 +1076,54 @@ Rectangle {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: panel.closeRequested()
+                    }
+                }
+            }
+
+            // ---- which lens the controls below steer ----------------------
+            RowLayout {
+                visible: panel.lensChoice
+                Layout.fillWidth: true
+                spacing: 0
+                Repeater {
+                    model: panel.lensChoice ? 2 : 0
+                    delegate: Rectangle {
+                        id: lensTab
+                        required property int index
+                        readonly property bool current: panel.lens === index
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1 // equal halves
+                        implicitHeight: 34
+                        topLeftRadius: index === 0 ? 8 : 0
+                        bottomLeftRadius: topLeftRadius
+                        topRightRadius: index === 1 ? 8 : 0
+                        bottomRightRadius: topRightRadius
+                        color: current ? Theme.accent : lensTabHover.hovered ? Theme.border : Theme.surfaceAlt
+                        border.color: current ? Theme.accent : Theme.border
+                        activeFocusOnTab: true
+                        Accessible.role: Accessible.RadioButton
+                        Accessible.name: lensTabText.text
+                        Accessible.checked: current
+                        Accessible.onPressAction: panel.lensPicked(index)
+                        Keys.onReturnPressed: panel.lensPicked(index)
+                        Keys.onSpacePressed: panel.lensPicked(index)
+                        Text {
+                            id: lensTabText
+                            anchors.fill: parent
+                            anchors.margins: 6
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                            text: panel.cam ? Devices.lensName(panel.deviceRow, lensTab.index) : ""
+                            color: lensTab.current ? "#06121c" : Theme.text
+                            font.pixelSize: 12
+                            font.bold: lensTab.current
+                            elide: Text.ElideRight
+                        }
+                        HoverHandler { id: lensTabHover; cursorShape: Qt.PointingHandCursor }
+                        TapHandler {
+                            gesturePolicy: TapHandler.ReleaseWithinBounds
+                            onTapped: panel.lensPicked(lensTab.index)
+                        }
                     }
                 }
             }

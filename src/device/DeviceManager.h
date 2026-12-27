@@ -179,6 +179,13 @@ public:
     {
         return row >= 0 && row < m_entries.size() ? m_entries.at(row).rec.transport : QString();
     }
+    // Whether startBaichuanLive would open a stream now: the host's password is
+    // loaded (a moment after start-up). Before that it does nothing.
+    Q_INVOKABLE bool nativeReady(int row) const
+    {
+        return row >= 0 && row < m_entries.size() && m_entries.at(row).primed
+            && m_entries.at(row).rec.kind != QLatin1String("stream");
+    }
     Q_INVOKABLE int rowOfHost(qint64 hostId) const { return rowForHostId(hostId); }
     // The exact camera row for a host+channel (an NVR shares a host across cameras).
     Q_INVOKABLE int rowOfHostChannel(qint64 hostId, int channel) const
@@ -576,7 +583,7 @@ public:
     // itself corrupt (verified: raw ffmpeg -c copy captures carry invalid
     // NALUs), so HD live must go over Baichuan. The NVR only allows ~1
     // concurrent Baichuan session; callers fall back to RTSP on error. `lens`
-    // 1 is a dual-lens camera's second lens (cameraInfo lensCount 2).
+    // 1 is a dual-lens camera's second lens (cameraInfo viewLensCount 2).
     Q_INVOKABLE void startBaichuanLive(int row, rl::StreamPlayer *player,
                                        bool mainStream = true, int lens = 0);
     // Seek the active Baichuan playback (same row) to a new instant in place — no

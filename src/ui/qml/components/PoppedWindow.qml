@@ -366,6 +366,8 @@ Window {
         }
     }
 
-    Shortcut { sequence: "Escape"; onActivated: win.close() }
-    Shortcut { sequences: [StandardKey.Close]; onActivated: win.close() }
+    // Only while this window has the keyboard: the other windows have these
+    // keys too, and Qt runs none of them when several match.
+    Shortcut { sequence: "Escape"; enabled: App.focusWindow === win; onActivated: win.close() }
+    Shortcut { sequences: [StandardKey.Close]; enabled: App.focusWindow === win; onActivated: win.close() }
 }

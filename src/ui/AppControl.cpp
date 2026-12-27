@@ -2,6 +2,7 @@
 
 #include "core/Language.h"
 
+#include <QGuiApplication>
 #include <QScreen>
 #include <QSettings>
 #include <QWindow>
@@ -14,6 +15,13 @@ AppControl::AppControl(QObject *parent)
       m_startHardwareDecode(QSettings().value(QStringLiteral("video/hardwareDecode"), true).toBool()),
       m_hdFewPanes(QSettings().value(QStringLiteral("video/hdFewPanes"), true).toBool())
 {
+    if (qGuiApp)
+        connect(qGuiApp, &QGuiApplication::focusWindowChanged, this, &AppControl::focusWindowChanged);
+}
+
+QObject *AppControl::focusWindow() const
+{
+    return QGuiApplication::focusWindow();
 }
 
 void AppControl::setHdFewPanes(bool on)

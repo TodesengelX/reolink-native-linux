@@ -22,6 +22,10 @@ class AppControl : public QObject
     // Live view: the 1- and 2-camera layouts use the main (HD) stream when
     // their panes are big enough. Read by LiveViewPage, set in General.
     Q_PROPERTY(bool hdFewPanes READ hdFewPanes WRITE setHdFewPanes NOTIFY hdFewPanesChanged)
+    // The window with the keyboard, or null. A shortcut also matches
+    // while another of the app's windows (log, pop-outs, PTZ) is in front;
+    // where they have the same key, Qt runs none, so each checks this.
+    Q_PROPERTY(QObject *focusWindow READ focusWindow NOTIFY focusWindowChanged)
 
 public:
     explicit AppControl(QObject *parent = nullptr);
@@ -33,6 +37,7 @@ public:
     bool startHardwareDecode() const { return m_startHardwareDecode; }
     bool hdFewPanes() const { return m_hdFewPanes; }
     void setHdFewPanes(bool on);
+    QObject *focusWindow() const;
 
     Q_INVOKABLE void restart() { emit restartRequested(); }
     // The usable size (without panels) of the screen `window` is on; an
@@ -42,6 +47,7 @@ public:
 signals:
     void languageChanged();
     void hdFewPanesChanged();
+    void focusWindowChanged();
     void restartRequested();
 
 private:

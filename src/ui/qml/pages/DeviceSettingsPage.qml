@@ -8,6 +8,7 @@ import QtMultimedia
 import ReolinkApp
 import ReolinkApp.Core
 import "../components/TimeText.js" as TimeText
+import "settings/StreamTable.js" as StreamTable
 
 // Settings, split by what a change affects:
 //   Camera         the camera picked at the top of the rail (image, video, …)
@@ -1462,7 +1463,9 @@ Item {
             // mode follows it).
             if (ok && command === "feature:encodeCfg" && page.encRefetchIsp) {
                 page.encRefetchIsp = false;
-                page.readBcConfig(page.deviceRow, 26);
+                // Not from a restarting camera: that waits until it's back.
+                if (page.encRestarts[page.encKey] === undefined)
+                    page.readBcConfig(page.deviceRow, 26);
             }
             // The camera draws its device name: re-read the OSD after a rename.
             if (ok && (command === "feature:deviceName" || command === "feature:hubCamDeviceName")
@@ -1735,6 +1738,21 @@ Item {
                     page.ispScenes = scs;
                 }
                 return;
+            }
+            if (name === "encodeCfg" || name === "encodeDefaults") {
+                var restart = StreamTable.restartState(page.encRestarts, page.encKey, Date.now());
+                // An answer without streams isn't the camera's either.
+                var answered = supported && value["mainStream/present"] === true;
+                // The defaults don't change: one failed read doesn't undo them.
+                if (!answered && page.feat(name) !== null && (restart !== "" || name === "encodeDefaults"))
+                    return;
+                // The camera is back. (The read-back of a write has no range;
+                // it isn't the camera's answer after the restart.) The picture
+                // settings follow the frame rate, so they're read again too.
+                if (answered && restart === "read" && name === "encodeCfg" && value.range !== undefined) {
+                    page.encRestarts = StreamTable.withoutRestart(page.encRestarts, page.encKey);
+                    page.readBcConfig(page.deviceRow, 26);
+                }
             }
             var f = Object.assign({}, page.features);
             f[name] = { "value": withRange(f[name]), "supported": supported };
@@ -2850,6 +2868,10 @@ Item {
     // Confirmation sheet for destructive actions.
     ConfirmDialog {
         id: confirmDialog
+        onCanceled: (payload) => {
+            if (payload && payload.action === "feature" && payload.name === "encodeCfg")
+                page.streamChangeCanceled();
+        }
         onConfirmed: (payload) => {
             if (!payload)
                 return;
@@ -2864,6 +2886,8 @@ Item {
                 restoreDialog.start(false);
             else if (payload.action === "port")
                 Devices.setPortEnabled(page.deviceRow, payload.service, payload.enable);
+            else if (payload.action === "feature" && payload.name === "encodeCfg")
+                page.writeStreams(payload.value);
             else if (payload.action === "feature")
                 Devices.writeFeature(page.deviceRow, payload.name, payload.value);
             else if (payload.action === "bcWrite")
@@ -3145,8 +3169,36 @@ Item {
     // ---- Streams over Baichuan --------------------------------------------
     readonly property var encBc: feat("encodeCfg")
     readonly property var encInitial: feat("encodeDefaults")
-    readonly property var encGroups: { var t = feat("encodeTable"); return t && t.groups ? t.groups : []; }
+    // The native table, or the web interface's range when the device refuses it.
+    readonly property var encGroups: {
+        var t = feat("encodeTable");
+        return t && t.groups && t.groups.length > 0
+                ? t.groups : StreamTable.groupsFromRange(page.val("GetEnc", "_range", "Enc"));
+    }
     property bool encRefetchIsp: false
+    // Cameras restarting for a stream change (StreamTable.withRestart). Each
+    // is read again once it's back, as it picks its own video format; until
+    // then a failed read keeps the streams already shown.
+    property var encRestarts: ({})
+    readonly property string encKey: page.camera.hostId + ":" + page.camera.channel
+    signal streamChangeCanceled() // the restart question was answered no
+    Timer {
+        interval: 10000
+        repeat: true
+        running: page.visible && page.category === "display" && page.encRestarts[page.encKey] !== undefined
+        onTriggered: {
+            var st = StreamTable.restartState(page.encRestarts, page.encKey, Date.now());
+            if (st === "read" && page.hostUp) {
+                page.readFeature(page.deviceRow, "encodeCfg");
+                page.readFeature(page.deviceRow, "encodeDefaults");
+            }
+        }
+    }
+    function writeStreams(w) {
+        if (StreamTable.restartsCamera(w, page.encBc ? page.encBc.restartWhenResChanged : false))
+            page.encRestarts = StreamTable.withRestart(page.encRestarts, page.encKey, Date.now());
+        Devices.writeFeature(page.deviceRow, "encodeCfg", w);
+    }
     // One stream's changes, as cmd-57 keys. A change of resolution,
     // encoding format or H.265+ asks first when the reply says the device
     // restarts for it (restartWhenResolutionChanged).
@@ -3156,13 +3208,15 @@ Item {
             w[stream + "/" + k] = changes[k];
         if (changes.frameRate !== undefined)
             page.encRefetchIsp = true;
-        if (restartCheck && page.encBc && page.encBc.restartWhenResChanged) {
+        // A new resolution always asks: cameras restart for it (about a
+        // minute offline) even when the reply says they don't.
+        if (restartCheck && page.encBc && (page.encBc.restartWhenResChanged || changes.width !== undefined)) {
             page.confirmFeature(qsTr("Restart the device?"),
                 qsTr("A new resolution or video format needs a restart of the device. Go ahead?"),
                 "", qsTr("Continue"), "encodeCfg", w);
             return;
         }
-        Devices.writeFeature(page.deviceRow, "encodeCfg", w);
+        page.writeStreams(w);
     }
     function sizeLabel(sz) { return String(sz || "").replace("*", " × "); }
     function rateLabel(kbps) {

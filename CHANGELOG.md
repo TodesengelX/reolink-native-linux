@@ -6,6 +6,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [0.4.2] — 2026-12-27
+
+### Added
+
+- **Both lenses of a TrackMix added on its own**, without an NVR or Home Hub:
+  Live View shows them picture in picture, side by side or in separate panes,
+  and Playback plays, searches and exports both. Tried on a TrackMix P760;
+  others may differ. Thanks to @jr01 (#95, #96).
+
+### Changed
+
+- PTZ on a dual-lens camera makes clear that each lens has its own controls:
+  a switch at the top of the PTZ panel picks the lens, and with the pictures
+  side by side the one being moved is marked.
+
+### Fixed
+
+- With HD on in the 1- and 2-camera layouts, a camera could stay black after
+  the app started, until you went to another page and back. Thanks to @jr01
+  (#94).
+- Stream settings: the resolution, frame rate and bitrate lists were empty on
+  some NVRs, and a resolution that was saved was reported as failed. Changing
+  it now always asks first, as the camera restarts. Thanks to @mwdiers (#97).
+- Ctrl+W closes the log and PTZ windows, and Ctrl+W and Esc close a pop-out
+  camera window, also with several open (#74).
+- Playback: options such as deleting a recording could be missing when the page
+  opened before the camera had connected.
+- Deleting a dual-lens camera's recording says that both lenses' recordings
+  are deleted.
+
 ## [0.4.1] — 2026-12-26
 
 ### Changed

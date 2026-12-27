@@ -35,7 +35,7 @@ Window {
 
     property string status: ""
 
-    Shortcut { sequences: [StandardKey.Close]; onActivated: win.close() }
+    Shortcut { sequences: [StandardKey.Close]; enabled: App.focusWindow === win; onActivated: win.close() }
 
     // Lines past this are dropped from the view and reloaded from the store,
     // which keeps only its last 5,000 anyway.

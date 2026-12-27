@@ -1906,6 +1906,20 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
                 cr.caps.lightBrightness = false;
                 cr.lightState = -1;
             }
+            // A second lens on a channel of its own, which HTTP's channelNum
+            // (1) leaves out. Its GetEnc confirms there is a stream.
+            if (const int ch2 = bcptz::secondLensChannel(nativeDeviceTypeName, nativeChannelNum, nativeItems);
+                ch2 >= 0) {
+                const api::BatchResult b2 = client->call(
+                    Json::array({api::command(QStringLiteral("GetEnc"), Json{{"channel", ch2}}, 1)}));
+                for (const api::CommandResult &r : b2.results) {
+                    const Json enc = r.ok ? jsonObj(r.value, "Enc") : Json();
+                    if (r.ok && jsonInt(enc, "channel", -1) == ch2 && encStreamSize(enc, "mainStream").isValid())
+                        cr.caps.lens2Channel = ch2;
+                }
+                qCInfo(lcProto) << rec.addr << "second lens on channel" << ch2
+                                << (cr.caps.lens2Channel >= 0 ? "found" : "has no stream");
+            }
             v.talk = cr.caps.talk;
             v.channels.append(cr);
         } else {
@@ -2142,6 +2156,13 @@ QVariant readZoomFocus(NativePtzLink *link, ReolinkHttpClient *http, int channel
             return valueWithRange(r);
     }
     return {};
+}
+
+// `lens` is a second lens on a channel of its own (a camera added directly):
+// that channel's plain main / sub streams, recordings and events are its.
+bool onOwnChannel(const api::ChannelCaps &caps, int lens)
+{
+    return lens == 1 && caps.lensCount <= 1 && caps.lens2Channel >= 0;
 }
 
 // The lens a click on aims the other one (pinpoint), or -1: exactly one of a
@@ -2876,7 +2897,7 @@ QVariantMap DeviceManager::activateRecordingDay(int row, int year, int month, in
     const Entry::DaySnapshot &snap = it.value();
     // Lens 2's playback opens by time alone; the first lens's state is what
     // a day search would have set.
-    if (!(lens == 1 && e.caps.lensCount > 1)) {
+    if (!(lens == 1 && (e.caps.lensCount > 1 || onOwnChannel(e.caps, lens)))) {
         if (snap.haveOffset)
             e.playbackOffsetSecs = snap.playbackOffsetSecs;
         e.recordingFiles = snap.files;
@@ -2950,7 +2971,9 @@ void DeviceManager::startRecordingSearch(int row, int year, int month, int day, 
     // files differ from main/sub). There is no HTTP search for those streams,
     // so it goes over Baichuan whatever the host's transport, like lens 2's
     // playback.
-    const bool secondLens = lens == 1 && entry.caps.lensCount > 1;
+    // On a channel of its own it is that channel's plain search.
+    const bool ownChannel = onOwnChannel(entry.caps, lens);
+    const bool secondLens = lens == 1 && (entry.caps.lensCount > 1 || ownChannel);
     if (lens == 1 && !secondLens) {
         if (background) {
             emit recordingDayFailed(row, lens, year, month, day, tr("this camera has one lens"));
@@ -2965,7 +2988,7 @@ void DeviceManager::startRecordingSearch(int row, int year, int month, int day, 
     // tracking stream.
     const bool track = trackStreamActive(entry, secondLens ? 1 : 0);
     const QByteArray streamName = track ? QByteArrayLiteral("featureTrack")
-        : !secondLens ? QByteArrayLiteral("mainStream")
+        : !secondLens || ownChannel ? QByteArrayLiteral("mainStream")
         : hd && entry.caps.replayExternStream ? QByteArrayLiteral("externStream")
                                               : QByteArrayLiteral("mobileStream");
     const bool sd = entry.caps.replayIpc && entry.playSdRecord && !secondLens;
@@ -2988,7 +3011,7 @@ void DeviceManager::startRecordingSearch(int row, int year, int month, int day, 
         }
         BaichuanControl::Params params{entry.rec.addr, 9000, entry.rec.username,
                                        entry.password};
-        const int ch = entry.channel;
+        const int ch = ownChannel ? entry.caps.lens2Channel : entry.channel;
         const QString cameraName = entry.chanName.isEmpty() ? entry.rec.name : entry.chanName;
         // The channel's camera UID (base of "<uid>_<n>"); sent only to a Home
         // Hub, see below.
@@ -3629,7 +3652,8 @@ void DeviceManager::searchAlarmEvents(int row, int year, int month, int day, int
         return;
     }
     BaichuanControl::Params params{e.rec.addr, 9000, e.rec.username, e.password};
-    const int ch = e.channel;
+    const bool ownChannel = onOwnChannel(e.caps, lens);
+    const int ch = ownChannel ? e.caps.lens2Channel : e.channel;
     // The channel's camera UID ("<uid>_<n>" on dual-lens cameras: the
     // search wants the base); only a Home Hub gets it.
     const QByteArray knownUid = e.uid.section(QLatin1Char('_'), 0, 0).toUtf8();
@@ -3637,8 +3661,8 @@ void DeviceManager::searchAlarmEvents(int row, int year, int month, int day, int
     const bool zipSearch = (e.caps.evtFileFaster & (destination >= 0 ? 2 : 1)) != 0;
     // The second lens (SUB group) searches with its selected stream, as its
     // playback plays it.
-    const bool secondLens = lens == 1 && e.caps.lensCount > 1;
-    const int streamType = !secondLens ? 0
+    const bool secondLens = lens == 1 && (e.caps.lensCount > 1 || ownChannel);
+    const int streamType = !secondLens || ownChannel ? 0
         : trackStreamActive(e, 1) ? 6
         : (hd && e.caps.replayExternStream) ? 4 : 2;
     // On the host's shared control session, like the record search; the
@@ -4000,15 +4024,22 @@ bool DeviceManager::exportRange(int row, qint64 startEpoch, qint64 endEpoch, boo
         }
         dir = Paths::recordingsDir();
     }
-    const bool dual = e.caps.lensCount > 1;
+    const bool ownChannel = onOwnChannel(e.caps, 1);
+    const bool dual = e.caps.lensCount > 1 || ownChannel;
     QVector<ClipExporter::Request> reqs;
     reqs.append(req);
     if (dual) {
         ClipExporter::Request r2 = req;
-        r2.params.streamType = trackStreamActive(e, 1) ? 6
-            : mainStream && e.caps.replayExternStream ? 4 : 2;
-        r2.params.mainStream = r2.params.streamType == 4 || r2.params.streamType == 6;
-        r2.declaredSize = QSize();   // no declared size for the SUB group's streams
+        if (ownChannel) {
+            r2.params.channel = e.caps.lens2Channel;
+            r2.params.streamType = -1;
+            r2.params.mainStream = mainStream;
+        } else {
+            r2.params.streamType = trackStreamActive(e, 1) ? 6
+                : mainStream && e.caps.replayExternStream ? 4 : 2;
+            r2.params.mainStream = r2.params.streamType == 4 || r2.params.streamType == 6;
+        }
+        r2.declaredSize = QSize();   // no declared size for the second lens's streams
         r2.rotationOverride = 0;     // the manual rotation is lens 1's view
         reqs.append(r2);
     }
@@ -4150,8 +4181,14 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     if (row < 0 || row >= m_entries.size() || !player)
         return;
     const Entry &e = m_entries.at(row);
-    if (e.rec.kind == QLatin1String("stream") || !e.primed)
+    if (e.rec.kind == QLatin1String("stream") || !e.primed) {
+        // The caller isn't told, so say it here: the player stays as it was.
+        qCInfo(lcCore) << e.rec.addr << "ch" << e.channel << (startEpoch > 0 ? "playback" : "live")
+                       << "native stream not started:"
+                       << (e.primed ? "a plain stream URL" : "the login isn't ready yet")
+                       << "- status" << e.status;
         return;
+    }
     // The device already refused this login for a stream: don't log in again
     // (each attempt counts towards its lockout). The player shows why.
     if (const int auth = streamAuthStateOfHost(e.rec.id)) {
@@ -4166,7 +4203,9 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     p.port = 9000; // Baichuan is a separate port from the HTTP API
     p.username = e.rec.username;
     p.password = e.password;
-    p.channel = e.channel;
+    // A second lens on its own channel has the plain main / sub streams there.
+    const bool lensChannel = onOwnChannel(e.caps, lens);
+    p.channel = lensChannel ? e.caps.lens2Channel : e.channel;
     p.uid = e.uid;
     p.mainStream = mainStream;
     p.startEpoch = startEpoch > 0 ? baichuanPlaybackEpoch(row, startEpoch) : 0; // <= 0 = live (cmd 3 Preview), else by-time playback
@@ -4263,7 +4302,7 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     if (startEpoch > 0) {
         m_playbackClient = client; // weak — for in-place seek; StreamPlayer owns lifetime
         m_playbackRow = row;
-        m_playbackLens = secondLens ? 1 : 0;
+        m_playbackLens = secondLens || lensChannel ? 1 : 0;
         m_lensClient[m_playbackLens] = client;
         m_lensRow[m_playbackLens] = row;
     }
@@ -4272,14 +4311,14 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     // passes an empty format so avformat probes the stream instead: forcing
     // h264 onto an HEVC bitstream yields "Could not find codec parameters".
     QString format = QStringLiteral("h264");
-    if (secondLens)
+    if (secondLens || (lensChannel && mainStream))
         format.clear(); // no declared codec for these streams: let avformat probe
     else if (mainStream)
         format = e.mainCodec.isEmpty()
                      ? QString()
                      : (e.mainCodec == QLatin1String("h265") ? QStringLiteral("hevc")
                                                              : QStringLiteral("h264"));
-    player->setExpectedSize(secondLens ? QSize() : mainStream ? e.mainSize : e.subSize);
+    player->setExpectedSize(secondLens || lensChannel ? QSize() : mainStream ? e.mainSize : e.subSize);
     player->setPacketSource(
         [client](unsigned char *buf, int size) { return client->read(buf, size); },
         format,
@@ -4287,7 +4326,7 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
         // Named in the log like the device lines: address, then channel.
         QStringLiteral("%1 ch %2 %3 (native%4)")
             .arg(e.rec.addr)
-            .arg(e.channel)
+            .arg(p.channel)
             .arg(secondLens ? (mainStream ? QStringLiteral("lens 2 extern") : QStringLiteral("lens 2 mobile"))
                  : mainStream ? QStringLiteral("main") : QStringLiteral("sub"),
                  startEpoch > 0 ? QStringLiteral(" playback") : QString()));
@@ -4665,6 +4704,9 @@ QVariantMap DeviceManager::cameraInfo(int row) const
                        || (e.rec.kind == QLatin1String("camera") && bcfeatures::isDoorbellModel(e.rec.model));
     m["rotationOverride"] = e.rotationOverride;
     m["lensCount"] = e.caps.lensCount;
+    // The lenses the views show: also a second one on its own channel.
+    m["viewLensCount"] = e.caps.lens2Channel >= 0 ? 2 : e.caps.lensCount;
+    m["lens2Channel"] = e.caps.lens2Channel;
     m["lensTypes"] = e.caps.lensTypes;
     m["replayExternStream"] = e.caps.replayExternStream;
     m["multiStreamReplay"] = e.caps.multiStreamReplay;
@@ -5857,20 +5899,29 @@ void DeviceManager::writeFeature(int row, const QString &name, const QVariantMap
             };
             // A write-only feature (no read command, e.g. chPassword) sends
             // the caller's value as it is.
-            QVariantMap merged = f->getCommand ? f->parse(send(f->getCommand, query, wanted)) : QVariantMap();
+            const QVariantMap before = f->getCommand ? f->parse(send(f->getCommand, query, wanted)) : QVariantMap();
+            QVariantMap merged = before;
             for (auto it = wanted.constBegin(); it != wanted.constEnd(); ++it)
                 merged.insert(it.key(), it.value());
             const QList<QByteArray> parts = f->buildParts ? f->buildParts(ch < 0 ? 0 : ch, merged)
                                                           : QList<QByteArray>{f->build(ch < 0 ? 0 : ch, merged)};
             QByteArray body;
+            // Without the current streams the save would be an empty one: the
+            // camera is offline, or restarting after a resolution change.
+            const bool noStreams = name == QLatin1String("encodeCfg")
+                                   && !merged.value(QStringLiteral("mainStream/present")).toBool();
             for (const QByteArray &part : parts) {
+                if (noStreams)
+                    break;
                 body += part;
                 status = 0;
                 send(f->setCommand, part, merged);
                 if (status != 200 && status != 201 && status != 300)
                     break;
             }
-            if (status != 200 && status != 201 && status != 300) {
+            if (noStreams) {
+                error = tr("the camera isn't answering; it may be restarting. Try again in a minute");
+            } else if (status != 200 && status != 201 && status != 300) {
                 // (the reply's response code) 401 on the person blur writes.
                 if (name == QLatin1String("humanBlur") && status == 401)
                     error = tr("Unavailable while High Frame Rate is active.");
@@ -5890,7 +5941,13 @@ void DeviceManager::writeFeature(int row, const QString &name, const QVariantMap
                     if (!after.isEmpty())
                         break;
                 }
-                ok = bcfeatures::readBackMatches(name, wanted, after);
+                // A camera restarts for a new resolution, often before this
+                // read. The settings page reads it again once it's back.
+                if (name == QLatin1String("encodeCfg"))
+                    after = bcfeatures::encodeReadBack(wanted, merged, after);
+                ok = bcfeatures::readBackMatches(name, wanted, after)
+                     && !(name == QLatin1String("encodeCfg")
+                          && bcfeatures::encodeSizeIgnored(wanted, before, after));
                 if (!ok)
                     error = tr("the camera didn't keep the new setting");
             }

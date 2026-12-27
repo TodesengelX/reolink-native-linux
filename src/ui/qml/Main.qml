@@ -179,8 +179,12 @@ ApplicationWindow {
         sequence: "Ctrl+B"
         onActivated: window.toggleSidebar()
     }
+    // Keys the log, pop-out and PTZ windows have too: theirs when one of
+    // those is in front.
+    readonly property bool hasKeyboard: App.focusWindow === window
     Shortcut {
         sequences: [StandardKey.Close]
+        enabled: window.hasKeyboard
         onActivated: window.close()
     }
     Shortcut {
@@ -199,6 +203,7 @@ ApplicationWindow {
     // shown alone back to the grid.
     Shortcut {
         sequence: "Escape"
+        enabled: window.hasKeyboard
         onActivated: {
             if (window.videoFullscreen)
                 window.videoFullscreen = false;
