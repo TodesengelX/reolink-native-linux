@@ -505,6 +505,12 @@ qt_add_executable(test_zoom_pan tests/test_zoom_pan.cpp)
 target_link_libraries(test_zoom_pan PRIVATE Qt6::Qml Qt6::Test)
 target_compile_definitions(test_zoom_pan PRIVATE RL_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
 add_test(NAME test_zoom_pan COMMAND test_zoom_pan)
+# When a live pane opens its native streams (LivePane.qml).
+qt_add_executable(test_live_pane tests/test_live_pane.cpp)
+target_link_libraries(test_live_pane PRIVATE reolink_core Qt6::Quick Qt6::QuickControls2 Qt6::Test)
+target_compile_definitions(test_live_pane PRIVATE RL_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
+add_test(NAME test_live_pane COMMAND test_live_pane)
+set_tests_properties(test_live_pane PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 # The playback timeline's drawn layer: visible range, click hit-testing,
 # bar merging, ticks, and the C++ item against the old QML logic.
 qt_add_executable(test_timeline_track tests/test_timeline_track.cpp

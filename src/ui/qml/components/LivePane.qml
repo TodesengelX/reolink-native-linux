@@ -608,6 +608,8 @@ Rectangle {
         if (hostAuth !== 0)
             key = ""; // the host refused this login: open nothing new, and stop a lens-2
                       // session still running on the old login (as the main streams stop)
+        if (key !== stream2Key && !Devices.nativeReady(deviceRow))
+            key = ""; // as in updatePrimary
         if (key === stream2Key)
             return;
         releaseSecond();
@@ -616,6 +618,26 @@ Rectangle {
         stream2Key = key;
         player2.loop = false;
         Devices.startBaichuanLive(deviceRow, player2, otherMain, otherLens);
+    }
+
+    // Detailed log: why the pane streams or not. updateSource() runs on every
+    // status change, so a line is written only when something in it differs.
+    property string _loggedSource: ""
+    function logSource(action, key) {
+        if (deviceRow < 0)
+            return;
+        // Never the key itself when it is a URL: it carries the login.
+        var shown = key === "" ? "none" : isBaichuanKey(key) ? key : key.split(":")[0] + " url";
+        var line = ["live:", label, action, "- stream", shown, "main", primaryMain,
+                    "online", deviceOnline, "nativeReady", Devices.nativeReady(deviceRow),
+                    "inLayout", inLayout, "pageActive", pageActive,
+                    "sizePending", sizePending, "sleeping", batterySleeping, "noVideo", capNoVideo,
+                    "privacy", showsPrivacy, "auth", hostAuth, "bcFallback", bcFallback,
+                    "player", player.state].join(" ");
+        if (line === _loggedSource)
+            return;
+        _loggedSource = line;
+        Logs.uiDebug(line);
     }
 
     function updatePrimary() {
@@ -642,8 +664,10 @@ Rectangle {
                    && !showsPrivacy;
         // Entering the 2-camera layout: wait for the laid-out size, then open
         // (or keep) the right stream once, instead of reopening it after.
-        if (want && sizePending)
+        if (want && sizePending) {
+            logSource("waiting for the pane size", streamKey);
             return;
+        }
         var key = "";
         if (want) {
             if (primaryLens === 1) // the second lens is native-only
@@ -666,8 +690,16 @@ Rectangle {
         refreshHostAuth();
         if (hostAuth !== 0 && key !== streamKey)
             key = "";
-        if (key === streamKey)
+        // The password isn't loaded yet (start-up): a native start would do
+        // nothing, and with its key kept here the pane would never try again.
+        // The model change that brings the login runs this once more.
+        if (isBaichuanKey(key) && key !== streamKey && !Devices.nativeReady(deviceRow))
+            key = "";
+        if (key === streamKey) {
+            logSource(key === "" ? "nothing to open" : "keeps its stream", key);
             return;
+        }
+        logSource(key === "" ? "stops" : "opens", key);
         streamKey = key;
         if (key !== "")
             lastError = ""; // a fresh start; a stop keeps the reason on screen

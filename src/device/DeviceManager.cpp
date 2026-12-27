@@ -4150,8 +4150,14 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     if (row < 0 || row >= m_entries.size() || !player)
         return;
     const Entry &e = m_entries.at(row);
-    if (e.rec.kind == QLatin1String("stream") || !e.primed)
+    if (e.rec.kind == QLatin1String("stream") || !e.primed) {
+        // The caller isn't told, so say it here: the player stays as it was.
+        qCInfo(lcCore) << e.rec.addr << "ch" << e.channel << (startEpoch > 0 ? "playback" : "live")
+                       << "native stream not started:"
+                       << (e.primed ? "a plain stream URL" : "the login isn't ready yet")
+                       << "- status" << e.status;
         return;
+    }
     // The device already refused this login for a stream: don't log in again
     // (each attempt counts towards its lockout). The player shows why.
     if (const int auth = streamAuthStateOfHost(e.rec.id)) {
