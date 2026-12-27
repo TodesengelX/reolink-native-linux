@@ -3153,6 +3153,18 @@ Item {
                 ? t.groups : StreamTable.groupsFromRange(page.val("GetEnc", "_range", "Enc"));
     }
     property bool encRefetchIsp: false
+    // A new resolution was sent: the camera restarts for it, so its streams
+    // are read again once it's back (it picks its own video format).
+    property bool encResized: false
+    onHostUpChanged: {
+        if (!page.hostUp || !page.encResized)
+            return;
+        page.encResized = false;
+        if (page.category === "display") {
+            page.readFeature(page.deviceRow, "encodeCfg");
+            page.readFeature(page.deviceRow, "encodeDefaults");
+        }
+    }
     // One stream's changes, as cmd-57 keys. A change of resolution,
     // encoding format or H.265+ asks first when the reply says the device
     // restarts for it (restartWhenResolutionChanged).
@@ -3162,7 +3174,10 @@ Item {
             w[stream + "/" + k] = changes[k];
         if (changes.frameRate !== undefined)
             page.encRefetchIsp = true;
-        if (restartCheck && page.encBc && page.encBc.restartWhenResChanged) {
+        page.encResized = changes.width !== undefined;
+        // A new resolution always asks: cameras behind an NVR restart for it
+        // (about a minute offline) even when the reply says they don't.
+        if (restartCheck && page.encBc && (page.encBc.restartWhenResChanged || changes.width !== undefined)) {
             page.confirmFeature(qsTr("Restart the device?"),
                 qsTr("A new resolution or video format needs a restart of the device. Go ahead?"),
                 "", qsTr("Continue"), "encodeCfg", w);

@@ -175,6 +175,21 @@ bool readBackMatches(const QString &feature, const QVariantMap &wanted, const QV
         return false;
     if (feature == QLatin1String("ioIn") || feature == QLatin1String("ioOut"))
         return ioReadBackMatches(wanted, after);
+    if (feature == QLatin1String("encodeCfg")) {
+        // A new resolution brings the camera's own choices with it: an
+        // 8 MP camera goes from H.265 to H.264 at 2560x1440 whatever was
+        // asked. The size is what was picked, so only that has to stick.
+        QVariantMap sizes;
+        for (auto it = wanted.cbegin(); it != wanted.cend(); ++it)
+            if (it.key().endsWith(QLatin1String("/width")) || it.key().endsWith(QLatin1String("/height")))
+                sizes.insert(it.key(), it.value());
+        if (!sizes.isEmpty()) {
+            for (auto it = sizes.cbegin(); it != sizes.cend(); ++it)
+                if (it.value().toLongLong() != after.value(it.key()).toLongLong())
+                    return false;
+            return true;
+        }
+    }
     if (feature == QLatin1String("polygonMask"))
         return polygonMaskReadBackMatches(wanted, after);
     if (feature == QLatin1String("uiCfg"))

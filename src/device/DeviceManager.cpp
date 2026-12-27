@@ -5863,14 +5863,22 @@ void DeviceManager::writeFeature(int row, const QString &name, const QVariantMap
             const QList<QByteArray> parts = f->buildParts ? f->buildParts(ch < 0 ? 0 : ch, merged)
                                                           : QList<QByteArray>{f->build(ch < 0 ? 0 : ch, merged)};
             QByteArray body;
+            // Without the current streams the save would be an empty one: the
+            // camera is offline, or restarting after a resolution change.
+            const bool noStreams = name == QLatin1String("encodeCfg")
+                                   && !merged.value(QStringLiteral("mainStream/present")).toBool();
             for (const QByteArray &part : parts) {
+                if (noStreams)
+                    break;
                 body += part;
                 status = 0;
                 send(f->setCommand, part, merged);
                 if (status != 200 && status != 201 && status != 300)
                     break;
             }
-            if (status != 200 && status != 201 && status != 300) {
+            if (noStreams) {
+                error = tr("the camera isn't answering; it may be restarting. Try again in a minute");
+            } else if (status != 200 && status != 201 && status != 300) {
                 // (the reply's response code) 401 on the person blur writes.
                 if (name == QLatin1String("humanBlur") && status == 401)
                     error = tr("Unavailable while High Frame Rate is active.");
@@ -5890,6 +5898,13 @@ void DeviceManager::writeFeature(int row, const QString &name, const QVariantMap
                     if (!after.isEmpty())
                         break;
                 }
+                // A camera behind an NVR restarts for a new resolution, often
+                // before this read: the NVR took it, so show what was asked
+                // for. The page reads the camera again once it's back.
+                if (after.isEmpty() && name == QLatin1String("encodeCfg")
+                    && (wanted.contains(QStringLiteral("mainStream/width"))
+                        || wanted.contains(QStringLiteral("subStream/width"))))
+                    after = merged;
                 ok = bcfeatures::readBackMatches(name, wanted, after);
                 if (!ok)
                     error = tr("the camera didn't keep the new setting");

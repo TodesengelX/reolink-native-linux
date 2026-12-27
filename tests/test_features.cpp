@@ -788,6 +788,14 @@ private slots:
                             "<level>2</level></smartH265></subStream></Compression></body>\n"));
         QVERIFY(readBackMatches("encodeCfg", {{"mainStream/frameRate", 20}}, m));
         QVERIFY(!readBackMatches("encodeCfg", {{"mainStream/bitRate", 8192}}, m));
+        // A new resolution counts once the size sticks: the camera may pick
+        // another format with it.
+        const int width = m.value("mainStream/width").toInt(), height = m.value("mainStream/height").toInt();
+        const int otherFormat = m.value("mainStream/videoEncType").toInt() == 1 ? 0 : 1;
+        QVERIFY(readBackMatches("encodeCfg", {{"mainStream/width", width}, {"mainStream/height", height},
+                                              {"mainStream/videoEncType", otherFormat}}, m));
+        QVERIFY(!readBackMatches("encodeCfg", {{"mainStream/width", width + 1}, {"mainStream/height", height}}, m));
+        QVERIFY(!readBackMatches("encodeCfg", {{"mainStream/videoEncType", otherFormat}}, m));
 
         const QHash<QString, int> ab{{"encCtrl", 3}, {"previewVersion", 0x10}};
         const QVariantMap r = encodeCfgRange(&ab);
