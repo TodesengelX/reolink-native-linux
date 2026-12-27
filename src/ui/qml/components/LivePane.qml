@@ -467,7 +467,8 @@ Rectangle {
     readonly property int slotId: fixedLens === 1 && deviceRow >= 0 ? 1000 + deviceRow : deviceRow
 
     // ---- Dual-lens cameras ------------------------------------------------
-    // lensCount 2 (cameraInfo): a dual-lens camera such as the X16 behind an
+    // lensCount 2 (cameraInfo viewLensCount): a dual-lens camera, either on
+    // its own with a channel per lens (TrackMix), or such as the X16 behind an
     // NVR, whose second lens comes on the same channel as streams 2/4
     // (DeviceManager::startBaichuan). Both lenses show at once. Here a pane
     // shows them as picture in picture or side by side, or the owner splits
@@ -494,7 +495,14 @@ Rectangle {
     // lens.
     readonly property bool sideBySide: showsBoth && dualMode === "side"
     property int sidePtzLens: 1
-    readonly property int ptzLens: sideBySide ? sidePtzLens : bigLens
+    readonly property int ptzLens: !perLensPtz ? 0 : sideBySide ? sidePtzLens : bigLens
+    // Each lens has PTZ and focus of its own. Not on a dual-lens camera on its
+    // own (TrackMix): it moves as one, and a click aims in the first lens's
+    // picture only.
+    readonly property bool perLensPtz: dualLens && lensCount > 0 // (re-read with it)
+                                       && (Devices.cameraInfo(deviceRow).lensCount || 1) > 1
+    readonly property bool canAim3D: perLensPtz || bigLens === 0
+    onCanAim3DChanged: if (!canAim3D) threeD = false
     // Makes `lens` the one PTZ steers (-1: as it is).
     function steerLens(lens) {
         if (lens < 0 || !showsBoth)
@@ -1301,7 +1309,7 @@ Rectangle {
     // Side by side with PTZ in use: the lens the controls steer is outlined
     // tight around its picture (an outline of the whole half lined up with
     // the pane's selection border, the same accent).
-    readonly property bool showPtzHalf: sideBySide && hasSource && (ptzOpen || threeD)
+    readonly property bool showPtzHalf: sideBySide && perLensPtz && hasSource && (ptzOpen || threeD)
     readonly property bool ptzOnFirst: sidePtzLens === primaryLens
     // A view's picture in pane coordinates (letterbox bars excluded).
     readonly property rect pic1: Qt.rect(videoArea.x + lens1Box.x + video.contentRect.x,
@@ -1806,10 +1814,10 @@ Rectangle {
         return { info: info, lens: (info.lensPtz || [])[lens] };
     }
     function canFocusLens(lens) {
-        if (!hasSource)
+        if (!hasSource || (dualLens && !perLensPtz && lens !== 0))
             return false;
         const r = lensPtzInfo(lens);
-        return dualLens && r.lens ? r.lens.manualFocus === true : r.info.ptzManualFocus === true;
+        return perLensPtz && r.lens ? r.lens.manualFocus === true : r.info.ptzManualFocus === true;
     }
     function lensHas3D(lens) {
         const r = lensPtzInfo(lens);
@@ -1835,7 +1843,7 @@ Rectangle {
     }
     function cancelFocus() { focusDelay.stop(); pendingFocus = null; }
     function sendFocus(q) {
-        Devices.ptzManualFocus(deviceRow, dualLens ? q.lens : -1, q.x, q.y);
+        Devices.ptzManualFocus(deviceRow, perLensPtz ? q.lens : -1, q.x, q.y);
         focusRing.show(q.atX, q.atY);
     }
     Timer {
@@ -2128,7 +2136,13 @@ Rectangle {
         onPressed: (m) => {
             root.forceActiveFocus();
             sx = m.x; sy = m.y; boxing = false;
-            if (root.sideBySide) {
+            if (root.sideBySide && !root.perLensPtz) {
+                if (root.lensAt(threeDArea, m.x, m.y) !== 0) {
+                    m.accepted = false; // can't aim from this picture
+                    return;
+                }
+                view = video;
+            } else if (root.sideBySide) {
                 root.sidePtzLens = root.lensAt(threeDArea, m.x, m.y);
                 view = root.sidePtzLens === root.primaryLens ? video : video2;
             } else {
@@ -2331,9 +2345,9 @@ Rectangle {
         wantedTab: root.ptzTabWanted
         tabAsk: root.ptzTabAsk
         deviceRow: root.deviceRow
-        lens: root.dualLens ? root.ptzLens : -1
+        lens: root.perLensPtz ? root.ptzLens : -1
         threeD: root.threeD
-        threeDAvailable: root.viewRotation === 0
+        threeDAvailable: root.viewRotation === 0 && root.canAim3D
         // In binocular mode (both lenses on the page) the two page streams
         // must both be open; otherwise the selected stream.
         previewReady: root.showsBoth

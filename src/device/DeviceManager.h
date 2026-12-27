@@ -583,7 +583,7 @@ public:
     // itself corrupt (verified: raw ffmpeg -c copy captures carry invalid
     // NALUs), so HD live must go over Baichuan. The NVR only allows ~1
     // concurrent Baichuan session; callers fall back to RTSP on error. `lens`
-    // 1 is a dual-lens camera's second lens (cameraInfo lensCount 2).
+    // 1 is a dual-lens camera's second lens (cameraInfo viewLensCount 2).
     Q_INVOKABLE void startBaichuanLive(int row, rl::StreamPlayer *player,
                                        bool mainStream = true, int lens = 0);
     // Seek the active Baichuan playback (same row) to a new instant in place — no

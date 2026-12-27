@@ -175,6 +175,10 @@ struct HostPtz {
 // Dvr, nvr, wifi_nvr and base are not; any other type counts as one when it
 // has a single channel.
 bool isIpcHost(const QString &type, int channelNum);
+// The channel a camera on its own (not an NVR / hub) serves its second lens
+// on: 1 when its login lists two channels and cmd 199 describes both, each a
+// single lens (TrackMix P760). Else -1.
+int secondLensChannel(const QString &type, int channelNum, const QHash<int, QHash<QString, int>> &items);
 std::optional<api::LensPtz> ptzAbility(const QHash<QString, int> &record,
                                        const QString &prefix = {}, const HostPtz &host = {});
 // A channel's item into caps (ptz, zoom, presets, speed, directions, and

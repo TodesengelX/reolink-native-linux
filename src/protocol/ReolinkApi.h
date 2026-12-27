@@ -241,6 +241,10 @@ struct ChannelCaps {
     // Lenses served on this one channel: 2 for a dual-lens camera behind an
     // NVR / Home Hub, else 1.
     int lensCount = 1;
+    // A dual-lens camera on its own (TrackMix) serves its second lens as a
+    // channel of its own: that channel, else -1. For live view only: PTZ and
+    // settings stay the camera's, and lensCount stays 1.
+    int lens2Channel = -1;
     // The channel's cmd-199 <subItem> count. 0 = none / not read.
     int subItems = 0;
     // Per lens (index = sub-channel), when the device reports its subItems.

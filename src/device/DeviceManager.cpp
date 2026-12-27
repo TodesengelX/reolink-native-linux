@@ -1906,6 +1906,20 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
                 cr.caps.lightBrightness = false;
                 cr.lightState = -1;
             }
+            // A second lens on a channel of its own, which HTTP's channelNum
+            // (1) leaves out. Its GetEnc confirms there is a stream.
+            if (const int ch2 = bcptz::secondLensChannel(nativeDeviceTypeName, nativeChannelNum, nativeItems);
+                ch2 >= 0) {
+                const api::BatchResult b2 = client->call(
+                    Json::array({api::command(QStringLiteral("GetEnc"), Json{{"channel", ch2}}, 1)}));
+                for (const api::CommandResult &r : b2.results) {
+                    const Json enc = r.ok ? jsonObj(r.value, "Enc") : Json();
+                    if (r.ok && jsonInt(enc, "channel", -1) == ch2 && encStreamSize(enc, "mainStream").isValid())
+                        cr.caps.lens2Channel = ch2;
+                }
+                qCInfo(lcProto) << rec.addr << "second lens on channel" << ch2
+                                << (cr.caps.lens2Channel >= 0 ? "found" : "has no stream");
+            }
             v.talk = cr.caps.talk;
             v.channels.append(cr);
         } else {
@@ -4172,7 +4186,9 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     p.port = 9000; // Baichuan is a separate port from the HTTP API
     p.username = e.rec.username;
     p.password = e.password;
-    p.channel = e.channel;
+    // A second lens on its own channel has the plain main / sub streams there.
+    const bool lensChannel = lens == 1 && startEpoch <= 0 && e.caps.lensCount <= 1 && e.caps.lens2Channel >= 0;
+    p.channel = lensChannel ? e.caps.lens2Channel : e.channel;
     p.uid = e.uid;
     p.mainStream = mainStream;
     p.startEpoch = startEpoch > 0 ? baichuanPlaybackEpoch(row, startEpoch) : 0; // <= 0 = live (cmd 3 Preview), else by-time playback
@@ -4278,14 +4294,14 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     // passes an empty format so avformat probes the stream instead: forcing
     // h264 onto an HEVC bitstream yields "Could not find codec parameters".
     QString format = QStringLiteral("h264");
-    if (secondLens)
+    if (secondLens || (lensChannel && mainStream))
         format.clear(); // no declared codec for these streams: let avformat probe
     else if (mainStream)
         format = e.mainCodec.isEmpty()
                      ? QString()
                      : (e.mainCodec == QLatin1String("h265") ? QStringLiteral("hevc")
                                                              : QStringLiteral("h264"));
-    player->setExpectedSize(secondLens ? QSize() : mainStream ? e.mainSize : e.subSize);
+    player->setExpectedSize(secondLens || lensChannel ? QSize() : mainStream ? e.mainSize : e.subSize);
     player->setPacketSource(
         [client](unsigned char *buf, int size) { return client->read(buf, size); },
         format,
@@ -4293,7 +4309,7 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
         // Named in the log like the device lines: address, then channel.
         QStringLiteral("%1 ch %2 %3 (native%4)")
             .arg(e.rec.addr)
-            .arg(e.channel)
+            .arg(p.channel)
             .arg(secondLens ? (mainStream ? QStringLiteral("lens 2 extern") : QStringLiteral("lens 2 mobile"))
                  : mainStream ? QStringLiteral("main") : QStringLiteral("sub"),
                  startEpoch > 0 ? QStringLiteral(" playback") : QString()));
@@ -4671,6 +4687,8 @@ QVariantMap DeviceManager::cameraInfo(int row) const
                        || (e.rec.kind == QLatin1String("camera") && bcfeatures::isDoorbellModel(e.rec.model));
     m["rotationOverride"] = e.rotationOverride;
     m["lensCount"] = e.caps.lensCount;
+    // The lenses the views show: also a second one on its own channel.
+    m["viewLensCount"] = e.caps.lens2Channel >= 0 ? 2 : e.caps.lensCount;
     m["lensTypes"] = e.caps.lensTypes;
     m["replayExternStream"] = e.caps.replayExternStream;
     m["multiStreamReplay"] = e.caps.multiStreamReplay;

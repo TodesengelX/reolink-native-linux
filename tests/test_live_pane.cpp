@@ -15,7 +15,8 @@
 #include "core/Log.h"
 #include "media/StreamPlayer.h"
 
-// When a live pane opens its native (Baichuan) streams: the real LivePane.qml
+// When a live pane opens its native (Baichuan) streams, and which lens of a
+// dual-lens camera it steers: the real LivePane.qml
 // over a stand-in for DeviceManager. At start-up the pane exists before the
 // camera's password is loaded, and a native start does nothing until then.
 
@@ -28,6 +29,7 @@ class FakeDevices : public QAbstractListModel
 
 public:
     bool ready = false;    // the password is loaded (DeviceManager's `primed`)
+    int ptzLenses = 1;     // cameraInfo lensCount: 2 = each lens has its own PTZ
     QStringList started;   // the native streams that opened: "main:0", "sub:1", ...
 
     int rowCount(const QModelIndex &parent = {}) const override { return parent.isValid() ? 0 : 1; }
@@ -55,7 +57,8 @@ public:
     Q_INVOKABLE QString lensName(int, int lens) const { return QString::number(lens); }
     Q_INVOKABLE QVariantMap cameraInfo(int) const
     {
-        return {{QStringLiteral("hostId"), 1}, {QStringLiteral("channel"), 0}, {QStringLiteral("online"), ready}};
+        return {{QStringLiteral("hostId"), 1}, {QStringLiteral("channel"), 0}, {QStringLiteral("online"), ready},
+                {QStringLiteral("lensCount"), ptzLenses}};
     }
     Q_INVOKABLE void watchPrivacyMode(int, bool) {}
     Q_INVOKABLE void onlineStream(int, const QString &, bool) {}
@@ -194,6 +197,48 @@ private slots:
         QCOMPARE(p->property("stream2Key").toString(), key2);
         m_devices->setReady(true);
         QCOMPARE(m_devices->started.size(), 2);
+    }
+
+    // A dual-lens camera on its own (TrackMix) moves as one: whichever lens
+    // is shown big or clicked, PTZ stays the camera's, and 3D positioning
+    // aims in the first lens's picture only.
+    void steersTheCameraWhenLensesMoveTogether()
+    {
+        m_devices->ready = true;
+        const auto p = pane("lensCount: 2");
+        QVERIFY(p);
+        QVERIFY(!p->property("perLensPtz").toBool());
+        QCOMPARE(p->property("ptzLens").toInt(), 0);
+        QVERIFY(p->property("canAim3D").toBool());
+
+        p->setProperty("threeD", true);
+        p->setProperty("pipSwap", true); // the second lens is the big picture
+        QCOMPARE(p->property("bigLens").toInt(), 1);
+        QCOMPARE(p->property("ptzLens").toInt(), 0);
+        QVERIFY(!p->property("canAim3D").toBool());
+        QVERIFY(!p->property("threeD").toBool());
+
+        p->setProperty("dualMode", QStringLiteral("side"));
+        p->setProperty("sidePtzLens", 1);
+        QCOMPARE(p->property("ptzLens").toInt(), 0);
+        QVERIFY(p->property("canAim3D").toBool());
+    }
+
+    // Behind an NVR each lens has its own PTZ: the one shown big is steered.
+    void steersTheShownLensWhenEachHasPtz()
+    {
+        m_devices->ready = true;
+        m_devices->ptzLenses = 2;
+        const auto p = pane("lensCount: 2");
+        QVERIFY(p);
+        QVERIFY(p->property("perLensPtz").toBool());
+        QCOMPARE(p->property("ptzLens").toInt(), 0);
+        p->setProperty("pipSwap", true);
+        QCOMPARE(p->property("ptzLens").toInt(), 1);
+        QVERIFY(p->property("canAim3D").toBool());
+        p->setProperty("dualMode", QStringLiteral("side"));
+        p->setProperty("sidePtzLens", 0);
+        QCOMPARE(p->property("ptzLens").toInt(), 0);
     }
 };
 

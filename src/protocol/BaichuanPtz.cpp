@@ -296,6 +296,16 @@ bool isIpcHost(const QString &type, int channelNum)
     return channelNum == 1;
 }
 
+int secondLensChannel(const QString &type, int channelNum, const QHash<int, QHash<QString, int>> &items)
+{
+    if (channelNum != 2 || !isIpcHost(type, channelNum) || !items.contains(0) || !items.contains(1))
+        return -1;
+    for (const int ch : {0, 1})
+        if (items.value(ch).value(QStringLiteral("@subItems"), 0) > 0)
+            return -1; // its lenses share a channel, as behind an NVR
+    return 1;
+}
+
 std::optional<api::LensPtz> ptzAbility(const QHash<QString, int> &a, const QString &prefix,
                                        const HostPtz &host)
 {
