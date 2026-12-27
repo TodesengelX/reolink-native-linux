@@ -203,6 +203,7 @@ Item {
         page.refresh(true);   // the month's days are per storage too
     }
     onDeviceRowChanged: {
+        refreshLensCounts();
         refreshPrivacy();
         useBaichuan = false; // that was the previous camera's firmware
         _pushPlaybackFiles();
@@ -221,10 +222,51 @@ Item {
     // The timeline shows the playing lens's own recordings: the NVR's
     // mobileStream/externStream files differ from main/sub.
     property int lens: 0
-    readonly property bool dualLens: deviceRow >= 0 && paneCount === 1
-                                     && (Devices.cameraInfo(deviceRow).lensCount || 1) > 1
+    readonly property bool dualLens: paneCount === 1 && rowIsDual(deviceRow)
+    // The second lens is a channel of its own (a camera added directly, e.g.
+    // a TrackMix): its recordings are that channel's plain main and sub ones.
+    readonly property bool lens2Own: dualLens && _lens2Own(deviceRow)
+    function _lens2Own(row) {
+        var ch = Devices.cameraInfo(row).lens2Channel;
+        return ch !== undefined && ch >= 0;
+    }
+    function _lens2HdOf(row) { return !!Devices.cameraInfo(row).replayExternStream || _lens2Own(row); }
     // Without it, SD only.
-    readonly property bool lens2Hd: dualLens && !!Devices.cameraInfo(deviceRow).replayExternStream
+    readonly property bool lens2Hd: dualLens && _lens2HdOf(deviceRow)
+    // Device row -> the lenses to show (cameraInfo viewLensCount), re-read
+    // when the model changes, as in Live View: a camera's row is there before
+    // its login has told how many it has. Returns whether something changed.
+    property var lensCounts: ({})
+    function refreshLensCounts() {
+        var m = ({}), changed = false;
+        for (var r = 0; r < Devices.count; ++r) {
+            m[r] = Devices.cameraInfo(r).viewLensCount || 1;
+            changed = changed || m[r] !== lensCounts[r];
+        }
+        if (changed || Object.keys(lensCounts).length !== Devices.count) {
+            lensCounts = m;
+            return true;
+        }
+        return false;
+    }
+    // The model changed: a camera that turns out to have a second lens gets
+    // its cell, and that lens's day search.
+    function followLensCounts() {
+        var was = page.dualLens;
+        if (!page.refreshLensCounts())
+            return;
+        if (page.paneCount === 4) {
+            page.initGridRows();
+            for (var i = 0; i < page.gridRows.length; i++) {
+                var id = page.gridRows[i];
+                if (id >= 1000 && page.gridSegs[id] === undefined && page._gridSearching[id] !== true)
+                    page.searchGridId(id);
+            }
+        } else if (page.dualLens !== was
+                   && (page.dayStateNow === "searching" || page.dayStateNow === "loaded")) {
+            page.switchTimelineLens(); // the search that ran was for one lens
+        }
+    }
     readonly property bool multiGroup: dualLens && !Devices.cameraInfo(deviceRow).standalone
     readonly property bool hdLocked: multiGroup ? !lens2Hd : (lens === 1 && dualLens && !lens2Hd)
     readonly property bool playingHd: hdMode && !hdLocked
@@ -233,16 +275,17 @@ Item {
     // replay (<replayVersion> bit 9). One V2 session carries both. Ours also
     // keeps the one-lens view, picked with the Both lenses button.
     property bool bothLenses: true
-    // Behind an NVR / hub only: a stand-alone binocular camera is two
-    // channels (channels 0 and 1), which this client lists as two cameras.
+    // Behind an NVR / hub, or a camera whose second lens is a channel of its
+    // own (lens2Own): then always one session per lens.
     // The camera's SD card stays one lens: the second lens has no SD search
     // here.
-    readonly property bool binocularAvail: dualLens && !sdCard && multiGroup
-                                           && !!Devices.cameraInfo(deviceRow).multiStreamReplay
+    readonly property bool binocularAvail: dualLens && !sdCard
+                                           && (lens2Own || (multiGroup
+                                                            && !!Devices.cameraInfo(deviceRow).multiStreamReplay))
     // One V2 session for both, else one session per lens. Sped up, a shared
     // session sends the first lens's keyframes but every frame of the second,
     // which falls behind and stands still: then each lens has its own.
-    readonly property bool binocularV2: binocularAvail && playSpeed <= 1
+    readonly property bool binocularV2: binocularAvail && !lens2Own && playSpeed <= 1
                                         && ((Devices.cameraInfo(deviceRow).replayV2 || 0) & 1) !== 0
     readonly property bool binocular: binocularAvail && bothLenses
     // The second lens's cell comes first when only the first lens has
@@ -515,7 +558,7 @@ Item {
     // camera row (one event index).
     function idRow(id) { return id >= 1000 ? id - 1000 : id; }
     function idLens(id) { return id >= 1000 ? 1 : 0; }
-    function rowIsDual(row) { return row >= 0 && (Devices.cameraInfo(row).lensCount || 1) > 1; }
+    function rowIsDual(row) { return row >= 0 && (lensCounts[row] || 1) > 1; }
     function gridHasRow(row) { return page.gridRows.indexOf(row) >= 0 || page.gridRows.indexOf(1000 + row) >= 0; }
     function searchGridId(id) {
         page._setGridSearching(id, true);
@@ -2079,7 +2122,7 @@ Item {
             fromSec = firstRec;
         // A dual-lens camera saves both lenses. There is no
         // length cap.
-        var dualExport = (Devices.cameraInfo(page.deviceRow).lensCount || 1) > 1;
+        var dualExport = page.dualLens;
         var day = new Date(page.selYear, page.selMonth - 1, page.selDay).getTime() / 1000;
         page._suppressResume = true;
         player.stop();
@@ -2554,6 +2597,7 @@ Item {
         // Re-fetch once the selected device finishes connecting (its client
         // isn't primed at page-load time, so the initial fetch returns empty).
         function onDataChanged(topLeft, bottomRight) {
+            page.followLensCounts();
             if (page.deviceRow >= topLeft.row && page.deviceRow <= bottomRight.row)
                 page.refreshRotation();
             if (page.paneCount === 4) {
@@ -2578,9 +2622,11 @@ Item {
         // Rows shift when devices come or go; the arrangement tracks cameras,
         // not indices, so rebuild it from the store rather than patching.
         function onRowsRemoved() {
+            page.refreshLensCounts();
             if (page.paneCount === 4) { page.gridSegs = ({}); page._gridSearching = ({}); page.initGridRows(); page.refresh(); }
         }
         function onRowsInserted() {
+            page.refreshLensCounts();
             if (page.paneCount === 4) { page.gridSegs = ({}); page._gridSearching = ({}); page.initGridRows(); page.refresh(); }
         }
     }
@@ -3188,6 +3234,7 @@ Item {
                         z: isMax ? 10 : 0
                         deviceRow: index      // fixed: the pane follows its camera
                         paneIndex: slot
+                        dualLens: page.rowIsDual(index)
                         label: page.rowIsDual(index) ? name + " · " + Devices.lensName(index, 0) : name
                         viewRotation: rotationOverride
                         segments: page.gridSegs[index] || []
@@ -3234,6 +3281,7 @@ Item {
                         z: isMax ? 10 : 0
                         deviceRow: index      // fixed: the pane follows its camera
                         paneIndex: slot
+                        dualLens: page.rowIsDual(index)
                         label: name + " · " + Devices.lensName(index, 1)
                         lens: 1
                         viewRotation: rotationOverride
@@ -3241,7 +3289,7 @@ Item {
                         playheadSecs: page.playheadSecs
                         // HD only while maximized; restoring forces SD (the pane
                         // handles the switch-back itself when this goes false).
-                        showHdToggle: isMax && !!Devices.cameraInfo(index).replayExternStream
+                        showHdToggle: isMax && page.rowIsDual(index) && page._lens2HdOf(index)
                         audioOn: page.audioOn && page.paneCount === 4 && page.audioRow === 1000 + index
                         dayEpoch: new Date(page.selYear, page.selMonth - 1,
                                            page.selDay, 0, 0, 0).getTime() / 1000

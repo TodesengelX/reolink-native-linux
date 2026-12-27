@@ -2158,6 +2158,13 @@ QVariant readZoomFocus(NativePtzLink *link, ReolinkHttpClient *http, int channel
     return {};
 }
 
+// `lens` is a second lens on a channel of its own (a camera added directly):
+// that channel's plain main / sub streams, recordings and events are its.
+bool onOwnChannel(const api::ChannelCaps &caps, int lens)
+{
+    return lens == 1 && caps.lensCount <= 1 && caps.lens2Channel >= 0;
+}
+
 // The lens a click on aims the other one (pinpoint), or -1: exactly one of a
 // dual-lens camera's two lenses must report it.
 int pinpointLens(const api::ChannelCaps &caps)
@@ -2890,7 +2897,7 @@ QVariantMap DeviceManager::activateRecordingDay(int row, int year, int month, in
     const Entry::DaySnapshot &snap = it.value();
     // Lens 2's playback opens by time alone; the first lens's state is what
     // a day search would have set.
-    if (!(lens == 1 && e.caps.lensCount > 1)) {
+    if (!(lens == 1 && (e.caps.lensCount > 1 || onOwnChannel(e.caps, lens)))) {
         if (snap.haveOffset)
             e.playbackOffsetSecs = snap.playbackOffsetSecs;
         e.recordingFiles = snap.files;
@@ -2964,7 +2971,9 @@ void DeviceManager::startRecordingSearch(int row, int year, int month, int day, 
     // files differ from main/sub). There is no HTTP search for those streams,
     // so it goes over Baichuan whatever the host's transport, like lens 2's
     // playback.
-    const bool secondLens = lens == 1 && entry.caps.lensCount > 1;
+    // On a channel of its own it is that channel's plain search.
+    const bool ownChannel = onOwnChannel(entry.caps, lens);
+    const bool secondLens = lens == 1 && (entry.caps.lensCount > 1 || ownChannel);
     if (lens == 1 && !secondLens) {
         if (background) {
             emit recordingDayFailed(row, lens, year, month, day, tr("this camera has one lens"));
@@ -2979,7 +2988,7 @@ void DeviceManager::startRecordingSearch(int row, int year, int month, int day, 
     // tracking stream.
     const bool track = trackStreamActive(entry, secondLens ? 1 : 0);
     const QByteArray streamName = track ? QByteArrayLiteral("featureTrack")
-        : !secondLens ? QByteArrayLiteral("mainStream")
+        : !secondLens || ownChannel ? QByteArrayLiteral("mainStream")
         : hd && entry.caps.replayExternStream ? QByteArrayLiteral("externStream")
                                               : QByteArrayLiteral("mobileStream");
     const bool sd = entry.caps.replayIpc && entry.playSdRecord && !secondLens;
@@ -3002,7 +3011,7 @@ void DeviceManager::startRecordingSearch(int row, int year, int month, int day, 
         }
         BaichuanControl::Params params{entry.rec.addr, 9000, entry.rec.username,
                                        entry.password};
-        const int ch = entry.channel;
+        const int ch = ownChannel ? entry.caps.lens2Channel : entry.channel;
         const QString cameraName = entry.chanName.isEmpty() ? entry.rec.name : entry.chanName;
         // The channel's camera UID (base of "<uid>_<n>"); sent only to a Home
         // Hub, see below.
@@ -3643,7 +3652,8 @@ void DeviceManager::searchAlarmEvents(int row, int year, int month, int day, int
         return;
     }
     BaichuanControl::Params params{e.rec.addr, 9000, e.rec.username, e.password};
-    const int ch = e.channel;
+    const bool ownChannel = onOwnChannel(e.caps, lens);
+    const int ch = ownChannel ? e.caps.lens2Channel : e.channel;
     // The channel's camera UID ("<uid>_<n>" on dual-lens cameras: the
     // search wants the base); only a Home Hub gets it.
     const QByteArray knownUid = e.uid.section(QLatin1Char('_'), 0, 0).toUtf8();
@@ -3651,8 +3661,8 @@ void DeviceManager::searchAlarmEvents(int row, int year, int month, int day, int
     const bool zipSearch = (e.caps.evtFileFaster & (destination >= 0 ? 2 : 1)) != 0;
     // The second lens (SUB group) searches with its selected stream, as its
     // playback plays it.
-    const bool secondLens = lens == 1 && e.caps.lensCount > 1;
-    const int streamType = !secondLens ? 0
+    const bool secondLens = lens == 1 && (e.caps.lensCount > 1 || ownChannel);
+    const int streamType = !secondLens || ownChannel ? 0
         : trackStreamActive(e, 1) ? 6
         : (hd && e.caps.replayExternStream) ? 4 : 2;
     // On the host's shared control session, like the record search; the
@@ -4014,15 +4024,22 @@ bool DeviceManager::exportRange(int row, qint64 startEpoch, qint64 endEpoch, boo
         }
         dir = Paths::recordingsDir();
     }
-    const bool dual = e.caps.lensCount > 1;
+    const bool ownChannel = onOwnChannel(e.caps, 1);
+    const bool dual = e.caps.lensCount > 1 || ownChannel;
     QVector<ClipExporter::Request> reqs;
     reqs.append(req);
     if (dual) {
         ClipExporter::Request r2 = req;
-        r2.params.streamType = trackStreamActive(e, 1) ? 6
-            : mainStream && e.caps.replayExternStream ? 4 : 2;
-        r2.params.mainStream = r2.params.streamType == 4 || r2.params.streamType == 6;
-        r2.declaredSize = QSize();   // no declared size for the SUB group's streams
+        if (ownChannel) {
+            r2.params.channel = e.caps.lens2Channel;
+            r2.params.streamType = -1;
+            r2.params.mainStream = mainStream;
+        } else {
+            r2.params.streamType = trackStreamActive(e, 1) ? 6
+                : mainStream && e.caps.replayExternStream ? 4 : 2;
+            r2.params.mainStream = r2.params.streamType == 4 || r2.params.streamType == 6;
+        }
+        r2.declaredSize = QSize();   // no declared size for the second lens's streams
         r2.rotationOverride = 0;     // the manual rotation is lens 1's view
         reqs.append(r2);
     }
@@ -4187,7 +4204,7 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     p.username = e.rec.username;
     p.password = e.password;
     // A second lens on its own channel has the plain main / sub streams there.
-    const bool lensChannel = lens == 1 && startEpoch <= 0 && e.caps.lensCount <= 1 && e.caps.lens2Channel >= 0;
+    const bool lensChannel = onOwnChannel(e.caps, lens);
     p.channel = lensChannel ? e.caps.lens2Channel : e.channel;
     p.uid = e.uid;
     p.mainStream = mainStream;
@@ -4285,7 +4302,7 @@ void DeviceManager::startBaichuan(int row, qint64 startEpoch, StreamPlayer *play
     if (startEpoch > 0) {
         m_playbackClient = client; // weak — for in-place seek; StreamPlayer owns lifetime
         m_playbackRow = row;
-        m_playbackLens = secondLens ? 1 : 0;
+        m_playbackLens = secondLens || lensChannel ? 1 : 0;
         m_lensClient[m_playbackLens] = client;
         m_lensRow[m_playbackLens] = row;
     }
@@ -4689,6 +4706,7 @@ QVariantMap DeviceManager::cameraInfo(int row) const
     m["lensCount"] = e.caps.lensCount;
     // The lenses the views show: also a second one on its own channel.
     m["viewLensCount"] = e.caps.lens2Channel >= 0 ? 2 : e.caps.lensCount;
+    m["lens2Channel"] = e.caps.lens2Channel;
     m["lensTypes"] = e.caps.lensTypes;
     m["replayExternStream"] = e.caps.replayExternStream;
     m["multiStreamReplay"] = e.caps.multiStreamReplay;

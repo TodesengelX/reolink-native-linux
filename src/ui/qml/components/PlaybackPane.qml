@@ -26,10 +26,10 @@ Rectangle {
     readonly property bool encrypted: Object.keys(player.encryptInfo).length > 0
     function replay() { playAtSecs(playheadSecs, epochOf(playheadSecs)); }
     // Which lens of a dual-lens camera this pane plays: each lens has its own
-    // cell. Lens 2 is the SUB stream group, over Baichuan only (no FLV for
-    // it).
+    // cell. Lens 2 is the SUB stream group or a channel of its own, over
+    // Baichuan only (no FLV for it).
     property int lens: 0
-    readonly property bool dualLens: hasSource && (Devices.cameraInfo(deviceRow).lensCount || 1) > 1
+    property bool dualLens: false // set by the page, which follows the model
     property int paneIndex: -1     // cell in the playback grid
     // Manual per-camera view rotation (matches the live pane's).
     property int viewRotation: 0
