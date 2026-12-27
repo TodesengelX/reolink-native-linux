@@ -333,6 +333,7 @@ set(APP_QML_FILES
     src/ui/qml/pages/settings/CheckListRow.qml
     src/ui/qml/pages/settings/SceneTypeRadioRows.qml
     src/ui/qml/pages/settings/StreamCard.qml
+    src/ui/qml/pages/settings/StreamTable.js
     src/ui/qml/pages/settings/DayNightCard.qml
     src/ui/qml/pages/settings/LightShadowRows.qml
     src/ui/qml/pages/settings/StorageSection.qml
@@ -505,6 +506,11 @@ qt_add_executable(test_zoom_pan tests/test_zoom_pan.cpp)
 target_link_libraries(test_zoom_pan PRIVATE Qt6::Qml Qt6::Test)
 target_compile_definitions(test_zoom_pan PRIVATE RL_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
 add_test(NAME test_zoom_pan COMMAND test_zoom_pan)
+# The stream settings' choices: the web interface's range as the native table.
+qt_add_executable(test_stream_table tests/test_stream_table.cpp)
+target_link_libraries(test_stream_table PRIVATE Qt6::Qml Qt6::Test)
+target_compile_definitions(test_stream_table PRIVATE RL_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
+add_test(NAME test_stream_table COMMAND test_stream_table)
 # The playback timeline's drawn layer: visible range, click hit-testing,
 # bar merging, ticks, and the C++ item against the old QML logic.
 qt_add_executable(test_timeline_track tests/test_timeline_track.cpp

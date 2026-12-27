@@ -8,6 +8,7 @@ import QtMultimedia
 import ReolinkApp
 import ReolinkApp.Core
 import "../components/TimeText.js" as TimeText
+import "settings/StreamTable.js" as StreamTable
 
 // Settings, split by what a change affects:
 //   Camera         the camera picked at the top of the rail (image, video, …)
@@ -3145,7 +3146,12 @@ Item {
     // ---- Streams over Baichuan --------------------------------------------
     readonly property var encBc: feat("encodeCfg")
     readonly property var encInitial: feat("encodeDefaults")
-    readonly property var encGroups: { var t = feat("encodeTable"); return t && t.groups ? t.groups : []; }
+    // The native table, or the web interface's range when the device refuses it.
+    readonly property var encGroups: {
+        var t = feat("encodeTable");
+        return t && t.groups && t.groups.length > 0
+                ? t.groups : StreamTable.groupsFromRange(page.val("GetEnc", "_range", "Enc"));
+    }
     property bool encRefetchIsp: false
     // One stream's changes, as cmd-57 keys. A change of resolution,
     // encoding format or H.265+ asks first when the reply says the device

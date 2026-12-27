@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import ReolinkApp
 import ReolinkApp.Core
+import "StreamTable.js" as StreamTable
 
 // One stream card, edited, over Baichuan (feature encodeCfg, cmd 56/57). Each
 // row saves on its own; a save carries the same follow-up changes.
@@ -42,6 +43,8 @@ SettingsCard {
         return entries.length > 0 ? entries[0] : null;
     }
     readonly property var cur: entryFor(curSize)
+    readonly property var rates: StreamTable.withCurrent(cur ? cur.frameRate : [], v("frameRate"))
+    readonly property var bitRates: StreamTable.withCurrent(cur ? cur.bitRate : [], v("bitRate"))
 
     // xe/ke: the encoding format choices. The range lists h264/h265 when
     // <encCtrl> allows it for main (bit 1) or sub (bit 2); otherwise only
@@ -78,7 +81,7 @@ SettingsCard {
     // encoding format.
     function pickResolution(size) {
         var e = entryFor(size);
-        if (!e)
+        if (!e || sizeOf(e) !== size) // the size in use, which isn't in the table
             return;
         var wh = size.split("*");
         var c = { width: parseInt(wh[0]), height: parseInt(wh[1]),
@@ -107,8 +110,8 @@ SettingsCard {
     EnumRow {
         label: qsTr("Resolution")
         hint: qsTr("A higher resolution shows more detail.")
-        enabledCtl: page.isAdmin && sc.entries.length > 1
-        options: sc.entries.map(sc.sizeOf)
+        enabledCtl: page.isAdmin && options.length > 1
+        options: StreamTable.withCurrent(sc.entries.map(sc.sizeOf), sc.curSize)
         labels: options.map(page.sizeLabel)
         value: sc.curSize
         onCommit: (val) => sc.pickResolution(val)
@@ -118,9 +121,9 @@ SettingsCard {
         label: qsTr("Frame rate")
         hint: qsTr("More frames per second make movement look smoother.")
         enabledCtl: page.isAdmin && options.length > 1
-        options: sc.cur ? sc.cur.frameRate.map(String) : []
-        labels: sc.cur ? sc.withDefault(sc.cur.frameRate, sc.cur.defFrameRate,
-                                        function (x) { return qsTr("%1 fps").arg(x); }) : []
+        options: sc.rates.map(String)
+        labels: sc.withDefault(sc.rates, sc.cur ? sc.cur.defFrameRate : 0,
+                               function (x) { return qsTr("%1 fps").arg(x); })
         value: String(sc.v("frameRate"))
         onCommit: (val) => page.saveStream(sc.stream, { frameRate: parseInt(val) }, false)
     }
@@ -129,8 +132,8 @@ SettingsCard {
         label: qsTr("Max bitrate")
         hint: qsTr("At the same resolution and frame rate, a higher bitrate looks better but needs more bandwidth.")
         enabledCtl: page.isAdmin && options.length > 1
-        options: sc.cur ? sc.cur.bitRate.map(String) : []
-        labels: sc.cur ? sc.withDefault(sc.cur.bitRate, sc.cur.defBitRate, page.rateLabel) : []
+        options: sc.bitRates.map(String)
+        labels: sc.withDefault(sc.bitRates, sc.cur ? sc.cur.defBitRate : 0, page.rateLabel)
         value: String(sc.v("bitRate"))
         onCommit: (val) => page.saveStream(sc.stream, { bitRate: parseInt(val) }, false)
     }
