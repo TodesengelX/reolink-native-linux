@@ -5857,7 +5857,8 @@ void DeviceManager::writeFeature(int row, const QString &name, const QVariantMap
             };
             // A write-only feature (no read command, e.g. chPassword) sends
             // the caller's value as it is.
-            QVariantMap merged = f->getCommand ? f->parse(send(f->getCommand, query, wanted)) : QVariantMap();
+            const QVariantMap before = f->getCommand ? f->parse(send(f->getCommand, query, wanted)) : QVariantMap();
+            QVariantMap merged = before;
             for (auto it = wanted.constBegin(); it != wanted.constEnd(); ++it)
                 merged.insert(it.key(), it.value());
             const QList<QByteArray> parts = f->buildParts ? f->buildParts(ch < 0 ? 0 : ch, merged)
@@ -5898,14 +5899,13 @@ void DeviceManager::writeFeature(int row, const QString &name, const QVariantMap
                     if (!after.isEmpty())
                         break;
                 }
-                // A camera behind an NVR restarts for a new resolution, often
-                // before this read: the NVR took it, so show what was asked
-                // for. The page reads the camera again once it's back.
-                if (after.isEmpty() && name == QLatin1String("encodeCfg")
-                    && (wanted.contains(QStringLiteral("mainStream/width"))
-                        || wanted.contains(QStringLiteral("subStream/width"))))
-                    after = merged;
-                ok = bcfeatures::readBackMatches(name, wanted, after);
+                // A camera restarts for a new resolution, often before this
+                // read. The settings page reads it again once it's back.
+                if (name == QLatin1String("encodeCfg"))
+                    after = bcfeatures::encodeReadBack(wanted, merged, after);
+                ok = bcfeatures::readBackMatches(name, wanted, after)
+                     && !(name == QLatin1String("encodeCfg")
+                          && bcfeatures::encodeSizeIgnored(wanted, before, after));
                 if (!ok)
                     error = tr("the camera didn't keep the new setting");
             }

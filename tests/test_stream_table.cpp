@@ -80,6 +80,35 @@ private slots:
         QCOMPARE(call("withCurrent", {QVariantList(), 25}).toList().size(), 1);
         QCOMPARE(call("withCurrent", {rates, QVariant()}).toList().size(), 2);
     }
+
+    void changesThatRestart()
+    {
+        const auto restarts = [this](const char *key, bool saysSo) {
+            return call("restartsCamera", {QVariantMap{{QString::fromLatin1(key), 1}}, saysSo}).toBool();
+        };
+        QVERIFY(restarts("mainStream/width", false));
+        QVERIFY(restarts("thirdStream/width", false));
+        QVERIFY(restarts("mainStream/videoEncType", true));
+        QVERIFY(restarts("mainStream/smartH265Enable", true));
+        QVERIFY(!restarts("mainStream/videoEncType", false));
+        QVERIFY(!restarts("mainStream/frameRate", true));
+    }
+
+    void restartsAreTrackedPerCamera()
+    {
+        const QVariant none = QVariantMap();
+        const QVariant one = call("withRestart", {none, "1:0", 1000});
+        QVERIFY(none.toMap().isEmpty()); // copied, so QML bindings notice
+        QCOMPARE(call("restartState", {one, "1:0", 2000}).toString(), QStringLiteral("wait"));
+        QCOMPARE(call("restartState", {one, "1:0", 21000}).toString(), QStringLiteral("read"));
+        QCOMPARE(call("restartState", {one, "1:0", 9000000}).toString(), QStringLiteral("read")); // until it answers
+        QCOMPARE(call("restartState", {one, "1:1", 21000}).toString(), QString()); // another camera
+
+        const QVariant two = call("withRestart", {one, "1:1", 5000});
+        const QVariant left = call("withoutRestart", {two, "1:1"});
+        QCOMPARE(call("restartState", {left, "1:1", 30000}).toString(), QString());
+        QCOMPARE(call("restartState", {left, "1:0", 30000}).toString(), QStringLiteral("read"));
+    }
 };
 
 QTEST_GUILESS_MAIN(TestStreamTable)

@@ -81,6 +81,30 @@ QString readFile(const QString &path)
     return QString::fromUtf8(f.readAll());
 }
 
+// The real components (paths under the QML directory) and Theme, in a
+// ReolinkApp module of their own; its Core has only a placeholder, as an
+// empty module counts as missing.
+bool makeModule(const QTemporaryDir &tmp, const QStringList &parts)
+{
+    const QString mod = tmp.filePath(QStringLiteral("ReolinkApp"));
+    if (!tmp.isValid() || !QDir().mkpath(mod + QStringLiteral("/Core"))
+        || !QFile::copy(qmlDir + QStringLiteral("/Theme.qml"), mod + QStringLiteral("/Theme.qml")))
+        return false;
+    QString qmldir = QStringLiteral("module ReolinkApp\nsingleton Theme 1.0 Theme.qml\n");
+    for (const QString &p : parts) {
+        const QFileInfo part(p);
+        if (!QFile::copy(qmlDir + u'/' + p, mod + u'/' + part.fileName()))
+            return false;
+        qmldir += QStringLiteral("%1 1.0 %2\n").arg(part.baseName(), part.fileName());
+    }
+    QFile core(mod + QStringLiteral("/Core/qmldir"));
+    QFile stub(mod + QStringLiteral("/Core/Stub.qml"));
+    QFile qd(mod + QStringLiteral("/qmldir"));
+    return core.open(QIODevice::WriteOnly) && core.write("module ReolinkApp.Core\nStub 1.0 Stub.qml\n") > 0
+        && stub.open(QIODevice::WriteOnly) && stub.write("import QtQml\nQtObject {}\n") > 0
+        && qd.open(QIODevice::WriteOnly) && qd.write(qmldir.toUtf8()) > 0;
+}
+
 } // namespace
 
 class TestQmlControls : public QObject
@@ -138,26 +162,11 @@ private slots:
 
     void appDialogKeyboard()
     {
-        // The real components, in a module of their own.
         QTemporaryDir tmp;
-        QVERIFY(tmp.isValid());
-        const QString mod = tmp.filePath(QStringLiteral("ReolinkApp"));
-        QVERIFY(QDir().mkpath(mod));
-        const QStringList parts = { QStringLiteral("Theme.qml"), QStringLiteral("components/ActionButton.qml"),
-                                    QStringLiteral("components/AppDialog.qml"),
-                                    QStringLiteral("components/AppTextField.qml"),
-                                    QStringLiteral("components/AppSpinBox.qml") };
-        QString qmldir = QStringLiteral("module ReolinkApp\nsingleton Theme 1.0 Theme.qml\n");
-        for (const QString &p : parts) {
-            const QString name = QFileInfo(p).fileName();
-            QVERIFY(QFile::copy(qmlDir + u'/' + p, mod + u'/' + name));
-            if (name != QLatin1String("Theme.qml"))
-                qmldir += QStringLiteral("%1 1.0 %2\n").arg(QFileInfo(p).baseName(), name);
-        }
-        QFile qd(mod + QStringLiteral("/qmldir"));
-        QVERIFY(qd.open(QIODevice::WriteOnly));
-        qd.write(qmldir.toUtf8());
-        qd.close();
+        QVERIFY(makeModule(tmp, { QStringLiteral("components/ActionButton.qml"),
+                                  QStringLiteral("components/AppDialog.qml"),
+                                  QStringLiteral("components/AppTextField.qml"),
+                                  QStringLiteral("components/AppSpinBox.qml") }));
 
         QQmlApplicationEngine engine;
         engine.addImportPath(tmp.path());
@@ -274,6 +283,125 @@ private slots:
         QTest::keyClick(win, Qt::Key_Return);
         QTRY_VERIFY(!dlg2->property("visible").toBool());
         QCOMPARE(win->property("tries").toInt(), 2);
+    }
+
+    // A pick that asks first: Cancel or Escape puts the dropdown back, and it
+    // still follows the saved value afterwards; OK doesn't count as canceled.
+    void canceledPickGoesBack()
+    {
+        QTemporaryDir tmp;
+        QVERIFY(makeModule(tmp, { QStringLiteral("components/ActionButton.qml"),
+                                  QStringLiteral("components/AppComboBox.qml"),
+                                  QStringLiteral("components/AppDialog.qml"),
+                                  QStringLiteral("components/SettingsItem.qml"),
+                                  QStringLiteral("dialogs/ConfirmDialog.qml"),
+                                  QStringLiteral("pages/settings/EnumRow.qml") }));
+        QQmlApplicationEngine engine;
+        engine.addImportPath(tmp.path());
+        engine.loadData(R"(
+            import QtQuick
+            import QtQuick.Controls
+            import ReolinkApp
+            ApplicationWindow {
+                width: 640; height: 480; visible: true
+                property string saved: "a"
+                property int cancels: 0
+                property int confirms: 0
+                EnumRow {
+                    id: row
+                    objectName: "row"
+                    width: 600
+                    options: ["a", "b", "c"]
+                    value: saved
+                    onCommit: (v) => { dlg.payload = v; dlg.open(); }
+                }
+                // Lists rebuilt from what the device sent, as on a real page.
+                property int reads: 0
+                property bool plus: false
+                EnumRow {
+                    objectName: "rebuilt"
+                    y: 100
+                    width: 600
+                    options: { reads; return ["a", "b", "c"]; }
+                    labels: options.map((o) => o === "b" && plus ? "b+" : o)
+                    value: "b"
+                }
+                ConfirmDialog {
+                    id: dlg
+                    objectName: "dlg"
+                    onConfirmed: (v) => { confirms++; saved = v; }
+                    onCanceled: { cancels++; row.revert(); }
+                }
+            }
+        )");
+        QCOMPARE(engine.rootObjects().size(), 1);
+        auto *win = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+        QVERIFY(win);
+        win->requestActivate();
+        QVERIFY(QTest::qWaitForWindowExposed(win));
+        QObject *dlg = win->findChild<QObject *>(QStringLiteral("dlg"));
+        auto *row = win->findChild<QQuickItem *>(QStringLiteral("row"));
+        QVERIFY(dlg && row);
+        const auto comboIn = [](QQuickItem *from) -> QQuickItem * {
+            QList<QQuickItem *> todo{ from };
+            while (!todo.isEmpty()) {
+                QQuickItem *i = todo.takeFirst();
+                if (i->inherits("QQuickComboBox"))
+                    return i;
+                todo += i->childItems();
+            }
+            return nullptr;
+        };
+        QQuickItem *combo = comboIn(row);
+        QVERIFY(combo);
+        const auto shown = [&] { return combo->property("currentText").toString(); };
+        const auto pickNext = [&] {
+            combo->forceActiveFocus();
+            QTest::keyClick(win, Qt::Key_Down);
+            QTRY_VERIFY(dlg->property("opened").toBool());
+        };
+
+        QCOMPARE(shown(), QStringLiteral("a"));
+        pickNext();
+        QCOMPARE(shown(), QStringLiteral("b"));
+        QTest::keyClick(win, Qt::Key_Escape);
+        QTRY_COMPARE(win->property("cancels").toInt(), 1);
+        QCOMPARE(shown(), QStringLiteral("a"));
+        QTRY_VERIFY(!dlg->property("visible").toBool());
+
+        pickNext();
+        QTest::keyClick(win, Qt::Key_Return); // Cancel has the focus
+        QTRY_COMPARE(win->property("cancels").toInt(), 2);
+        QCOMPARE(shown(), QStringLiteral("a"));
+        QTRY_VERIFY(!dlg->property("visible").toBool());
+
+        pickNext();
+        QTest::keyClick(win, Qt::Key_Right);
+        QTest::keyClick(win, Qt::Key_Return);
+        QTRY_VERIFY(!dlg->property("visible").toBool());
+        QCOMPARE(win->property("confirms").toInt(), 1);
+        QCOMPARE(win->property("cancels").toInt(), 2);
+        QCOMPARE(shown(), QStringLiteral("b"));
+
+        win->setProperty("saved", QStringLiteral("c"));
+        QCOMPARE(shown(), QStringLiteral("c"));
+
+        // New texts for the same options keep the choice.
+        auto *rebuilt = win->findChild<QQuickItem *>(QStringLiteral("rebuilt"));
+        QVERIFY(rebuilt);
+        combo = comboIn(rebuilt);
+        QVERIFY(combo);
+        QCOMPARE(shown(), QStringLiteral("b"));
+        win->setProperty("plus", true);
+        QCOMPARE(shown(), QStringLiteral("b+"));
+        win->setProperty("plus", false);
+        QCOMPARE(shown(), QStringLiteral("b"));
+        // A pick the device refused: the next read shows what it kept.
+        combo->forceActiveFocus();
+        QTest::keyClick(win, Qt::Key_Down);
+        QCOMPARE(shown(), QStringLiteral("c"));
+        win->setProperty("reads", 1);
+        QCOMPARE(shown(), QStringLiteral("b"));
     }
 };
 

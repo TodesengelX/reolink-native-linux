@@ -45,3 +45,34 @@ function withCurrent(list, current) {
     return current === undefined || current === null || list.indexOf(current) >= 0
             ? list : [current].concat(list);
 }
+
+// Whether a change (cmd-57 keys) restarts the camera: a new resolution always
+// does, a new video format where the device says so.
+function restartsCamera(changes, saysSo) {
+    return Object.keys(changes).some(function (k) {
+        return /\/width$/.test(k) || (saysSo === true && /\/(videoEncType|smartH265Enable)$/.test(k));
+    });
+}
+
+// Cameras restarting for such a change: "hostId:channel" -> when it was sent
+// (ms). The map is never changed in place, so QML bindings follow it.
+var kRestartWait = 20000; // earlier, the camera may not have gone down yet
+
+function withRestart(map, key, now) {
+    var m = Object.assign({}, map);
+    m[key] = now;
+    return m;
+}
+
+function withoutRestart(map, key) {
+    var m = Object.assign({}, map);
+    delete m[key];
+    return m;
+}
+
+// "" (not restarting), "wait" (too early to read it) or "read".
+function restartState(map, key, now) {
+    if (map[key] === undefined)
+        return "";
+    return now - map[key] < kRestartWait ? "wait" : "read";
+}

@@ -169,27 +169,47 @@ bool nightVisionModeSupported(const QHash<QString, int> *a)
            && (quint32(a->value(QStringLiteral("newIspCfg"))) >> 22) & 1u;
 }
 
+bool encodeResized(const QVariantMap &wanted)
+{
+    for (auto it = wanted.constBegin(); it != wanted.constEnd(); ++it)
+        if (it.key().endsWith(QLatin1String("/width")))
+            return true;
+    return false;
+}
+
+QVariantMap encodeReadBack(const QVariantMap &wanted, const QVariantMap &sent, const QVariantMap &after)
+{
+    if (after.value(QStringLiteral("mainStream/present")).toBool())
+        return after;
+    bool restarts = encodeResized(wanted);
+    if (sent.value(QStringLiteral("restartWhenResChanged")).toBool())
+        for (auto it = wanted.constBegin(); it != wanted.constEnd(); ++it)
+            restarts = restarts || it.key().endsWith(QLatin1String("/videoEncType"))
+                       || it.key().endsWith(QLatin1String("/smartH265Enable"));
+    return restarts ? sent : QVariantMap();
+}
+
+bool encodeSizeIgnored(const QVariantMap &wanted, const QVariantMap &before, const QVariantMap &after)
+{
+    for (auto it = wanted.constBegin(); it != wanted.constEnd(); ++it) {
+        if (!it.key().endsWith(QLatin1String("/width")))
+            continue;
+        const QString height = it.key().chopped(5) + QLatin1String("height");
+        const auto size = [&](const QVariantMap &m) {
+            return std::pair(m.value(it.key()).toLongLong(), m.value(height).toLongLong());
+        };
+        if (size(after) == size(before) && size(after) != size(wanted))
+            return true;
+    }
+    return false;
+}
+
 bool readBackMatches(const QString &feature, const QVariantMap &wanted, const QVariantMap &after)
 {
     if (after.isEmpty())
         return false;
     if (feature == QLatin1String("ioIn") || feature == QLatin1String("ioOut"))
         return ioReadBackMatches(wanted, after);
-    if (feature == QLatin1String("encodeCfg")) {
-        // A new resolution brings the camera's own choices with it: an
-        // 8 MP camera goes from H.265 to H.264 at 2560x1440 whatever was
-        // asked. The size is what was picked, so only that has to stick.
-        QVariantMap sizes;
-        for (auto it = wanted.cbegin(); it != wanted.cend(); ++it)
-            if (it.key().endsWith(QLatin1String("/width")) || it.key().endsWith(QLatin1String("/height")))
-                sizes.insert(it.key(), it.value());
-        if (!sizes.isEmpty()) {
-            for (auto it = sizes.cbegin(); it != sizes.cend(); ++it)
-                if (it.value().toLongLong() != after.value(it.key()).toLongLong())
-                    return false;
-            return true;
-        }
-    }
     if (feature == QLatin1String("polygonMask"))
         return polygonMaskReadBackMatches(wanted, after);
     if (feature == QLatin1String("uiCfg"))
@@ -587,11 +607,15 @@ bool readBackMatches(const QString &feature, const QVariantMap &wanted, const QV
     }
     if (feature == QLatin1String("encodeCfg")) {
         // A new resolution may come back adjusted; check the fields the
-        // camera keeps as sent.
+        // camera keeps as sent. It picks the video format for a new
+        // resolution itself: an 8 MP camera goes from H.265 to H.264 at
+        // 2560x1440 whatever was asked.
+        const bool resized = encodeResized(wanted);
         for (auto it = wanted.constBegin(); it != wanted.constEnd(); ++it)
             if (it.key().endsWith(QLatin1String("/frameRate")) || it.key().endsWith(QLatin1String("/bitRate"))
-                || it.key().endsWith(QLatin1String("/videoEncType"))
-                || it.key().endsWith(QLatin1String("/smartH265Enable")))
+                || (!resized
+                    && (it.key().endsWith(QLatin1String("/videoEncType"))
+                        || it.key().endsWith(QLatin1String("/smartH265Enable")))))
                 if (after.contains(it.key()) && it.value().toString() != after.value(it.key()).toString())
                     return false;
         return true;

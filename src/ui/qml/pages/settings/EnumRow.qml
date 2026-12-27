@@ -22,13 +22,22 @@ SettingsItem {
     // Text shown while nothing is selected (blankWhenEmpty), e.g. "Unknown".
     property string emptyText: ""
     signal commit(string v)
+    // A function, not a property: the dropdown moves its index by itself (on
+    // a pick, or to 0 for a new model), so its binding has to run again for
+    // every new list, also when the result is the same number.
+    function valueIndex() {
+        return er.blankWhenEmpty && er.value === "" ? -1 : Math.max(0, er.options.indexOf(er.value));
+    }
+    // Back to `value` after a pick that wasn't saved.
+    function revert() { cb.currentIndex = Qt.binding(er.valueIndex); }
     controlWidth: 300
     AppComboBox {
         id: cb
         Layout.fillWidth: true
         enabled: er.enabledCtl
         model: er.labels.length === er.options.length ? er.labels : er.options
-        currentIndex: er.blankWhenEmpty && er.value === "" ? -1 : Math.max(0, er.options.indexOf(er.value))
+        currentIndex: er.valueIndex()
+        onModelChanged: er.revert()
         displayText: currentIndex < 0 && er.emptyText !== "" ? er.emptyText : currentText
         onActivated: (i) => er.commit(er.options[i])
         Accessible.name: er.label

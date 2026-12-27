@@ -107,7 +107,15 @@ SettingsCard {
               fmtOptions.length > 0 ? fmtLabel(String(v("videoEncType"))) : ""]
               .filter(function (x) { return x; }).join(" · ")
 
+    Connections {
+        target: page
+        function onStreamChangeCanceled() {
+            sizeRow.revert();
+            formatRow.revert();
+        }
+    }
     EnumRow {
+        id: sizeRow
         label: qsTr("Resolution")
         hint: qsTr("A higher resolution shows more detail.")
         enabledCtl: page.isAdmin && options.length > 1
@@ -138,6 +146,7 @@ SettingsCard {
         onCommit: (val) => page.saveStream(sc.stream, { bitRate: parseInt(val) }, false)
     }
     EnumRow {
+        id: formatRow
         visible: sc.fmtOptions.length > 0
         label: qsTr("Encoding format")
         hint: qsTr("Compared with H.264, H.265 compresses better for higher-quality video, and needs more computing power and newer hardware to play.")
