@@ -3,6 +3,9 @@
 #include <QObject>
 #include <QStringList>
 
+#include <atomic>
+#include <memory>
+
 namespace rl {
 
 // Finds Reolink cameras/NVRs on the local network. WiFi APs usually drop
@@ -37,6 +40,8 @@ private:
     bool m_scanning = false;
     int m_pending = 0;          // outstanding probe tasks (GUI thread only)
     QStringList m_found;        // dedupe
+    // Set on destruction; the probes, which may outlive this object, stop on it.
+    const std::shared_ptr<std::atomic_bool> m_stop = std::make_shared<std::atomic_bool>(false);
 };
 
 } // namespace rl

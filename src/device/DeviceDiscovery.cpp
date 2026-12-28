@@ -27,7 +27,13 @@ size_t discardBody(char *ptr, size_t size, size_t nmemb, void *userdata)
     return size * nmemb;
 }
 
-bool confirmReolink(const QString &ip)
+// Non-zero aborts the transfer: the app is quitting.
+int abortIfStopped(void *stop, curl_off_t, curl_off_t, curl_off_t, curl_off_t)
+{
+    return *static_cast<const std::atomic_bool *>(stop) ? 1 : 0;
+}
+
+bool confirmReolink(const QString &ip, std::atomic_bool &stop)
 {
     CURL *curl = curl_easy_init();
     if (!curl)
@@ -44,12 +50,27 @@ bool confirmReolink(const QString &ip)
     curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 3L);
     curl_easy_setopt(curl, CURLOPT_TIMEOUT, 4L);
     curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
+    curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 0L);
+    curl_easy_setopt(curl, CURLOPT_XFERINFOFUNCTION, abortIfStopped);
+    curl_easy_setopt(curl, CURLOPT_XFERINFODATA, &stop);
     configureDeviceTls(curl);
     const CURLcode rc = curl_easy_perform(curl);
     curl_slist_free_all(headers);
     curl_easy_cleanup(curl);
     // The Reolink API answers with a JSON array carrying "rspCode".
     return rc == CURLE_OK && body.contains("rspCode") && body.contains("cmd");
+}
+
+// A dedicated pool so 254 network probes run wide (I/O-bound, not
+// CPU-bound) without starving the app's other worker tasks.
+QThreadPool *probePool()
+{
+    static QThreadPool *pool = [] {
+        auto *p = new QThreadPool;
+        p->setMaxThreadCount(64);
+        return p;
+    }();
+    return pool;
 }
 
 bool portOpen(const QString &ip, int port)
@@ -109,7 +130,17 @@ DeviceDiscovery::DeviceDiscovery(QObject *parent) : QObject(parent)
     std::call_once(flag, [] { curl_global_init(CURL_GLOBAL_DEFAULT); });
 }
 
-DeviceDiscovery::~DeviceDiscovery() = default;
+DeviceDiscovery::~DeviceDiscovery()
+{
+    // Quitting in the middle of a scan: a probe that opened a socket while Qt
+    // was being torn down crashed the exit. Bounded, to stay well inside the
+    // quit watchdog.
+    *m_stop = true;
+    if (m_scanning) {
+        probePool()->clear();
+        probePool()->waitForDone(1000);
+    }
+}
 
 void DeviceDiscovery::setScanning(bool s)
 {
@@ -144,14 +175,6 @@ void DeviceDiscovery::scan()
     }
     qCInfo(lcCore) << "discovery: scanning" << m_pending << "hosts for Reolink devices";
 
-    // A dedicated pool so 254 network probes run wide (I/O-bound, not
-    // CPU-bound) without starving the app's other worker tasks.
-    static QThreadPool *pool = [] {
-        auto *p = new QThreadPool;
-        p->setMaxThreadCount(64);
-        return p;
-    }();
-
     for (const QString &ip : hosts) {
         auto *watcher = new QFutureWatcher<QString>(this);
         connect(watcher, &QFutureWatcher<QString>::finished, this, [this, watcher] {
@@ -164,16 +187,16 @@ void DeviceDiscovery::scan()
             if (--m_pending <= 0)
                 setScanning(false);
         });
-        watcher->setFuture(QtConcurrent::run(pool, [ip]() -> QString {
+        watcher->setFuture(QtConcurrent::run(probePool(), [ip, stop = m_stop]() -> QString {
             // Every Reolink device listens on 9000 (Baichuan), the HTTP ones
             // included. Checking it first (0.5 s) spares an address with
             // nothing on it the 3-4 s HTTPS timeout below; skipping this made
             // a /24 scan take ~40 s.
-            if (!portOpen(ip, kReolinkPort))
+            if (*stop || !portOpen(ip, kReolinkPort) || *stop)
                 return {};
-            if (confirmReolink(ip))
+            if (confirmReolink(ip, *stop))
                 return ip + QStringLiteral("\nhttps");
-            if (BaichuanSession::probe(ip, kReolinkPort))
+            if (!*stop && BaichuanSession::probe(ip, kReolinkPort))
                 return ip + QStringLiteral("\nbaichuan");
             return {};
         }));
