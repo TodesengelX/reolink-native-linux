@@ -124,7 +124,8 @@ int main(int argc, char *argv[])
                                         QStringLiteral("Seconds to record."),
                                         QStringLiteral("s"), QStringLiteral("4"));
     QCommandLineOption discoverOption(QStringLiteral("discover"),
-                                      QStringLiteral("Scan the LAN for Reolink devices then exit."));
+                                      QStringLiteral("Scan the LAN, and any subnets given, for "
+                                                     "Reolink devices then exit."));
     // Autostart entries launch with the window hidden — monitoring only.
     QCommandLineOption hiddenOption(QStringLiteral("start-hidden"),
                                     QStringLiteral("Start minimized to the system tray."));
@@ -142,9 +143,22 @@ int main(int argc, char *argv[])
     parser.addOption(discoverOption);
     parser.addOption(hiddenOption);
     parser.addOption(waitPidOption);
+    parser.addPositionalArgument(QStringLiteral("subnets"),
+                                 QStringLiteral("With --discover: other subnets to scan, "
+                                                "e.g. 192.168.20 or 192.168.20.0/24. Saved, "
+                                                "so the app scans them too."),
+                                 QStringLiteral("[subnets...]"));
     parser.process(app);
 
     if (parser.isSet(discoverOption)) {
+        QStringList invalid;
+        const QStringList subnets = rl::DeviceDiscovery::parseSubnets(
+            parser.positionalArguments().join(u' '), &invalid);
+        if (!invalid.isEmpty()) {
+            qCCritical(lcUi).noquote() << "Not a private /24 subnet such as 192.168.20:"
+                                       << invalid.join(QStringLiteral(", "));
+            return 1;
+        }
         auto *disc = new rl::DeviceDiscovery(&app);
         QObject::connect(disc, &rl::DeviceDiscovery::deviceFound, &app,
                          [](const QString &ip, const QString &info) {
@@ -152,6 +166,12 @@ int main(int argc, char *argv[])
                          });
         QObject::connect(disc, &rl::DeviceDiscovery::scanFinished, &app,
                          [] { qCInfo(lcUi) << "discovery finished"; QCoreApplication::exit(0); });
+        if (!subnets.isEmpty()) {
+            // Added to the saved ones, which scan() includes.
+            disc->setExtraSubnets((QStringList(disc->extraSubnets()) + subnets).join(u','));
+            qCInfo(lcUi).noquote() << "Other networks to scan, saved for the app too:"
+                                   << disc->extraSubnets();
+        }
         disc->scan();
         QTimer::singleShot(30000, &app, [] { QCoreApplication::exit(1); });
         return app.exec();

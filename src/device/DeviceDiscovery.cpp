@@ -5,6 +5,8 @@
 #include "protocol/BaichuanSession.h"
 
 #include <QNetworkInterface>
+#include <QRegularExpression>
+#include <QSettings>
 #include <QTcpSocket>
 #include <QtConcurrent/QtConcurrent>
 
@@ -16,6 +18,14 @@ namespace {
 
 constexpr int kPortConnectMs = 500; // per-host TCP connect timeout to :9000
 constexpr int kReolinkPort = 9000;  // Baichuan — a strong Reolink signature
+
+const QString kExtraSubnetsKey = QStringLiteral("discovery/extraSubnets");
+
+// Private ranges only (10/8, 172.16/12, 192.168/16).
+bool isPrivate(quint32 v4)
+{
+    return (v4 >> 24) == 10 || (v4 >> 20) == 0xAC1 || (v4 >> 16) == 0xC0A8;
+}
 
 // Confirm the host really speaks the Reolink HTTP-CGI API: an unauthenticated
 // GetAbility returns a JSON array with an rspCode error ("please login first").
@@ -94,11 +104,11 @@ bool isVirtualInterface(const QString &name)
     return false;
 }
 
-// All host IPs on the machine's IPv4 /24 subnets (private ranges only).
-QStringList localSubnetHosts()
+// The machine's IPv4 /24 subnets (private ranges only) and the extra ones, as
+// "a.b.c" prefixes, each once.
+QStringList subnetPrefixes(const QStringList &extraPrefixes)
 {
-    QStringList ips;
-    QSet<QString> prefixes;
+    QSet<QString> prefixes(extraPrefixes.begin(), extraPrefixes.end());
     for (const QNetworkInterface &iface : QNetworkInterface::allInterfaces()) {
         if (!(iface.flags() & QNetworkInterface::IsUp) ||
             (iface.flags() & QNetworkInterface::IsLoopBack) || isVirtualInterface(iface.name()))
@@ -107,19 +117,15 @@ QStringList localSubnetHosts()
             const QHostAddress addr = entry.ip();
             if (addr.protocol() != QAbstractSocket::IPv4Protocol || addr.isLoopback())
                 continue;
-            const quint32 v4 = addr.toIPv4Address();
-            // Private ranges only (10/8, 172.16/12, 192.168/16).
-            const bool priv = (v4 >> 24) == 10 || (v4 >> 20) == 0xAC1 || (v4 >> 16) == 0xC0A8;
-            if (!priv)
+            if (!isPrivate(addr.toIPv4Address()))
                 continue;
             const QString prefix = addr.toString().section(u'.', 0, 2); // a.b.c
             prefixes.insert(prefix);
         }
     }
-    for (const QString &prefix : prefixes)
-        for (int host = 1; host <= 254; ++host)
-            ips.append(prefix + u'.' + QString::number(host));
-    return ips;
+    QStringList sorted(prefixes.begin(), prefixes.end());
+    sorted.sort();
+    return sorted;
 }
 
 } // namespace
@@ -140,6 +146,51 @@ DeviceDiscovery::~DeviceDiscovery()
         probePool()->clear();
         probePool()->waitForDone(1000);
     }
+}
+
+QStringList DeviceDiscovery::parseSubnets(const QString &text, QStringList *invalid)
+{
+    static const QRegularExpression separators(QStringLiteral("[\\s,;]+"));
+    static const QRegularExpression subnet(
+        QStringLiteral("^([0-9]{1,3})\\.([0-9]{1,3})\\.([0-9]{1,3})(?:\\.0(?:/24)?)?$"));
+    QStringList prefixes;
+    for (const QString &item : text.split(separators, Qt::SkipEmptyParts)) {
+        const QRegularExpressionMatch m = subnet.match(item);
+        const uint a = m.captured(1).toUInt(), b = m.captured(2).toUInt(), c = m.captured(3).toUInt();
+        if (!m.hasMatch() || a > 255 || b > 255 || c > 255
+            || !isPrivate((a << 24) | (b << 16) | (c << 8))) {
+            if (invalid)
+                invalid->append(item);
+            continue;
+        }
+        const QString prefix = QStringLiteral("%1.%2.%3").arg(a).arg(b).arg(c);
+        if (!prefixes.contains(prefix))
+            prefixes.append(prefix);
+    }
+    return prefixes;
+}
+
+bool DeviceDiscovery::subnetsValid(const QString &text) const
+{
+    QStringList invalid;
+    parseSubnets(text, &invalid);
+    return invalid.isEmpty();
+}
+
+QString DeviceDiscovery::extraSubnets() const
+{
+    return QSettings().value(kExtraSubnetsKey).toString();
+}
+
+void DeviceDiscovery::setExtraSubnets(const QString &text)
+{
+    if (!subnetsValid(text))
+        return;
+    const QString subnets = parseSubnets(text).join(QStringLiteral(", "));
+    if (subnets == extraSubnets())
+        return;
+    QSettings().setValue(kExtraSubnetsKey, subnets);
+    emit extraSubnetsChanged();
 }
 
 void DeviceDiscovery::setScanning(bool s)
@@ -167,7 +218,12 @@ void DeviceDiscovery::scan()
     m_found.clear();
     setScanning(true);
 
-    const QStringList hosts = localSubnetHosts();
+    QStringList hosts;
+    for (const QString &prefix : subnetPrefixes(parseSubnets(extraSubnets()))) {
+        qCInfo(lcCore).noquote() << "discovery: scanning subnet" << prefix + QStringLiteral(".0/24");
+        for (int host = 1; host <= 254; ++host)
+            hosts.append(prefix + u'.' + QString::number(host));
+    }
     m_pending = hosts.size();
     if (m_pending == 0) {
         setScanning(false);

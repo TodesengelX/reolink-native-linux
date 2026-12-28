@@ -1,3 +1,4 @@
+#include "device/DeviceDiscovery.h"
 #include "media/AiTlv.h"
 #include "media/BcMediaParser.h"
 #include "media/MotionTrack.h"
@@ -31,6 +32,26 @@ class TestProtocol : public QObject
     Q_OBJECT
 
 private slots:
+    void discoverySubnets()
+    {
+        QStringList invalid;
+        QCOMPARE(DeviceDiscovery::parseSubnets(
+                     QStringLiteral(" 192.168.20, 10.0.5.0/24;172.16.1.0 192.168.20.0 "), &invalid),
+                 QStringList({QStringLiteral("192.168.20"), QStringLiteral("10.0.5"),
+                              QStringLiteral("172.16.1")}));
+        QVERIFY(invalid.isEmpty());
+        QVERIFY(DeviceDiscovery::parseSubnets(QString(), &invalid).isEmpty());
+        QVERIFY(invalid.isEmpty());
+
+        // Public, out of range, incomplete, a single host, another mask, junk.
+        const QStringList bad{QStringLiteral("8.8.8"),          QStringLiteral("192.168.256"),
+                              QStringLiteral("192.168"),        QStringLiteral("192.168.20.5"),
+                              QStringLiteral("192.168.0.0/16"), QStringLiteral("172.32.0"),
+                              QStringLiteral("cameras")};
+        QVERIFY(DeviceDiscovery::parseSubnets(bad.join(u','), &invalid).isEmpty());
+        QCOMPARE(invalid, bad);
+    }
+
     // Playback by time V2 (381/383): the request body, the spans from the
     // playhead clipped to the day, the speed rule.
     void replayV2Bodies()

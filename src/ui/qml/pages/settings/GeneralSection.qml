@@ -63,6 +63,21 @@ CardMasonry {
             onClicked: { videoStore.sync(); App.restart(); } }
     }
     SettingsCard {
+        title: qsTr("Finding devices")
+        TextRow { label: qsTr("Other networks to scan")
+            readonly property bool valid: Discovery.subnetsValid(text)
+            hint: valid ? qsTr("For cameras on a different subnet from this computer. Separate several with commas.")
+                        : qsTr("Not saved. Enter private subnets such as 192.168.20, separated by commas.")
+            hintIsWarning: !valid
+            placeholder: "192.168.20"
+            value: Discovery.extraSubnets
+            onCommit: (v) => {
+                Discovery.extraSubnets = v;
+                if (valid)
+                    text = Discovery.extraSubnets; // as saved: "192.168.20.0/24" becomes "192.168.20"
+            } }
+    }
+    SettingsCard {
         title: qsTr("Troubleshooting")
         description: qsTr("What Reolink Client has been doing, for a bug report. Passwords are removed.")
         ActionRow { label: qsTr("Log")
