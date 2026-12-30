@@ -124,15 +124,150 @@ Requires Qt 6.8+ (base / declarative / multimedia / shadertools / tools), FFmpeg
 
 ## Features
 
-- **Live view** — 1/2/4/6/8/9/12/16 grid that picks its shape from the window, in HD with one or two cameras; **dual-lens cameras** as picture in picture, side by side or two panes; **two-way talk** with echo cancelling and, on doorbells, fun voices; drag cameras in from the sidebar or between cells to arrange them (the layout persists); hardware-accelerated H.264/H.265 decode (VAAPI/NVDEC) with software fallback, or software only if your graphics card is busy (a switch in Settings → This computer); double-click a camera (or single-click it in the sidebar) to maximize; hide the device list with Ctrl+B, and press F1 for every shortcut; F11 fullscreen, with an on-screen exit for touchscreens; per-pane floating toolbar (SD/HD remembered per camera, **audio** (the camera you listen to is remembered), snapshot, record, digital zoom (scroll to zoom at the mouse pointer, drag to pan), PTZ, talk, siren, **spotlight/floodlight**, pop-out); **battery cameras sleep until you click them**, so an open grid doesn't drain them; the arrangement and the camera you're listening to survive restarts, and in single view the sound follows the camera on screen; switching to Events or Settings and back is instant (streams stay connected in the background), and coming back from Playback shows each camera's last picture while it reconnects; auto-reconnect, and a camera that can't play says why; a camera in **Privacy Mode** says so, with a button to turn it off; streaming pauses while the window is hidden in the tray. Light controls distinguish Spotlight from Floodlight using device capabilities and expose brightness in Settings when the camera reports it. Maximized/pop-out HD streams use Baichuan, which avoids the corruption some Reolink NVRs emit on their RTSP main stream.
-- **PTZ** — a side panel on PTZ cameras: an eight-way pad or a joystick (push further to move faster), **3D positioning** (click to centre, drag a box to zoom into it, double-click to zoom in, scroll to zoom), zoom and focus sliders with the lens's real position and an **Auto focus** button, presets as picture cards, patrol routes with a schedule, home position with return-when-idle, AI auto-tracking settings, tap to focus, calibration and privacy masks. On a dual-lens camera, click the wide picture to aim the PTZ lens. Arrow keys, `+`/`−` and `[`/`]` drive it from the keyboard. Works through an NVR: where the NVR ignores or refuses the HTTP command, the app uses the native Baichuan request instead.
-- **Playback** — month calendar, a timeline with **detection markers read from the device's own event index** (person, vehicle, animal and motion in their own colours, each switchable, with the day's count), recording search, in-place seek and a live playhead, pan/zoom the timeline (clicks snap to nearby recordings), **playback speed** from 0.25× to 16×, **thumbnails** along the timeline and a list of recordings with covers, previous / next event and 5-second skips, an event type filter, both lenses of a dual-lens camera, encrypted recordings, HD playback over Baichuan, recorded audio. **Clip export** over Baichuan: presets from 15 seconds to 10 minutes, or drag across the timeline to pick any range up to a day, in HD or SD, to a folder you choose; a progress window offers Open file / Open folder when it's done, and clips keep the camera's orientation. **Synced multi-camera playback**: a 4-pane grid driven by one timeline showing every camera's coverage as per-camera lanes, with one playhead driving all panes to the same moment — drag cameras in, swap panes without interrupting their streams, double-click to maximize with an SD/HD toggle, digital zoom in every pane.
-- **Honest failure handling** — unreachable devices show why and retry themselves with backoff; sign-in failures surface the device's attempts-left lockout warning and are never auto-retried; right-click a device to Reconnect or fix its credentials in place; adding a device validates it first, so a typo'd address or wrong password is an inline message instead of a stuck row. Per-camera **Rotate view** override for devices whose firmware misreports orientation, applied to recordings and exports too. If the system keyring can't store passwords, the app says so instead of silently forgetting them.
-- **Events** — the NVR's or Home Hub's **own event log**, so nothing is missed while the app is closed, with thumbnails, type and camera filters, a clip player beside the list on wide windows, and new detections showing up within seconds. Smart Security Summary and Weekly Insights on devices that make them. Devices without a log get the app's own detections: repeated events merge, plain motion can be hidden, and events older than 7 days are deleted. Opening one jumps to playback zoomed in on the event (or shows its snapshot when nothing was recorded).
-- **Background monitoring** — lives in the system tray with the window closed, so alerts keep arriving; optional start-on-login. Desktop notifications fire for detections (set per device, camera, detection type and schedule under Settings → Notifications → Event Notifications, and can be turned off) and for cameras or the NVR going offline; clicking one opens the app and plays that event back.
-- **Devices** — NVR shown as an expandable parent with its cameras nested, each with its IP address; right-click for Properties / Settings / Reboot / Remove. Adding scans the network and can add every device it finds with one set of credentials. Cameras that only speak Baichuan (no HTTP or RTSP) are supported, and so are NVRs with their web ports turned off (newer RLN8-410 firmware ships that way): their cameras are listed over Baichuan, and the app explains how to turn HTTPS and RTSP on for PTZ and audio.
-- **Settings** — split by what a change affects, so it's always clear whether you're changing one camera, the whole NVR or just this computer, and only what your device has is listed. **Camera**: picture, day and night, on-screen text, privacy masks (with free shapes and one set per lens where the camera has them), streams, recording schedules, detection (sensitivity, zones and object size per type and lens, line crossing and other Smart AI rules, sounds, tamper), PTZ (auto tracking, patrol and focus), light, siren, sounds and quick replies, battery and PIR, Wi-Fi, time lapse, scenes. **NVR / Home Hub**: adding and removing cameras on recorders that can manage them, email, FTP, buzzer, webhooks, network and ports (even with its web ports turned off), certificate, users, storage and USB export, date and time, firmware upgrade, auto reboot, diagnostics. **This computer**: language, hardware video decoding, HD in small grids, notifications, start at login. Camera settings run over the native Baichuan protocol, on one shared login per device, so they don't hit the NVR web server's under-load 502s.
-- **Extras** — battery/solar status, doorbell answer surface, multi-monitor pop-out, fisheye dewarp shader, manual MP4 recording (stream-copy, kept upright), a built-in update checker with one-click self-update for the AppImage, German, Spanish and Russian translations (they follow the system language unless another is picked in Settings → This computer → General; the playback calendar's first day of the week always follows the system), and a log window there for bug reports, with passwords removed.
+| Area | What you get |
+|---|---|
+| **Live view** | Grids from 1 to 16 cameras, HD, hardware decoding, dual-lens layouts, two-way talk |
+| **PTZ** | Pad or joystick, 3D positioning, presets, patrols, auto-tracking |
+| **Playback** | Synced multi-camera timeline, detection markers, 0.25× to 16× speed, clip export |
+| **Events** | The device's own event log, with thumbnails, filters and a built-in player |
+| **Notifications** | Desktop alerts for detections and offline devices, also with the window closed |
+| **Devices** | NVRs, Home Hubs and standalone cameras, found by a network scan |
+| **Settings** | Camera, NVR and Home Hub settings, showing only what your device has |
+| **Reliability** | Automatic reconnect, clear error messages, protection against login lockouts |
+| **Desktop** | Self-updating AppImage, Flatpak, system tray, multi-monitor, four languages |
+
+Select a section for the details.
+
+<details>
+<summary><b>Live view</b></summary>
+
+**Layout**
+- Grids of 1, 2, 4, 6, 8, 9, 12 or 16 cameras that adapt to the shape of the window
+- Drag cameras in from the sidebar or between cells; the arrangement survives restarts
+- Double-click a camera to maximize it, press F11 for fullscreen, or pop it out to another monitor
+- Dual-lens cameras as picture in picture, side by side or in two panes
+- Fisheye dewarping
+
+**Video**
+- HD with one or two cameras in the grid, maximized or popped out; SD or HD is remembered per camera
+- H.264 and H.265 decoding on the graphics card (VAAPI, NVDEC), with software decoding as fallback or by choice
+- HD streams use Baichuan, which avoids the corruption some NVRs emit on their RTSP main stream
+- Digital zoom at the mouse pointer, and drag to pan
+- Switching to Events or Settings and back is instant, as streams stay connected; they pause while the window is hidden in the tray
+- Coming back from Playback shows each camera's last picture while it reconnects
+
+**Controls on each camera**
+- Audio, snapshot, recording, PTZ, siren, and spotlight or floodlight, with a brightness setting where the camera has one
+- Two-way talk with echo cancelling, and fun voices on doorbells
+- The camera you listen to is remembered, and in single view the sound follows the camera on screen
+- Manual recording to MP4 without re-encoding, kept upright
+
+**Camera states**
+- Battery cameras sleep until you click them, so an open grid doesn't drain them
+- Cameras in Privacy Mode say so and have a button to turn it off
+- Lost connections come back by themselves, and a camera that can't play says why
+- Battery and solar status, and a screen for answering the doorbell
+
+</details>
+
+<details>
+<summary><b>PTZ</b></summary>
+
+- Eight-way pad, or a joystick that moves the camera faster the further you push it
+- 3D positioning: click to centre, drag a box to zoom into it, double-click or scroll to zoom
+- Zoom and focus sliders that show the lens's real position, auto focus and tap to focus
+- Presets as picture cards, and patrol routes with a schedule
+- Home position with return when idle
+- AI auto-tracking settings, calibration and privacy masks
+- Dual-lens cameras: choose which lens to move, or click the wide picture to aim the PTZ lens
+- Keyboard control with the arrow keys, `+` / `−` and `[` / `]`
+- Works through an NVR, also where the NVR ignores or refuses the HTTP command
+
+</details>
+
+<details>
+<summary><b>Playback and export</b></summary>
+
+**Finding a recording**
+- Month calendar, and a timeline with thumbnails that you can pan and zoom; clicks snap to nearby recordings
+- Detection markers from the device's own index: person, vehicle, animal and motion, each in its own colour with the day's count, and each can be hidden
+- List of recordings with covers, and an event type filter
+
+**Watching**
+- HD playback with recorded audio, at 0.25× to 16× speed
+- Previous and next event, and 5-second skips
+- Up to four cameras in sync on one timeline, with a lane showing each camera's coverage
+- Drag cameras in, swap panes without interrupting them, or double-click one to maximize it in SD or HD
+- Both lenses of dual-lens cameras, encrypted recordings, and digital zoom in every pane
+
+**Exporting**
+- Presets from 15 seconds to 10 minutes, or drag across the timeline for any range up to a day
+- HD or SD, to a folder you choose, with a progress window
+- Clips keep the camera's orientation
+
+</details>
+
+<details>
+<summary><b>Events and notifications</b></summary>
+
+**Events**
+- Read from the NVR's or Home Hub's own event log, so nothing is missed while the app is closed
+- Thumbnails, filters by type and camera, and a clip player beside the list on wide windows
+- Opening an event jumps to its recording, zoomed in on the timeline, or shows its snapshot when nothing was recorded
+- Smart Security Summary and Weekly Insights on devices that make them
+- Devices without a log get the app's own detections: repeated events are merged, plain motion can be hidden, and events are kept for 7 days
+
+**Notifications**
+- Desktop alerts for detections, and for cameras or NVRs that go offline
+- Set per device, camera, detection type and schedule, or turned off
+- Clicking an alert opens the app and plays the event
+- Runs in the system tray with the window closed, and can start at login
+
+</details>
+
+<details>
+<summary><b>Devices and reliability</b></summary>
+
+**Devices**
+- The network scan can add every device it finds with one set of credentials, and can look on other networks too
+- NVRs show their cameras nested below them, each with its IP address; right-click for properties, settings, reboot, reconnect or remove
+- Cameras that only speak Baichuan (no HTTP or RTSP) are supported
+- So are NVRs with their web ports turned off, as newer RLN8-410 firmware ships them; the app explains how to turn on HTTPS and RTSP for PTZ and audio
+
+**Reliability**
+- Devices that can't be reached say why, and reconnect by themselves
+- A refused login shows how many attempts are left and is never repeated automatically, so the device doesn't lock you out
+- Address and password are checked before a device is added, and can be corrected in place later
+- A Rotate view setting for cameras that report the wrong orientation, also used for recordings and exports
+- Passwords are kept in the system keyring, and the app says so if that fails
+
+</details>
+
+<details>
+<summary><b>Settings</b></summary>
+
+Settings are split by what they affect. Camera settings use the Baichuan protocol over one shared login per device, which avoids the errors an NVR's web server gives under load.
+
+| Applies to | What you can set |
+|---|---|
+| **Camera** | Picture, day and night, on-screen text, privacy masks (free shapes and one set per lens where the camera has them), streams, recording schedules, light, siren, sounds and quick replies, battery and PIR, Wi-Fi, time lapse, scenes |
+| **Camera detection** | Sensitivity, zones and object size per type and lens, line crossing and other Smart AI rules, sounds, tamper alerts |
+| **Camera PTZ** | Auto-tracking, patrols, focus |
+| **NVR and Home Hub** | Adding and removing cameras, email, FTP, buzzer, webhooks, network and ports (also with its web ports turned off), certificate, users, storage and USB export, date and time, firmware upgrade, automatic reboot, diagnostics |
+| **This computer** | Language, hardware video decoding, HD in small grids, notifications, start at login |
+
+</details>
+
+<details>
+<summary><b>Desktop integration</b></summary>
+
+- Update check at startup, with one-click updates for the AppImage
+- English, German, Spanish and Russian, following the system language or your own choice
+- Keyboard shortcuts throughout: press F1 for the list, or Ctrl+B to hide the device list
+- On-screen button to leave fullscreen on touchscreens
+- Log window for bug reports, with passwords removed
+
+</details>
 
 ## How it talks to your devices
 
