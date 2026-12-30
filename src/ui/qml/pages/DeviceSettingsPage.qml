@@ -3114,6 +3114,7 @@ Item {
             viewRotation: pv.turn
         }
         VideoOutput {
+            SoftwarePicture { anchors.fill: parent }
             id: pvVideo
             anchors.fill: parent
             anchors.margins: 1

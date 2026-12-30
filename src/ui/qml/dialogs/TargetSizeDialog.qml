@@ -419,6 +419,7 @@ AppDialog {
             onHeightChanged: dlg.placeBoxes()
 
             VideoOutput {
+                SoftwarePicture { anchors.fill: parent }
                 id: liveVideo
                 anchors.fill: parent
                 // Only once the shown lens has a frame: the sink keeps the

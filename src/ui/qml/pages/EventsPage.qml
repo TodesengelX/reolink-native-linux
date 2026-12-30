@@ -856,6 +856,7 @@ Item {
                                 visible: evRow.thumbnail.length === 0
                                 text: evRow.coverState === "locked" || (evRow.encrypted && evRow.fromLog) ? "🔒"
                                                                                                         : page.iconFor(evRow.type)
+                                color: Theme.text
                                 font.pixelSize: 24
                                 opacity: 0.85
                             }
@@ -1017,7 +1018,7 @@ Item {
                                                      || Events.dayFilter.length > 0
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: "🔔"; font.pixelSize: 40; opacity: 0.7
+                        text: "🔔"; color: Theme.text; font.pixelSize: 40; opacity: 0.7
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter

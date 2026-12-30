@@ -11,6 +11,7 @@ import ReolinkApp.Core
 SettingsItem {
     id: tr
     property string value: ""
+    property alias text: field.text // as typed, before commit
     property bool enabledCtl: true
     property bool secret: false
     property string placeholder: ""

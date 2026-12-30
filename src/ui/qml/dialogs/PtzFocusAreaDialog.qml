@@ -17,6 +17,8 @@ AppDialog {
     width: Math.min(560, (Overlay.overlay ? Overlay.overlay.width : 560) - 80)
     title: qsTr("Focus Mode")
     closePolicy: Popup.NoAutoClose
+    keyCloses: true
+    closeAction: () => dlg.tryClose()
 
     property int deviceRow: -1
     property string kind: "preset"   // "preset" | "guard"

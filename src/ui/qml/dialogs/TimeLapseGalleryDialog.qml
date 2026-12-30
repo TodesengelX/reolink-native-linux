@@ -610,7 +610,7 @@ AppDialog {
                                 // "The file is encrypted."
                                 visible: card.ti.encryptedFiles === true && (card.ti.files || []).some(function (f) { return gal.encrypted[f.id] !== undefined; })
                                          || (card.ti.covers || []).some(function (f) { return gal.encrypted[f.id] !== undefined; })
-                                anchors.centerIn: parent; text: "🔒"; font.pixelSize: 22
+                                anchors.centerIn: parent; text: "🔒"; color: Theme.text; font.pixelSize: 22
                             }
                             Rectangle {
                                 // The duration ("--:--" until known).
@@ -681,7 +681,7 @@ AppDialog {
                     }
                     Text {
                         visible: dc.di.cover !== undefined && dc.di.cover !== null && gal.encrypted[dc.di.cover.id] !== undefined
-                        anchors.centerIn: parent; text: "🔒"; font.pixelSize: 22
+                        anchors.centerIn: parent; text: "🔒"; color: Theme.text; font.pixelSize: 22
                     }
                     Rectangle {
                         // The count, "300+" past 300.
@@ -735,7 +735,7 @@ AppDialog {
                     }
                     Text {
                         visible: gal.encrypted[pc.modelData.original.id] !== undefined
-                        anchors.centerIn: parent; text: "🔒"; font.pixelSize: 18
+                        anchors.centerIn: parent; text: "🔒"; color: Theme.text; font.pixelSize: 18
                     }
                 }
             }
@@ -810,7 +810,7 @@ AppDialog {
             Rectangle {
                 Layout.fillWidth: true; Layout.fillHeight: true
                 color: "black"; radius: 4; clip: true
-                VideoOutput { id: video; anchors.fill: parent; fillMode: VideoOutput.PreserveAspectFit }
+                VideoOutput { id: video; anchors.fill: parent; fillMode: VideoOutput.PreserveAspectFit; SoftwarePicture { anchors.fill: parent } }
                 StreamPlayer { id: player; videoSink: video.videoSink; loop: true }
                 ColumnLayout {
                     visible: gal.playPath === "" || player.state !== StreamPlayer.Streaming

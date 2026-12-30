@@ -16,6 +16,8 @@ AppDialog {
     defaultButton: defaultBtn
     width: Math.min(520, (Overlay.overlay ? Overlay.overlay.width : 520) - 80)
     closePolicy: Popup.NoAutoClose
+    keyCloses: true
+    closeAction: () => dlg.cancel()
 
     property var sec: null
     property int editIndex: -1
@@ -85,6 +87,16 @@ AppDialog {
         } else {
             commit(res.entries, qsTr("Saved. Click \"Schedule\" to turn it on."));
         }
+    }
+    function cancel() {
+        if (!dlg.changed) { dlg.close(); return; }
+        ask.payload = "quit";
+        ask.title = qsTr("If you leave now, your changes are lost.");
+        ask.message = "";
+        ask.confirmLabel = qsTr("Quit");
+        ask.calm = true;
+        ask.notice = false;
+        ask.open();
     }
     function commit(list, toast) {
         sec.saveSchedule(list, toast, function() { dlg.close(); });
@@ -186,16 +198,7 @@ AppDialog {
             BusyIndicator { running: dlg.sec !== null && dlg.sec.busy; visible: running; implicitWidth: 24; implicitHeight: 24 }
             ActionButton {
                 text: qsTr("Cancel")
-                onClicked: {
-                    if (!dlg.changed) { dlg.close(); return; }
-                    ask.payload = "quit";
-                    ask.title = qsTr("If you leave now, your changes are lost.");
-                    ask.message = "";
-                    ask.confirmLabel = qsTr("Quit");
-                    ask.calm = true;
-                    ask.notice = false;
-                    ask.open();
-                }
+                onClicked: dlg.cancel()
             }
             ActionButton {
                 id: defaultBtn

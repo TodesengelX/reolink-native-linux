@@ -59,6 +59,7 @@ Window {
         clip: true
 
         VideoOutput {
+            SoftwarePicture { anchors.fill: parent }
             id: video
             anchors.fill: parent
             fillMode: VideoOutput.PreserveAspectFit

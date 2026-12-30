@@ -2810,6 +2810,7 @@ Item {
                         width: cellBox.rect1.w; height: cellBox.rect1.h
                         clip: true
                         VideoOutput {
+                            SoftwarePicture { anchors.fill: parent }
                             id: video2
                             anchors.fill: parent
                             fillMode: VideoOutput.PreserveAspectFit
@@ -2831,6 +2832,7 @@ Item {
                         width: cellBox.rect0.w; height: cellBox.rect0.h
                         clip: true
                         VideoOutput {
+                            SoftwarePicture { id: softPicture; anchors.fill: parent }
                             id: video
                             anchors.fill: parent
                             fillMode: VideoOutput.PreserveAspectFit
@@ -2876,7 +2878,7 @@ Item {
                             yAxis.enabled: false
                             onScaleChanged: (delta) => parent.zoomAt(delta, centroid.position.x, centroid.position.y)
                         }
-                        enabled: !page.fishMode // the fish views take the gestures
+                        enabled: !page.fishMode || softPicture.active // the fish views take the gestures
                     }
 
                     // Fish mode: the picture redrawn in the chosen view. The
@@ -2885,7 +2887,8 @@ Item {
                     FisheyeView {
                         id: fishView
                         readonly property bool square: video.height > video.width
-                        visible: page.fishMode && page.hasPicture
+                        // Needs the graphics card: without one the picture stays plain.
+                        visible: page.fishMode && page.hasPicture && !softPicture.active
                         x: video.x; y: video.y + (square ? (video.height - video.width) / 2 : 0)
                         width: video.width; height: square ? video.width : video.height
                         sourceItem: video
@@ -3487,7 +3490,7 @@ Item {
                       onActivated: { page._suppressResume = true;
                                      player.stop(); page.stopAllPanes(); } }
                 Ctl {
-                    glyph: page.audioOn ? "🔊" : "🔈"
+                    icon: "qrc:/icons/ui/" + (page.audioOn ? "volume-on" : "volume-off") + ".png"
                     tip: !page.audioOn
                          ? (page.paneCount === 4 ? qsTr("Sound (from the maximized camera, else the top-left one)")
                                                  : qsTr("Sound"))

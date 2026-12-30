@@ -322,6 +322,7 @@ ColumnLayout {
             audioEnabled: prefs.sound
         }
         VideoOutput {
+            SoftwarePicture { anchors.fill: parent }
             id: video
             anchors.fill: parent
             fillMode: VideoOutput.PreserveAspectFit
@@ -415,7 +416,9 @@ ColumnLayout {
         }
         ToolButton {
             visible: ecp.barEnabled
-            text: prefs.sound ? "🔊" : "🔇"
+            icon.source: "qrc:/icons/ui/" + (prefs.sound ? "volume-on" : "volume-off") + ".png"
+            icon.color: Theme.text
+            icon.width: 20; icon.height: 20
             onClicked: prefs.sound = !prefs.sound
             ToolTip.visible: hovered
             ToolTip.text: prefs.sound ? qsTr("Sound on") : qsTr("Sound off")

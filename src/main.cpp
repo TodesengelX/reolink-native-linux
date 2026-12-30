@@ -5,6 +5,7 @@
 #include "core/Paths.h"
 #include "core/SingleInstance.h"
 #include "core/Updater.h"
+#include "ui/SoftwarePicture.h"
 #include "ui/SymbolFonts.h"
 #include "ui/AppControl.h"
 #include "ui/TrayIcon.h"
@@ -22,11 +23,14 @@
 #include <QIcon>
 #include <QLibraryInfo>
 #include <QLocale>
+#include <QOpenGLContext>
+#include <QOpenGLFunctions>
 #include <QProcess>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QSGRendererInterface>
 #include <QSocketNotifier>
 #include <QTimer>
 #include <QTranslator>
@@ -50,6 +54,32 @@ static void onQuitSignal(int)
     [[maybe_unused]] const ssize_t n = ::write(g_signalFds[0], &c, 1);
 }
 
+// Runs on the render thread, with the window's OpenGL context current.
+static void logGraphics(QQuickWindow *window)
+{
+    const auto api = window->rendererInterface()->graphicsApi();
+    QString name;
+    switch (api) {
+    case QSGRendererInterface::Software: name = QStringLiteral("software (no graphics card; the processor draws the video)"); break;
+    case QSGRendererInterface::OpenGL: name = QStringLiteral("OpenGL"); break;
+    case QSGRendererInterface::Vulkan: name = QStringLiteral("Vulkan"); break;
+    default: name = QStringLiteral("other (%1)").arg(int(api)); break;
+    }
+    QOpenGLContext *gl = api == QSGRendererInterface::OpenGL ? QOpenGLContext::currentContext()
+                                                             : nullptr;
+    if (gl) {
+        auto text = [gl](GLenum what) {
+            return QString::fromUtf8(
+                reinterpret_cast<const char *>(gl->functions()->glGetString(what)));
+        };
+        name += QStringLiteral(" - %1 - %2 - %3")
+                    .arg(text(GL_VENDOR), text(GL_RENDERER), text(GL_VERSION));
+        if (gl->isOpenGLES() && !name.contains(QLatin1String("OpenGL ES")))
+            name += QStringLiteral(" (ES)");
+    }
+    qCInfo(lcUi).noquote() << "graphics:" << name;
+}
+
 int main(int argc, char *argv[])
 {
     // QApplication (not QGuiApplication): QSystemTrayIcon needs the widgets
@@ -57,7 +87,7 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("reolink-linux"));
     QCoreApplication::setApplicationName(QStringLiteral("reolink-client"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.4.2"));
+    QCoreApplication::setApplicationVersion(QStringLiteral("0.4.3"));
 
     // Give the app a real identity in the taskbar/dock. setDesktopFileName
     // lets Wayland compositors match the window to the installed .desktop
@@ -124,7 +154,8 @@ int main(int argc, char *argv[])
                                         QStringLiteral("Seconds to record."),
                                         QStringLiteral("s"), QStringLiteral("4"));
     QCommandLineOption discoverOption(QStringLiteral("discover"),
-                                      QStringLiteral("Scan the LAN for Reolink devices then exit."));
+                                      QStringLiteral("Scan the LAN, and any subnets given, for "
+                                                     "Reolink devices then exit."));
     // Autostart entries launch with the window hidden — monitoring only.
     QCommandLineOption hiddenOption(QStringLiteral("start-hidden"),
                                     QStringLiteral("Start minimized to the system tray."));
@@ -142,9 +173,22 @@ int main(int argc, char *argv[])
     parser.addOption(discoverOption);
     parser.addOption(hiddenOption);
     parser.addOption(waitPidOption);
+    parser.addPositionalArgument(QStringLiteral("subnets"),
+                                 QStringLiteral("With --discover: other subnets to scan, "
+                                                "e.g. 192.168.20 or 192.168.20.0/24. Used "
+                                                "once; Settings has a list that is kept."),
+                                 QStringLiteral("[subnets...]"));
     parser.process(app);
 
     if (parser.isSet(discoverOption)) {
+        QStringList invalid;
+        const QStringList subnets = rl::DeviceDiscovery::parseSubnets(
+            parser.positionalArguments().join(u' '), &invalid);
+        if (!invalid.isEmpty()) {
+            qCCritical(lcUi).noquote() << "Not a private /24 subnet such as 192.168.20:"
+                                       << invalid.join(QStringLiteral(", "));
+            return 1;
+        }
         auto *disc = new rl::DeviceDiscovery(&app);
         QObject::connect(disc, &rl::DeviceDiscovery::deviceFound, &app,
                          [](const QString &ip, const QString &info) {
@@ -152,8 +196,10 @@ int main(int argc, char *argv[])
                          });
         QObject::connect(disc, &rl::DeviceDiscovery::scanFinished, &app,
                          [] { qCInfo(lcUi) << "discovery finished"; QCoreApplication::exit(0); });
-        disc->scan();
-        QTimer::singleShot(30000, &app, [] { QCoreApplication::exit(1); });
+        // A subnet with nothing on it takes about 2 s; allow 5 s for each.
+        const int count = disc->scan(subnets);
+        QTimer::singleShot(std::chrono::seconds(25 + 5 * qMax(count, 1)), &app,
+                           [] { QCoreApplication::exit(1); });
         return app.exec();
     }
 
@@ -224,6 +270,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<rl::StreamPlayer>("ReolinkApp.Core", 1, 0, "StreamPlayer");
     qmlRegisterType<rl::WindowExposure>("ReolinkApp.Core", 1, 0, "WindowExposure");
     qmlRegisterType<rl::TimelineTrack>("ReolinkApp.Core", 1, 0, "TimelineTrack");
+    qmlRegisterType<rl::SoftwarePicture>("ReolinkApp.Core", 1, 0, "SoftwarePicture");
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Devices", &devices);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Events", &events);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Discovery", &discovery);
@@ -396,6 +443,13 @@ int main(int argc, char *argv[])
                            << "- language" << uiLocale.name()
                            << "- tray" << (tray.available() ? "available" : "not available")
                            << "- keep running when closed:" << tray.closeToTray();
+
+    // What draws the window, for "black picture" reports (#70). Known once the
+    // window is first shown, and only on the render thread.
+    if (!engine.rootObjects().isEmpty())
+        if (auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first()))
+            QObject::connect(window, &QQuickWindow::sceneGraphInitialized, window,
+                             [window] { logGraphics(window); }, Qt::DirectConnection);
 
     // Check GitHub for a newer release shortly after the UI is up (skipped in
     // the headless screenshot mode). Silent unless an update is found.

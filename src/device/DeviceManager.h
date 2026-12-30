@@ -1119,7 +1119,8 @@ private:
     // the same host connection (hostId, addr, credentials, client).
     // Why a host isn't online. Drives both the sidebar visuals and the retry
     // policy: Unreachable is auto-retried with backoff (device off, wrong IP,
-    // network down — retrying is free); Auth/Locked are NEVER auto-retried,
+    // network down — retrying is free), and so is Protocol (it answered
+    // nothing usable, before any login); Auth/Locked are NEVER auto-retried,
     // because each rejected login burns the firmware's lockout counter.
     // Denied: the device answered the login 406 (final, like Auth).
     enum class Problem { None, Connecting, Unreachable, Auth, Locked, Protocol, Denied };

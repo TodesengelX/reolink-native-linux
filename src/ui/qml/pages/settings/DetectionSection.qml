@@ -355,11 +355,11 @@ CardMasonry {
                    : qsTr("Off")
         description: page.alerts.ok === false ? qsTr("The device didn't send its alert settings. Try again in a moment.") : ""
         SwitchRow { visible: emailShown
-            label: qsTr("Email"); hint: qsTr("Uses the email account set up on the device.")
+            label: qsTr("Email"); hint: qsTr("Uses the email account set up under Notifications → Email.")
             enabledCtl: page.isAdmin && page.alerts.ok === true; checked: page.alerts.email === 1
             onCommit: (v) => Devices.setAlertEnable(page.deviceRow, "email", v) }
         SwitchRow { visible: ftpShown
-            label: qsTr("Upload to FTP"); hint: qsTr("Uses the FTP server set up on the device.")
+            label: qsTr("Upload to FTP"); hint: qsTr("Uses the FTP server set up under Notifications → FTP.")
             enabledCtl: page.isAdmin && page.alerts.ok === true; checked: page.alerts.ftp === 1
             onCommit: (v) => Devices.setAlertEnable(page.deviceRow, "ftp", v) }
     }

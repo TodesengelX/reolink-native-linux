@@ -621,6 +621,11 @@ ApplicationWindow {
         width: Math.min(Math.max(Theme.sidebarMinWidth, layoutStore.sidebarWidth),
                         Theme.sidebarMaxWidth, window.width * Theme.sidebarMaxShare)
         focus: true // Escape closes it
+        Shortcut {
+            sequences: [StandardKey.Close]
+            enabled: deviceDrawer.opened
+            onActivated: deviceDrawer.close()
+        }
         interactive: !window.sidebarFits
         property bool built: false
         onAboutToShow: built = true

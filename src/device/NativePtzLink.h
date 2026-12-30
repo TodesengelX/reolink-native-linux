@@ -80,7 +80,7 @@ public:
     // - Lost: the open session dropped (read failed, or a command went
     //   unanswered and the session was closed to log in again).
     // - Closed: the session was closed on purpose (idle, reconnect, stop).
-    // - Unreachable: connecting to port 9000 failed.
+    // - Unreachable: connecting to port 9000 failed, or got no answer.
     enum class SessionEvent { Opened, Subscribed, Lost, Closed, Unreachable };
     void setSessionHandler(std::function<void(SessionEvent, int subscribe)> handler);
 

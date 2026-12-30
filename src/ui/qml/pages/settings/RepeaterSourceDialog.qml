@@ -172,7 +172,7 @@ AppDialog {
                     Text { text: row.picked ? "✓" : ""; color: Theme.accent; Layout.preferredWidth: 14 }
                     Text { text: modelData.ssid; color: Theme.text; font.pixelSize: 13; elide: Text.ElideRight; Layout.fillWidth: true }
                     Text { text: dlg.freqTitle(modelData.wifiFreq); color: Theme.textMuted; font.pixelSize: 11 }
-                    Text { visible: modelData.encrypt === "encrypt"; text: "🔒"; font.pixelSize: 11 }
+                    Text { visible: modelData.encrypt === "encrypt"; text: "🔒"; color: Theme.textMuted; font.pixelSize: 11 }
                     Text { text: dlg.signalBars(modelData.level); color: Theme.textMuted; font.pixelSize: 12 }
                 }
             }

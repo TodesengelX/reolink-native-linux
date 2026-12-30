@@ -6,6 +6,48 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
+## [Unreleased]
+
+## [0.4.3] — 2026-12-30
+
+### Added
+
+- The log names the graphics driver that draws the window, to help with
+  reports of a black picture ([#70]).
+- **Find cameras on other networks**: Settings → General → "Other networks to
+  scan" takes the subnets the device scan should look at besides this
+  computer's own, for example a separate camera network. On the command line,
+  `--discover 192.168.20` scans one once. Thanks to @vrtlvoid (#98).
+
+### Fixed
+
+- Video stayed black when the app had to draw without the graphics card, for
+  example in the Flatpak with KDE set to software drawing. The processor now
+  draws it in that case; the fisheye views show the plain picture. With a
+  graphics card nothing changes ([#70]).
+- Ctrl+W now closes the open dialog too: event playback, the Smart Security
+  Summary, the settings dialogs and the others. It does nothing while a
+  dialog is busy, for example with a firmware upgrade ([#74]).
+- A dual-lens camera added without HTTPS (on port 9000), such as a TrackMix,
+  now shows its second lens too ([#93]).
+- The email and FTP switches under Detection say where the account and the
+  server are set up ([#93]).
+- The sound button in Playback was blank on systems with a newer emoji font,
+  such as Fedora, and so could be the event icons and padlocks. The app now
+  notices and draws its own symbols there ([#100]).
+- A device added on port 9000 that stopped answering for a while, for example
+  while restarting, could stay offline until the app was restarted, or keep
+  showing as online. It is now marked offline and comes back by itself
+  ([#99]).
+- Quitting during a device scan could crash the app. Thanks to @vrtlvoid
+  (#98).
+
+[#70]: https://github.com/TodesengelX/reolink-native-linux/issues/70
+[#74]: https://github.com/TodesengelX/reolink-native-linux/issues/74
+[#93]: https://github.com/TodesengelX/reolink-native-linux/issues/93
+[#99]: https://github.com/TodesengelX/reolink-native-linux/issues/99
+[#100]: https://github.com/TodesengelX/reolink-native-linux/issues/100
+
 ## [0.4.2] — 2026-12-27
 
 ### Added

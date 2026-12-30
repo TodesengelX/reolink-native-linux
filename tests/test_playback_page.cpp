@@ -14,6 +14,7 @@
 
 #include "core/Log.h"
 #include "media/StreamPlayer.h"
+#include "ui/SoftwarePicture.h"
 #include "ui/TimelineTrack.h"
 
 // Which lenses of a dual-lens camera the playback page searches and plays:
@@ -211,6 +212,7 @@ private slots:
         m_engine->addImportPath(m_tmp.path());
         qmlRegisterType<rl::StreamPlayer>("ReolinkApp.Core", 1, 0, "StreamPlayer");
         qmlRegisterType<rl::TimelineTrack>("ReolinkApp.Core", 1, 0, "TimelineTrack");
+        qmlRegisterType<rl::SoftwarePicture>("ReolinkApp.Core", 1, 0, "SoftwarePicture");
         qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Devices", m_devices.get());
         qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Events", &m_events);
         qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Logs", rl::LogStore::instance());

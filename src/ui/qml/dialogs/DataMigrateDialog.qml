@@ -449,6 +449,8 @@ AppDialog {
         anchors.centerIn: parent
         width: Math.min(420, dlg.width - 40)
         closePolicy: Popup.NoAutoClose
+        keyCloses: true
+        closeAction: () => defaultBtn.clicked()
         contentItem: ColumnLayout {
             spacing: 12
             Text {

@@ -21,6 +21,8 @@ AppDialog {
     id: dlg
     defaultButton: nextBtn
     closePolicy: Popup.NoAutoClose
+    keyCloses: !pairing && !busy && step !== "success"
+    closeAction: () => dlg.finish()
     width: 520
 
     property int row: -1

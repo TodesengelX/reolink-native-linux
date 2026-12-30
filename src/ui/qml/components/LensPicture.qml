@@ -33,6 +33,7 @@ Item {
         function onSnapshotSaved(row, path) { if (row === pic.deviceRow && pic.lens < 0) pic.path = path; }
     }
     VideoOutput {
+        SoftwarePicture { anchors.fill: parent }
         id: video
         anchors.fill: parent
         visible: pic.liveFrame // the sink keeps the other lens's last frame

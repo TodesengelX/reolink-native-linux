@@ -1147,7 +1147,11 @@ void DeviceManager::applyValidation(qint64 hostId, const Validation &v)
             m_retryDelaySecs.remove(hostId);
             qCWarning(lcCore).noquote() << logLabel(first)
                                         << "login refused again; not retrying until Reconnect";
-        } else if (v.problem == Problem::Unreachable) {
+        } else if (v.problem == Problem::Unreachable || v.problem == Problem::Protocol) {
+            // Protocol too: a device that is starting up or overloaded takes
+            // the connection and doesn't answer. It was never retried, so the
+            // device stayed offline until a restart (#99). No password went
+            // out, so a retry costs nothing.
             const int delay = m_retryDelaySecs.value(hostId, 15);
             m_nextRetryAt[hostId] = QDateTime::currentDateTimeUtc().addSecs(delay);
             m_retryDelaySecs[hostId] = qMin(delay * 2, 300);
@@ -1597,6 +1601,18 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
                     const bool deleteRecord = replayWord & 0x400;      // bit 10 (ChannelCaps)
                     const bool replayIpc = hostAbility.value(QStringLiteral("replayIpcVersion")) & 0x1;
                     const auto lensTypes = readLensTypes(bc, items);
+                    // A second lens on a channel of its own, as in the HTTP
+                    // path below: listed as one camera here too, so the lens
+                    // would go unseen (issue #93).
+                    if (const int ch2 = bcptz::secondLensChannel(result.device.type,
+                                                                 result.device.rawChannelNum, items);
+                        ch2 >= 0 && v.channels.size() == 1 && v.channels.constFirst().channel == 0) {
+                        const bool found = bcfeatures::encodeCfgHasMain(bc.get(56, ch2), ch2);
+                        if (found)
+                            v.channels.first().caps.lens2Channel = ch2;
+                        qCInfo(lcProto) << rec.addr << "second lens on channel" << ch2
+                                        << (found ? "found" : "has no stream");
+                    }
                     bc.close();
                     for (ChannelResult &ch : v.channels) {
                         auto it = items.constFind(ch.channel);

@@ -89,6 +89,18 @@ flatpak install --user ./reolink-native-linux.flatpak
 flatpak run io.github.todesengelx.ReolinkLinux
 ```
 
+In 0.4.2 and older, video stays black in the Flatpak when KDE is set to draw apps without the graphics card ([#70](../../issues/70)). Newer versions show it, but the processor does the work. To check the setting:
+
+```sh
+kreadconfig6 --file kdeglobals --group QtQuickRendererSettings --key SceneGraphBackend
+```
+
+If it prints `software`, this puts it back to automatic for all KDE apps:
+
+```sh
+kwriteconfig6 --file kdeglobals --group QtQuickRendererSettings --key SceneGraphBackend --delete
+```
+
 *(A Flathub listing — `flatpak install flathub io.github.todesengelx.ReolinkLinux` — is planned.)*
 
 ### Arch Linux

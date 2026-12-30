@@ -309,6 +309,7 @@ Rectangle {
         anchors.margins: 1
         clip: true
         VideoOutput {
+            SoftwarePicture { anchors.fill: parent }
             id: video
             anchors.fill: parent
             fillMode: VideoOutput.PreserveAspectFit

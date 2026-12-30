@@ -211,7 +211,9 @@ bool NativePtzLink::ensureOpen()
                         << bc::kRefusalRetryMs / 1000 << "s";
     } else {
         m_unreachable.start();
-        if (m_sessionHandler && failure == Kind::Transport)
+        // Also a device that takes the connection and then says nothing or
+        // hangs up (Protocol): it is just as gone (#99).
+        if (m_sessionHandler && (failure == Kind::Transport || failure == Kind::Protocol))
             m_sessionHandler(SessionEvent::Unreachable, 0);
         // A listening session tries again every minute: say it once.
         if (!std::exchange(m_unreachableLogged, true))

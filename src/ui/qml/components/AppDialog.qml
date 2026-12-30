@@ -11,8 +11,12 @@ import ReolinkApp
 //  - defaultButton Return / Enter presses it (default: the standard OK or
 //    Save button), unless a multi-line text area or another button has focus
 //    (a focused button takes its own Return), or an open combo box list is
-//    choosing. Content goes in as with a plain Dialog; a dialog can still set
-//    its own header, footer, padding or closePolicy.
+//    choosing.
+//  - Ctrl+W closes it wherever Escape does. A dialog that ignores Escape, or
+//    uses it for something else, sets keyCloses (when Ctrl+W may close it)
+//    and closeAction (what its own Cancel button does).
+// Content goes in as with a plain Dialog; a dialog can still set its own
+// header, footer, padding or closePolicy.
 Dialog {
     id: dlg
     modal: true
@@ -27,6 +31,8 @@ Dialog {
     property bool locked: false
     property Item initialFocus: null
     property Item defaultButton: null
+    property bool keyCloses: (closePolicy & Popup.CloseOnEscape) !== 0
+    property var closeAction: null
 
     closePolicy: locked ? Popup.NoAutoClose
                : form ? Popup.CloseOnEscape
@@ -78,6 +84,19 @@ Dialog {
 
     // A hidden initialFocus (a page of the dialog not shown) is skipped.
     onOpened: if (initialFocus && initialFocus.visible) initialFocus.forceActiveFocus(Qt.TabFocusReason)
+
+    // A window's own Ctrl+W is held back while a modal dialog is open in it.
+    Shortcut {
+        sequences: [StandardKey.Close]
+        autoRepeat: false
+        enabled: dlg.opened && dlg.keyCloses && !dlg.locked
+        onActivated: {
+            if (dlg.closeAction)
+                dlg.closeAction();
+            else
+                dlg.reject();
+        }
+    }
 
     // A Shortcut rather than Keys: a text field or spin box takes Return
     // before Keys would see it. While another modal popup is on top, Qt

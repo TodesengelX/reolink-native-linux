@@ -38,9 +38,11 @@ import ReolinkApp.Core
 AppDialog {
     id: dlg
     onOpened: grid.requestPaint()
-    // Only Save or Cancel leave the editor: a click outside or Escape would
-    // drop the painted hours.
+    // Only Save, Cancel or Ctrl+W leave the editor: a click outside or Escape
+    // would drop the painted hours.
     closePolicy: Popup.NoAutoClose
+    keyCloses: true
+    closeAction: () => { dlg.loading = false; dlg.close(); }
     width: Math.min(880, (Overlay.overlay ? Overlay.overlay.width : 880) - 80)
 
     // Emitted with [{ row, timeTable }] to write: this channel first.

@@ -21,6 +21,7 @@ AppDialog {
     // Escape goes back a page first and closes only from the first page.
     closePolicy: stack.depth > 1 ? Popup.CloseOnPressOutside
                                  : Popup.CloseOnEscape | Popup.CloseOnPressOutside
+    keyCloses: true // from any page
     Shortcut {
         sequence: "Escape"
         enabled: dlg.opened && stack.depth > 1

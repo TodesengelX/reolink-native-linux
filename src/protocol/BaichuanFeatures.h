@@ -521,6 +521,8 @@ QByteArray buildDoorbellLedRgb(int channel, const QVariantMap &value);
 bool doorbellLedRgbSupported(const QHash<QString, int> *ability);
 QByteArray buildHumanBlur(int channel, const QVariantMap &value);
 QVariantMap parseEncodeCfg(const QByteArray &xml);
+// Whether a cmd-56 reply is `channel`'s own and has a main stream with a size.
+bool encodeCfgHasMain(const QByteArray &xml, int channel);
 QByteArray buildEncodeCfg(int channel, const QVariantMap &value);
 QVariantMap encodeCfgRange(const QHash<QString, int> *ability);
 QVariantMap parseEncodeTable(const QByteArray &xml);

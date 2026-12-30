@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 project(reolink-client
-    VERSION 0.4.2
+    VERSION 0.4.3
     DESCRIPTION "Native Linux client for Reolink cameras and NVRs"
     LANGUAGES CXX)
 
@@ -193,7 +193,8 @@ qt_add_executable(reolink-client src/main.cpp src/ui/TrayIcon.h src/ui/TrayIcon.
     src/ui/SymbolFonts.h src/ui/SymbolFonts.cpp
     src/ui/WindowExposure.h src/ui/WindowExposure.cpp
     src/ui/TimelineGeometry.h src/ui/TimelineGeometry.cpp
-    src/ui/TimelineTrack.h src/ui/TimelineTrack.cpp)
+    src/ui/TimelineTrack.h src/ui/TimelineTrack.cpp
+    src/ui/SoftwarePicture.h src/ui/SoftwarePicture.cpp)
 
 set(APP_QML_FILES
     src/ui/qml/Main.qml
@@ -507,19 +508,26 @@ target_link_libraries(test_zoom_pan PRIVATE Qt6::Qml Qt6::Test)
 target_compile_definitions(test_zoom_pan PRIVATE RL_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
 add_test(NAME test_zoom_pan COMMAND test_zoom_pan)
 # When a live pane opens its native streams (LivePane.qml).
-qt_add_executable(test_live_pane tests/test_live_pane.cpp)
+qt_add_executable(test_live_pane tests/test_live_pane.cpp src/ui/SoftwarePicture.cpp)
+target_include_directories(test_live_pane PRIVATE src)
 target_link_libraries(test_live_pane PRIVATE reolink_core Qt6::Quick Qt6::QuickControls2 Qt6::Test)
 target_compile_definitions(test_live_pane PRIVATE RL_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
 add_test(NAME test_live_pane COMMAND test_live_pane)
 set_tests_properties(test_live_pane PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 # Which lenses of a dual-lens camera the playback page searches and plays.
 qt_add_executable(test_playback_page tests/test_playback_page.cpp
-    src/ui/TimelineGeometry.cpp src/ui/TimelineTrack.cpp)
+    src/ui/SoftwarePicture.cpp src/ui/TimelineGeometry.cpp src/ui/TimelineTrack.cpp)
 target_include_directories(test_playback_page PRIVATE src)
 target_link_libraries(test_playback_page PRIVATE reolink_core Qt6::Quick Qt6::QuickControls2 Qt6::Test)
 target_compile_definitions(test_playback_page PRIVATE RL_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
 add_test(NAME test_playback_page COMMAND test_playback_page)
 set_tests_properties(test_playback_page PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# Video in a window without a graphics card: right way up, right place, colours.
+qt_add_executable(test_software_picture tests/test_software_picture.cpp src/ui/SoftwarePicture.cpp)
+target_include_directories(test_software_picture PRIVATE src)
+target_link_libraries(test_software_picture PRIVATE reolink_core Qt6::Quick Qt6::Test)
+add_test(NAME test_software_picture COMMAND test_software_picture)
+set_tests_properties(test_software_picture PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
 # The stream settings' choices: the web interface's range as the native table.
 qt_add_executable(test_stream_table tests/test_stream_table.cpp)
 target_link_libraries(test_stream_table PRIVATE Qt6::Qml Qt6::Test)

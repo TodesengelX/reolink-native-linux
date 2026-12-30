@@ -34,7 +34,7 @@ Rectangle {
 
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "🔔"; font.pixelSize: 22 }
+            Text { text: "🔔"; color: Theme.text; font.pixelSize: 22 }
             ColumnLayout {
                 spacing: 0
                 Text { text: qsTr("Someone's at the door"); color: Theme.text; font.pixelSize: 15; font.bold: true }

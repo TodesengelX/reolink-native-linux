@@ -16,6 +16,10 @@ import ReolinkApp.Core
 AppDialog {
     id: dlg
     closePolicy: Popup.NoAutoClose
+    // While its Cancel or Skip button is there.
+    keyCloses: step === "name" ? !busy
+             : !pairing && ["intro", "on", "enter", "scan"].indexOf(step) >= 0
+    closeAction: () => dlg.finish()
     width: 500
 
     property int row: -1

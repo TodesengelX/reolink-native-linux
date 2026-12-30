@@ -752,6 +752,18 @@ private slots:
         QVERIFY(find("osd") && find("osd")->getCommand == 44 && find("osd")->setCommand == 45);
     }
 
+    // A lens on a channel of its own, on a camera added on port 9000 (#93).
+    void encodeCfgMainStream()
+    {
+        const QByteArray enc("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<body>\n<Compression version=\"1.1\">\n"
+                             "<channelId>1</channelId>\n<mainStream>\n<width>3840</width>\n<height>2160</height>\n"
+                             "</mainStream>\n</Compression>\n</body>\n");
+        QVERIFY(encodeCfgHasMain(enc, 1));
+        QVERIFY(!encodeCfgHasMain(enc, 0)); // another channel's answer
+        QVERIFY(!encodeCfgHasMain(QByteArray(enc).replace("3840", "0"), 1));
+        QVERIFY(!encodeCfgHasMain({}, 1));  // refused
+    }
+
     void encodeCfgFollowsTheSdk()
     {
         const QByteArray xml = R"(<?xml version="1.0" encoding="UTF-8" ?>

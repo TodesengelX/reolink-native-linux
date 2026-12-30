@@ -590,7 +590,7 @@
 <context>
     <name>AiSummaryDialog</name>
     <message>
-        <location filename="../src/ui/qml/dialogs/AiSummaryDialog.qml" line="68"/>
+        <location filename="../src/ui/qml/dialogs/AiSummaryDialog.qml" line="69"/>
         <source>Smart Security Summary</source>
         <translation>Умная сводка безопасности</translation>
     </message>
@@ -730,328 +730,328 @@
 <context>
     <name>AlarmScheduleDialog</name>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="108"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="110"/>
         <source>Any Motion</source>
         <translation>Любое движение</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="108"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="108"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="112"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="127"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="110"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="110"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="114"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="129"/>
         <source>Others</source>
         <translation>Прочее</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="109"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="118"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="111"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="120"/>
         <source>Person</source>
         <translation>Человек</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="110"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="112"/>
         <source>Vehicle</source>
         <translation>Транспорт</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="110"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="119"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="112"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="121"/>
         <source>Non-motorized Vehicles</source>
         <translation>Немоторный транспорт</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="111"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="111"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="113"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="113"/>
         <source>Animal</source>
         <translation>Животное</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="111"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="113"/>
         <source>Face</source>
         <translation>Лицо</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="112"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="114"/>
         <source>Package</source>
         <translation>Посылка</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="112"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="114"/>
         <source>Ring</source>
         <translation>Звонок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="113"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="115"/>
         <source>Line Crossing Alert</source>
         <translation>Пересечение линии</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="113"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="115"/>
         <source>Zone Intrusion Alert</source>
         <translation>Вторжение в зону</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="114"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="116"/>
         <source>Zone Loitering Alert</source>
         <translation>Задержка в зоне</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="114"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="116"/>
         <source>Forgotten Object</source>
         <translation>Оставленный предмет</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="115"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="117"/>
         <source>Object Removal</source>
         <translation>Пропажа предмета</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="115"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="117"/>
         <source>Zone Crowding</source>
         <translation>Скопление людей</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="116"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="118"/>
         <source>Crying Sound</source>
         <translation>Детский плач</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="116"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="118"/>
         <source>Sound</source>
         <translation>Звук</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="116"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="118"/>
         <source>Out of View Event</source>
         <translation>Выход из поля зрения</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="117"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="119"/>
         <source>Tamper Alert</source>
         <translation>Тревога саботажа</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="117"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="119"/>
         <source>Visitor Message</source>
         <translation>Сообщение посетителя</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="117"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="119"/>
         <source>Unlock</source>
         <translation>Открытие замка</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="118"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="126"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="120"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="128"/>
         <source>Motor Vehicles</source>
         <translation>Автотранспорт</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="129"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="131"/>
         <source>Sun</source>
         <translation>Вс</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="129"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="131"/>
         <source>Mon</source>
         <translation>Пн</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="129"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="131"/>
         <source>Tue</source>
         <translation>Вт</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="129"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="131"/>
         <source>Wed</source>
         <translation>Ср</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="130"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="132"/>
         <source>Thu</source>
         <translation>Чт</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="130"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="132"/>
         <source>Fri</source>
         <translation>Пт</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="130"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="132"/>
         <source>Sat</source>
         <translation>Сб</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="362"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="364"/>
         <source>Select Device</source>
         <translation>Выберите устройство</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="362"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="364"/>
         <source>Schedule</source>
         <translation>Расписание</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="427"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="429"/>
         <source>Delete Recipient?</source>
         <translation>Удалить получателя?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="428"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="430"/>
         <source>Delete this schedule?</source>
         <translation>Удалить это расписание?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="429"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="431"/>
         <source>Erase all</source>
         <translation>Стереть всё</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="458"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="460"/>
         <source>On</source>
         <translation>Вкл.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="458"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="460"/>
         <source>Off</source>
         <translation>Выкл.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="470"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="472"/>
         <source>No hours picked: the camera won&apos;t record continuously at all.</source>
         <translation>Часы не выбраны: камера вообще не будет вести непрерывную запись.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="471"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="473"/>
         <source>Off: the camera records around the clock. Switch it on to record only at the hours you pick.</source>
         <translation>Выкл.: камера записывает круглосуточно. Включите, чтобы записывать только в выбранные часы.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="472"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="474"/>
         <source>Off: no hours are scheduled, so the camera won&apos;t record this way. Save to apply, or switch it on to pick hours.</source>
         <translation>Выкл.: часы не запланированы, поэтому камера так записывать не будет. Сохраните, чтобы применить, или включите, чтобы выбрать часы.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="483"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="485"/>
         <source>Event Triggered</source>
         <translation>По событию</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="484"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="486"/>
         <source>Continuous (Within Schedule)</source>
         <translation>Непрерывно (по расписанию)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="506"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="508"/>
         <source>Detection Type</source>
         <translation>Тип обнаружения</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="548"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="550"/>
         <source>⚠ No detection type selected. Pick at least one above, then Save turns on.</source>
         <translation>⚠ Тип обнаружения не выбран. Выберите хотя бы один выше — тогда можно будет сохранить.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="618"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="620"/>
         <source>Swipe to cancel the selected time</source>
         <translation>Проведите, чтобы снять выбор времени</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="619"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="621"/>
         <source>Swipe to select the time</source>
         <translation>Проведите, чтобы выбрать время</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="620"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="622"/>
         <source>Click hours or drag over them to choose when events are recorded.</source>
         <translation>Щёлкайте по часам или проведите по ним, чтобы выбрать, когда записывать события.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="621"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="623"/>
         <source>Click hours or drag over them to choose when to record nonstop.</source>
         <translation>Щёлкайте по часам или проведите по ним, чтобы выбрать время непрерывной записи.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="630"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="632"/>
         <source>Paint</source>
         <translation>Выделить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="632"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="634"/>
         <source>Alarm</source>
         <translation>Тревога</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="635"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="637"/>
         <source>Timer</source>
         <translation>Таймер</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="638"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="640"/>
         <source>Erase</source>
         <translation>Стереть</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="640"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="642"/>
         <source>Erase All</source>
         <translation>Стереть всё</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="640"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="642"/>
         <source>Select All</source>
         <translation>Выбрать всё</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="650"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="652"/>
         <source>Select a detection type to save</source>
         <translation>Выберите тип обнаружения, чтобы сохранить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="652"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="688"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="725"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="738"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="654"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="690"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="727"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="740"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="654"/>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="726"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="656"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="728"/>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="666"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="668"/>
         <source>Where should this schedule apply?</source>
         <translation>Где применить это расписание?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="670"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="672"/>
         <source>Save Settings to This Camera</source>
         <translation>Сохранить для этой камеры</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="671"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="673"/>
         <source>Only this camera gets the new schedule.</source>
         <translation>Новое расписание получит только эта камера.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="678"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="680"/>
         <source>Save Settings to All Cameras</source>
         <translation>Сохранить для всех камер</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="679"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="681"/>
         <source>Also copy it to your other cameras. You can untick any on the next step.</source>
         <translation>Скопировать и на другие камеры. На следующем шаге можно снять отметку с любой.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="696"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="698"/>
         <source>Copy this schedule and its detection types to other cameras.</source>
         <translation>Скопировать это расписание и типы обнаружения на другие камеры.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="720"/>
+        <location filename="../src/ui/qml/dialogs/AlarmScheduleDialog.qml" line="722"/>
         <source>No available alarm type.</source>
         <translation>Нет доступных типов тревоги.</translation>
     </message>
@@ -1182,7 +1182,7 @@
     <message>
         <location filename="../src/ui/qml/pages/settings/AlertSampleDetailDialog.qml" line="273"/>
         <location filename="../src/ui/qml/pages/settings/AlertSampleDetailDialog.qml" line="324"/>
-        <location filename="../src/ui/qml/pages/settings/AlertSampleDetailDialog.qml" line="339"/>
+        <location filename="../src/ui/qml/pages/settings/AlertSampleDetailDialog.qml" line="340"/>
         <source>Next</source>
         <translation>Далее</translation>
     </message>
@@ -1255,7 +1255,7 @@
         <translation>Отмечено именно то, о чём тревога? Выберите %1. Событие исчезнет из раздела %2.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/AlertSampleDetailDialog.qml" line="339"/>
+        <location filename="../src/ui/qml/pages/settings/AlertSampleDetailDialog.qml" line="340"/>
         <source>Got It</source>
         <translation>Понятно</translation>
     </message>
@@ -1366,7 +1366,7 @@
     </message>
     <message>
         <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="333"/>
-        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="525"/>
+        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="530"/>
         <source>Type</source>
         <translation>Тип</translation>
     </message>
@@ -1377,7 +1377,7 @@
     </message>
     <message>
         <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="338"/>
-        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="525"/>
+        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="530"/>
         <source>Device</source>
         <translation>Устройство</translation>
     </message>
@@ -1454,22 +1454,22 @@
         <translation>Подтвердить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="529"/>
+        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="534"/>
         <source>Choose All</source>
         <translation>Выбрать все</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="554"/>
+        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="559"/>
         <source>Reset</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="567"/>
+        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="572"/>
         <source>Done</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="587"/>
+        <location filename="../src/ui/qml/pages/settings/AlertSampleLibraryDialog.qml" line="592"/>
         <source>All sample events reviewed</source>
         <translation>Все примеры событий просмотрены</translation>
     </message>
@@ -2676,138 +2676,138 @@
 <context>
     <name>BatteryPackPairDialog</name>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="94"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="98"/>
         <source>Pairing failed. Please try again.</source>
         <translation>Не удалось выполнить сопряжение. Попробуйте ещё раз.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="104"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="108"/>
         <source>Operation failed. Please try again later.</source>
         <translation>Операция не выполнена. Повторите попытку позже.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="109"/>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="143"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="113"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="147"/>
         <source>Battery Pack Pairing</source>
         <translation>Сопряжение аккумуляторного блока</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="144"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="148"/>
         <source>Pair a battery pack to see how full it is.</source>
         <translation>Подключите аккумуляторный блок, чтобы видеть его заряд.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="146"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="150"/>
         <source>Turn on Battery Pack</source>
         <translation>Включите аккумуляторный блок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="147"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="151"/>
         <source>Hold the battery pack&apos;s switch for 3 seconds to turn it on.</source>
         <translation>Удерживайте кнопку аккумуляторного блока 3 секунды, чтобы включить его.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="148"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="152"/>
         <source>Enter Pairing Mode</source>
         <translation>Войдите в режим сопряжения</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="149"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="153"/>
         <source>Press the switch three times in a row to start pairing.</source>
         <translation>Нажмите кнопку три раза подряд, чтобы начать сопряжение.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="159"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="163"/>
         <source>The search failed. Is your network working?</source>
         <translation>Поиск не удался. Работает ли ваша сеть?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="160"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="164"/>
         <source>The search didn&apos;t start. Click the button to try again.</source>
         <translation>Поиск не запустился. Нажмите кнопку, чтобы повторить.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="165"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="169"/>
         <source>Retry</source>
         <translation>Повторить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="171"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="175"/>
         <source>Searching...</source>
         <translation>Поиск…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="174"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="178"/>
         <source>Which battery pack do you want to pair?</source>
         <translation>Какой аккумуляторный блок подключить?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="182"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="186"/>
         <source>Pairing...</source>
         <translation>Сопряжение…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="182"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="186"/>
         <source>Pair</source>
         <translation>Сопрячь</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="195"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="199"/>
         <source>With the battery pack on, press its switch three times. It&apos;s then ready to pair.</source>
         <translation>При включённом аккумуляторном блоке трижды нажмите его кнопку. После этого он готов к сопряжению.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="200"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="204"/>
         <source>Pairing Complete</source>
         <translation>Сопряжение выполнено</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="205"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="209"/>
         <source>Checking battery pack version...</source>
         <translation>Проверка версии аккумуляторного блока…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="225"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="229"/>
         <source>Name Your Battery Pack</source>
         <translation>Назовите аккумуляторный блок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="229"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="233"/>
         <source>What should this battery pack be called?</source>
         <translation>Как назвать этот аккумуляторный блок?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="237"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="241"/>
         <source>1 to 31 characters: English letters, digits, spaces and [] {} - = + only.</source>
         <translation>От 1 до 31 символа: только английские буквы, цифры, пробелы и [] {} - = +.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="247"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="251"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="254"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="258"/>
         <source>Skip</source>
         <translation>Пропустить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="263"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="267"/>
         <source>Go to Pairing</source>
         <translation>К сопряжению</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="264"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="268"/>
         <source>Continue</source>
         <translation>Продолжить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="265"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="269"/>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="265"/>
+        <location filename="../src/ui/qml/dialogs/BatteryPackPairDialog.qml" line="269"/>
         <source>Next</source>
         <translation>Далее</translation>
     </message>
@@ -3842,195 +3842,195 @@
 <context>
     <name>ChimePairDialog</name>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="84"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="86"/>
         <source>Can&apos;t be blank</source>
         <translation>Не может быть пустым</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="86"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="88"/>
         <source>No space at the start or end, and no two spaces in a row.</source>
         <translation>Без пробелов в начале и в конце и без двух пробелов подряд.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="87"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="89"/>
         <source>Please enter valid characters.</source>
         <translation>Введите допустимые символы.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="88"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="90"/>
         <source>At most %1 characters</source>
         <translation>Не больше %1 символов</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="123"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="125"/>
         <source>Pairing failed. Please try again.</source>
         <translation>Не удалось выполнить сопряжение. Попробуйте ещё раз.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="127"/>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="158"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="129"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="160"/>
         <source>Operation failed. Please try again.</source>
         <translation>Операция не выполнена. Попробуйте ещё раз.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="163"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="165"/>
         <source>Chime Connection</source>
         <translation>Подключение звонка</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="179"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="181"/>
         <source>Which chime do you want to pair?</source>
         <translation>Какой звонок подключить?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="181"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="183"/>
         <source>%1 Chime (Hardware V2)</source>
         <translation>Звонок %1 (аппаратная версия V2)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="182"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="184"/>
         <source>%1 Chime (Hardware V2.1)</source>
         <translation>Звонок %1 (аппаратная версия V2.1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="183"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="185"/>
         <source>%1 Chime Plus</source>
         <translation>%1 Chime Plus</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="193"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="195"/>
         <source>Plug Chime into socket.</source>
         <translation>Включите звонок в розетку.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="194"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="196"/>
         <source>Hold the setting button on the %1 until pairing starts.</source>
         <translation>Удерживайте кнопку настройки на %1, пока не начнётся сопряжение.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="194"/>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="225"/>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="268"/>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="287"/>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="287"/>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="288"/>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="299"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="196"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="227"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="270"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="289"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="289"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="290"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="301"/>
         <source>Chime</source>
         <translation>Звонок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="198"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="200"/>
         <source>Hold the setting button on one chime at a time, not on several.</source>
         <translation>Удерживайте кнопку настройки только на одном звонке за раз.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="209"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="211"/>
         <source>The search didn&apos;t start because someone else is using the doorbell.</source>
         <translation>Поиск не начался: дверным звонком сейчас управляет кто-то другой.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="210"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="212"/>
         <source>Nothing found. Check your network, the %1 and the chime.</source>
         <translation>Ничего не найдено. Проверьте сеть, %1 и звонок.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="210"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="212"/>
         <source>Doorbell</source>
         <translation>Дверной звонок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="211"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="213"/>
         <source>The search didn&apos;t start. Click the button to try again.</source>
         <translation>Поиск не запустился. Нажмите кнопку, чтобы повторить.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="216"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="218"/>
         <source>Retry</source>
         <translation>Повторить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="222"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="224"/>
         <source>Searching…</source>
         <translation>Поиск…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="225"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="227"/>
         <source>Which %1 should ring for this doorbell?</source>
         <translation>Какой %1 должен звонить от этой кнопки?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="234"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="236"/>
         <source>Pairing</source>
         <translation>Сопряжение</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="234"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="236"/>
         <source>Pair</source>
         <translation>Сопрячь</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="248"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="250"/>
         <source>Pairing… The chime goes &quot;didi&quot; when it&apos;s done.</source>
         <translation>Сопряжение… Когда всё будет готово, звонок издаст «ди-ди».</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="252"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="254"/>
         <source>I heard the sound</source>
         <translation>Я слышу сигнал</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="256"/>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="327"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="258"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="329"/>
         <source>No &quot;didi&quot; from the chime?</source>
         <translation>Звонок не издал «ди-ди»?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="260"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="262"/>
         <source>Try the following steps:</source>
         <translation>Попробуйте следующее:</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="261"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="263"/>
         <source>The chime should be no more than 10m from the doorbell.</source>
         <translation>Расстояние от звонка до дверной кнопки: не больше 10 м.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="262"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="264"/>
         <source>The doorbell and the chime both need power and a network connection.</source>
         <translation>И дверной звонок, и домашний должны быть включены и подключены к сети.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="263"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="265"/>
         <source>To start pairing, hold the chime&apos;s setting button once more.</source>
         <translation>Чтобы начать сопряжение, ещё раз удерживайте кнопку настройки на звонке.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="267"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="269"/>
         <source>Pairing succeeded</source>
         <translation>Сопряжение выполнено</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="268"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="270"/>
         <source>Press the doorbell. The %1 should ring or blink.</source>
         <translation>Нажмите дверную кнопку. %1 должен зазвонить или мигнуть.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="276"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="278"/>
         <source>Upgrading...</source>
         <translation>Обновление…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="277"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="279"/>
         <source>Failed</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="277"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="279"/>
         <source>Done</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="287"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="289"/>
         <source>The %1 needs newer firmware.
 The update takes 2 to 3 minutes.
 Don&apos;t unplug the %2 until it&apos;s done.</source>
@@ -4039,48 +4039,48 @@ Don&apos;t unplug the %2 until it&apos;s done.</source>
 Не отключайте %2 от питания, пока оно идёт.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="288"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="290"/>
         <source>Add %1 once more in the settings.</source>
         <translation>Добавьте %1 в настройках ещё раз.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="298"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="300"/>
         <source>Device added</source>
         <translation>Устройство добавлено</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="299"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="301"/>
         <source>Name %1</source>
         <translation>Название: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="303"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="305"/>
         <source>Enter Name</source>
         <translation>Введите название</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="311"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="313"/>
         <source>1 to 31 characters: English letters, digits, spaces and [] {} () - = + only.</source>
         <translation>От 1 до 31 символа: только английские буквы, цифры, пробелы и [] {} () - = +.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="321"/>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="341"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="323"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="343"/>
         <source>Finish</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="321"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="323"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="341"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="343"/>
         <source>re-pair</source>
         <translation>сопрячь заново</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="341"/>
+        <location filename="../src/ui/qml/dialogs/ChimePairDialog.qml" line="343"/>
         <source>Next</source>
         <translation>Далее</translation>
     </message>
@@ -4616,7 +4616,7 @@ Don&apos;t unplug the %2 until it&apos;s done.</source>
     </message>
     <message>
         <location filename="../src/ui/qml/dialogs/DataMigrateDialog.qml" line="358"/>
-        <location filename="../src/ui/qml/dialogs/DataMigrateDialog.qml" line="465"/>
+        <location filename="../src/ui/qml/dialogs/DataMigrateDialog.qml" line="467"/>
         <source>Got It</source>
         <translation>Понятно</translation>
     </message>
@@ -4681,12 +4681,12 @@ Don&apos;t unplug the %2 until it&apos;s done.</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DataMigrateDialog.qml" line="457"/>
+        <location filename="../src/ui/qml/dialogs/DataMigrateDialog.qml" line="459"/>
         <source>The new Hub must be empty, but it already has devices.</source>
         <translation>Новый хаб должен быть пустым, но на нём уже есть устройства.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DataMigrateDialog.qml" line="458"/>
+        <location filename="../src/ui/qml/dialogs/DataMigrateDialog.qml" line="460"/>
         <source>This Hub can&apos;t hand over its devices, and there is no other Hub that can.</source>
         <translation>Этот хаб не может передать свои устройства, и другого подходящего нет.</translation>
     </message>
@@ -5353,18 +5353,18 @@ Don&apos;t unplug the %2 until it&apos;s done.</source>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/settings/DetectionSection.qml" line="358"/>
-        <source>Uses the email account set up on the device.</source>
-        <translation>Используется учётная запись e-mail, настроенная на устройстве.</translation>
+        <source>Uses the email account set up under Notifications → Email.</source>
+        <translation>Использует почту, настроенную в разделе «Уведомления» → «Email».</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/settings/DetectionSection.qml" line="362"/>
+        <source>Uses the FTP server set up under Notifications → FTP.</source>
+        <translation>Использует FTP-сервер, настроенный в разделе «Уведомления» → «FTP».</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/settings/DetectionSection.qml" line="362"/>
         <source>Upload to FTP</source>
         <translation>Загрузка на FTP</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/qml/pages/settings/DetectionSection.qml" line="362"/>
-        <source>Uses the FTP server set up on the device.</source>
-        <translation>Используется FTP-сервер, настроенный на устройстве.</translation>
     </message>
 </context>
 <context>
@@ -5450,47 +5450,47 @@ Don&apos;t unplug the %2 until it&apos;s done.</source>
         <translation>Проведите по изображению, чтобы выделить или снять области. Красные зоны игнорируются — движение в них не вызывает тревогу.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="369"/>
+        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="370"/>
         <source>Loading %1…</source>
         <translation>Загрузка: %1…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="370"/>
+        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="371"/>
         <source>Loading camera image…</source>
         <translation>Загрузка изображения с камеры…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="370"/>
+        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="371"/>
         <source>Loading…</source>
         <translation>Загрузка…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="428"/>
+        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="429"/>
         <source>Watch all</source>
         <translation>Следить за всем</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="429"/>
+        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="430"/>
         <source>Ignore all</source>
         <translation>Игнорировать всё</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="430"/>
+        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="431"/>
         <source>Invert</source>
         <translation>Инвертировать</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="437"/>
+        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="438"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="439"/>
+        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="440"/>
         <source>Apply</source>
         <translation>Применить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="440"/>
+        <location filename="../src/ui/qml/dialogs/DetectionZoneDialog.qml" line="441"/>
         <source>Save &amp; Close</source>
         <translation>Сохранить и закрыть</translation>
     </message>
@@ -5870,7 +5870,7 @@ Don&apos;t unplug the %2 until it&apos;s done.</source>
     <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="340"/>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="344"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3366"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3367"/>
         <source>Floodlight</source>
         <translation>Прожектор</translation>
     </message>
@@ -5882,7 +5882,7 @@ Don&apos;t unplug the %2 until it&apos;s done.</source>
     <message>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="339"/>
         <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="345"/>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3366"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3367"/>
         <source>Spotlight</source>
         <translation>Точечный свет</translation>
     </message>
@@ -6675,77 +6675,77 @@ May this account upload files?</source>
         <translation>Форматировать диск</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3252"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3253"/>
         <source>Top left</source>
         <translation>Вверху слева</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3253"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3254"/>
         <source>Top center</source>
         <translation>Вверху по центру</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3254"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3255"/>
         <source>Top right</source>
         <translation>Вверху справа</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3255"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3256"/>
         <source>Bottom left</source>
         <translation>Внизу слева</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3256"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3257"/>
         <source>Bottom center</source>
         <translation>Внизу по центру</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3257"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3258"/>
         <source>Bottom right</source>
         <translation>Внизу справа</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3258"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3259"/>
         <source>Hide</source>
         <translation>Скрыть</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3259"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3260"/>
         <source>Custom (%1)</source>
         <translation>Своё (%1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3298"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3299"/>
         <source>%1 (timestamp)</source>
         <translation>%1 (метка времени)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3298"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3299"/>
         <source>%1 (camera name)</source>
         <translation>%1 (название камеры)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3327"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3328"/>
         <source>Use 1-31 letters, digits, spaces or [ ] { } = + ( ) -, with no leading, trailing or double spaces.</source>
         <translation>От 1 до 31 символа: буквы, цифры, пробелы или [ ] { } = + ( ) -, без пробелов в начале, в конце и двойных пробелов.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3392"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3393"/>
         <source>Enter a time as HH:MM, for example 06:30.</source>
         <translation>Введите время в формате ЧЧ:ММ, например 06:30.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3409"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3410"/>
         <source>50 Hz</source>
         <translation>50 Гц</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3410"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3411"/>
         <source>60 Hz</source>
         <translation>60 Гц</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3412"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3413"/>
         <source>Other</source>
         <translation>Прочее</translation>
     </message>
@@ -6770,32 +6770,32 @@ May this account upload files?</source>
         <translation>Отключить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3141"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3142"/>
         <source>No preview: this camera&apos;s live picture isn&apos;t available over RTSP.</source>
         <translation>Нет предпросмотра: изображение этой камеры недоступно по RTSP.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3143"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3144"/>
         <source>Connecting…</source>
         <translation>Подключение…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3154"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3155"/>
         <source>Stream URLs have no device settings.</source>
         <translation>У потоков по URL нет настроек устройства.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3155"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3156"/>
         <source>Add a camera or NVR to see its settings.</source>
         <translation>Добавьте камеру или NVR, чтобы открыть настройки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3411"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3412"/>
         <source>Off</source>
         <translation>Выкл.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3224"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3225"/>
         <source>%1 kbps</source>
         <translation>%1 кбит/с</translation>
     </message>
@@ -6815,22 +6815,22 @@ May this account upload files?</source>
         <translation>Перезагрузить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3214"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3215"/>
         <source>Restart the device?</source>
         <translation>Перезагрузить устройство?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3215"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3216"/>
         <source>A new resolution or video format needs a restart of the device. Go ahead?</source>
         <translation>Чтобы сменить разрешение или формат видео, устройство нужно перезапустить. Продолжить?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3216"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3217"/>
         <source>Continue</source>
         <translation>Продолжить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3224"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3225"/>
         <source>%1 Mbps</source>
         <translation>%1 Мбит/с</translation>
     </message>
@@ -6845,22 +6845,22 @@ May this account upload files?</source>
         <translation>Email</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3453"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3454"/>
         <source>1 camera</source>
         <translation>1 камера</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3453"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3454"/>
         <source>%1 cameras</source>
         <translation>Камер: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3460"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3461"/>
         <source>%1 TB</source>
         <translation>%1 ТБ</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3460"/>
+        <location filename="../src/ui/qml/pages/DeviceSettingsPage.qml" line="3461"/>
         <source>%1 GB</source>
         <translation>%1 ГБ</translation>
     </message>
@@ -7667,42 +7667,42 @@ May this account upload files?</source>
 <context>
     <name>EventClipPlayer</name>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="342"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="343"/>
         <source>The recording didn&apos;t load. Try once more.</source>
         <translation>Запись не загрузилась. Попробуйте ещё раз.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="347"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="348"/>
         <source>Retry</source>
         <translation>Повторить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="381"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="382"/>
         <source>Stop</source>
         <translation>Стоп</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="381"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="382"/>
         <source>Play</source>
         <translation>Воспроизвести</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="421"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="424"/>
         <source>Sound on</source>
         <translation>Звук вкл.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="421"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="424"/>
         <source>Sound off</source>
         <translation>Звук выкл.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="426"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="429"/>
         <source>Fluent</source>
         <translation>Плавное</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="426"/>
+        <location filename="../src/ui/qml/dialogs/EventClipPlayer.qml" line="429"/>
         <source>Clear</source>
         <translation>Чёткое</translation>
     </message>
@@ -7851,72 +7851,72 @@ May this account upload files?</source>
         <translation>События с нескольких камер</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="990"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="991"/>
         <source>No more files available</source>
         <translation>Больше файлов нет</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1003"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1004"/>
         <source>Failed to load. Click to try again.</source>
         <translation>Не удалось загрузить. Нажмите, чтобы повторить.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1024"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1025"/>
         <source>Event Not Found</source>
         <translation>Событие не найдено</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1024"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1025"/>
         <source>No Events</source>
         <translation>Нет событий</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1031"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1032"/>
         <source>Nothing matches these filters</source>
         <translation>Ничего не подходит под эти фильтры</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1038"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1039"/>
         <source>Reset Filters</source>
         <translation>Сбросить фильтры</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1064"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1065"/>
         <source>New events · click to load</source>
         <translation>Новые события · нажмите, чтобы загрузить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1135"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1136"/>
         <source>Event player</source>
         <translation>Проигрыватель событий</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1158"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1159"/>
         <source>‹ Newer</source>
         <translation>‹ Новее</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1164"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1165"/>
         <source>Older ›</source>
         <translation>Старше ›</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1170"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1171"/>
         <source>Open in Playback</source>
         <translation>Открыть в архиве</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1176"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1177"/>
         <source>Pop out</source>
         <translation>В отдельном окне</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1206"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1207"/>
         <source>Select an event to play it here.</source>
         <translation>Выберите событие, чтобы воспроизвести его здесь.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1213"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="1214"/>
         <source>↑ / ↓ next event  ·  Space play / stop  ·  ← / → 5 s  ·  Enter open in Playback</source>
         <translation>↑ / ↓ следующее событие  ·  Пробел воспроизведение / стоп  ·  ← / → 5 с  ·  Enter открыть в архиве</translation>
     </message>
@@ -7977,27 +7977,27 @@ May this account upload files?</source>
         <translation>Это событие откроется в архиве.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="876"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="877"/>
         <source>From %1</source>
         <translation>От %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="877"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="878"/>
         <source>Recording deleted</source>
         <translation>Запись удалена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="878"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="879"/>
         <source>No recording</source>
         <translation>Нет записи</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="945"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="946"/>
         <source>Play ›</source>
         <translation>Смотреть ›</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/EventsPage.qml" line="946"/>
+        <location filename="../src/ui/qml/pages/EventsPage.qml" line="947"/>
         <source>View ›</source>
         <translation>Смотреть ›</translation>
     </message>
@@ -9335,66 +9335,86 @@ Don&apos;t cut the power until it&apos;s done.</source>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="66"/>
+        <source>Finding devices</source>
+        <translation>Поиск устройств</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="67"/>
+        <source>Other networks to scan</source>
+        <translation>Другие сети для поиска</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="69"/>
+        <source>For cameras on a different subnet from this computer. Separate several with commas.</source>
+        <translation>Для камер в другой подсети, чем этот компьютер. Несколько подсетей разделяйте запятыми.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="70"/>
+        <source>Not saved. Enter private subnets such as 192.168.20, separated by commas.</source>
+        <translation>Не сохранено. Введите частные подсети, например 192.168.20, через запятую.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="81"/>
         <source>Troubleshooting</source>
         <translation>Устранение неполадок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="67"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="82"/>
         <source>What Reolink Client has been doing, for a bug report. Passwords are removed.</source>
         <translation>Что делал Reolink Client — для отчёта об ошибке. Пароли удаляются.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="68"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="83"/>
         <source>Log</source>
         <translation>Журнал</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="69"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="84"/>
         <source>The latest lines, updating as they come in.</source>
         <translation>Последние строки, обновляются по мере поступления.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="70"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="85"/>
         <source>Show log</source>
         <translation>Показать журнал</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="72"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="87"/>
         <source>Detailed logging</source>
         <translation>Подробный журнал</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="73"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="88"/>
         <source>Also logs every command sent to your devices. Turn on while reproducing a problem; it makes the log much longer.</source>
         <translation>Записывает также каждую команду, отправленную устройствам. Включайте, пока воспроизводите проблему: журнал станет намного длиннее.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="76"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="91"/>
         <source>Log files</source>
         <translation>Файлы журнала</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="77"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="92"/>
         <source>This run and the one before, in %1</source>
         <translation>Текущий и предыдущий запуск, в %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="79"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="94"/>
         <source>Open folder</source>
         <translation>Открыть папку</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="83"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="98"/>
         <source>About</source>
         <translation>О программе</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="84"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="99"/>
         <source>Version</source>
         <translation>Версия</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="84"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="99"/>
         <source>Reolink Client %1</source>
         <translation>Reolink Client %1</translation>
     </message>
@@ -10072,12 +10092,12 @@ A battery camera goes back to its old Wi-Fi by itself in about 3 minutes.</sourc
 <context>
     <name>LensPicture</name>
     <message>
-        <location filename="../src/ui/qml/components/LensPicture.qml" line="54"/>
+        <location filename="../src/ui/qml/components/LensPicture.qml" line="55"/>
         <source>Loading…</source>
         <translation>Загрузка…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LensPicture.qml" line="54"/>
+        <location filename="../src/ui/qml/components/LensPicture.qml" line="55"/>
         <source>Loading camera image…</source>
         <translation>Загрузка изображения с камеры…</translation>
     </message>
@@ -11190,380 +11210,380 @@ A battery camera goes back to its old Wi-Fi by itself in about 3 minutes.</sourc
 <context>
     <name>LivePane</name>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1500"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1502"/>
         <source>Battery camera, asleep to save its battery</source>
         <translation>Аккумуляторная камера (спящий режим для экономии заряда)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1507"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1509"/>
         <source>Click to view</source>
         <translation>Нажмите для просмотра</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1565"/>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1630"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1567"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1632"/>
         <source>Reconnecting…</source>
         <translation>Переподключение…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1629"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1631"/>
         <source>No camera</source>
         <translation>Нет камеры</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1270"/>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1631"/>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1634"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1272"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1633"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1636"/>
         <source>Connecting…</source>
         <translation>Подключение…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1270"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1272"/>
         <source>No video</source>
         <translation>Нет видео</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1371"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1373"/>
         <source>PTZ controls this picture</source>
         <translation>PTZ управляет этим изображением</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1371"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1373"/>
         <source>Use PTZ here</source>
         <translation>Управлять PTZ здесь</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1427"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1429"/>
         <source>This device has no video. Open its settings to manage it.</source>
         <translation>У этого устройства нет видео. Откройте его настройки, чтобы управлять им.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1459"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1461"/>
         <source>Privacy Mode</source>
         <translation>Режим приватности</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1467"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1469"/>
         <source>Disable</source>
         <translation>Отключить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1475"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1477"/>
         <source>Only the device&apos;s owner can turn this off.</source>
         <translation>Выключить это может только владелец устройства.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1536"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1538"/>
         <source>You&apos;ve watched %1 for %2 min. To save its battery, the picture stops in %3s.</source>
         <translation>Вы смотрите %1 уже %2 мин. Чтобы сберечь заряд, показ остановится через %3 с.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1540"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1542"/>
         <source>Continue viewing</source>
         <translation>Продолжить просмотр</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1583"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1585"/>
         <source>Login rejected</source>
         <translation>Вход отклонён</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1586"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1588"/>
         <source>Camera not reachable</source>
         <translation>Камера недоступна</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1588"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1590"/>
         <source>Video stopped arriving</source>
         <translation>Видео перестало поступать</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1591"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1593"/>
         <source>This stream can&apos;t be played</source>
         <translation>Этот поток невозможно воспроизвести</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1592"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1594"/>
         <source>Stream interrupted</source>
         <translation>Поток прерван</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1635"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1637"/>
         <source>Stopped</source>
         <translation>Остановлено</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1641"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1643"/>
         <source>%1 · retrying automatically</source>
         <translation>%1 · автоматический повтор</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1791"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1793"/>
         <source>The Bullet Camera was moved, so tracking may miss. Run auto-calibration once more.</source>
         <translation>Цилиндрическую камеру сдвинули, и сопровождение может ошибаться. Запустите автокалибровку ещё раз.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1846"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1848"/>
         <source>Pinpoint failed: %1</source>
         <translation>Ошибка наведения: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1967"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1969"/>
         <source>Operation failed</source>
         <translation>Операция не выполнена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2079"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2081"/>
         <source>Pinpoint · click %1 to aim %2 there · click %2 to centre it · Esc to leave</source>
         <translation>Наведение · щёлкните в %1, чтобы навести туда %2 · щёлкните в %2, чтобы отцентрировать · Esc — выход</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2082"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2084"/>
         <source>Pinpoint · click to aim %1 there · Esc to leave</source>
         <translation>Наведение · щёлкните, чтобы навести туда %1 · Esc — выход</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2083"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2085"/>
         <source>Pinpoint · click to centre %1 · Esc to leave</source>
         <translation>Наведение · щёлкните, чтобы отцентрировать %1 · Esc — выход</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2281"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2283"/>
         <source>3D · click to centre · drag a box to zoom · double-click to zoom in · Esc to leave</source>
         <translation>3D · клик — центрировать · рамка — приблизить · двойной клик — зум · Esc — выход</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2430"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2432"/>
         <source>Patrol must be on for this schedule to do anything.</source>
         <translation>Расписание действует, только если патруль включён.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2431"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2433"/>
         <source>Patrol Schedule</source>
         <translation>Расписание патруля</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2437"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2439"/>
         <source>Schedule</source>
         <translation>Расписание</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2458"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2460"/>
         <source>Open the live picture first.</source>
         <translation>Сначала откройте просмотр.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2464"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2466"/>
         <source>Operation failed.</source>
         <translation>Операция не выполнена.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2594"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2596"/>
         <source>PTZ — %1</source>
         <translation>PTZ — %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2703"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2705"/>
         <source>Switch to Fluent (SD)</source>
         <translation>Переключить на SD (низкое качество)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2703"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2705"/>
         <source>Switch to Clear (HD)</source>
         <translation>Переключить на HD (высокое качество)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2716"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2718"/>
         <source>Lens layout</source>
         <translation>Раскладка объективов</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2721"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2723"/>
         <source>Picture in picture</source>
         <translation>Картинка в картинке</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2726"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2728"/>
         <source>Side by side</source>
         <translation>Рядом</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2731"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2733"/>
         <source>Separate panes</source>
         <translation>Отдельные панели</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2739"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2741"/>
         <source>Swap lenses</source>
         <translation>Поменять объективы</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2748"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2750"/>
         <source>Save snapshot</source>
         <translation>Сохранить снимок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2754"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2756"/>
         <source>Stop recording</source>
         <translation>Остановить запись</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2754"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2756"/>
         <source>Record video</source>
         <translation>Записать видео</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2762"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2764"/>
         <source>Listen</source>
         <translation>Включить звук</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2764"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2766"/>
         <source>No audio on this camera&apos;s stream — enable Audio in its Encoding settings</source>
         <translation>В потоке этой камеры нет звука — включите «Звук» в настройках кодирования</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2765"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2767"/>
         <source>Mute</source>
         <translation>Выключить звук</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2770"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2772"/>
         <source>Reset zoom</source>
         <translation>Сбросить масштаб</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2770"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2772"/>
         <source>Digital zoom (scroll to adjust)</source>
         <translation>Цифровой зум (колёсико мыши)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2775"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2777"/>
         <source>PTZ controls</source>
         <translation>Управление PTZ</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2780"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2782"/>
         <source>Leave pinpoint</source>
         <translation>Выйти из наведения</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2781"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2783"/>
         <source>Pinpoint: click %1 to aim %2</source>
         <translation>Наведение: щёлкните в %1, чтобы навести %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2790"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2792"/>
         <source>Starting two-way talk…</source>
         <translation>Запуск двусторонней связи…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2791"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2793"/>
         <source>Talking — click to stop</source>
         <translation>Идёт разговор — нажмите, чтобы завершить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2792"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2794"/>
         <source>Two-way talk: %1</source>
         <translation>Двусторонняя связь: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2793"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2795"/>
         <source>Two-way talk</source>
         <translation>Двусторонняя связь</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2809"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2811"/>
         <source>Unmute microphone</source>
         <translation>Включить микрофон</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2809"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2811"/>
         <source>Mute microphone</source>
         <translation>Выключить микрофон</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2819"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2821"/>
         <source>Change your voice</source>
         <translation>Изменить голос</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2823"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2825"/>
         <source>My own voice</source>
         <translation>Мой голос</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2824"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2826"/>
         <source>Deep</source>
         <translation>Низкий</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2826"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2828"/>
         <source>Squeaky</source>
         <translation>Писклявый</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2827"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2829"/>
         <source>Walkie-talkie</source>
         <translation>Рация</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2828"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2830"/>
         <source>Cave</source>
         <translation>Пещера</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2825"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2827"/>
         <source>Robot</source>
         <translation>Робот</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2833"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2835"/>
         <source>Sound siren</source>
         <translation>Включить сирену</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2841"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2843"/>
         <source>Turn floodlight off</source>
         <translation>Выключить прожектор</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2841"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2843"/>
         <source>Turn floodlight on</source>
         <translation>Включить прожектор</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2843"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2845"/>
         <source>Turn spotlight off</source>
         <translation>Выключить точечный свет</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2843"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2845"/>
         <source>Turn spotlight on</source>
         <translation>Включить точечный свет</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2844"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2846"/>
         <source>Turn light off</source>
         <translation>Выключить подсветку</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2844"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2846"/>
         <source>Turn light on</source>
         <translation>Включить подсветку</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2850"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2852"/>
         <source>Pop out to a window</source>
         <translation>Открыть в отдельном окне</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2855"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2857"/>
         <source>Restore grid</source>
         <translation>Вернуть сетку</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2855"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2857"/>
         <source>Maximize</source>
         <translation>Развернуть</translation>
     </message>
@@ -11701,7 +11721,7 @@ A battery camera goes back to its old Wi-Fi by itself in about 3 minutes.</sourc
     </message>
     <message>
         <location filename="../src/ui/qml/Main.qml" line="455"/>
-        <location filename="../src/ui/qml/Main.qml" line="821"/>
+        <location filename="../src/ui/qml/Main.qml" line="826"/>
         <source>Operation failed.</source>
         <translation>Операция не выполнена.</translation>
     </message>
@@ -11732,19 +11752,19 @@ A battery camera goes back to its old Wi-Fi by itself in about 3 minutes.</sourc
     </message>
     <message>
         <location filename="../src/ui/qml/Main.qml" line="569"/>
-        <location filename="../src/ui/qml/Main.qml" line="807"/>
+        <location filename="../src/ui/qml/Main.qml" line="812"/>
         <source>Floodlight</source>
         <translation>Прожектор</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/Main.qml" line="570"/>
-        <location filename="../src/ui/qml/Main.qml" line="808"/>
+        <location filename="../src/ui/qml/Main.qml" line="813"/>
         <source>Spotlight</source>
         <translation>Точечный свет</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/Main.qml" line="570"/>
-        <location filename="../src/ui/qml/Main.qml" line="808"/>
+        <location filename="../src/ui/qml/Main.qml" line="813"/>
         <source>Light</source>
         <translation>Подсветка</translation>
     </message>
@@ -11856,87 +11876,87 @@ A battery camera goes back to its old Wi-Fi by itself in about 3 minutes.</sourc
         <translation>Удалить NVR</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="760"/>
+        <location filename="../src/ui/qml/Main.qml" line="765"/>
         <source>Exit full screen</source>
         <translation>Выйти из полноэкранного режима</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="775"/>
+        <location filename="../src/ui/qml/Main.qml" line="780"/>
         <source>Some features are turned off on this NVR</source>
         <translation>На этом NVR отключены некоторые функции</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="777"/>
+        <location filename="../src/ui/qml/Main.qml" line="782"/>
         <source>On the NVR&apos;s own screen, open Settings → Network → Advanced → Server Settings (called Port Settings on some firmware).</source>
         <translation>На экране самого NVR откройте Настройки → Сеть → Дополнительно → Настройки сервера (в некоторых прошивках — Настройки портов).</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="778"/>
+        <location filename="../src/ui/qml/Main.qml" line="783"/>
         <source>Turn on HTTPS and RTSP, then save.</source>
         <translation>Включите HTTPS и RTSP, затем сохраните настройки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="779"/>
+        <location filename="../src/ui/qml/Main.qml" line="784"/>
         <source>Back here, right-click the NVR, choose Remove NVR, then add it again with the + button so it connects over HTTPS.</source>
         <translation>Затем здесь нажмите на NVR правой кнопкой, выберите «Удалить NVR» и добавьте его заново кнопкой «+», чтобы подключение шло по HTTPS.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="784"/>
+        <location filename="../src/ui/qml/Main.qml" line="789"/>
         <source>Passwords can&apos;t be saved</source>
         <translation>Не удаётся сохранить пароли</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="786"/>
+        <location filename="../src/ui/qml/Main.qml" line="791"/>
         <source>Make sure a keyring service is running and unlocked: GNOME Keyring on most desktops, or KDE Wallet on KDE Plasma (turn it on in System Settings → KDE Wallet).</source>
         <translation>Убедитесь, что служба связки ключей запущена и разблокирована: GNOME Keyring в большинстве сред или Бумажник KDE (KWallet) в KDE Plasma (включается в Параметрах системы → Бумажник KDE).</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="787"/>
+        <location filename="../src/ui/qml/Main.qml" line="792"/>
         <source>Restart Reolink Client, then right-click each device and choose Update credentials… to save its password again.</source>
         <translation>Перезапустите Reolink Client, затем нажмите правой кнопкой на каждое устройство и выберите «Учётные данные…», чтобы заново сохранить пароль.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="793"/>
+        <location filename="../src/ui/qml/Main.qml" line="798"/>
         <source>Reolink Client stores device passwords in your system keyring, and the keyring isn&apos;t working (%1). Devices work for now, but you&apos;ll have to enter their passwords again after a restart.</source>
         <translation>Reolink Client хранит пароли устройств в системной связке ключей, но она сейчас недоступна (%1). Устройства пока работают, однако после перезапуска программы пароли придётся ввести заново.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="797"/>
+        <location filename="../src/ui/qml/Main.qml" line="802"/>
         <source>%1 has its HTTPS and/or RTSP ports turned off, so PTZ controls and audio won&apos;t work for its cameras. Live view and playback still work.</source>
         <translation>На %1 отключены порты HTTPS и/или RTSP, поэтому управление PTZ и звук для его камер работать не будут. Просмотр камер и архива остаётся доступным.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="800"/>
+        <location filename="../src/ui/qml/Main.qml" line="805"/>
         <source>Snapshot saved</source>
         <translation>Снимок сохранён</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="801"/>
+        <location filename="../src/ui/qml/Main.qml" line="806"/>
         <source>Snapshot failed: %1</source>
         <translation>Ошибка снимка: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="804"/>
+        <location filename="../src/ui/qml/Main.qml" line="809"/>
         <source>Siren triggered</source>
         <translation>Сирена включена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="804"/>
+        <location filename="../src/ui/qml/Main.qml" line="809"/>
         <source>Siren failed: %1</source>
         <translation>Ошибка сирены: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="809"/>
+        <location filename="../src/ui/qml/Main.qml" line="814"/>
         <source>%1 toggled</source>
         <translation>%1: переключено</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="810"/>
+        <location filename="../src/ui/qml/Main.qml" line="815"/>
         <source>%1 failed: %2</source>
         <translation>%1 — ошибка: %2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="820"/>
+        <location filename="../src/ui/qml/Main.qml" line="825"/>
         <source>Operation failed: %1</source>
         <translation>Операция не выполнена: %1</translation>
     </message>
@@ -14226,13 +14246,13 @@ Start now?</source>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1510"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3482"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3485"/>
         <source>Fast forward %1</source>
         <translation>Вперёд на %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1510"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3460"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3463"/>
         <source>Rewind %1</source>
         <translation>Назад на %1</translation>
     </message>
@@ -14253,7 +14273,7 @@ Start now?</source>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1680"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3109"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3112"/>
         <source>No recording available</source>
         <translation>Запись недоступна</translation>
     </message>
@@ -14264,13 +14284,13 @@ Start now?</source>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1854"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3923"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3926"/>
         <source>Both lenses</source>
         <translation>Оба объектива</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="1925"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3879"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3882"/>
         <source>HD</source>
         <translation>HD</translation>
     </message>
@@ -14291,7 +14311,7 @@ Start now?</source>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="2014"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3645"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3648"/>
         <source>Deleting…</source>
         <translation>Удаление…</translation>
     </message>
@@ -14455,380 +14475,380 @@ Start now?</source>
         <translation>Выберите дату</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3001"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3052"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3004"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3055"/>
         <source>Nothing was recorded in this time.</source>
         <translation>За это время ничего не записано.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3008"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3011"/>
         <source>Switch</source>
         <translation>Переключить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3026"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3029"/>
         <source>No footage at this time</source>
         <translation>На это время записей нет</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3053"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3056"/>
         <source>Failed to load.</source>
         <translation>Не удалось загрузить.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3054"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3057"/>
         <source>Loading stream...</source>
         <translation>Загрузка потока…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3063"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3066"/>
         <source>Retry</source>
         <translation>Повторить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3120"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3123"/>
         <source>Showing the snapshot taken at the event</source>
         <translation>Показан снимок, сделанный в момент события</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3135"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3138"/>
         <source>✓ Saved</source>
         <translation>✓ Сохранено</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3136"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3139"/>
         <source>◉ Save snapshot</source>
         <translation>◉ Сохранить снимок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3146"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3149"/>
         <source>Snapshot saved: %1</source>
         <translation>Снимок сохранён: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3147"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3150"/>
         <source>Couldn&apos;t save the snapshot</source>
         <translation>Не удалось сохранить снимок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3186"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3189"/>
         <source>Click a recording on the timeline to play</source>
         <translation>Кликните по шкале времени для воспроизведения записи</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3404"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3407"/>
         <source>Clip %1 – %2  ·  %3   (drag across the timeline, or drag an edge)</source>
         <translation>Клип %1 – %2  ·  %3   (выделите область на шкале или потяните за край)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3407"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3410"/>
         <source>Drag across the timeline to pick the clip</source>
         <translation>Проведите по шкале времени, чтобы выбрать фрагмент</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3409"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3412"/>
         <source>Save to: %1</source>
         <translation>Сохранить в: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3414"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3417"/>
         <source>Save clip</source>
         <translation>Сохранить клип</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3421"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3424"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3458"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3461"/>
         <source>Previous event</source>
         <translation>Предыдущее событие</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3471"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3474"/>
         <source>Pause</source>
         <translation>Пауза</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3471"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3474"/>
         <source>Play</source>
         <translation>Воспроизвести</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3484"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3487"/>
         <source>Next event</source>
         <translation>Следующее событие</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3486"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3489"/>
         <source>Stop</source>
         <translation>Стоп</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3492"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3495"/>
         <source>Sound (from the maximized camera, else the top-left one)</source>
         <translation>Звук (с развёрнутой камеры, иначе с верхней левой)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3493"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3496"/>
         <source>Sound</source>
         <translation>Звук</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3495"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3498"/>
         <source>This recording has no audio</source>
         <translation>В этой записи нет звука</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3496"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3499"/>
         <source>Mute</source>
         <translation>Без звука</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3504"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3507"/>
         <source>Playback speed</source>
         <translation>Скорость воспроизведения</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3505"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3508"/>
         <source>Playback speed (sound only at 1×)</source>
         <translation>Скорость воспроизведения (звук только при 1×)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3529"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3532"/>
         <source>Save snapshot</source>
         <translation>Сохранить снимок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3555"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3558"/>
         <source>Snapshot saved</source>
         <translation>Снимок сохранён</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3556"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3559"/>
         <source>Failed to snapshot.</source>
         <translation>Не удалось сделать снимок.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3562"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3565"/>
         <source>Stop recording</source>
         <translation>Остановить запись</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3562"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3565"/>
         <source>Record video</source>
         <translation>Записать видео</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3568"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3571"/>
         <source>Go back to 1x speed to record.</source>
         <translation>Чтобы записывать, вернитесь к скорости 1x.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3569"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3572"/>
         <source>Record failed.</source>
         <translation>Ошибка записи.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3574"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3577"/>
         <source>The video is saved on this computer.</source>
         <translation>Видео сохранено на этом компьютере.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3575"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3578"/>
         <source>Recording failed: %1</source>
         <translation>Ошибка записи: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3584"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3587"/>
         <source>Motion Track</source>
         <translation>Траектория движения</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3645"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3648"/>
         <source>Delete</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3661"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3675"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3664"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3678"/>
         <source>microSD Card</source>
         <translation>Карта microSD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3661"/>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3673"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3664"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3676"/>
         <source>Home Hub</source>
         <translation>Home Hub</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3671"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3674"/>
         <source>Which storage to look at.</source>
         <translation>Какой накопитель показывать.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3688"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3691"/>
         <source>Modes</source>
         <translation>Режимы</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3704"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3707"/>
         <source>Drag: On</source>
         <translation>Перетаскивание: вкл.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3704"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3707"/>
         <source>Drag: Off</source>
         <translation>Перетаскивание: выкл.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3708"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3711"/>
         <source>Drag to turn the view, wheel to zoom, double-click to reset</source>
         <translation>Перетаскивайте для поворота вида, колесо — масштаб, двойной щелчок — сброс</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3719"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3722"/>
         <source>Auto Framing: On</source>
         <translation>Автокадрирование: вкл.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3719"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3722"/>
         <source>Auto Framing: Off</source>
         <translation>Автокадрирование: выкл.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3739"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3742"/>
         <source>Event Type ▴</source>
         <translation>Тип события ▴</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3739"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3742"/>
         <source>Event Type (filtered) ▴</source>
         <translation>Тип события (фильтр) ▴</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3778"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3781"/>
         <source>Event Type</source>
         <translation>Тип события</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3781"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3784"/>
         <source>Select All</source>
         <translation>Выбрать всё</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3789"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3792"/>
         <source>Remove All</source>
         <translation>Удалить все</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3798"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3801"/>
         <source>No detections this day.</source>
         <translation>В этот день обнаружений нет.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3934"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3937"/>
         <source>Show one lens at a time</source>
         <translation>Показывать по одному объективу</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3934"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3937"/>
         <source>Show both lenses side by side</source>
         <translation>Показывать оба объектива рядом</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3965"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3968"/>
         <source>Switch to %1</source>
         <translation>Переключиться на %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3976"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3979"/>
         <source>Showing %1</source>
         <translation>Показано: %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="4029"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="4032"/>
         <source>Timeline</source>
         <translation>Шкала времени</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="4029"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="4032"/>
         <source>List</source>
         <translation>Список</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3610"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3613"/>
         <source>Exporting %1%  ✕</source>
         <translation>Экспорт: %1%  ✕</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3611"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3614"/>
         <source>Export clip</source>
         <translation>Экспорт клипа</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3622"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3625"/>
         <source>15 seconds</source>
         <translation>15 секунд</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3623"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3626"/>
         <source>30 seconds</source>
         <translation>30 секунд</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3624"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3627"/>
         <source>1 minute</source>
         <translation>1 минута</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3625"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3628"/>
         <source>2 minutes</source>
         <translation>2 минуты</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3626"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3629"/>
         <source>5 minutes</source>
         <translation>5 минут</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3627"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3630"/>
         <source>10 minutes</source>
         <translation>10 минут</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3629"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3632"/>
         <source>Select range…</source>
         <translation>Выбрать интервал…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3631"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3634"/>
         <source>Save to: %1…</source>
         <translation>Сохранить в: %1…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3879"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3882"/>
         <source>SD</source>
         <translation>SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3890"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3893"/>
         <source>This camera plays back in SD only</source>
         <translation>Архив этой камеры доступен только в SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3891"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3894"/>
         <source>This camera plays camera 2 back in SD only</source>
         <translation>Архив камеры 2 этого устройства доступен только в SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3892"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3895"/>
         <source>Switch to SD (light scrubbing)</source>
         <translation>Переключить на SD (быстрая перемотка)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3893"/>
+        <location filename="../src/ui/qml/pages/PlaybackPage.qml" line="3896"/>
         <source>Switch to HD (full resolution)</source>
         <translation>Переключить на HD (полное разрешение)</translation>
     </message>
@@ -14836,57 +14856,57 @@ Start now?</source>
 <context>
     <name>PlaybackPane</name>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="442"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="443"/>
         <source>No camera</source>
         <translation>Нет камеры</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="443"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="444"/>
         <source>The SD recording isn&apos;t ready yet. Maximize the camera to play it in HD.</source>
         <translation>Запись в SD ещё не готова. Разверните камеру, чтобы воспроизвести её в HD.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="444"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="445"/>
         <source>Connecting…</source>
         <translation>Подключение…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="447"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="448"/>
         <source>No footage at this time</source>
         <translation>Нет записи за это время</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="448"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="449"/>
         <source>Ready</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="530"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="531"/>
         <source>HD</source>
         <translation>HD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="530"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="531"/>
         <source>SD</source>
         <translation>SD</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="548"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="549"/>
         <source>Switch to SD (light scrubbing)</source>
         <translation>Переключить на SD (быстрая перемотка)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="549"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="550"/>
         <source>Switch to HD (full resolution)</source>
         <translation>Переключить на HD (полное разрешение)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="694"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="695"/>
         <source>Switch to camera 1 (lens 1)</source>
         <translation>Переключиться на камеру 1 (объектив 1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="694"/>
+        <location filename="../src/ui/qml/components/PlaybackPane.qml" line="695"/>
         <source>Switch to camera 2 (lens 2)</source>
         <translation>Переключиться на камеру 2 (объектив 2)</translation>
     </message>
@@ -14958,22 +14978,22 @@ Start now?</source>
 <context>
     <name>PoppedWindow</name>
     <message>
-        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="300"/>
+        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="301"/>
         <source>Connecting…</source>
         <translation>Подключение…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="329"/>
+        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="330"/>
         <source>Privacy Mode</source>
         <translation>Режим приватности</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="339"/>
+        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="340"/>
         <source>Disable</source>
         <translation>Отключить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="347"/>
+        <location filename="../src/ui/qml/components/PoppedWindow.qml" line="348"/>
         <source>Only the device&apos;s owner can turn this off.</source>
         <translation>Выключить это может только владелец устройства.</translation>
     </message>
@@ -15625,88 +15645,88 @@ Start now?</source>
         <translation>Режим фокусировки</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="115"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="117"/>
         <source>Minimum focus area reached.</source>
         <translation>Достигнута минимальная область фокусировки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="122"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="124"/>
         <source>Maximum focus area reached.</source>
         <translation>Достигнута максимальная область фокусировки.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="138"/>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="160"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="140"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="162"/>
         <source>Operation failed.</source>
         <translation>Операция не выполнена.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="230"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="232"/>
         <source>Global Focus</source>
         <translation>Общая фокусировка</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="231"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="233"/>
         <source>Keeps the whole picture as sharp as possible.</source>
         <translation>Держит весь кадр как можно более резким.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="235"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="237"/>
         <source>Center Focus</source>
         <translation>Фокусировка по центру</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="236"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="238"/>
         <source>Keeps the middle of the picture sharp.</source>
         <translation>Держит в резкости середину кадра.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="240"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="242"/>
         <source>Area Focus</source>
         <translation>Фокусировка по области</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="241"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="243"/>
         <source>Keeps the part you choose sharp.</source>
         <translation>Держит в резкости выбранную часть.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="249"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="251"/>
         <source>Focus Area</source>
         <translation>Область фокусировки</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="251"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="253"/>
         <source>Drag the box to move it, or its edges to resize it.</source>
         <translation>Перетащите рамку, чтобы передвинуть её, или края, чтобы изменить размер.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="280"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="282"/>
         <source>No picture</source>
         <translation>Нет изображения</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="381"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="383"/>
         <source>You changed something. Save it?</source>
         <translation>Вы что-то изменили. Сохранить?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="410"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="412"/>
         <source>Saving…</source>
         <translation>Сохранение…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="415"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="417"/>
         <source>Don&apos;t save</source>
         <translation>Не сохранять</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="415"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="417"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="420"/>
+        <location filename="../src/ui/qml/dialogs/PtzFocusAreaDialog.qml" line="422"/>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
@@ -16976,29 +16996,29 @@ If something happens, it raises an alarm and follows. Once it loses sight of it,
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2107"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2109"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2123"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2125"/>
         <source>no reply</source>
         <translation>нет ответа</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2112"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2128"/>
         <source>device error %1</source>
         <translation>ошибка устройства %1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2127"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2143"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="129"/>
         <source>device refused (status %1)</source>
         <translation>устройство отклонило запрос (статус %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2128"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2144"/>
         <source>no answer over the native protocol</source>
         <translation>нет ответа по собственному протоколу</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2137"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2153"/>
         <source>device not ready</source>
         <translation>устройство не готово</translation>
     </message>
@@ -18373,115 +18393,115 @@ If something happens, it raises an alarm and follows. Once it loses sight of it,
 <context>
     <name>SceneScheduleEntryDialog</name>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="42"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="44"/>
         <source>Add Schedule</source>
         <translation>Добавить расписание</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="42"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="44"/>
         <source>Edit Schedule</source>
         <translation>Изменить расписание</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="70"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="72"/>
         <source>Not saved: leave 10 minutes or more between two times.</source>
         <translation>Не сохранено: оставьте между временами хотя бы 10 минут.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="71"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="73"/>
         <source>Not saved: move the time by 10 minutes or more.</source>
         <translation>Не сохранено: сдвиньте время хотя бы на 10 минут.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="72"/>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="73"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="74"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="75"/>
         <source>Not saved: another schedule already covers part of this time.</source>
         <translation>Не сохранено: часть этого времени уже занята другим расписанием.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="79"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="81"/>
         <source>This replaces the schedule you have now. Go ahead?</source>
         <translation>Это заменит нынешнее расписание. Продолжить?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="81"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="83"/>
         <source>Confirm</source>
         <translation>Подтвердить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="86"/>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="101"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="88"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="113"/>
         <source>Saved. Click &quot;Schedule&quot; to turn it on.</source>
         <translation>Сохранено. Нажмите «Расписание», чтобы включить его.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="99"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="111"/>
         <source>Deleted successfully.</source>
         <translation>Успешно удалено.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="110"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="122"/>
         <source>Scenes</source>
         <translation>Сценарии</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="126"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="138"/>
         <source>Start Time</source>
         <translation>Время начала</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="133"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="145"/>
         <source>End Time</source>
         <translation>Время окончания</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="136"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="148"/>
         <source>Next Day</source>
         <translation>Следующий день</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="142"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="154"/>
         <source>Repeat</source>
         <translation>Повтор</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="144"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="156"/>
         <source>Daily</source>
         <translation>Ежедневно</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="146"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="158"/>
         <source>Weekly</source>
         <translation>Еженедельно</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="173"/>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="179"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="185"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="191"/>
         <source>Delete</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="177"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="189"/>
         <source>Delete This Schedule?</source>
         <translation>Удалить это расписание?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="188"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="200"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="192"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="94"/>
         <source>If you leave now, your changes are lost.</source>
         <translation>Если выйти сейчас, изменения пропадут.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="194"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="96"/>
         <source>Quit</source>
         <translation>Выйти</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="202"/>
+        <location filename="../src/ui/qml/pages/settings/SceneScheduleEntryDialog.qml" line="205"/>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
@@ -18528,8 +18548,8 @@ If something happens, it raises an alarm and follows. Once it loses sight of it,
     </message>
     <message>
         <location filename="../src/ui/qml/dialogs/ShortcutsDialog.qml" line="21"/>
-        <source>Close the window</source>
-        <translation>Закрыть окно</translation>
+        <source>Close the open dialog, or else the window</source>
+        <translation>Закрыть открытый диалог, а если его нет — окно</translation>
     </message>
     <message>
         <location filename="../src/ui/qml/dialogs/ShortcutsDialog.qml" line="22"/>
@@ -20954,62 +20974,62 @@ To change a hard drive, turn the device off first.</source>
         <translation>Всё, что меньше первой рамки или больше второй, не учитывается.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="445"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="446"/>
         <source>Loading %1…</source>
         <translation>Загрузка: %1…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="446"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="447"/>
         <source>Loading…</source>
         <translation>Загрузка…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="446"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="447"/>
         <source>Loading camera image…</source>
         <translation>Загрузка изображения с камеры…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="470"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="471"/>
         <source>Min</source>
         <translation>Мин.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="470"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="471"/>
         <source>Max</source>
         <translation>Макс.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="533"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="534"/>
         <source>Remove minimum</source>
         <translation>Убрать минимум</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="533"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="534"/>
         <source>Add minimum</source>
         <translation>Добавить минимум</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="539"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="540"/>
         <source>Remove maximum</source>
         <translation>Убрать максимум</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="539"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="540"/>
         <source>Add maximum</source>
         <translation>Добавить максимум</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="548"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="549"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="550"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="551"/>
         <source>Apply</source>
         <translation>Применить</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="551"/>
+        <location filename="../src/ui/qml/dialogs/TargetSizeDialog.qml" line="552"/>
         <source>Save &amp; Close</source>
         <translation>Сохранить и закрыть</translation>
     </message>
@@ -21017,7 +21037,7 @@ To change a hard drive, turn the device off first.</source>
 <context>
     <name>TextRow</name>
     <message>
-        <location filename="../src/ui/qml/pages/settings/TextRow.qml" line="72"/>
+        <location filename="../src/ui/qml/pages/settings/TextRow.qml" line="73"/>
         <source>Press Enter or leave the field to save</source>
         <translation>Нажмите Enter или покиньте поле, чтобы сохранить</translation>
     </message>
@@ -23896,155 +23916,155 @@ To change a hard drive, turn the device off first.</source>
 <context>
     <name>WiredChimeDialog</name>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="37"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="38"/>
         <source>None</source>
         <translation>Нет</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="37"/>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="154"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="38"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="155"/>
         <source>Mechanical Chime</source>
         <translation>Механический звонок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="37"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="38"/>
         <source>Digital Chime 1</source>
         <translation>Цифровой звонок 1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="37"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="38"/>
         <source>Digital Chime 2</source>
         <translation>Цифровой звонок 2</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="63"/>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="74"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="64"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="75"/>
         <source>Operation failed. Please try again.</source>
         <translation>Операция не выполнена. Попробуйте ещё раз.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="69"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="70"/>
         <source>Checked.</source>
         <translation>Проверено.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="85"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="86"/>
         <source>Switch Successful</source>
         <translation>Переключение выполнено</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="90"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="91"/>
         <source>Chime Type</source>
         <translation>Тип звонка</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="90"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="91"/>
         <source>Connect Your Existing Chime</source>
         <translation>Подключите имеющийся звонок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="122"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="123"/>
         <source>Checking your doorbell system...</source>
         <translation>Проверка системы дверного звонка…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="122"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="123"/>
         <source>Loading…</source>
         <translation>Загрузка…</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="146"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="147"/>
         <source>A mechanical chime goes ding-dong, a digital one plays a tune. If yours stays silent on &quot;Digital Chime 1&quot;, use &quot;Digital Chime 2&quot;.</source>
         <translation>Механический звонок делает «динь-дон», цифровой играет мелодию. Если ваш молчит с «Цифровой звонок 1», выберите «Цифровой звонок 2».</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="154"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="155"/>
         <source>Goes &quot;ding-dong&quot;, made by a real striker</source>
         <translation>Делает «динь-дон» настоящим молоточком</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="156"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="157"/>
         <source>Digital Chime</source>
         <translation>Цифровой звонок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="156"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="157"/>
         <source>A tune instead of a bell</source>
         <translation>Мелодия вместо звонка</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="162"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="163"/>
         <source>Should the chime ring for the doorbell?</source>
         <translation>Должен ли звонок звонить от дверной кнопки?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="163"/>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="206"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="164"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="207"/>
         <source>Ring</source>
         <translation>Звонок</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="163"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="164"/>
         <source>The chime rings for the doorbell and also passes power to it.</source>
         <translation>Звонок звонит от кнопки и заодно передаёт ей питание.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="165"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="166"/>
         <source>Power Only</source>
         <translation>Только питание</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="165"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="166"/>
         <source>The chime stays silent and only passes power to the doorbell.</source>
         <translation>Звонок молчит и только передаёт питание на кнопку.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="170"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="171"/>
         <source>Press the doorbell. Did the chime ring as it should?</source>
         <translation>Нажмите дверную кнопку. Звонок прозвучал как надо?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="171"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="172"/>
         <source>Press the doorbell once more. Did the chime ring as it should?</source>
         <translation>Нажмите дверную кнопку ещё раз. Звонок прозвучал как надо?</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="173"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="174"/>
         <source>Chime set up.</source>
         <translation>Звонок настроен.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="174"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="175"/>
         <source>Unable to connect to your chime</source>
         <translation>Не удаётся подключиться к звонку</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="177"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="178"/>
         <source>The %1 Chime needs no wiring. Plug it into any socket and hear the doorbell there.</source>
         <translation>%1 Chime не нужны провода. Включите его в любую розетку, и звонок будет слышен там.</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="186"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="187"/>
         <source>Finish</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="186"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="187"/>
         <source>Close</source>
         <translation>Закрыть</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="194"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="195"/>
         <source>No Sound</source>
         <translation>Нет звука</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="194"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="195"/>
         <source>Still No Sound</source>
         <translation>Звука всё ещё нет</translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="206"/>
+        <location filename="../src/ui/qml/dialogs/WiredChimeDialog.qml" line="207"/>
         <source>Next</source>
         <translation>Далее</translation>
     </message>
@@ -24052,27 +24072,27 @@ To change a hard drive, turn the device off first.</source>
 <context>
     <name>rl::DeviceManager</name>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4635"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4651"/>
         <source>Wide-Angle Image</source>
         <translation>Широкоугольное изображение</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4637"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4653"/>
         <source>Telephoto Image</source>
         <translation>Телефотосъемка</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4639"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4655"/>
         <source>Tracking Image</source>
         <translation>Режим отслеживания</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4640"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4656"/>
         <source>Camera 1</source>
         <translation>Камера 1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4640"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4656"/>
         <source>Camera 2</source>
         <translation>Камера 2</translation>
     </message>
@@ -24087,29 +24107,29 @@ To change a hard drive, turn the device off first.</source>
         <location filename="../src/device/DeviceManager.cpp" line="889"/>
         <location filename="../src/device/DeviceManager.cpp" line="933"/>
         <location filename="../src/device/DeviceManager.cpp" line="967"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1280"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1284"/>
         <source>connecting…</source>
         <translation>подключение…</translation>
     </message>
     <message>
         <location filename="../src/device/DeviceManager.cpp" line="444"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1704"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1720"/>
         <source>unreachable</source>
         <translation>недоступно</translation>
     </message>
     <message>
         <location filename="../src/device/DeviceManager.cpp" line="456"/>
         <location filename="../src/device/DeviceManager.cpp" line="479"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1197"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1472"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1502"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1719"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1201"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1476"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1506"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1735"/>
         <source>online</source>
         <translation>в сети</translation>
     </message>
     <message>
         <location filename="../src/device/DeviceManager.cpp" line="479"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1197"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1201"/>
         <source>offline</source>
         <translation>не в сети</translation>
     </message>
@@ -24119,50 +24139,50 @@ To change a hard drive, turn the device off first.</source>
         <translation>устройство не ответило как камера или NVR Reolink</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1394"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1408"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1398"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1412"/>
         <source>can&apos;t read the saved password — keyring unavailable</source>
         <translation>не удалось прочитать сохранённый пароль — связка ключей недоступна</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1531"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1535"/>
         <source>Channel %1</source>
         <translation>Канал %1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1564"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1568"/>
         <source>NVR reports no connected cameras</source>
         <translation>NVR сообщает об отсутствии подключённых камер</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2463"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2479"/>
         <source>not available without the device&apos;s HTTP API</source>
         <translation>недоступно без HTTP API устройства</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2464"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2688"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2695"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2768"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2480"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2704"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2711"/>
         <location filename="../src/device/DeviceManager.cpp" line="2784"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2798"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2925"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2927"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2956"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2963"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2965"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3007"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3009"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3320"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3322"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3651"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3892"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3982"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4509"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4564"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4768"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4862"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4995"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2800"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2814"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2941"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2943"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2972"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2979"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2981"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3023"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3025"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3336"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3338"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3667"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3908"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3998"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4525"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4580"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4784"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4878"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5011"/>
         <location filename="../src/device/DeviceManagerMotionTrack.cpp" line="67"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="555"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="596"/>
@@ -24170,13 +24190,13 @@ To change a hard drive, turn the device off first.</source>
         <translation>устройство не готово</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2635"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2651"/>
         <source>couldn&apos;t read the lens position</source>
         <translation>не удалось считать положение объектива</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2701"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2787"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2717"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2803"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="167"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="256"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="348"/>
@@ -24185,126 +24205,126 @@ To change a hard drive, turn the device off first.</source>
         <translation>не удалось подключиться к собственному порту устройства</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3699"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3715"/>
         <source>couldn&apos;t open a Baichuan session</source>
         <translation>не удалось открыть сессию Baichuan</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2700"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2786"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2716"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2802"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="309"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="598"/>
         <source>device refused (status %1)</source>
         <translation>устройство отклонило запрос (код %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1381"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1417"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1385"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1421"/>
         <source>waiting for the keyring…</source>
         <translation>ожидание связки ключей…</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1572"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1749"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1576"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1765"/>
         <source>no saved password found in the keyring — re-enter it with Update credentials</source>
         <translation>в связке ключей нет сохранённого пароля — введите его снова через «Учётные данные»</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2824"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2840"/>
         <source>snapshot failed</source>
         <translation>не удалось сделать снимок</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2979"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2981"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2995"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2997"/>
         <source>this camera has one lens</source>
         <translation>у этой камеры один объектив</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3081"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3097"/>
         <source>couldn&apos;t connect to the Baichuan device</source>
         <translation>не удалось подключиться к устройству по протоколу Baichuan</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3140"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3156"/>
         <source>camera returned no recording search handle (status %1)</source>
         <translation>камера не вернула дескриптор поиска записей (код %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3146"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3162"/>
         <source>recording search failed</source>
         <translation>ошибка поиска записей</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3425"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3441"/>
         <source>search failed</source>
         <translation>ошибка поиска</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3786"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3802"/>
         <source>the device refused the event search (status %1)</source>
         <translation>устройство отклонило поиск событий (код %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3897"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3913"/>
         <source>no recordings on this device</source>
         <translation>на этом устройстве нет записей</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3930"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3946"/>
         <source>no clip available for this moment</source>
         <translation>для этого момента нет доступного клипа</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3944"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3960"/>
         <source>clip download failed</source>
         <translation>не удалось скачать клип</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3947"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3963"/>
         <source>clip request failed</source>
         <translation>ошибка запроса клипа</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3975"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3991"/>
         <source>nothing to export</source>
         <translation>нечего экспортировать</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4022"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4038"/>
         <source>can&apos;t write to %1</source>
         <translation>нет прав на запись в %1</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4074"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4090"/>
         <source>Camera %1: %2</source>
         <translation>Камера %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4083"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4099"/>
         <source>export cancelled</source>
         <translation>экспорт отменён</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4542"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4558"/>
         <source>settings fetch failed</source>
         <translation>не удалось получить настройки</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4568"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4772"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4867"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4999"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5039"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5121"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5173"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5219"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5359"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5503"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5543"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5859"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5984"/>
-        <location filename="../src/device/DeviceManager.cpp" line="6029"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4584"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4788"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4883"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5015"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5055"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5137"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5189"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5235"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5375"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5519"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5559"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5875"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6000"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6045"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="56"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="125"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="61"/>
@@ -24315,71 +24335,71 @@ To change a hard drive, turn the device off first.</source>
         <translation>требуется учётная запись администратора</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4575"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4813"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4914"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4591"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4829"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4930"/>
         <source>failed</source>
         <translation>ошибка</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4776"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4792"/>
         <source>visible light not supported</source>
         <translation>подсветка видимым светом не поддерживается</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4802"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4818"/>
         <source>light state unavailable</source>
         <translation>состояние подсветки недоступно</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4822"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4871"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4838"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4887"/>
         <source>light not supported</source>
         <translation>подсветка не поддерживается</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4878"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4894"/>
         <source>brightness must not be negative</source>
         <translation>яркость не может быть отрицательной</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4917"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4933"/>
         <source>brightness control not supported</source>
         <translation>регулировка яркости не поддерживается</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5508"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5524"/>
         <source>invalid detection area</source>
         <translation>недопустимая зона обнаружения</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5923"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5939"/>
         <source>the camera isn&apos;t answering; it may be restarting. Try again in a minute</source>
         <translation>камера не отвечает; возможно, она перезапускается. Повторите попытку через минуту</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5927"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5943"/>
         <source>Unavailable while High Frame Rate is active.</source>
         <translation>Недоступно, пока включена высокая частота кадров.</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5952"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5968"/>
         <source>the camera didn&apos;t keep the new setting</source>
         <translation>камера не сохранила новую настройку</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="6623"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6639"/>
         <source>Couldn&apos;t read the file.</source>
         <translation>Не удалось прочитать файл.</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="6627"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6643"/>
         <source>The file is too large.</source>
         <translation>Файл слишком большой.</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4844"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5021"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4860"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5037"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="88"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="136"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="54"/>
@@ -24396,39 +24416,39 @@ To change a hard drive, turn the device off first.</source>
         <translation>не удалось подключиться к устройству</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4843"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5022"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4859"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5038"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="141"/>
         <source>the device refused the change (%1)</source>
         <translation>устройство отклонило изменение (%1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5046"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5062"/>
         <source>no audio to play</source>
         <translation>нет звука для воспроизведения</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5115"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5131"/>
         <source>device not found</source>
         <translation>устройство не найдено</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5159"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5175"/>
         <source>no session</source>
         <translation>нет сеанса</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5159"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5175"/>
         <source>device rejected the change (status %1)</source>
         <translation>устройство отклонило изменение (статус %1)</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5268"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5284"/>
         <source>factory reset: set the device up again, then update its credentials</source>
         <translation>сброс до заводских настроек: настройте устройство заново, затем обновите учётные данные</translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5375"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5391"/>
         <source>couldn&apos;t reach the device</source>
         <translation>не удалось связаться с устройством</translation>
     </message>

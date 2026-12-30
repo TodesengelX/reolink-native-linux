@@ -14,6 +14,7 @@
 
 #include "core/Log.h"
 #include "media/StreamPlayer.h"
+#include "ui/SoftwarePicture.h"
 
 // When a live pane opens its native (Baichuan) streams, and which lens of a
 // dual-lens camera it steers: the real LivePane.qml
@@ -133,6 +134,7 @@ private slots:
         m_engine = std::make_unique<QQmlEngine>();
         m_engine->addImportPath(m_tmp.path());
         qmlRegisterType<rl::StreamPlayer>("ReolinkApp.Core", 1, 0, "StreamPlayer");
+        qmlRegisterType<rl::SoftwarePicture>("ReolinkApp.Core", 1, 0, "SoftwarePicture");
         qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Devices", m_devices.get());
         qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Logs", rl::LogStore::instance());
     }

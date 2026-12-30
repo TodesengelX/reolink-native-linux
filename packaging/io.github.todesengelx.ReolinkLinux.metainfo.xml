@@ -29,6 +29,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.4.3" date="2026-12-30">
+      <description><p>Find cameras on other networks: Settings can list more subnets for the device scan. Fixes: black video when the app draws without the graphics card, for example in the Flatpak with KDE set to software drawing; blank sound button and event icons on systems with a newer emoji font, such as Fedora; a device on port 9000 that stayed offline after it stopped answering for a while; the second lens of a dual-lens camera added on port 9000; Ctrl+W in dialogs; a crash when quitting during a device scan.</p></description>
+    </release>
     <release version="0.4.2" date="2026-12-27">
       <description><p>Both lenses of a TrackMix added on its own, in Live View, Playback and exports. On a dual-lens camera the PTZ panel has a switch for which lens it moves. Fixes: a camera that stayed black after the app started, until you changed pages; empty resolution, frame rate and bitrate lists on some NVRs, and saved resolutions reported as failed; Ctrl+W in the log, PTZ and pop-out windows.</p></description>
     </release>

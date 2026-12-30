@@ -327,6 +327,7 @@ AppDialog {
         ]
         onAboutToShow: tutorial.step = 0
         closePolicy: Popup.NoAutoClose
+        keyCloses: true
         Text {
             width: parent.width
             wrapMode: Text.WordWrap

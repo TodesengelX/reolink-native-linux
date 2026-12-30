@@ -136,7 +136,7 @@ AppDialog {
                     Text { text: modelData.ssid; color: Theme.text; font.pixelSize: 13; elide: Text.ElideRight
                            Layout.fillWidth: true }
                     Text { text: dlg.freqTitle(modelData.wifiFreq); color: Theme.textMuted; font.pixelSize: 11 }
-                    Text { text: modelData.encrypt === "encrypt" ? "🔒" : ""; font.pixelSize: 11 }
+                    Text { text: modelData.encrypt === "encrypt" ? "🔒" : ""; color: Theme.textMuted; font.pixelSize: 11 }
                     Text { text: dlg.signalBars(modelData.level); color: Theme.textSoft; font.pixelSize: 12 }
                 }
             }

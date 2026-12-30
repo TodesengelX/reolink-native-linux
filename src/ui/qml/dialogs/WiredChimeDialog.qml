@@ -19,6 +19,7 @@ import ReolinkApp.Core
 AppDialog {
     id: dlg
     closePolicy: Popup.NoAutoClose
+    keyCloses: !busy
     width: 520
 
     property int row: -1

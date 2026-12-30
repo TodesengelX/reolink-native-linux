@@ -18,7 +18,7 @@ AppDialog {
             ["Ctrl+B", qsTr("Hide or show the device list")],
             ["F11", qsTr("Fullscreen video")],
             ["Esc", qsTr("Leave fullscreen; close a dialog")],
-            ["Ctrl+W", qsTr("Close the window")],
+            ["Ctrl+W", qsTr("Close the open dialog, or else the window")],
             ["Ctrl+Q", qsTr("Quit")],
             ["F1, Ctrl+/", qsTr("This list")] ] },
         { name: qsTr("Live View"), keys: [

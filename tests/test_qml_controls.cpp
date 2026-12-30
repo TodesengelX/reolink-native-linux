@@ -285,6 +285,99 @@ private slots:
         QCOMPARE(win->property("tries").toInt(), 2);
     }
 
+    // Ctrl+W closes the dialog on top and never the window behind it; one
+    // that is locked or ignores Escape stays, unless it says what to do.
+    void appDialogCtrlW()
+    {
+        QTemporaryDir tmp;
+        QVERIFY(makeModule(tmp, { QStringLiteral("components/ActionButton.qml"),
+                                  QStringLiteral("components/AppDialog.qml"),
+                                  QStringLiteral("components/AppTextField.qml") }));
+        QQmlApplicationEngine engine;
+        engine.addImportPath(tmp.path());
+        engine.loadData(R"(
+            import QtQuick
+            import QtQuick.Controls
+            import ReolinkApp
+            ApplicationWindow {
+                id: win
+                width: 640; height: 480; visible: true
+                property int windowCloses: 0
+                property int rejects: 0
+                property int actions: 0
+                Shortcut { sequences: [StandardKey.Close]; onActivated: win.windowCloses++ }
+                AppDialog {
+                    objectName: "plain"
+                    initialFocus: field
+                    onRejected: win.rejects++
+                    AppTextField { id: field; width: 200 }
+                }
+                AppDialog { objectName: "above"; width: 200 }
+                AppDialog { objectName: "stays"; closePolicy: Popup.NoAutoClose }
+                AppDialog {
+                    id: own
+                    objectName: "own"
+                    closePolicy: Popup.NoAutoClose
+                    keyCloses: true
+                    closeAction: () => { win.actions++; own.close(); }
+                }
+            }
+        )");
+        QCOMPARE(engine.rootObjects().size(), 1);
+        auto *win = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+        QVERIFY(win);
+        win->requestActivate();
+        QVERIFY(QTest::qWaitForWindowExposed(win));
+        const auto open = [&](const char *name) {
+            QObject *d = win->findChild<QObject *>(QLatin1String(name));
+            if (d)
+                QMetaObject::invokeMethod(d, "open");
+            return d && QTest::qWaitFor([&] { return d->property("opened").toBool(); }) ? d : nullptr;
+        };
+        const auto ctrlW = [&] { QTest::keyClick(win, Qt::Key_W, Qt::ControlModifier); };
+        const auto shown = [](QObject *d) { return d->property("visible").toBool(); };
+
+        // The topmost dialog only, then the one under it (with a field in use).
+        QObject *plain = open("plain");
+        QObject *above = open("above");
+        QVERIFY(plain && above);
+        ctrlW();
+        QTRY_VERIFY(!shown(above));
+        QVERIFY(shown(plain));
+        ctrlW();
+        QTRY_VERIFY(!shown(plain));
+        QCOMPARE(win->property("rejects").toInt(), 1);
+
+        plain = open("plain");
+        QVERIFY(plain);
+        plain->setProperty("locked", true);
+        ctrlW();
+        QTest::qWait(50);
+        QVERIFY(shown(plain));
+        plain->setProperty("locked", false);
+        ctrlW();
+        QTRY_VERIFY(!shown(plain));
+
+        QObject *stays = open("stays");
+        QVERIFY(stays);
+        ctrlW();
+        QTest::qWait(50);
+        QVERIFY(shown(stays));
+        QMetaObject::invokeMethod(stays, "close");
+        QTRY_VERIFY(!shown(stays));
+
+        QObject *own = open("own");
+        QVERIFY(own);
+        ctrlW();
+        QTRY_VERIFY(!shown(own));
+        QCOMPARE(win->property("actions").toInt(), 1);
+
+        // Nothing open: the window's own Ctrl+W again.
+        QCOMPARE(win->property("windowCloses").toInt(), 0);
+        ctrlW();
+        QCOMPARE(win->property("windowCloses").toInt(), 1);
+    }
+
     // A pick that asks first: Cancel or Escape puts the dropdown back, and it
     // still follows the saved value afterwards; OK doesn't count as canceled.
     void canceledPickGoesBack()

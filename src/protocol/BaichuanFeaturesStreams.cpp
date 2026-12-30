@@ -81,6 +81,16 @@ QVariantMap parseEncodeCfg(const QByteArray &xml)
     return m;
 }
 
+bool encodeCfgHasMain(const QByteArray &xml, int channel)
+{
+    Node body;
+    if (!parseTree(xml, u"body", &body))
+        return false;
+    const Node *c = body.child(u"Compression");
+    const Node *s = c ? c->child(u"mainStream") : nullptr;
+    return s && c->num(u"channelId", -1) == channel && s->num(u"width") > 0 && s->num(u"height") > 0;
+}
+
 QByteArray buildEncodeCfg(int channel, const QVariantMap &v)
 {
     QByteArray x = "<Compression version=\"1.1\">";

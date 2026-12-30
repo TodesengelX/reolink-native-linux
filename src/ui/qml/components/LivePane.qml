@@ -1049,6 +1049,7 @@ Rectangle {
             clip: true
 
             VideoOutput {
+                SoftwarePicture { anchors.fill: parent }
                 id: video
                 anchors.fill: parent
                 fillMode: VideoOutput.PreserveAspectFit
@@ -1248,6 +1249,7 @@ Rectangle {
         // under a side-by-side picture).
 
         VideoOutput {
+            SoftwarePicture { anchors.fill: parent }
             id: video2
             anchors.fill: parent
             anchors.margins: parent.border.width

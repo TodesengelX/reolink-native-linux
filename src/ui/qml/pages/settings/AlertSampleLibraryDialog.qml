@@ -508,6 +508,11 @@ AppDialog {
             enabled: sheet.opened
             onActivated: sheetDoneBtn.clicked()
         }
+        Shortcut {
+            sequences: [StandardKey.Close]
+            enabled: sheet.opened
+            onActivated: sheet.close()
+        }
         modal: true
         anchors.centerIn: Overlay.overlay
         width: 360
