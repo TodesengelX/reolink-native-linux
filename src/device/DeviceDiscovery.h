@@ -1,5 +1,7 @@
 #pragma once
 
+#include "DeviceDiscoveryDetail.h"
+
 #include <QObject>
 #include <QStringList>
 
@@ -14,6 +16,9 @@ namespace rl {
 // handshake for cameras without HTTP. Container and VM networks are skipped.
 // Cameras on another routed subnet (a separate camera network, say) are found
 // by naming that subnet in extraSubnets.
+// Alongside the /24s, every scan asks for devices by ONVIF multicast and reads
+// the system's ARP cache. Those addresses are checked first, so devices show up
+// early, and the ones outside the /24s are found too (on a /16, say).
 // Results stream in via deviceFound as they're confirmed.
 class DeviceDiscovery : public QObject
 {
@@ -53,9 +58,13 @@ signals:
 private:
     void setScanning(bool s);
     void reportFound(const QString &ip, const QString &info);
+    void probeNext();
+    void probe(const QString &ip);
 
     bool m_scanning = false;
-    int m_pending = 0;          // outstanding probe tasks (GUI thread only)
+    int m_probing = 0;          // probes running (GUI thread only)
+    bool m_asking = false;      // waiting for ONVIF answers
+    detail::ProbeQueue m_queue; // addresses still to check
     QStringList m_found;        // dedupe
     // Set on destruction; the probes, which may outlive this object, stop on it.
     const std::shared_ptr<std::atomic_bool> m_stop = std::make_shared<std::atomic_bool>(false);

@@ -4,11 +4,19 @@
 #include "protocol/ReolinkHttpClient.h"
 #include "protocol/BaichuanSession.h"
 
+#include <QDeadlineTimer>
+#include <QFile>
+#include <QNetworkDatagram>
 #include <QNetworkInterface>
+#include <QPromise>
 #include <QRegularExpression>
 #include <QSettings>
 #include <QTcpSocket>
+#include <QUdpSocket>
+#include <QUuid>
 #include <QtConcurrent/QtConcurrent>
+
+#include <algorithm>
 
 #include <curl/curl.h>
 
@@ -16,6 +24,8 @@ namespace rl {
 
 namespace {
 
+constexpr int kMaxProbes = 64;      // addresses checked at the same time
+constexpr int kOnvifWaitMs = 2500;  // how long devices get to answer the multicast
 constexpr int kPortConnectMs = 500; // per-host TCP connect timeout to :9000
 constexpr int kReolinkPort = 9000;  // Baichuan — a strong Reolink signature
 
@@ -77,7 +87,7 @@ QThreadPool *probePool()
 {
     static QThreadPool *pool = [] {
         auto *p = new QThreadPool;
-        p->setMaxThreadCount(64);
+        p->setMaxThreadCount(kMaxProbes + 1); // and the wait for ONVIF answers
         return p;
     }();
     return pool;
@@ -128,7 +138,136 @@ QStringList subnetPrefixes(const QStringList &extraPrefixes)
     return sorted;
 }
 
+// The interfaces a camera could be on: up, not loopback, not a container or
+// VM bridge, with a private IPv4 address.
+QList<QNetworkInterface> lanInterfaces()
+{
+    QList<QNetworkInterface> out;
+    for (const QNetworkInterface &iface : QNetworkInterface::allInterfaces()) {
+        if (!(iface.flags() & QNetworkInterface::IsUp) ||
+            (iface.flags() & QNetworkInterface::IsLoopBack) || isVirtualInterface(iface.name()))
+            continue;
+        for (const QNetworkAddressEntry &entry : iface.addressEntries()) {
+            const QHostAddress addr = entry.ip();
+            if (addr.protocol() == QAbstractSocket::IPv4Protocol && !addr.isLoopback()
+                && isPrivate(addr.toIPv4Address())) {
+                out.append(iface);
+                break;
+            }
+        }
+    }
+    return out;
+}
+
+// ONVIF WS-Discovery: a multicast Probe for network video transmitters on
+// every LAN interface. Adds each address that answers within kOnvifWaitMs to
+// `found` as it comes in. Reolink NVRs and cameras answer when ONVIF is on (the
+// default on most firmware), wherever they sit in the subnet. Answers are only
+// candidates: the caller confirms each one is a Reolink device. Ends early when
+// `stop` is set: the app is quitting.
+void askOnvif(QPromise<QString> &found, const std::atomic_bool &stop)
+{
+    QUdpSocket sock;
+    if (!sock.bind(QHostAddress::AnyIPv4, 0))
+        return;
+    sock.setSocketOption(QAbstractSocket::MulticastTtlOption, 2);
+    const QByteArray probe =
+        QStringLiteral(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+            "<e:Envelope xmlns:e=\"http://www.w3.org/2003/05/soap-envelope\""
+            " xmlns:w=\"http://schemas.xmlsoap.org/ws/2004/08/addressing\""
+            " xmlns:d=\"http://schemas.xmlsoap.org/ws/2005/04/discovery\""
+            " xmlns:dn=\"http://www.onvif.org/ver10/network/wsdl\">"
+            "<e:Header><w:MessageID>uuid:%1</w:MessageID>"
+            "<w:To e:mustUnderstand=\"true\">urn:schemas-xmlsoap-org:ws:2005:04:discovery</w:To>"
+            "<w:Action e:mustUnderstand=\"true\">"
+            "http://schemas.xmlsoap.org/ws/2005/04/discovery/Probe</w:Action></e:Header>"
+            "<e:Body><d:Probe><d:Types>dn:NetworkVideoTransmitter</d:Types></d:Probe></e:Body>"
+            "</e:Envelope>")
+            .arg(QUuid::createUuid().toString(QUuid::WithoutBraces))
+            .toUtf8();
+    const QHostAddress group(QStringLiteral("239.255.255.250"));
+    for (const QNetworkInterface &iface : lanInterfaces()) {
+        sock.setMulticastInterface(iface);
+        sock.writeDatagram(probe, group, 3702);
+    }
+
+    QStringList seen;
+    const QDeadlineTimer deadline(kOnvifWaitMs);
+    while (!stop && !deadline.hasExpired()) {
+        if (!sock.hasPendingDatagrams()
+            && !sock.waitForReadyRead(static_cast<int>(std::clamp<qint64>(deadline.remainingTime(), 1, 100))))
+            continue;
+        while (sock.hasPendingDatagrams()) {
+            const QNetworkDatagram d = sock.receiveDatagram(16384);
+            const QHostAddress from(d.senderAddress().toIPv4Address());
+            const QString ip = from.toString();
+            if (isPrivate(from.toIPv4Address()) && !seen.contains(ip)) {
+                seen.append(ip);
+                found.addResult(ip);
+            }
+        }
+    }
+}
+
+// IPv4 neighbors the system has resolved lately (its ARP cache): devices
+// this computer has exchanged traffic with, anywhere on the subnet.
+QStringList arpNeighbors()
+{
+    QFile f(QStringLiteral("/proc/net/arp"));
+    return f.open(QIODevice::ReadOnly | QIODevice::Text) ? detail::parseProcNetArp(f.readAll())
+                                                         : QStringList();
+}
+
 } // namespace
+
+QStringList detail::parseProcNetArp(const QByteArray &table)
+{
+    // IP address  HW type  Flags  HW address  Mask  Device
+    QStringList out;
+    const QList<QByteArray> lines = table.split('\n');
+    for (qsizetype i = 1; i < lines.size(); ++i) { // [0] is the header
+        const QStringList cols = QString::fromLatin1(lines[i]).simplified().split(u' ');
+        if (cols.size() < 6 || cols[2] == QLatin1String("0x0") // 0x0: incomplete
+            || isVirtualInterface(cols[5]))
+            continue;
+        const QHostAddress addr(cols[0]);
+        if (addr.protocol() == QAbstractSocket::IPv4Protocol && isPrivate(addr.toIPv4Address()))
+            out.append(addr.toString());
+    }
+    return out;
+}
+
+void detail::ProbeQueue::append(const QString &ip)
+{
+    if (m_known.contains(ip))
+        return;
+    m_known.insert(ip);
+    m_rest.enqueue(ip);
+}
+
+bool detail::ProbeQueue::prioritize(const QString &ip)
+{
+    const bool isNew = !m_known.contains(ip);
+    if (!m_taken.contains(ip) && !m_ahead.contains(ip)) {
+        m_known.insert(ip);
+        m_ahead.insert(ip);
+        m_first.enqueue(ip);
+    }
+    return isNew;
+}
+
+QString detail::ProbeQueue::take()
+{
+    while (!m_first.isEmpty() || !m_rest.isEmpty()) {
+        const QString ip = m_first.isEmpty() ? m_rest.dequeue() : m_first.dequeue();
+        if (m_taken.contains(ip)) // went ahead earlier
+            continue;
+        m_taken.insert(ip);
+        return ip;
+    }
+    return {};
+}
 
 DeviceDiscovery::DeviceDiscovery(QObject *parent) : QObject(parent)
 {
@@ -218,47 +357,86 @@ int DeviceDiscovery::scan(const QStringList &once)
     m_found.clear();
     setScanning(true);
 
-    QStringList hosts;
+    m_queue = {};
     const QStringList prefixes = subnetPrefixes(parseSubnets(extraSubnets()) + once);
     for (const QString &prefix : prefixes) {
         qCInfo(lcCore).noquote() << "discovery: scanning subnet" << prefix + QStringLiteral(".0/24");
         for (int host = 1; host <= 254; ++host)
-            hosts.append(prefix + u'.' + QString::number(host));
+            m_queue.append(prefix + u'.' + QString::number(host));
     }
-    m_pending = hosts.size();
-    if (m_pending == 0) {
-        setScanning(false);
-        return 0;
-    }
-    qCInfo(lcCore) << "discovery: scanning" << m_pending << "hosts for Reolink devices";
+    qCInfo(lcCore) << "discovery: scanning" << prefixes.size() * 254 << "hosts for Reolink devices";
 
-    for (const QString &ip : hosts) {
-        auto *watcher = new QFutureWatcher<QString>(this);
-        connect(watcher, &QFutureWatcher<QString>::finished, this, [this, watcher] {
-            const QString ip = watcher->result();
-            watcher->deleteLater();
-            if (!ip.isEmpty()) {
-                const QStringList result = ip.split(u'\n');
-                reportFound(result.value(0), result.value(1));
-            }
-            if (--m_pending <= 0)
-                setScanning(false);
-        });
-        watcher->setFuture(QtConcurrent::run(probePool(), [ip, stop = m_stop]() -> QString {
-            // Every Reolink device listens on 9000 (Baichuan), the HTTP ones
-            // included. Checking it first (0.5 s) spares an address with
-            // nothing on it the 3-4 s HTTPS timeout below; skipping this made
-            // a /24 scan take ~40 s.
-            if (*stop || !portOpen(ip, kReolinkPort) || *stop)
-                return {};
-            if (confirmReolink(ip, *stop))
-                return ip + QStringLiteral("\nhttps");
-            if (!*stop && BaichuanSession::probe(ip, kReolinkPort))
-                return ip + QStringLiteral("\nbaichuan");
-            return {};
-        }));
-    }
+    // Devices this machine talked to lately go first, then whoever answers the
+    // multicast, as soon as it does; the rest of the /24s fills the time.
+    const QStringList neighbors = arpNeighbors();
+    int outside = 0;
+    for (const QString &ip : neighbors)
+        outside += m_queue.prioritize(ip);
+    if (!neighbors.isEmpty())
+        qCInfo(lcCore) << "discovery: checking" << neighbors.size() << "hosts from the ARP cache first,"
+                       << outside << "of them outside these subnets";
+
+    m_asking = true;
+    auto *watcher = new QFutureWatcher<QString>(this);
+    connect(watcher, &QFutureWatcher<QString>::resultReadyAt, this, [this, watcher](int i) {
+        const QString ip = watcher->resultAt(i);
+        qCInfo(lcCore).noquote() << "discovery:" << ip << "answered the ONVIF multicast";
+        m_queue.prioritize(ip);
+        probeNext();
+    });
+    connect(watcher, &QFutureWatcher<QString>::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        m_asking = false;
+        probeNext();
+    });
+    watcher->setFuture(QtConcurrent::run(
+        probePool(), [stop = m_stop](QPromise<QString> &found) { askOnvif(found, *stop); }));
+
+    probeNext();
     return int(prefixes.size());
+}
+
+// Keeps kMaxProbes probes running while addresses are left, and ends the scan
+// after the last one.
+void DeviceDiscovery::probeNext()
+{
+    while (m_probing < kMaxProbes) {
+        const QString ip = m_queue.take();
+        if (ip.isEmpty())
+            break;
+        probe(ip);
+    }
+    if (m_probing == 0 && !m_asking)
+        setScanning(false);
+}
+
+void DeviceDiscovery::probe(const QString &ip)
+{
+    ++m_probing;
+    auto *watcher = new QFutureWatcher<QString>(this);
+    connect(watcher, &QFutureWatcher<QString>::finished, this, [this, watcher] {
+        const QString ip = watcher->result();
+        watcher->deleteLater();
+        if (!ip.isEmpty()) {
+            const QStringList result = ip.split(u'\n');
+            reportFound(result.value(0), result.value(1));
+        }
+        --m_probing;
+        probeNext();
+    });
+    watcher->setFuture(QtConcurrent::run(probePool(), [ip, stop = m_stop]() -> QString {
+        // Every Reolink device listens on 9000 (Baichuan), the HTTP ones
+        // included. Checking it first (0.5 s) spares an address with
+        // nothing on it the 3-4 s HTTPS timeout below; skipping this made
+        // a /24 scan take ~40 s.
+        if (*stop || !portOpen(ip, kReolinkPort) || *stop)
+            return {};
+        if (confirmReolink(ip, *stop))
+            return ip + QStringLiteral("\nhttps");
+        if (!*stop && BaichuanSession::probe(ip, kReolinkPort))
+            return ip + QStringLiteral("\nbaichuan");
+        return {};
+    }));
 }
 
 } // namespace rl

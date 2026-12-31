@@ -147,7 +147,7 @@ add_library(reolink_core STATIC
     src/device/PanoramaStore.h src/device/PanoramaStore.cpp
     src/device/PanoramaSession.h src/device/PanoramaSession.cpp
     src/device/TalkSession.h src/device/TalkSession.cpp
-    src/device/DeviceDiscovery.h src/device/DeviceDiscovery.cpp
+    src/device/DeviceDiscovery.h src/device/DeviceDiscoveryDetail.h src/device/DeviceDiscovery.cpp
     src/device/EventManager.h src/device/EventManager.cpp src/device/EventCameraFilter.h
     src/device/EventManagerClusters.cpp
     src/media/StreamPlayer.h src/media/StreamPlayer.cpp
