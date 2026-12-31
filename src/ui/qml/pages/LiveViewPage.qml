@@ -605,7 +605,9 @@ Item {
                     required property bool online
 
                     readonly property int slot: page.paneOfRow(index)
-                    readonly property bool isMaximized: page.maximizedIndex === index
+                    // A pane on its way out has index -1, like "none maximized": without
+                    // the check it asked for the HD stream as its camera reconnected.
+                    readonly property bool isMaximized: index >= 0 && page.maximizedIndex === index
                     Connections {
                         target: page
                         function onPtzRequested(row, lens, tab) {
