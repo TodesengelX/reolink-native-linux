@@ -4680,6 +4680,7 @@ QVariantMap DeviceManager::cameraInfo(int row) const
     m["online"] = e.online;
     m["isAdmin"] = e.isAdmin;
     m["deviceType"] = e.caps.deviceType;
+    m["noVideo"] = data(index(row), NoVideoRole);
     m["capPtz"] = e.caps.ptz;
     m["capPreviewSubStream"] = e.caps.previewSubStream;
     m["capZoom"] = e.caps.zoom;

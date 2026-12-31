@@ -127,6 +127,7 @@ Requires Qt 6.8+ (base / declarative / multimedia / shadertools / tools), FFmpeg
 | Area | What you get |
 |---|---|
 | **Live view** | Grids from 1 to 16 cameras, HD, hardware decoding, dual-lens layouts, two-way talk |
+| **Saved layouts** | Named groups of cameras, full screen or in a window, on the display you choose |
 | **PTZ** | Pad or joystick, 3D positioning, presets, patrols, auto-tracking |
 | **Playback** | Synced multi-camera timeline, detection markers, 0.25× to 16× speed, clip export |
 | **Events** | The device's own event log, with thumbnails, filters and a built-in player |
@@ -167,6 +168,17 @@ Select a section for the details.
 - Cameras in Privacy Mode say so and have a button to turn it off
 - Lost connections come back by themselves, and a camera that can't play says why
 - Battery and solar status, and a screen for answering the doorbell
+
+</details>
+
+<details>
+<summary><b>Saved layouts</b></summary>
+
+- Save what Live View shows under a name, or put a layout together on the Saved layouts page
+- Open it full screen or in a window, on the display you choose or the one the app is on, and at start if you like
+- Several can be open at once; a layout waits for a display that isn't connected
+- A camera plays in one place at a time, as NVRs serve only a few streams
+- The displays stay on while a layout is showing, unless you turn that off
 
 </details>
 

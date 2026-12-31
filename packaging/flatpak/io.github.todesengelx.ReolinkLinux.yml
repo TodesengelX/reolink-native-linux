@@ -24,6 +24,7 @@ finish-args:
   - --talk-name=org.freedesktop.secrets  # keyring for credentials
   - --talk-name=org.freedesktop.Notifications  # event notifications (Notifier calls it directly)
   - --talk-name=org.kde.StatusNotifierWatcher  # tray icon, and waiting for it at login
+  - --talk-name=org.freedesktop.ScreenSaver  # keep displays on while a saved layout shows
   - --filesystem=xdg-videos          # snapshots / recordings
 modules:
   # The KDE SDK doesn't ship libsecret dev; build it (crypto disabled so it

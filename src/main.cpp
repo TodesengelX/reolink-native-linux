@@ -15,6 +15,7 @@
 #include "device/DeviceDiscovery.h"
 #include "device/DeviceManager.h"
 #include "device/EventManager.h"
+#include "device/SavedLayouts.h"
 #include "media/StreamPlayer.h"
 
 #include <QApplication>
@@ -30,6 +31,7 @@
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QScreen>
 #include <QSGRendererInterface>
 #include <QSocketNotifier>
 #include <QTimer>
@@ -261,6 +263,7 @@ int main(int argc, char *argv[])
     rl::CredentialStore credentials;
     rl::DeviceManager devices(&database, &credentials);
     rl::EventManager events(&database, &devices);
+    rl::SavedLayouts savedLayouts(&database);
     rl::DeviceDiscovery discovery;
     rl::Updater updater;
     rl::TrayIcon tray;
@@ -274,6 +277,7 @@ int main(int argc, char *argv[])
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Devices", &devices);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Events", &events);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Discovery", &discovery);
+    qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "SavedLayouts", &savedLayouts);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Updater", &updater);
     qmlRegisterSingletonInstance("ReolinkApp.Core", 1, 0, "Tray", &tray);
     // The main window's toast queue, shared so a page can claim a failure
@@ -286,7 +290,7 @@ int main(int argc, char *argv[])
     // The calendar's week starts as the system's does, whatever the language.
     engine.rootContext()->setContextProperty(
         QStringLiteral("systemFirstDayOfWeek"), static_cast<int>(systemLocale.firstDayOfWeek()));
-    // Lets tests/screenshots open a specific page (0=Live,1=Playback,2=Events,3=Settings).
+    // Lets tests/screenshots open a specific page (0=Live,1=Playback,2=Events,3=Settings,4=Saved layouts).
     engine.rootContext()->setContextProperty(
         QStringLiteral("initialPage"), qEnvironmentVariableIntValue("RL_INITIAL_PAGE"));
     // ...and switch tabs on a schedule: "3@4000,0@9000" = Settings at 4 s,
@@ -336,7 +340,21 @@ int main(int argc, char *argv[])
                                              wantHidden && (tray.available() || tray.waitingForTray()));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
                      [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
+    savedLayouts.startAutomatic();
     engine.loadFromModule("ReolinkApp", "Main");
+    // Those without a display of their own open where the app is. Wayland tells
+    // which one that is only after the window has appeared.
+    if (!engine.rootObjects().isEmpty())
+        if (auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first())) {
+            const auto known = [window, &savedLayouts] {
+                if (const QScreen *screen = window->screen())
+                    savedLayouts.setAppDisplay(screen->name());
+            };
+            if (window->isVisible())
+                QTimer::singleShot(500, window, known);
+            else
+                known(); // started in the tray
+        }
 
     // Tray -> window plumbing (QML handles close-to-tray via the Tray singleton).
     // Quit must be final: a worker blocked on an NVR socket can stall

@@ -211,11 +211,12 @@ ApplicationWindow {
                 liveViewPage.restoreGrid();
         }
     }
-    // Ctrl+1..4 switch pages, F1 or Ctrl+/ lists the keys.
+    // Ctrl+1..5 switch pages, F1 or Ctrl+/ lists the keys.
     Shortcut { sequence: "Ctrl+1"; onActivated: nav.currentIndex = 0 }
     Shortcut { sequence: "Ctrl+2"; onActivated: nav.currentIndex = 1 }
     Shortcut { sequence: "Ctrl+3"; onActivated: nav.currentIndex = 2 }
     Shortcut { sequence: "Ctrl+4"; onActivated: nav.currentIndex = 3 }
+    Shortcut { sequence: "Ctrl+5"; onActivated: nav.currentIndex = 4 }
     Shortcut {
         sequences: ["F1", "Ctrl+/"]
         onActivated: shortcutsDialog.open()
@@ -235,7 +236,7 @@ ApplicationWindow {
             onSidebarToggleRequested: window.toggleSidebar()
             onCurrentIndexChanged: {
                 Logs.uiDebug(["page:",
-                    ["Live", "Playback", "Events", "Settings"][currentIndex] || currentIndex].join(" "));
+                    ["Live", "Playback", "Events", "Settings", "Saved layouts"][currentIndex] || currentIndex].join(" "));
                 if (currentIndex === 3)
                     settingsLoader.opened = true;
             }
@@ -371,10 +372,10 @@ ApplicationWindow {
                 LiveViewPage {
                     id: liveViewPage
                     active: nav.currentIndex === 0 && window.visible
-                    // Events and Settings leave the NVR's stream sessions alone,
+                    // Events, Settings and Saved layouts leave the NVR's stream sessions alone,
                     // so Live View stays connected behind them and comes back at
                     // once; Playback needs those sessions, so it still releases.
-                    keepStreams: window.visible && (nav.currentIndex === 2 || nav.currentIndex === 3)
+                    keepStreams: window.visible && nav.currentIndex >= 2
                     // Minimized (or on another desktop): streams stay up, but
                     // frames are no longer drawn. `visible` can't tell: it
                     // stays true when minimized.
@@ -414,6 +415,7 @@ ApplicationWindow {
                         }
                     }
                 }
+                SavedLayoutsPage {}
             }
         }
     }
@@ -510,6 +512,7 @@ ApplicationWindow {
     }
 
     Component.onCompleted: {
+        layoutWindows.sync(); // those already on when the app starts
         if (typeof openDeviceDrawer !== "undefined" && openDeviceDrawer)
             drawerTestTimer.start();
         if (_keepWindowState) {
@@ -691,6 +694,45 @@ ApplicationWindow {
             window.requestActivate();
         });
         w.toastRequested.connect(function(message) { toast.show(message, false); });
+    }
+
+    // One window per saved layout on screen. Only what changed is opened or closed, so
+    // starting one doesn't restart the streams of another.
+    Component { id: layoutComponent; SavedLayoutWindow {} }
+    QtObject {
+        id: layoutWindows
+        property var open: ({}) // "layoutId@opening" -> window
+        function sync() {
+            var wanted = ({});
+            var list = SavedLayouts.windows;
+            for (var i = 0; i < list.length; ++i)
+                wanted[list[i].layoutId + "@" + list[i].opening]
+                    = { layoutId: list[i].layoutId, displayName: list[i].displayName };
+            for (var old in open) {
+                if (wanted[old])
+                    continue;
+                open[old].destroy();
+                delete open[old];
+            }
+            for (var key in wanted) {
+                if (open[key])
+                    continue;
+                var w = layoutComponent.createObject(layoutWindows, wanted[key]);
+                w.settingsRequested.connect(function(row) {
+                    window.openSettings(row);
+                    window.show();
+                    window.raise();
+                    window.requestActivate();
+                });
+                w.toastRequested.connect(function(message) { toast.show(message, false); });
+                open[key] = w;
+            }
+        }
+    }
+    Connections {
+        target: SavedLayouts
+        // Later: a layout closing itself is still inside its own window's handler.
+        function onChanged() { Qt.callLater(layoutWindows.sync); }
     }
 
     // Transient status toast for one-shot camera actions (snapshot, siren,
