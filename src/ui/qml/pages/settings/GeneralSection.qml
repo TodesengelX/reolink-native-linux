@@ -56,6 +56,12 @@ CardMasonry {
             hint: qsTr("Live view plays the main stream when one or two cameras fill the window. A camera falls back to the sub stream if its main stream won't start. Turn off to use the sub stream there, as in larger grids.")
             checked: App.hdFewPanes
             onCommit: (v) => App.hdFewPanes = v }
+        EnumRow { label: qsTr("Streams per camera")
+            hint: qsTr("How many times one camera may play at once, in Live View and open saved layouts together. Any more copies rest and say where it is playing. Many NVRs and cameras serve only a few streams.")
+            options: ["1", "2", "3", "4", "0"]
+            labels: ["1", "2", "3", "4", qsTr("No limit")]
+            value: String(SavedLayouts.streamLimit)
+            onCommit: (v) => SavedLayouts.streamLimit = Number(v) }
         // Video already playing keeps its decoder until it reopens.
         ActionRow { label: qsTr("Restart to apply it to video that's already open")
             visible: videoStore.hardwareDecode !== App.startHardwareDecode

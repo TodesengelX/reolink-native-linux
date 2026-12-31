@@ -18,7 +18,7 @@ namespace rl {
 namespace {
 
 const QString kKeepAwakeKey = QStringLiteral("savedLayouts/keepAwake");
-constexpr int kStreamsPerCamera = 1;
+const QString kStreamLimitKey = QStringLiteral("savedLayouts/streamsPerCamera");
 constexpr int kPresets[] = {1, 2, 4, 6, 8, 9, 12, 16}; // as in Live View
 
 bool isChosen(const LayoutDisplay &d)
@@ -53,6 +53,7 @@ QDBusMessage screenSaverCall(const QString &method)
 
 SavedLayouts::SavedLayouts(Database *database, QObject *parent)
     : QObject(parent), m_db(database), m_layouts(database->layouts()),
+      m_streamLimit(std::max(0, QSettings().value(kStreamLimitKey, 1).toInt())),
       m_keepAwake(QSettings().value(kKeepAwakeKey, true).toBool())
 {
     if (!hasGui())
@@ -219,10 +220,10 @@ QVariantMap SavedLayouts::shownCameras() const
             QVariantList ids = entry.value(QStringLiteral("ids")).toList();
             if (ids.isEmpty())
                 entry[QStringLiteral("name")] = l.name;
-            if (ids.size() < kStreamsPerCamera)
+            if (m_streamLimit == 0 || ids.size() < m_streamLimit)
                 ids << l.id;
             entry[QStringLiteral("ids")] = ids;
-            entry[QStringLiteral("full")] = ids.size() == kStreamsPerCamera;
+            entry[QStringLiteral("full")] = ids.size() == m_streamLimit;
             out[camera] = entry;
         }
     }
@@ -412,6 +413,16 @@ void SavedLayouts::placed(qint64 id, const QString &display, bool fullScreen)
         notify();
         return;
     }
+}
+
+void SavedLayouts::setStreamLimit(int limit)
+{
+    limit = std::max(0, limit);
+    if (m_streamLimit == limit)
+        return;
+    m_streamLimit = limit;
+    QSettings().setValue(kStreamLimitKey, limit);
+    notify();
 }
 
 void SavedLayouts::setKeepAwake(bool on)

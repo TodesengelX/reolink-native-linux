@@ -278,6 +278,44 @@ private slots:
         QCOMPARE(playedBy(m, "2:0"), "B");
     }
 
+    void streamLimit()
+    {
+        const QString path = m_dir.filePath("limit.db");
+        Database db(path, "layouts_limit");
+        QVERIFY(db.open());
+        SavedLayouts m(&db);
+        QCOMPARE(m.streamLimit(), 1);
+        m.setDisplays({leftOne, rightOne});
+        QVector<qint64> ids;
+        for (const QString name : {"A", "B", "C"}) {
+            QVariantMap l = make(name, 2, {"1:0"});
+            l["fullScreen"] = false;
+            ids << m.save(l);
+        }
+        const auto playing = [&] {
+            QStringList out;
+            for (const QVariant &id : m.shownCameras().value("1:0").toMap().value("ids").toList())
+                out << m.layout(id.toLongLong())["name"].toString();
+            return out.join(',');
+        };
+        const auto full = [&] { return m.shownCameras().value("1:0").toMap().value("full").toBool(); };
+        m.start(ids[0], left);
+        QVERIFY(full()); // Live View's copy rests
+        m.setStreamLimit(2);
+        QVERIFY(!full()); // room for it
+        m.start(ids[1], left);
+        QVERIFY(full());
+        m.start(ids[2], left);
+        QCOMPARE(playing(), "C,B"); // opened last
+        m.setStreamLimit(0);
+        QCOMPARE(playing(), "C,B,A");
+        QVERIFY(!full());
+        m.setStreamLimit(2);
+        QCOMPARE(SavedLayouts(&db).streamLimit(), 2); // remembered
+        m.setStreamLimit(1);
+        QCOMPARE(playing(), "C");
+    }
+
     void duplicates()
     {
         Database db(m_dir.filePath("copy.db"), "layouts_copy");

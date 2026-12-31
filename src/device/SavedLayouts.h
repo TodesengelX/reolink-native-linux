@@ -27,10 +27,13 @@ class SavedLayouts : public QObject
     // `opening` number asks for a new window.
     Q_PROPERTY(QVariantList windows READ windows NOTIFY changed)
     // Camera key -> { ids, name, full }: the layouts playing it, the name of the
-    // first of them, and whether that is as many as may, so that Live View's
-    // copy rests. One at a time: an NVR serves only a few streams. When more layouts have the camera than may play it, those
+    // first of them, and whether that uses up streamLimit, so that Live View's
+    // copy rests. When more layouts have the camera than may play it, those
     // opened last do, but a layout of just that camera comes first.
     Q_PROPERTY(QVariantMap shownCameras READ shownCameras NOTIFY changed)
+    // How many times one camera may play at once, in open layouts and Live View
+    // together (0 = no limit). One by default: an NVR serves only a few streams.
+    Q_PROPERTY(int streamLimit READ streamLimit WRITE setStreamLimit NOTIFY changed)
     Q_PROPERTY(bool keepAwake READ keepAwake WRITE setKeepAwake NOTIFY changed)
 
 public:
@@ -41,6 +44,8 @@ public:
     QStringList displays() const;
     QVariantList windows() const;
     QVariantMap shownCameras() const;
+    int streamLimit() const { return m_streamLimit; }
+    void setStreamLimit(int limit);
     bool keepAwake() const { return m_keepAwake; }
     void setKeepAwake(bool on);
 
@@ -102,6 +107,7 @@ private:
     QVector<LayoutDisplay> m_displays;
     QVector<Running> m_running;
     int m_openings = 0;
+    int m_streamLimit = 1;
     bool m_keepAwake = true;
     bool m_inhibitWanted = false;
     uint m_inhibitCookie = 0;

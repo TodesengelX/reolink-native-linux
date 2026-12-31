@@ -177,7 +177,7 @@ Select a section for the details.
 - Save what Live View shows under a name, or put a layout together on the Saved layouts page
 - Open it full screen or in a window, on the display you choose or the one the app is on, and at start if you like
 - Several can be open at once; a layout waits for a display that isn't connected
-- A camera plays in one place at a time, as NVRs serve only a few streams
+- A camera plays in one place at a time, as NVRs serve only a few streams; you can raise that limit in the settings
 - Duplicate a layout to make a variation of it
 - The displays stay on while a layout is showing, unless you turn that off
 
@@ -267,7 +267,7 @@ Settings are split by what they affect. Camera settings use the Baichuan protoco
 | **Camera detection** | Sensitivity, zones and object size per type and lens, line crossing and other Smart AI rules, sounds, tamper alerts |
 | **Camera PTZ** | Auto-tracking, patrols, focus |
 | **NVR and Home Hub** | Adding and removing cameras, email, FTP, buzzer, webhooks, network and ports (also with its web ports turned off), certificate, users, storage and USB export, date and time, firmware upgrade, automatic reboot, diagnostics |
-| **This computer** | Language, hardware video decoding, HD in small grids, notifications, start at login |
+| **This computer** | Language, hardware video decoding, HD in small grids, streams per camera, notifications, start at login |
 
 </details>
 
