@@ -161,8 +161,8 @@ QList<QNetworkInterface> lanInterfaces()
 
 // ONVIF WS-Discovery: a multicast Probe for network video transmitters on
 // every LAN interface. Adds each address that answers within kOnvifWaitMs to
-// `found` as it comes in. Reolink NVRs and cameras answer when ONVIF is on (the
-// default on most firmware), wherever they sit in the subnet. Answers are only
+// `found` as it comes in. Reolink NVRs and cameras answer when ONVIF is on (a
+// setting on the device), wherever they sit in the subnet. Answers are only
 // candidates: the caller confirms each one is a Reolink device. Ends early when
 // `stop` is set: the app is quitting.
 void askOnvif(QPromise<QString> &found, const std::atomic_bool &stop)
