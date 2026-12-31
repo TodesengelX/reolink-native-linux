@@ -688,7 +688,8 @@ Rectangle {
                 key = "bc:" + deviceRow + ":" + (primaryMain ? "main" : "sub") + ":lens1";
             else if (Devices.transportAt(deviceRow) === "baichuan" && !bcFallback)
                 key = "bc:" + deviceRow + ":" + (primaryMain ? "main" : "sub");
-            else if (primaryMain && !bcFallback && !(audioOn && nativeSoundless))
+            else if (primaryMain && !bcFallback && !(audioOn && nativeSoundless)
+                     && Devices.cameraInfo(deviceRow).kind !== "stream") // a plain URL is its own stream
                 key = "bc:" + deviceRow;
             else if (!primaryMain && subViaBc)
                 key = "bcsub:" + deviceRow;

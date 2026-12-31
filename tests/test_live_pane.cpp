@@ -30,6 +30,7 @@ class FakeDevices : public QAbstractListModel
 
 public:
     bool ready = false;    // the password is loaded (DeviceManager's `primed`)
+    QString streamUrl;     // set: added by stream URL, which has no native stream
     int ptzLenses = 1;     // cameraInfo lensCount: 2 = each lens has its own PTZ
     QStringList started;   // the native streams that opened: "main:0", "sub:1", ...
 
@@ -44,7 +45,7 @@ public:
     // Any status change of the camera (validation, battery, light, ...).
     void change() { emit dataChanged(index(0), index(0)); }
 
-    Q_INVOKABLE bool nativeReady(int row) const { return row == 0 && ready; }
+    Q_INVOKABLE bool nativeReady(int row) const { return row == 0 && ready && streamUrl.isEmpty(); }
     Q_INVOKABLE void startBaichuanLive(int row, rl::StreamPlayer *player, bool mainStream, int lens = 0)
     {
         if (!nativeReady(row) || !player)
@@ -52,14 +53,15 @@ public:
         started << QStringLiteral("%1:%2").arg(mainStream ? QStringLiteral("main") : QStringLiteral("sub")).arg(lens);
     }
     Q_INVOKABLE QString transportAt(int) const { return QStringLiteral("http"); }
-    Q_INVOKABLE QString liveUrl(int, bool) const { return {}; }
+    Q_INVOKABLE QString liveUrl(int, bool) const { return streamUrl; }
     Q_INVOKABLE int streamAuthState(int) const { return 0; }
     Q_INVOKABLE QSize declaredSize(int, bool) const { return {}; }
     Q_INVOKABLE QString lensName(int, int lens) const { return QString::number(lens); }
     Q_INVOKABLE QVariantMap cameraInfo(int) const
     {
         return {{QStringLiteral("hostId"), 1}, {QStringLiteral("channel"), 0}, {QStringLiteral("online"), ready},
-                {QStringLiteral("lensCount"), ptzLenses}};
+                {QStringLiteral("lensCount"), ptzLenses},
+                {QStringLiteral("kind"), streamUrl.isEmpty() ? QStringLiteral("camera") : QStringLiteral("stream")}};
     }
     Q_INVOKABLE void watchPrivacyMode(int, bool) {}
     Q_INVOKABLE void onlineStream(int, const QString &, bool) {}
@@ -164,6 +166,19 @@ private slots:
         m_devices->change(); // later changes leave the running stream alone
         QCoreApplication::processEvents();
         QCOMPARE(m_devices->started.size(), 1);
+    }
+
+    // A camera added by stream URL plays that URL on its own too. HD used to
+    // wait for a native login it never has, and the pane stayed black.
+    void playsAStreamUrlOnItsOwn()
+    {
+        m_devices->ready = true;
+        m_devices->streamUrl = QStringLiteral("rtsp://127.0.0.1:1/live"); // nothing answers
+        const auto p = pane();
+        QVERIFY(p);
+        QVERIFY(p->property("primaryMain").toBool());
+        QCOMPARE(p->property("streamKey").toString(), m_devices->streamUrl);
+        QCOMPARE(m_devices->started, QStringList());
     }
 
     // The same for a dual-lens camera's second picture.
