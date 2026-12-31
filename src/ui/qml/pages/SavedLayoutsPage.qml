@@ -133,6 +133,10 @@ Item {
                             onClicked: layoutDialog.openFor(card.modelData)
                         }
                         ActionButton {
+                            text: qsTr("Duplicate")
+                            onClicked: SavedLayouts.duplicate(card.modelData.id)
+                        }
+                        ActionButton {
                             text: qsTr("Delete")
                             danger: true
                             onClicked: {

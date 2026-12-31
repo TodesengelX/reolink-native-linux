@@ -278,6 +278,35 @@ private slots:
         QCOMPARE(playedBy(m, "2:0"), "B");
     }
 
+    void duplicates()
+    {
+        Database db(m_dir.filePath("copy.db"), "layouts_copy");
+        QVERIFY(db.open());
+        SavedLayouts m(&db);
+        m.setDisplays({leftOne, rightOne});
+        QVariantMap l = automatic(on(make("Front", 4, {"1:0", "", "2:0"}), 1));
+        l["fullScreen"] = false;
+        const qint64 a = m.save(l);
+        const qint64 b = m.duplicate(a);
+        QVERIFY(b > 0 && b != a);
+        const QVariantMap copy = m.layout(b);
+        QCOMPARE(copy["name"].toString(), "Front 2");
+        QCOMPARE(copy["cameras"], m.layout(a)["cameras"]);
+        QCOMPARE(copy["preset"].toInt(), 4);
+        QCOMPARE(copy["fullScreen"].toBool(), false);
+        QCOMPARE(copy["displayIndex"].toInt(), 1);
+        QCOMPARE(copy["autostart"].toBool(), false);
+        QCOMPARE(m.layout(m.duplicate(a))["name"].toString(), "Front 3");
+        QCOMPARE(m.layout(m.duplicate(b))["name"].toString(), "Front 4");
+        // As long as the editor allows, and still a name of its own.
+        const qint64 big = m.save(make(QString(60, 'x'), 1, {"1:0"}));
+        const QString name = m.layout(m.duplicate(big))["name"].toString();
+        QCOMPARE(name.size(), 60);
+        QVERIFY(name.endsWith("x 2"));
+        QCOMPARE(m.duplicate(999), -1);
+        QCOMPARE(db.layouts().size(), 6);
+    }
+
     void waitsForItsDisplay()
     {
         Database db(m_dir.filePath("wait.db"), "layouts_wait");

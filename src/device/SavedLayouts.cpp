@@ -7,6 +7,7 @@
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QGuiApplication>
+#include <QRegularExpression>
 #include <QScreen>
 #include <QSettings>
 
@@ -294,6 +295,31 @@ void SavedLayouts::remove(qint64 id)
     m_running.removeIf([id](const Running &r) { return r.id == id; });
     m_layouts.removeAt(i);
     notify();
+}
+
+qint64 SavedLayouts::duplicate(qint64 id)
+{
+    const int i = indexOf(id);
+    if (i < 0)
+        return -1;
+    LayoutRecord copy = m_layouts[i];
+    static const QRegularExpression number(QStringLiteral("^(.*\\S) (\\d{1,6})$"));
+    const QRegularExpressionMatch m = number.match(copy.name);
+    const QString base = m.hasMatch() ? m.captured(1) : copy.name;
+    int n = m.hasMatch() ? m.captured(2).toInt() : 1;
+    do {
+        const QString suffix = QStringLiteral(" %1").arg(++n);
+        copy.name = base.left(60 - suffix.size()) + suffix; // 60: the editor's limit
+    } while (std::any_of(m_layouts.begin(), m_layouts.end(), [&](const LayoutRecord &l) {
+        return l.name.compare(copy.name, Qt::CaseInsensitive) == 0;
+    }));
+    copy.autostart = false;
+    copy.id = m_db->addLayout(copy);
+    if (copy.id < 0)
+        return -1;
+    m_layouts.append(copy);
+    notify();
+    return copy.id;
 }
 
 void SavedLayouts::start(qint64 id, const QString &appDisplay)

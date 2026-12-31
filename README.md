@@ -178,6 +178,7 @@ Select a section for the details.
 - Open it full screen or in a window, on the display you choose or the one the app is on, and at start if you like
 - Several can be open at once; a layout waits for a display that isn't connected
 - A camera plays in one place at a time, as NVRs serve only a few streams
+- Duplicate a layout to make a variation of it
 - The displays stay on while a layout is showing, unless you turn that off
 
 </details>

@@ -49,6 +49,9 @@ public:
     // stays. Returns its id, or -1 if it couldn't be saved.
     Q_INVOKABLE qint64 save(const QVariantMap &layout);
     Q_INVOKABLE void remove(qint64 id);
+    // Copies a layout under the next free name ("Front" -> "Front 2"). The copy
+    // doesn't open at app start. Returns its id, or -1.
+    Q_INVOKABLE qint64 duplicate(qint64 id);
 
     // Shows a layout on its display, or on `appDisplay` (QScreen::name()) if it
     // has none; it waits for one that isn't connected. A full-screen one
