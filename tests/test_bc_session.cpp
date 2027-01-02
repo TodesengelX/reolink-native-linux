@@ -22,6 +22,7 @@
 #include <thread>
 #include <tuple>
 
+#include <netinet/in.h>
 #include <sys/socket.h>
 
 using namespace rl;
@@ -37,6 +38,36 @@ quint32 le32(const QByteArray &b, int at)
 {
     return quint32(quint8(b[at])) | quint32(quint8(b[at + 1])) << 8 | quint32(quint8(b[at + 2])) << 16
            | quint32(quint8(b[at + 3])) << 24;
+}
+
+// The client's end of `conn`, which is in this process too; -1 if not found.
+static int clientSocket(const QTcpSocket *conn)
+{
+    for (int fd = 0; fd < 1024; ++fd) {
+        sockaddr_in local{}, peer{};
+        socklen_t n = sizeof local, m = sizeof peer;
+        if (getsockname(fd, reinterpret_cast<sockaddr *>(&local), &n) == 0 && local.sin_family == AF_INET
+            && getpeername(fd, reinterpret_cast<sockaddr *>(&peer), &m) == 0
+            && ntohs(local.sin_port) == conn->peerPort() && ntohs(peer.sin_port) == conn->localPort())
+            return fd;
+    }
+    return -1;
+}
+
+// Waits until a reset has reached the socket, without taking the error from
+// whoever reads it: a reset socket has no peer any more.
+static bool resetArrived(int fd, int ms = 1000)
+{
+    QElapsedTimer t;
+    t.start();
+    do {
+        sockaddr_storage peer{};
+        socklen_t n = sizeof peer;
+        if (getpeername(fd, reinterpret_cast<sockaddr *>(&peer), &n) != 0)
+            return true;
+        std::this_thread::yield();
+    } while (t.elapsed() < ms);
+    return false;
 }
 
 // A fake Reolink device: one connection at a time, the AES login (nonce
@@ -2179,13 +2210,19 @@ private slots:
         QVERIFY(dev.accept());
         QVERIFY(ready(armed));
         std::this_thread::sleep_for(std::chrono::milliseconds(60));
+        const int client = clientSocket(dev.conn);
+        QVERIFY(client >= 0);
         struct linger lg{1, 0};
         setsockopt(int(dev.conn->socketDescriptor()), SOL_SOCKET, SO_LINGER, &lg, sizeof lg);
         dev.conn->abort();
+        // Not there yet when abort() returns, on macOS at least: the first
+        // close would still go out and count as sent.
+        QVERIFY(resetArrived(client));
         s->invalidate(true);
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
-        QCOMPARE(s->armedCloses(), 2);
-        goP.set_value();
+        const int stillArmed = s->armedCloses();
+        goP.set_value(); // before any check can return: `w` waits for it
+        QCOMPARE(stillArmed, 2);
         dev.conn = nullptr;
         QStringList closes;
         QElapsedTimer t;

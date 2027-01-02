@@ -83,11 +83,14 @@ Rectangle {
         Item { width: Theme.spacing * 2; height: 1 }
 
         Repeater {
-            model: [qsTr("Live View"), qsTr("Playback"), qsTr("Events"), qsTr("Settings")]
+            // In display order; `page` is the index in Main.qml's stack.
+            model: [{ page: 0, label: qsTr("Live View") }, { page: 4, label: qsTr("Saved layouts") },
+                    { page: 1, label: qsTr("Playback") }, { page: 2, label: qsTr("Events") },
+                    { page: 3, label: qsTr("Settings") }]
 
             Rectangle {
-                required property int index
-                required property string modelData
+                required property var modelData
+                readonly property int index: modelData.page
                 Layout.fillHeight: true
                 implicitWidth: tabLabel.implicitWidth + Theme.spacing * 4
                 color: tabArea.containsMouse && root.currentIndex !== index ? Theme.navActive : "transparent"
@@ -102,7 +105,7 @@ Rectangle {
                 Text {
                     id: tabLabel
                     anchors.centerIn: parent
-                    text: parent.modelData
+                    text: parent.modelData.label
                     color: root.currentIndex === parent.index ? Theme.text : Theme.textMuted
                     font.pixelSize: Theme.fontTitle
                 }
@@ -138,7 +141,7 @@ Rectangle {
                     delay: 800
                     x: (parent.width - width) / 2
                     y: parent.height + 6
-                    contentItem: Text { text: "Ctrl+" + (index + 1); color: Theme.text; font.pixelSize: Theme.fontCaption }
+                    contentItem: Text { text: "Ctrl+" + (tabArea.parent.index + 1); color: Theme.text; font.pixelSize: Theme.fontCaption }
                     background: Rectangle { color: Theme.surfaceAlt; border.color: Theme.border; radius: 4 }
                 }
             }

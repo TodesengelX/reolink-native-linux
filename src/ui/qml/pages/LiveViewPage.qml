@@ -410,6 +410,25 @@ Item {
         syncSlots();   // place any camera the saved layout didn't cover
     }
 
+    // The saved layout a camera rests for: open ones play it as many times as
+    // allowed ("" = there is room for this grid's copy).
+    function layoutPlaying(row) {
+        var shown = SavedLayouts.shownCameras[keyOfRow(row)];
+        return shown && shown.full ? shown.name : "";
+    }
+
+    // What is on screen, as a saved layout's cameras ("" = empty pane).
+    readonly property var camerasOnScreen:
+        LiveGrid.rowsOnScreen(paneSlots, preset, maximizedIndex, lens2).map((row) => {
+            var key = keyOfRow(row);
+            return key === "-" ? "" : key;
+        })
+    SavedLayoutDialog {
+        id: layoutDialog
+        anchors.centerIn: parent
+        onSaved: (name) => page.toastRequested(qsTr("Layout “%1” saved. Show it from the Saved layouts page.").arg(name))
+    }
+
     function saveLayout() {
         if (!layoutRestored)
             return;
@@ -542,6 +561,14 @@ Item {
 
             Item { Layout.fillWidth: true }
 
+            ActionButton {
+                text: qsTr("Save layout")
+                implicitHeight: 26 // as the layout buttons
+                font.pixelSize: 12
+                enabled: page.camerasOnScreen.some((k) => k !== "")
+                onClicked: layoutDialog.openNew(page.activePreset, page.camerasOnScreen)
+            }
+
             // Full screen: the ⛶ in the top bar or F11 (one button, not two; #54).
         }
 
@@ -605,7 +632,9 @@ Item {
                     required property bool online
 
                     readonly property int slot: page.paneOfRow(index)
-                    readonly property bool isMaximized: page.maximizedIndex === index
+                    // A pane on its way out has index -1, like "none maximized": without
+                    // the check it asked for the HD stream as its camera reconnected.
+                    readonly property bool isMaximized: index >= 0 && page.maximizedIndex === index
                     Connections {
                         target: page
                         function onPtzRequested(row, lens, tab) {
@@ -623,6 +652,7 @@ Item {
                     visible: inLayout
                     keepInBackground: page.keepStreams
                     windowExposed: page.windowExposed
+                    shownInLayout: page.layoutPlaying(index)
                     width: isMaximized ? gridArea.width : gridArea.cellWidth
                     height: isMaximized ? gridArea.height : gridArea.cellHeight
                     x: isMaximized || slot < 0 ? 0 : gridArea.slotX(slot)
@@ -726,6 +756,7 @@ Item {
                             visible: inLayout
                             keepInBackground: page.keepStreams
                             windowExposed: page.windowExposed
+                            shownInLayout: page.layoutPlaying(index)
                             width: isMaximized ? gridArea.width : gridArea.cellWidth
                             height: isMaximized ? gridArea.height : gridArea.cellHeight
                             x: isMaximized || slot < 0 ? 0 : gridArea.slotX(slot)

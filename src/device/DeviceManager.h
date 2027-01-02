@@ -955,6 +955,9 @@ signals:
     void deviceError(const QString &addr, const QString &message);
     // Outcome of testDevice. problem is "", "transport", "auth", "locked" or
     // "protocol" so the dialog can phrase the failure usefully.
+    // Before a good testDeviceResult: the device was asked over plain HTTP,
+    // sent the app to HTTPS and accepted the login there, on this port.
+    void testDeviceUsesHttps(int port);
     void testDeviceResult(bool ok, const QString &message, const QString &name,
                           const QString &model, const QString &problem);
     void snapshotSaved(int row, const QString &path);
@@ -1244,8 +1247,10 @@ private:
     // fromKeyringRetry: the automatic retry of a host parked for the keyring
     // (keyringAnswered); with no saved password it stays parked rather than
     // log in with an empty one.
+    // userAsked: Add, Reconnect or Update credentials. Only then is an empty
+    // password tried for a host without a saved one, unless it worked before.
     void validateAsync(qint64 hostId, const QString &newPassword = QString(),
-                       bool storeNew = false, bool fromKeyringRetry = false);
+                       bool storeNew = false, bool fromKeyringRetry = false, bool userAsked = false);
     int rowForHostId(qint64 hostId) const;
     void applyConnectivity(qint64 hostId, bool transportOk, const QHash<int, bool> &chanOnline);
     // Its channel-level part: cameras that dropped or returned.
@@ -1303,6 +1308,7 @@ private:
         QString password;
         bool have = false; // a password: the saved one or the new one
         bool down = false; // the keyring couldn't be read
+        bool open = false; // it was unlocked: a missing entry really is missing
         QString error;
     };
     // Hosts parked as "keyring unavailable"; revalidated by keyringAnswered.

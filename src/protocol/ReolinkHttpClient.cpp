@@ -6,6 +6,7 @@
 
 #include <QElapsedTimer>
 #include <QFile>
+#include <QUrl>
 
 #include <curl/curl.h>
 
@@ -178,6 +179,9 @@ ReolinkHttpClient::HttpResponse ReolinkHttpClient::post(const QString &url, cons
         resp.ok = resp.status >= 200 && resp.status < 300;
         if (!resp.ok)
             resp.error = QStringLiteral("HTTP %1").arg(resp.status);
+        char *location = nullptr;
+        if (curl_easy_getinfo(curl, CURLINFO_REDIRECT_URL, &location) == CURLE_OK && location)
+            resp.redirectUrl = QString::fromUtf8(location);
     }
     curl_slist_free_all(headers);
     curl_easy_cleanup(curl);
@@ -348,6 +352,12 @@ ReolinkHttpClient::FailKind ReolinkHttpClient::lastFailKind()
     return m_failKind;
 }
 
+int ReolinkHttpClient::httpsRedirectPort()
+{
+    QMutexLocker lock(&m_mutex);
+    return m_httpsRedirectPort;
+}
+
 void ReolinkHttpClient::setFailKind(FailKind kind)
 {
     QMutexLocker lock(&m_mutex);
@@ -375,6 +385,10 @@ bool ReolinkHttpClient::loginNow(QString *error, bc::LoginTurn *turn)
     if (!resp.ok) {
         QMutexLocker lock(&m_mutex);
         m_failKind = FailKind::Transport;
+        const QUrl redirect(resp.redirectUrl);
+        m_httpsRedirectPort = !m_https && redirect.scheme() == QLatin1String("https")
+                && redirect.host().compare(m_host, Qt::CaseInsensitive) == 0
+            ? redirect.port(443) : 0;
         if (error)
             *error = resp.error;
         if (m_loggedLoginError != resp.error) {
@@ -567,6 +581,29 @@ api::CommandResult ReolinkHttpClient::callOne(const QString &cmd, Json param, in
         return r;
     }
     return batch.results.first();
+}
+
+QHash<int, QString> fetchChannelUids(const QString &host, const QString &username, const QString &password,
+                                     const QList<std::pair<int, bool>> &webPorts)
+{
+    QHash<int, QString> uids;
+    for (const auto &[port, https] : webPorts) {
+        ReolinkHttpClient client(host, port, https, username, password);
+        const api::CommandResult r = client.callOne(QStringLiteral("GetChannelstatus"));
+        if (r.ok) {
+            for (const api::ChannelInfo &c : api::parseChannelStatus(r.value))
+                if (!c.uid.isEmpty())
+                    uids.insert(c.channel, c.uid);
+            break;
+        }
+        const auto why = client.lastFailKind();
+        if (why != ReolinkHttpClient::FailKind::None && why != ReolinkHttpClient::FailKind::Transport) {
+            // Refused here only: port 9000 took the same login. One try.
+            bc::LoginGuard::of(host, username)->reset();
+            break;
+        }
+    }
+    return uids;
 }
 
 } // namespace rl

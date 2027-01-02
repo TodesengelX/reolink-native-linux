@@ -150,6 +150,24 @@ private slots:
             }
         }
     }
+
+    // "Save layout": what is on screen, pane by pane. 1000 + row is a
+    // split-out second lens.
+    void rowsOnScreen()
+    {
+        const auto rows = [this](const QList<int> &slots_, int n, int maximized) {
+            QJSValue s = m_js.newArray(slots_.size());
+            for (int i = 0; i < slots_.size(); ++i)
+                s.setProperty(i, slots_[i]);
+            const QJSValue r = m_js.globalObject().property(QStringLiteral("rowsOnScreen"))
+                                   .call({s, n, maximized, 1000});
+            return r.toString(); // "2,0,-1", or the error
+        };
+        QCOMPARE(rows({2, 0, -1, 1, 3}, 4, -1), QStringLiteral("2,0,-1,1")); // 3 is off the grid
+        QCOMPARE(rows({2, 0, -1, 1, 3}, 4, 3), QStringLiteral("3"));         // shown alone
+        QCOMPARE(rows({1, 1001, 0, 1002}, 4, -1), QStringLiteral("1,-1,0,2"));
+        QCOMPARE(rows({1, 1001}, 2, 1001), QStringLiteral("1"));
+    }
 };
 
 QTEST_GUILESS_MAIN(TestLiveGrid)

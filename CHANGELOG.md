@@ -6,7 +6,45 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 While the project is pre-1.0, minor versions may still change behaviour.
 
-## [Unreleased]
+## [0.4.5] — 2027-01-01
+
+### Added
+
+- **Saved layouts**: name a group of cameras and show it full screen or in a
+  window, on the display you choose, also when the app starts. The editor shows
+  a small live picture of each camera. By default a camera plays in one place at
+  a time, so Live View pauses it while a layout shows it (Settings → General →
+  "Streams per camera" changes that), and the displays stay on while a layout is
+  showing. Choosing a display hasn't been tested on KDE yet. Thanks to @vrtlvoid
+  (#103, #106).
+- The Add device window asks for other networks to scan when a scan finds
+  nothing, so a separate camera network no longer has to be entered in the
+  settings first. Thanks to @vrtlvoid (#98).
+- The device scan also asks for devices by ONVIF and looks at the addresses this
+  computer talked to lately, so it finds devices outside the usual address
+  range, and finds others sooner. Thanks to @mwdiers (#105).
+
+### Fixed
+
+- SD streams of cameras behind an NVR kept reconnecting when the NVR has RTSP
+  turned off, so the grid of four or more cameras showed no video. They now play
+  over the native connection, as HD does ([#101], [#104]).
+- Playback of a Home Hub used over port 9000 failed with "status 400" when the
+  hub didn't send its camera list after the login ([#108]).
+- A camera added by stream URL stayed blank when shown on its own, and a camera
+  that reconnected opened its HD stream for a moment. Thanks to @vrtlvoid (#106).
+- Adding a camera with "Use HTTPS" off failed with "HTTP 302" when the camera
+  itself had HTTPS on. The app now switches to HTTPS and saves that ([#93]).
+- In German, the Alerts card under Detection had the same name as the
+  Notifications page it points to ([#93]).
+- When the keyring is unlocked but holds no password for a device, the app says
+  so at once instead of "waiting for the keyring…" for two minutes, and no
+  longer tries the device with an empty password on its own.
+
+[#93]: https://github.com/TodesengelX/reolink-native-linux/issues/93
+[#101]: https://github.com/TodesengelX/reolink-native-linux/issues/101
+[#104]: https://github.com/TodesengelX/reolink-native-linux/issues/104
+[#108]: https://github.com/TodesengelX/reolink-native-linux/issues/108
 
 ## [0.4.3] — 2026-12-30
 

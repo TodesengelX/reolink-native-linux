@@ -52,6 +52,49 @@ private slots:
         QCOMPARE(invalid, bad);
     }
 
+    void discoveryArpTable()
+    {
+        const QByteArray table =
+            "IP address       HW type     Flags       HW address            Mask     Device\n"
+            "192.168.1.20     0x1         0x2         ec:71:db:00:11:22     *        eth0\n"
+            "192.168.1.99     0x1         0x0         00:00:00:00:00:00     *        eth0\n"
+            "172.20.0.5       0x1         0x2         ec:71:db:33:44:55     *        eth0\n"
+            "203.0.113.9      0x1         0x2         aa:bb:cc:dd:ee:ff     *        eth1\n"
+            "172.17.0.2       0x1         0x2         02:42:ac:11:00:02     *        docker0\n"
+            "garbage\n"
+            "\n";
+        QCOMPARE(detail::parseProcNetArp(table),
+                 (QStringList{QStringLiteral("192.168.1.20"), QStringLiteral("172.20.0.5")}));
+        QVERIFY(detail::parseProcNetArp({}).isEmpty());
+        const QByteArray headerOnly = table.left(table.indexOf('\n') + 1);
+        QVERIFY(detail::parseProcNetArp(headerOnly).isEmpty());
+    }
+
+    void discoveryLikelyAddressesFirst()
+    {
+        const QString a = QStringLiteral("10.0.0.1"), b = QStringLiteral("10.0.0.2"),
+                      c = QStringLiteral("10.0.0.3"), out1 = QStringLiteral("10.0.9.1"),
+                      out2 = QStringLiteral("10.0.9.2");
+        detail::ProbeQueue q;
+        for (const QString &ip : {a, b, c, a})
+            q.append(ip);
+        QVERIFY(!q.prioritize(c)); // was waiting: moves up
+        QVERIFY(q.prioritize(out1));
+        QVERIFY(!q.prioritize(c)); // twice changes nothing
+        QCOMPARE(q.take(), c);
+        QCOMPARE(q.take(), out1);
+        QCOMPARE(q.take(), a);
+        QVERIFY(!q.prioritize(a)); // already checked: not again
+        QVERIFY(q.prioritize(out2)); // an answer during the scan
+        q.append(out2);
+        QCOMPARE(q.take(), out2);
+        QCOMPARE(q.take(), b);
+        QVERIFY(q.take().isEmpty());
+        QVERIFY(q.prioritize(QStringLiteral("10.0.9.3"))); // usable after running dry
+        QCOMPARE(q.take(), QStringLiteral("10.0.9.3"));
+        QVERIFY(q.take().isEmpty());
+    }
+
     // Playback by time V2 (381/383): the request body, the spans from the
     // playhead clipped to the day, the speed rule.
     void replayV2Bodies()

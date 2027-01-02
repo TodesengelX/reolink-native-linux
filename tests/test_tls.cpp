@@ -12,13 +12,25 @@
 // FFmpeg aborts during the TLS handshake and no request arrives. If it is
 // off, the request lands. That is a direct, wording-independent probe of the
 // regression.
+#include "core/CredentialStore.h"
+#include "core/Database.h"
+#include "device/DeviceManager.h"
 #include "media/StreamPlayer.h"
+#include "protocol/BcLoginGuard.h"
+#include "protocol/ReolinkHttpClient.h"
 
+#include <QSettings>
 #include <QSslKey>
 #include <QSslServer>
 #include <QSslSocket>
+#include <QTcpServer>
+#include <QTemporaryDir>
 #include <QTcpSocket>
+#include <QThread>
+#include <QtConcurrent/QtConcurrent>
 #include <QtTest>
+
+#include <memory>
 
 static const char *kTestCertPem =
     "-----BEGIN CERTIFICATE-----\n"
@@ -120,6 +132,232 @@ private slots:
         // Poll rather than assert immediately: the open runs on a worker thread.
         QTRY_VERIFY_WITH_TIMEOUT(sawRequest, 15000);
         player.stop();
+    }
+
+    // A camera with HTTPS on answers plain HTTP with a redirect (#93). The
+    // client reports the HTTPS port, only for a redirect to the same host.
+    void httpLoginReportsTheHttpsRedirect_data()
+    {
+        QTest::addColumn<QByteArray>("answer");
+        QTest::addColumn<int>("port");
+        const QByteArray moved = "HTTP/1.1 302 Found\r\nContent-Length: 0\r\nConnection: close\r\n";
+        QTest::newRow("default port") << moved + "Location: https://127.0.0.1/cgi-bin/api.cgi\r\n\r\n" << 443;
+        QTest::newRow("own port") << moved + "Location: https://127.0.0.1:8443/\r\n\r\n" << 8443;
+        QTest::newRow("another host") << moved + "Location: https://192.0.2.1/\r\n\r\n" << 0;
+        QTest::newRow("still http") << moved + "Location: /login.html\r\n\r\n" << 0;
+        QTest::newRow("no redirect")
+            << QByteArray("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n") << 0;
+    }
+    void httpLoginReportsTheHttpsRedirect()
+    {
+        QFETCH(QByteArray, answer);
+        QFETCH(int, port);
+        QTcpServer server;
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        connect(&server, &QTcpServer::newConnection, this, [&] {
+            QTcpSocket *s = server.nextPendingConnection();
+            connect(s, &QTcpSocket::readyRead, s, [s, answer] {
+                if (!s->readAll().contains("Login"))
+                    return;
+                s->write(answer);
+                s->disconnectFromHost();
+            });
+            connect(s, &QTcpSocket::disconnected, s, &QObject::deleteLater);
+        });
+        ReolinkHttpClient client(QStringLiteral("127.0.0.1"), server.serverPort(), false,
+                                 QStringLiteral("admin"), QStringLiteral("x"));
+        bool ok = true;
+        std::unique_ptr<QThread> worker(QThread::create([&] { ok = client.ensureLogin(); }));
+        worker->start();
+        QTRY_VERIFY_WITH_TIMEOUT(worker->isFinished(), 10000);
+        QVERIFY(!ok);
+        QCOMPARE(client.lastFailKind(), ReolinkHttpClient::FailKind::Transport);
+        QCOMPARE(client.httpsRedirectPort(), port);
+    }
+
+    // The Add device check with "Use HTTPS" off, on a camera that has it on:
+    // it goes on over HTTPS and says so, for the dialog to save.
+    void addDeviceFollowsTheHttpsRedirect()
+    {
+        QSslConfiguration cfg = QSslConfiguration::defaultConfiguration();
+        cfg.setLocalCertificate(QSslCertificate(QByteArray(kTestCertPem), QSsl::Pem));
+        cfg.setPrivateKey(QSslKey(QByteArray(kTestKeyPem), QSsl::Rsa, QSsl::Pem));
+        cfg.setPeerVerifyMode(QSslSocket::VerifyNone);
+        QSslServer camera;
+        camera.setSslConfiguration(cfg);
+        QVERIFY(camera.listen(QHostAddress::LocalHost));
+        connect(&camera, &QSslServer::pendingConnectionAvailable, this, [&] {
+            while (QTcpSocket *s = camera.nextPendingConnection()) {
+                connect(s, &QTcpSocket::readyRead, s, [s] {
+                    const QByteArray request = s->readAll();
+                    QByteArray body;
+                    if (request.contains("cmd=Login"))
+                        body = R"([{"cmd":"Login","code":0,"value":{"Token":{"leaseTime":3600,"name":"abc"}}}])";
+                    else if (request.contains("GetDevInfo"))
+                        body = R"([{"cmd":"GetDevInfo","code":0,"value":{"DevInfo":{"name":"Yard","model":"W760"}}}])";
+                    else if (request.contains("Logout"))
+                        body = R"([{"cmd":"Logout","code":0,"value":{"rspCode":200}}])";
+                    else
+                        return;
+                    s->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: "
+                             + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                    s->disconnectFromHost();
+                });
+                connect(s, &QTcpSocket::disconnected, s, &QObject::deleteLater);
+            }
+        });
+        QTcpServer plain;
+        QVERIFY(plain.listen(QHostAddress::LocalHost));
+        connect(&plain, &QTcpServer::newConnection, this, [&] {
+            QTcpSocket *s = plain.nextPendingConnection();
+            connect(s, &QTcpSocket::readyRead, s, [s, port = camera.serverPort()] {
+                s->readAll();
+                s->write("HTTP/1.1 302 Found\r\nContent-Length: 0\r\nConnection: close\r\nLocation: https://127.0.0.1:"
+                         + QByteArray::number(port) + "/\r\n\r\n");
+                s->disconnectFromHost();
+            });
+            connect(s, &QTcpSocket::disconnected, s, &QObject::deleteLater);
+        });
+
+        QTemporaryDir dir;
+        Database db(dir.filePath(QStringLiteral("t.db")));
+        QVERIFY(db.open());
+        CredentialStore credentials;
+        DeviceManager devices(&db, &credentials);
+        QSignalSpy https(&devices, &DeviceManager::testDeviceUsesHttps);
+        QSignalSpy result(&devices, &DeviceManager::testDeviceResult);
+        devices.testDevice(QStringLiteral("127.0.0.1"), QStringLiteral("admin"), QStringLiteral("x"),
+                           false, plain.serverPort());
+        QTRY_COMPARE_WITH_TIMEOUT(result.size(), 1, 15000);
+        QVERIFY2(result.first().at(0).toBool(), qPrintable(result.first().at(1).toString()));
+        QCOMPARE(result.first().at(3).toString(), QStringLiteral("W760"));
+        QCOMPARE(https.size(), 1);
+        QCOMPARE(https.first().at(0).toInt(), int(camera.serverPort()));
+    }
+
+    // A Home Hub's camera IDs over HTTP (#108): a web port that doesn't work is
+    // passed over, and a refused login there doesn't block the account.
+    void channelUidsOverHttp()
+    {
+        bool refuse = false;
+        int logins = 0;
+        QTcpServer hub;
+        QVERIFY(hub.listen(QHostAddress::LocalHost));
+        connect(&hub, &QTcpServer::newConnection, this, [&] {
+            while (QTcpSocket *s = hub.nextPendingConnection()) {
+                connect(s, &QTcpSocket::readyRead, s, [s, &refuse, &logins] {
+                    const QByteArray request = s->readAll();
+                    QByteArray body = "[]";
+                    if (request.contains("cmd=Login")) {
+                        ++logins;
+                        body = refuse
+                            ? R"([{"cmd":"Login","code":1,"error":{"detail":"password wrong","rspCode":-7}}])"
+                            : R"([{"cmd":"Login","code":0,"value":{"Token":{"leaseTime":3600,"name":"abc"}}}])";
+                    } else if (request.contains("GetChannelstatus")) {
+                        body = R"([{"cmd":"GetChannelstatus","code":0,"value":{"count":2,"status":[)"
+                               R"({"channel":0,"name":"A","online":1,"uid":"95270000AAAA"},)"
+                               R"({"channel":2,"name":"B","online":1,"uid":"95270000BBBB"}]}}])";
+                    }
+                    s->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: "
+                             + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                    s->disconnectFromHost();
+                });
+                connect(s, &QTcpSocket::disconnected, s, &QObject::deleteLater);
+            }
+        });
+        const QString host = QStringLiteral("127.0.0.1"), user = QStringLiteral("hubuser");
+        const int port = hub.serverPort();
+        const auto ask = [&](const QList<std::pair<int, bool>> &ports) {
+            auto job = QtConcurrent::run([=] { return fetchChannelUids(host, user, QStringLiteral("x"), ports); });
+            [&] { QTRY_VERIFY_WITH_TIMEOUT(job.isFinished(), 20000); }();
+            return job.result();
+        };
+        const QHash<int, QString> uids = ask({{1, true}, {port, false}}); // nothing listens on port 1
+        QCOMPARE(uids.size(), 2);
+        QCOMPARE(uids.value(2), QStringLiteral("95270000BBBB"));
+
+        refuse = true;
+        logins = 0;
+        QVERIFY(ask({{port, false}, {port, false}}).isEmpty());
+        QCOMPARE(logins, 1);
+        QCOMPARE(bc::LoginGuard::of(host, user)->blocked(), bc::LoginRefusal::None);
+    }
+
+    // An open keyring without an entry: the app says so and sends no login
+    // until the user asks. A blank password that worked is used again.
+    void missingPasswordSendsNoLogin()
+    {
+        struct NoEntry : CredentialStore {
+            bool opened = true;
+            bool store(qint64, const QString &, QString *) override { return true; }
+            QString lookup(qint64, bool *ok, bool *unavailable, QString *, bool *open) override
+            {
+                if (ok) *ok = false;
+                if (unavailable) *unavailable = false;
+                if (open) *open = opened;
+                return {};
+            }
+            bool remove(qint64) override { return true; }
+        } credentials;
+
+        int logins = 0;
+        QTcpServer camera;
+        QVERIFY(camera.listen(QHostAddress::LocalHost));
+        connect(&camera, &QTcpServer::newConnection, this, [&] {
+            while (QTcpSocket *s = camera.nextPendingConnection()) {
+                connect(s, &QTcpSocket::readyRead, s, [s, &logins] {
+                    const QByteArray request = s->readAll();
+                    QByteArray body = "[]";
+                    if (request.contains("cmd=Login")) {
+                        ++logins;
+                        body = R"([{"cmd":"Login","code":0,"value":{"Token":{"leaseTime":3600,"name":"abc"}}}])";
+                    } else if (request.contains("GetDevInfo")) {
+                        body = R"([{"cmd":"GetDevInfo","code":0,"value":{"DevInfo":{"name":"Yard","model":"W760"}}}])";
+                    }
+                    s->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: "
+                             + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                    s->disconnectFromHost();
+                });
+                connect(s, &QTcpSocket::disconnected, s, &QObject::deleteLater);
+            }
+        });
+
+        QTemporaryDir dir;
+        QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, dir.path());
+        QCoreApplication::setOrganizationName(QStringLiteral("rl-test"));
+        Database db(dir.filePath(QStringLiteral("t.db")));
+        QVERIFY(db.open());
+        HostRecord rec;
+        rec.kind = QStringLiteral("camera");
+        rec.name = QStringLiteral("Yard");
+        rec.addr = QStringLiteral("127.0.0.1");
+        rec.username = QStringLiteral("admin");
+        rec.https = false;
+        rec.port = camera.serverPort();
+        QVERIFY(db.addHost(rec) > 0);
+        const auto status = [](DeviceManager &d) { return d.data(d.index(0), DeviceManager::StatusRole).toString(); };
+        {
+            credentials.opened = false; // not unlocked yet: wait for it
+            DeviceManager devices(&db, &credentials);
+            QTRY_VERIFY_WITH_TIMEOUT(status(devices).contains(QStringLiteral("waiting")), 3000);
+            QCOMPARE(logins, 0);
+        }
+        credentials.opened = true;
+        {
+            DeviceManager devices(&db, &credentials);
+            QTRY_VERIFY_WITH_TIMEOUT(status(devices).contains(QStringLiteral("no saved password")), 3000);
+            QTest::qWait(300);
+            QCOMPARE(logins, 0);
+            devices.reconnect(0); // the user asks
+            QTRY_COMPARE_WITH_TIMEOUT(status(devices), QStringLiteral("online"), 10000);
+            QVERIFY(logins > 0);
+        }
+        logins = 0;
+        {
+            DeviceManager devices(&db, &credentials);
+            QTRY_COMPARE_WITH_TIMEOUT(status(devices), QStringLiteral("online"), 10000);
+            QVERIFY(logins > 0);
+        }
     }
 };
 

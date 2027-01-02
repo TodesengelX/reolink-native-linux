@@ -133,6 +133,13 @@ AppDialog {
 
     Connections {
         target: Devices
+        // Save the connection that worked, not the plain HTTP one typed.
+        function onTestDeviceUsesHttps(port) {
+            if (!dialog.visible || !dialog.testing || dialog.bulkRunning)
+                return;
+            httpsCheck.checked = true;
+            portField.text = port === 443 ? "" : String(port);
+        }
         function onTestDeviceResult(ok, message, name, model, problem) {
             if (!dialog.visible || !dialog.testing)
                 return;
@@ -171,6 +178,16 @@ AppDialog {
                     .arg(addrField.text.trim()).arg(message);
             }
         }
+    }
+
+    // Saves the other networks when they're filled in, then scans.
+    function scanNetworks() {
+        if (networksRow.visible) {
+            if (!networksRow.valid)
+                return;
+            Discovery.extraSubnets = networksField.text;
+        }
+        Discovery.scan();
     }
 
     // Opens the dialog and immediately scans the network (first-run flow).
@@ -286,7 +303,7 @@ AppDialog {
                         enabled: !Discovery.scanning
                         spinning: Discovery.scanning
                         text: Discovery.scanning ? qsTr("Scanning…") : qsTr("Scan network")
-                        onClicked: Discovery.scan()
+                        onClicked: dialog.scanNetworks()
                     }
                     Text {
                         Layout.fillWidth: true
@@ -383,6 +400,37 @@ AppDialog {
                         Layout.fillWidth: true
                         text: qsTr("with the username and password below")
                         color: Theme.textMuted
+                        font.pixelSize: 11
+                        wrapMode: Text.WordWrap
+                    }
+                }
+
+                // Nothing found: the cameras may be on another subnet. The same
+                // setting as Settings → General → Other networks to scan.
+                ColumnLayout {
+                    id: networksRow
+                    readonly property bool valid: Discovery.subnetsValid(networksField.text)
+                    Layout.fillWidth: true
+                    visible: dialog.scanFinished && !Discovery.scanning && discoveredModel.count === 0
+                    onVisibleChanged: if (visible) networksField.text = Discovery.extraSubnets
+                    spacing: 4
+                    Text {
+                        text: qsTr("Other networks to scan")
+                        color: Theme.text
+                        font.pixelSize: 12
+                    }
+                    ThemedField {
+                        id: networksField
+                        placeholderText: "192.168.20"
+                        Accessible.name: qsTr("Other networks to scan")
+                        onAccepted: dialog.scanNetworks()
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: networksRow.valid
+                            ? qsTr("For cameras on a different subnet from this computer. Separate several with commas, then scan again.")
+                            : qsTr("Enter private subnets such as 192.168.20, separated by commas.")
+                        color: networksRow.valid ? Theme.textMuted : Theme.scopeNvr
                         font.pixelSize: 11
                         wrapMode: Text.WordWrap
                     }

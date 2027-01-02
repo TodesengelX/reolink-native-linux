@@ -14,7 +14,7 @@ AppDialog {
 
     readonly property var groups: [
         { name: qsTr("Anywhere"), keys: [
-            ["Ctrl+1 … Ctrl+4", qsTr("Live View, Playback, Events, Settings")],
+            ["Ctrl+1 … Ctrl+5", qsTr("Live View, Playback, Events, Settings, Saved layouts")],
             ["Ctrl+B", qsTr("Hide or show the device list")],
             ["F11", qsTr("Fullscreen video")],
             ["Esc", qsTr("Leave fullscreen; close a dialog")],

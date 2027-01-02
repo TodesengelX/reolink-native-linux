@@ -1,9 +1,12 @@
 #pragma once
 
 #include <atomic>
+#include <utility>
 
 #include "ReolinkApi.h"
 
+#include <QHash>
+#include <QList>
 #include <QDateTime>
 #include <QMutex>
 #include <QString>
@@ -44,6 +47,9 @@ public:
     // password (retried a few times only, bc::LoginGuard).
     enum class FailKind { None, Transport, Auth, Locked, Protocol, Refused };
     FailKind lastFailKind();
+    // The port a device asked for when it answered a plain HTTP login with a
+    // redirect to HTTPS on the same host; 0 if it didn't.
+    int httpsRedirectPort();
 
     // Sends a batch of commands (api::command(...)), handling login transparently.
     // Each batch is a detailed-log line; `quietWhenOk` leaves out a routine
@@ -85,6 +91,7 @@ private:
         QByteArray body;
         QString error;
         QByteArray contentType;
+        QString redirectUrl; // the Location of a 3xx answer, never followed
     };
     // totalTimeoutSec == 0 uses the default; pass a smaller value for best-effort
     // calls (e.g. Logout) that must not pin a thread on a dead device.
@@ -114,6 +121,7 @@ private:
     QString m_token;
     QDateTime m_tokenExpiry;
     FailKind m_failKind = FailKind::None;
+    int m_httpsRedirectPort = 0;
     // A login rejected as Auth/Locked: this client logs in no more (each try
     // burns a lockout attempt). A validation makes a new client.
     bool m_loginLatched = false;
@@ -123,5 +131,12 @@ private:
     // and logging each attempt would bury everything else in the log.
     QString m_loggedLoginError;
 };
+
+// The camera UIDs of a recorder by channel, asked for over HTTP: for a Home Hub
+// used over port 9000 that didn't send its camera list. The login must be known
+// to work (it just did on port 9000), so a refusal here doesn't block it. Tries
+// the web ports { port, https } in turn until one answers.
+QHash<int, QString> fetchChannelUids(const QString &host, const QString &username, const QString &password,
+                                     const QList<std::pair<int, bool>> &webPorts);
 
 } // namespace rl

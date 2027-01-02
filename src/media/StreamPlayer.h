@@ -25,6 +25,18 @@ namespace rl {
 class AudioRing; // PCM hand-off from the decode worker to the audio output
 class SideAudio; // decodes audio delivered outside the demuxer (Baichuan)
 
+class StreamPlayer;
+
+// The players whose picture a LivePreview may show too. GUI thread only.
+class PreviewSources : public QObject
+{
+    Q_OBJECT
+public:
+    QList<StreamPlayer *> players;
+signals:
+    void changed(); // one came, went, started, stopped or draws elsewhere
+};
+
 // One live/playback stream: FFmpeg demux + decode on a dedicated worker thread,
 // frames delivered to a QML VideoOutput's QVideoSink (NV12/YUV420P upload path —
 // DESIGN.md §5: the universal fallback; zero-copy VAAPI arrives with the GPU spike).
@@ -64,6 +76,10 @@ class StreamPlayer : public QObject
     Q_PROPERTY(QVideoSink *videoSink READ videoSink WRITE setVideoSink NOTIFY videoSinkChanged)
     Q_PROPERTY(State state READ state NOTIFY stateChanged)
     Q_PROPERTY(QString errorString READ errorString NOTIFY errorStringChanged)
+    // The last try found the port closed: the service is switched off there
+    // (errorString says so too, but in the system's language). Set by the
+    // time stateChanged tells of the Error.
+    Q_PROPERTY(bool connectionRefused READ connectionRefused NOTIFY errorStringChanged)
     Q_PROPERTY(qint64 framesDecoded READ framesDecoded NOTIFY framesDecodedChanged)
     Q_PROPERTY(bool loop READ loop WRITE setLoop NOTIFY loopChanged)
     Q_PROPERTY(bool retryOnError READ retryOnError WRITE setRetryOnError NOTIFY retryOnErrorChanged)
@@ -88,6 +104,8 @@ class StreamPlayer : public QObject
     // The native stream's TLV picture type (BaichuanClient::setPicTypeHandler;
     // 1-3 = fisheye). 0 until a frame says otherwise; reset with the source.
     Q_PROPERTY(int picType READ picType NOTIFY picTypeChanged)
+    // The camera shown ("hostId:channel"), for LivePreview; empty = not offered.
+    Q_PROPERTY(QString previewKey READ previewKey WRITE setPreviewKey NOTIFY previewKeyChanged)
 
 public:
     enum class State { Idle, Connecting, Streaming, Error, Stopped };
@@ -210,6 +228,7 @@ public:
     bool audioEnabled() const { return m_audioEnabled; }
     void setAudioEnabled(bool on);
     bool hasAudio() const { return m_hasAudio; }
+    bool connectionRefused() const { return m_connectionRefused; }
     bool authRejected() const { return m_authKind != 0; }
     int authKind() const { return m_authKind; }
     // Don't open at all: the device already refused this login (Devices
@@ -220,6 +239,9 @@ public:
     void setEncryptInfo(const QVariantMap &info);
     int picType() const { return m_picType; }
     void setPicType(int picType);
+    QString previewKey() const { return m_previewKey; }
+    void setPreviewKey(const QString &key);
+    static PreviewSources *previews();
 
     Q_INVOKABLE void start();
     Q_INVOKABLE void stop();
@@ -242,7 +264,7 @@ public:
 
     // Called on the GUI thread by the worker (via QMetaObject::invokeMethod).
     // Public so the worker helpers can reach it; not part of the QML API.
-    void applyStateFromWorker(State state, const QString &error);
+    void applyStateFromWorker(State state, const QString &error, bool refused = false);
     void applyRecordingState(bool recording, const QString &path, const QString &error);
     void applyHasAudio(bool hasAudio);
     // From the worker of `session`; ignored if that session is no longer
@@ -270,6 +292,7 @@ signals:
     void authRejectedChanged();
     void encryptInfoChanged();
     void picTypeChanged();
+    void previewKeyChanged();
     void recordingSaved(const QString &path);
     void recordingFailed(const QString &error);
 
@@ -298,9 +321,11 @@ private:
     bool m_audioEnabled = false;
     bool m_hasAudio = false;
     int m_authKind = 0;
+    bool m_connectionRefused = false;
     void setAuthKind(int kind);
     QVariantMap m_encryptInfo;
     int m_picType = 0;
+    QString m_previewKey;
     std::shared_ptr<AudioRing> m_audioRing; // created on first start()
     QAudioSink *m_audioSink = nullptr;      // only while audio is playing
     QIODevice *m_audioDevice = nullptr;     // pull-mode reader over m_audioRing

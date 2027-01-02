@@ -7,6 +7,8 @@
 #include <QQuickStyle>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QTemporaryDir>
 #include <QtTest>
 
@@ -30,6 +32,9 @@ class FakeDevices : public QAbstractListModel
 
 public:
     bool ready = false;    // the password is loaded (DeviceManager's `primed`)
+    QString rtspUrl;       // a Reolink camera's RTSP, beside its native stream
+    QString kind = QStringLiteral("camera");
+    QString streamUrl;     // set: added by stream URL, which has no native stream
     int ptzLenses = 1;     // cameraInfo lensCount: 2 = each lens has its own PTZ
     QStringList started;   // the native streams that opened: "main:0", "sub:1", ...
 
@@ -44,7 +49,7 @@ public:
     // Any status change of the camera (validation, battery, light, ...).
     void change() { emit dataChanged(index(0), index(0)); }
 
-    Q_INVOKABLE bool nativeReady(int row) const { return row == 0 && ready; }
+    Q_INVOKABLE bool nativeReady(int row) const { return row == 0 && ready && streamUrl.isEmpty(); }
     Q_INVOKABLE void startBaichuanLive(int row, rl::StreamPlayer *player, bool mainStream, int lens = 0)
     {
         if (!nativeReady(row) || !player)
@@ -52,14 +57,15 @@ public:
         started << QStringLiteral("%1:%2").arg(mainStream ? QStringLiteral("main") : QStringLiteral("sub")).arg(lens);
     }
     Q_INVOKABLE QString transportAt(int) const { return QStringLiteral("http"); }
-    Q_INVOKABLE QString liveUrl(int, bool) const { return {}; }
+    Q_INVOKABLE QString liveUrl(int, bool) const { return streamUrl.isEmpty() ? rtspUrl : streamUrl; }
     Q_INVOKABLE int streamAuthState(int) const { return 0; }
     Q_INVOKABLE QSize declaredSize(int, bool) const { return {}; }
     Q_INVOKABLE QString lensName(int, int lens) const { return QString::number(lens); }
     Q_INVOKABLE QVariantMap cameraInfo(int) const
     {
         return {{QStringLiteral("hostId"), 1}, {QStringLiteral("channel"), 0}, {QStringLiteral("online"), ready},
-                {QStringLiteral("lensCount"), ptzLenses}};
+                {QStringLiteral("lensCount"), ptzLenses},
+                {QStringLiteral("kind"), streamUrl.isEmpty() ? kind : QStringLiteral("stream")}};
     }
     Q_INVOKABLE void watchPrivacyMode(int, bool) {}
     Q_INVOKABLE void onlineStream(int, const QString &, bool) {}
@@ -164,6 +170,67 @@ private slots:
         m_devices->change(); // later changes leave the running stream alone
         QCoreApplication::processEvents();
         QCOMPARE(m_devices->started.size(), 1);
+    }
+
+    // A camera added by stream URL plays that URL on its own too. HD used to
+    // wait for a native login it never has, and the pane stayed black.
+    void playsAStreamUrlOnItsOwn()
+    {
+        m_devices->ready = true;
+        m_devices->streamUrl = QStringLiteral("rtsp://127.0.0.1:1/live"); // nothing answers
+        const auto p = pane();
+        QVERIFY(p);
+        QVERIFY(p->property("primaryMain").toBool());
+        QCOMPARE(p->property("streamKey").toString(), m_devices->streamUrl);
+        QCOMPARE(m_devices->started, QStringList());
+    }
+
+    // An NVR with RTSP switched off: its port is closed. SD used to retry
+    // there forever (#101, #104).
+    void sdGoesNativeWhenTheNvrHasNoRtsp()
+    {
+        m_devices->ready = true;
+        m_devices->kind = QStringLiteral("nvr");
+        m_devices->rtspUrl = QStringLiteral("rtsp://127.0.0.1:1/h264Preview_01_sub"); // closed
+        const auto p = pane("mainAllowed: false");
+        QVERIFY(p);
+        QCOMPARE(p->property("streamKey").toString(), m_devices->rtspUrl);
+        QTRY_COMPARE(m_devices->started, QStringList{QStringLiteral("sub:0")});
+        QCOMPARE(p->property("streamKey").toString(), QStringLiteral("bcsub:0"));
+    }
+
+    // HD that fell back to RTSP there goes back to the native stream.
+    void hdStaysNativeWhenTheNvrHasNoRtsp()
+    {
+        m_devices->ready = true;
+        m_devices->kind = QStringLiteral("nvr");
+        m_devices->rtspUrl = QStringLiteral("rtsp://127.0.0.1:1/h264Preview_01_main");
+        const auto p = pane("qualityFor: (big) => true"); // HD as picked, not the automatic one
+        QVERIFY(p);
+        QCOMPARE(m_devices->started, QStringList{QStringLiteral("main:0")});
+        p->setProperty("bcFallback", true);
+        QMetaObject::invokeMethod(p.get(), "updateSource");
+        QCOMPARE(p->property("streamKey").toString(), m_devices->rtspUrl);
+        QTRY_COMPARE(m_devices->started, (QStringList{QStringLiteral("main:0"), QStringLiteral("main:0")}));
+        QVERIFY(p->property("rtspRefused").toBool());
+        QCOMPARE(p->property("streamKey").toString(), QStringLiteral("bc:0"));
+    }
+
+    // Any other RTSP error of an NVR channel stays on RTSP, which tries again.
+    void sdStaysOnRtspAfterAnotherError()
+    {
+        QTcpServer busy; // takes the connection and hangs up
+        QVERIFY(busy.listen(QHostAddress::LocalHost));
+        connect(&busy, &QTcpServer::newConnection, &busy, [&] { busy.nextPendingConnection()->abort(); });
+        m_devices->ready = true;
+        m_devices->kind = QStringLiteral("nvr");
+        m_devices->rtspUrl = QStringLiteral("rtsp://127.0.0.1:%1/h264Preview_01_sub").arg(busy.serverPort());
+        const auto p = pane("mainAllowed: false");
+        QVERIFY(p);
+        QTRY_VERIFY(!p->property("lastError").toString().isEmpty());
+        QTest::qWait(200);
+        QCOMPARE(m_devices->started, QStringList());
+        QCOMPARE(p->property("streamKey").toString(), m_devices->rtspUrl);
     }
 
     // The same for a dual-lens camera's second picture.

@@ -1,12 +1,17 @@
 #include "media/AvFrameVideoBuffer.h"
 #include "media/LatestFrameSlot.h"
+#include "media/LivePreview.h"
+#include "media/StreamPlayer.h"
 
 #include <QImage>
 #include <QTest>
 #include <QThread>
+#include <QVideoFrame>
+#include <QVideoSink>
 
 #include <atomic>
 #include <cstring>
+#include <memory>
 
 extern "C" {
 #include <libavutil/frame.h>
@@ -19,6 +24,45 @@ class TestFrameSlot : public QObject
     Q_OBJECT
 
 private slots:
+    // A preview shows the picture of a player that is already running for its
+    // camera, switches with the camera, and lets go when the player ends.
+    void previewSharesARunningPicture()
+    {
+        const auto frame = [](int width) {
+            return QVideoFrame(QVideoFrameFormat(QSize(width, 48), QVideoFrameFormat::Format_NV12));
+        };
+        QVideoSink big1, big2, small;
+        auto first = std::make_unique<StreamPlayer>();
+        StreamPlayer second;
+        first->setVideoSink(&big1);
+        second.setVideoSink(&big2);
+        first->setPreviewKey(QStringLiteral("1:0"));
+        second.setPreviewKey(QStringLiteral("1:1"));
+        big1.setVideoFrame(frame(64));
+        big2.setVideoFrame(frame(96));
+
+        LivePreview preview;
+        preview.setVideoSink(&small);
+        preview.setCamera(QStringLiteral("1:0"));
+        QVERIFY(!preview.playing()); // not streaming yet
+        first->applyStateFromWorker(StreamPlayer::State::Streaming, {});
+        second.applyStateFromWorker(StreamPlayer::State::Streaming, {});
+        QVERIFY(preview.playing());
+        QCOMPARE(small.videoFrame().width(), 64); // at once, no wait for a new one
+
+        big1.setVideoFrame(frame(128));
+        big1.setVideoFrame(frame(160)); // held back, but the newest one does arrive
+        QCOMPARE(small.videoFrame().width(), 64);
+        QTRY_COMPARE_WITH_TIMEOUT(small.videoFrame().width(), 160, 2000);
+
+        preview.setCamera(QStringLiteral("1:1"));
+        QCOMPARE(small.videoFrame().width(), 96);
+        preview.setCamera(QStringLiteral("1:0"));
+        QVERIFY(preview.playing());
+        first.reset();
+        QVERIFY(!preview.playing());
+    }
+
     // While the GUI thread is busy, N frames put leave one waiting (the
     // newest), N-1 counted as dropped, and only the first put asks for a
     // delivery call.

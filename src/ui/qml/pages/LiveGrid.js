@@ -46,3 +46,13 @@ function shapeFor(n, w, h, gap, current) {
     }
     return bestWidth > pictureWidth(keep[0], keep[1], w, h, gap) * kMargin ? best : keep;
 }
+
+// The device row in each pane now on screen, -1 for an empty one, for saving
+// as a layout: the first n slots, or just the maximized one. A split-out second
+// lens (lens2 + row) counts as its camera; next to it, its pane is empty.
+function rowsOnScreen(slots, n, maximized, lens2) {
+    var shown = maximized >= 0 ? [maximized] : slots.slice(0, n);
+    return shown.map(function(id) {
+        return id < lens2 ? id : shown.indexOf(id - lens2) >= 0 ? -1 : id - lens2;
+    });
+}

@@ -277,7 +277,7 @@ QVideoFrameFormat::PixelFormat mapPixelFormat(int avFormat)
 // Post a state change to the StreamPlayer on the GUI thread. backMutex guarantees
 // the player is alive across the invokeMethod call; invokeMethod(context, fn)
 // then cancels itself if the player is destroyed before the event is delivered.
-void postState(const std::shared_ptr<Session> &s, State st, const QString &err)
+void postState(const std::shared_ptr<Session> &s, State st, const QString &err, bool refused = false)
 {
     // A packet source whose native login was refused ends in whatever error
     // the demuxer makes of the cut-off stream; runWorker reports the real
@@ -289,7 +289,7 @@ void postState(const std::shared_ptr<Session> &s, State st, const QString &err)
         return;
     StreamPlayer *p = s->player;
     QMetaObject::invokeMethod(
-        p, [p, st, err] { p->applyStateFromWorker(st, err); }, Qt::QueuedConnection);
+        p, [p, st, err, refused] { p->applyStateFromWorker(st, err, refused); }, Qt::QueuedConnection);
 }
 
 void postFramesTick(const std::shared_ptr<Session> &s)
@@ -952,7 +952,7 @@ bool runSession(const std::shared_ptr<Session> &s)
             reportAuthFailure(s, rc, QString::fromUtf8(buf));
             return false;
         }
-        postState(s, State::Error, QString::fromUtf8(buf));
+        postState(s, State::Error, QString::fromUtf8(buf), rc == AVERROR(ECONNREFUSED));
         return streamretry::retryAfterOpenFailure(streamretry::isAuthFailure(rc) ? AVERROR(EAGAIN) : rc,
                                                   live, packetSource, s->retryOnError.load());
     }
@@ -1518,8 +1518,10 @@ void StreamPlayer::routeFfmpegLogs()
 }
 
 // applyStateFromWorker runs on the GUI thread (posted via invokeMethod).
-void StreamPlayer::applyStateFromWorker(State state, const QString &error)
+void StreamPlayer::applyStateFromWorker(State state, const QString &error, bool refused)
 {
+    if (state == State::Error || state == State::Streaming)
+        m_connectionRefused = refused;
     applyState(state, error);
 }
 
@@ -1660,6 +1662,7 @@ std::function<void(const QByteArray &)> StreamPlayer::sideAudioSink()
 
 StreamPlayer::~StreamPlayer()
 {
+    setPreviewKey(QString());
     if (m_activeStop)
         m_activeStop();
     if (m_pendingStop)
@@ -1779,6 +1782,31 @@ QVideoSink *StreamPlayer::videoSink() const
     return m_session ? m_session->sink.data() : m_pendingSink.data();
 }
 
+PreviewSources *StreamPlayer::previews()
+{
+    static PreviewSources sources;
+    return &sources;
+}
+
+void StreamPlayer::setPreviewKey(const QString &key)
+{
+    if (m_previewKey == key)
+        return;
+    PreviewSources *sources = previews();
+    if (m_previewKey.isEmpty()) {
+        sources->players.append(this);
+        for (const auto signal : {&StreamPlayer::stateChanged, &StreamPlayer::videoSinkChanged,
+                                  &StreamPlayer::hiddenChanged})
+            connect(this, signal, sources, &PreviewSources::changed);
+    } else if (key.isEmpty()) {
+        sources->players.removeOne(this);
+        disconnect(this, nullptr, sources, nullptr);
+    }
+    m_previewKey = key;
+    emit previewKeyChanged();
+    emit sources->changed();
+}
+
 void StreamPlayer::setVideoSink(QVideoSink *sink)
 {
     if (m_pendingSink == sink)
@@ -1868,6 +1896,7 @@ void StreamPlayer::start()
     setEncryptInfo({});
     setPicType(0);
     setAuthKind(0); // a new attempt, asked for
+    m_connectionRefused = false;
 
     auto s = std::make_shared<Session>();
     s->player = this;

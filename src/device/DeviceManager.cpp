@@ -43,6 +43,8 @@
 #include <QThread>
 #include <QtConcurrent/QtConcurrent>
 
+#include <memory>
+
 namespace rl {
 
 namespace {
@@ -65,6 +67,12 @@ QString normalizeCodec(const QString &vtype)
 QString rotationKey(qint64 hostId, int channel)
 {
     return QStringLiteral("rotation/%1:%2").arg(hostId).arg(channel);
+}
+// Set while the device logs in with an empty password, which has no keyring
+// entry: then a missing entry is no reason to ask for one.
+QString blankPasswordKey(qint64 hostId)
+{
+    return QStringLiteral("blankPassword/%1").arg(hostId);
 }
 int loadRotation(qint64 hostId, int channel)
 {
@@ -831,10 +839,18 @@ void DeviceManager::testDevice(const QString &addr, const QString &username,
                 Qt::QueuedConnection);
             return;
         }
-        ReolinkHttpClient client(addr, portv, https, username, password);
-        client.setIgnoreLoginBlock(true); // a test asked for by the user
-        const api::BatchResult b =
-            client.call(Json::array({api::command(QStringLiteral("GetDevInfo"))}));
+        const Json query = Json::array({api::command(QStringLiteral("GetDevInfo"))});
+        auto client = std::make_unique<ReolinkHttpClient>(addr, portv, https, username, password);
+        client->setIgnoreLoginBlock(true); // a test asked for by the user
+        api::BatchResult b = client->call(query);
+        // A device with HTTPS on answers plain HTTP with a redirect (#93).
+        const int httpsPort = client->httpsRedirectPort();
+        if (httpsPort > 0) {
+            qCInfo(lcCore).noquote() << "add device:" << addr << "asks for HTTPS, port" << httpsPort;
+            client = std::make_unique<ReolinkHttpClient>(addr, httpsPort, true, username, password);
+            client->setIgnoreLoginBlock(true);
+            b = client->call(query);
+        }
 
         bool ok = false;
         QString name, model, message;
@@ -852,7 +868,7 @@ void DeviceManager::testDevice(const QString &addr, const QString &username,
             message = tr("the device did not answer like a Reolink camera or NVR");
 
         QString problem;
-        switch (client.lastFailKind()) {
+        switch (client->lastFailKind()) {
         case ReolinkHttpClient::FailKind::Transport: problem = QStringLiteral("transport"); break;
         case ReolinkHttpClient::FailKind::Auth: problem = QStringLiteral("auth"); break;
         case ReolinkHttpClient::FailKind::Locked: problem = QStringLiteral("locked"); break;
@@ -865,7 +881,9 @@ void DeviceManager::testDevice(const QString &addr, const QString &username,
 
         QMetaObject::invokeMethod(
             this,
-            [this, ok, message, name, model, problem] {
+            [this, ok, message, name, model, problem, httpsPort] {
+                if (ok && httpsPort > 0)
+                    emit testDeviceUsesHttps(httpsPort);
                 emit testDeviceResult(ok, message, name, model, problem);
             },
             Qt::QueuedConnection);
@@ -890,7 +908,7 @@ void DeviceManager::reconnect(int row)
         m_entries[i].problem = Problem::Connecting;
         emit dataChanged(index(i), index(i));
     }
-    validateAsync(hostId);
+    validateAsync(hostId, QString(), false, false, /*userAsked=*/true);
 }
 
 bool DeviceManager::checkPassword(int row, const QString &password) const
@@ -940,7 +958,7 @@ void DeviceManager::updateCredentials(int row, const QString &username, const QS
     }
     // A non-empty password is stored to the keyring and used; empty keeps the
     // stored one (username-only fix).
-    validateAsync(hostId, password, /*storeNew=*/!password.isEmpty());
+    validateAsync(hostId, password, /*storeNew=*/!password.isEmpty(), false, /*userAsked=*/true);
 }
 
 void DeviceManager::addDevice(const QString &addr, const QString &username,
@@ -971,7 +989,7 @@ void DeviceManager::addDevice(const QString &addr, const QString &username,
     emit countChanged();
 
     m_justAdded.insert(rec.id);
-    validateAsync(rec.id, password, /*storeNew=*/true);
+    validateAsync(rec.id, password, /*storeNew=*/true, false, /*userAsked=*/true);
 }
 
 void DeviceManager::addStreamUrl(const QString &name, const QString &url)
@@ -1053,6 +1071,7 @@ void DeviceManager::removeDevice(int row)
         --g_keyringWrites;
     });
     m_keyringParked.remove(id);
+    QSettings().remove(blankPasswordKey(id));
     emit countChanged();
 }
 
@@ -1122,7 +1141,7 @@ void DeviceManager::applyValidation(qint64 hostId, const Validation &v)
             emit privacyModeChanged(i); // offline: no privacy overlay
         updatePrivacyBackground(hostId);
         updateAlarmListening(hostId);
-        if (changed && !v.keyringWait)
+        if (changed && (!v.keyringWait || v.problem == Problem::Auth))
             emit deviceError(rec.addr, v.status);
         // Schedule the recovery probe. Unreachable retries with doubling
         // backoff (15s..300s); Auth/Locked never auto-retry — every rejected
@@ -1161,6 +1180,11 @@ void DeviceManager::applyValidation(qint64 hostId, const Validation &v)
         }
         return;
     }
+    // A blank password isn't saved in the keyring: remember that it works.
+    if (v.password.isEmpty())
+        QSettings().setValue(blankPasswordKey(hostId), true);
+    else if (QSettings().contains(blankPasswordKey(hostId)))
+        QSettings().remove(blankPasswordKey(hostId));
     m_nextRetryAt.remove(hostId);
     m_retryDelaySecs.remove(hostId);
     m_keyringParked.remove(hostId);
@@ -1188,6 +1212,12 @@ void DeviceManager::applyValidation(qint64 hostId, const Validation &v)
 
     panoramaChannelsUpdated(hostId, v.channels);
 
+    // A login that didn't bring the camera list keeps the camera IDs known so
+    // far; a later list corrects them (onCameraStateReport).
+    QHash<int, QString> knownUids;
+    for (int i = first; i < first + oldCount; ++i)
+        knownUids.insert(m_entries.at(i).channel, m_entries.at(i).uid);
+
     // Build the new per-channel entries.
     QVector<Entry> fresh;
     fresh.reserve(v.channels.size());
@@ -1202,7 +1232,7 @@ void DeviceManager::applyValidation(qint64 hostId, const Validation &v)
         e.mainCodec = ch.codec; // may be empty = unknown -> probe
         e.mainSize = ch.mainSize;
         e.subSize = ch.subSize;
-        e.uid = ch.uid;
+        e.uid = ch.uid.isEmpty() ? knownUids.value(ch.channel) : ch.uid;
         e.caps = ch.caps;
         e.lightState = ch.lightState;
         qCDebug(lcProto) << e.rec.addr << "channel" << e.channel
@@ -1310,7 +1340,7 @@ void DeviceManager::postValidation(qint64 hostId, const Validation &v)
 }
 
 void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, bool storeNew,
-                                  bool fromKeyringRetry)
+                                  bool fromKeyringRetry, bool userAsked)
 {
     const int row = rowForHostId(hostId);
     if (row < 0)
@@ -1338,8 +1368,11 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
     // such item" for a password the other holds. Logging in with no password
     // then burns a lockout attempt and parks the host as "invalid password"
     // for good. So for the first two minutes a missing entry means "ask the
-    // keyring again", not "log in without a password".
+    // keyring again", not "log in without a password". Nor does it later: an
+    // empty password goes out only when the user asks, or when it worked before.
     const bool keyringSettling = m_sinceStart.isValid() && m_sinceStart.elapsed() < 120000;
+    const bool tryBlank = userAsked || QSettings().value(blankPasswordKey(hostId), false).toBool();
+    const bool typedBlank = storeNew && newPassword.isEmpty(); // just added without a password
     // The keyring calls go to the one-thread keyring pool, in the order they
     // were asked for (a new password's save before any later read), and off
     // the GUI thread: a locked keyring can sit on its unlock prompt. The
@@ -1362,13 +1395,14 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
             k.have = true;
             return k;
         }
-        k.password = m_credentials->lookup(hostId, &k.have, &k.down, &k.error);
+        k.password = m_credentials->lookup(hostId, &k.have, &k.down, &k.error, &k.open);
         if (k.have && !k.down)
             QMetaObject::invokeMethod(this, [this, hostId] { keyringAnswered(hostId); }, Qt::QueuedConnection);
         return k;
     });
     m_pending.addFuture(QFuture<void>(keyring));
-    m_pending.run([this, rec, isStream, isBaichuan, hostId, keyringSettling, fromKeyringRetry, keyring] {
+    m_pending.run([this, rec, isStream, isBaichuan, hostId, keyringSettling, fromKeyringRetry, tryBlank,
+                   typedBlank, keyring] {
         const KeyringRead k = keyring.result();
         const bool havePassword = k.have;
         const bool keyringDown = k.down;
@@ -1415,7 +1449,19 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
             postValidation(hostId, v);
             return;
         }
-        if (noSavedPassword && keyringSettling) {
+        if (noSavedPassword && !tryBlank && (k.open || !keyringSettling)) {
+            // The keyring is open and has no entry (the password was saved in
+            // another one, say): tell the user. While it settles it is still
+            // asked again, in case the password turns up.
+            qCInfo(lcCore) << rec.addr << "no saved password in the keyring; not logging in without one";
+            Validation v;
+            v.status = tr("no saved password found in the keyring — re-enter it with Update credentials");
+            v.problem = Problem::Auth;
+            v.keyringWait = keyringSettling;
+            postValidation(hostId, v);
+            return;
+        }
+        if (noSavedPassword && keyringSettling && !k.open && !typedBlank) {
             qCInfo(lcCore) << rec.addr << "no saved password in the keyring yet; checking again shortly";
             Validation v;
             v.status = tr("waiting for the keyring…");
@@ -1548,12 +1594,32 @@ void DeviceManager::validateAsync(qint64 hostId, const QString &newPassword, boo
                     s.abort();
                     return open;
                 };
-                const bool httpOpen = portOpen(80) || portOpen(443);
+                const bool web443 = portOpen(443), web80 = portOpen(80);
+                const bool httpOpen = web443 || web80;
                 const bool rtspOpen = portOpen(554);
                 v.portsLimited = !httpOpen || !rtspOpen;
                 qCInfo(lcProto) << rec.addr << "Baichuan NVR: channelNum" << result.device.channelNum
                                 << "connected cameras" << v.channels.size() << "http" << httpOpen
                                 << "rtsp" << rtspOpen;
+                // A Home Hub finds recordings by the camera's UID. It doesn't
+                // always send its camera list after a login (#108): ask its
+                // web server then.
+                const auto noUid = [](const ChannelResult &c) { return c.uid.isEmpty(); };
+                if (httpOpen && bcfeatures::deviceTypeCode(result.device.type) == 13
+                    && std::any_of(v.channels.cbegin(), v.channels.cend(), noUid)) {
+                    QList<std::pair<int, bool>> web;
+                    if (web443)
+                        web.append({443, true});
+                    if (web80)
+                        web.append({80, false});
+                    const QHash<int, QString> uids = fetchChannelUids(rec.addr, rec.username, password, web);
+                    for (ChannelResult &c : v.channels)
+                        if (c.uid.isEmpty())
+                            c.uid = uids.value(c.channel);
+                    qCInfo(lcProto) << rec.addr << "no camera list on port 9000; camera IDs over HTTP:"
+                                    << uids.size() << "- still missing"
+                                    << std::count_if(v.channels.cbegin(), v.channels.cend(), noUid);
+                }
                 if (v.channels.isEmpty() && !result.device.isNvr) {
                     // A camera with more than one lens (TrackFlex, issue #64)
                     // reports several channels but isn't an NVR and lists no
@@ -4680,6 +4746,7 @@ QVariantMap DeviceManager::cameraInfo(int row) const
     m["online"] = e.online;
     m["isAdmin"] = e.isAdmin;
     m["deviceType"] = e.caps.deviceType;
+    m["noVideo"] = data(index(row), NoVideoRole);
     m["capPtz"] = e.caps.ptz;
     m["capPreviewSubStream"] = e.caps.previewSubStream;
     m["capZoom"] = e.caps.zoom;

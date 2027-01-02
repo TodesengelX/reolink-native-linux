@@ -139,157 +139,173 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="161"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="168"/>
         <source>Can&apos;t reach %1 — check the address and port, and that the device is powered on and on your network.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="164"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="171"/>
         <source>The device rejected the sign-in: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="166"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="173"/>
         <source>The account is locked after too many failed sign-ins. Wait a few minutes (or reboot the device) before trying again. %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="168"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="175"/>
         <source>The device refused the sign-in: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="170"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="177"/>
         <source>Unexpected reply from %1 — is this a Reolink device? %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="214"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="231"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="222"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="239"/>
         <source>Adding %1 (%2/%3)…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="224"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="241"/>
         <source>Checking…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="224"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="241"/>
         <source>Add</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="271"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="288"/>
         <source>Camera / NVR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="272"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="289"/>
         <source>Stream URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="288"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="305"/>
         <source>Scanning…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="288"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="305"/>
         <source>Scan network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="294"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="311"/>
         <source>%1 found — click to select</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="295"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="312"/>
         <source>Looking for Reolink devices…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="296"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="313"/>
         <source>No Reolink device answered — enter an address below</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="297"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="314"/>
         <source>or enter an address below</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="346"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="363"/>
         <source>already added</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="346"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="363"/>
         <source>Reolink</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="379"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="396"/>
         <source>Add all %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="384"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="401"/>
         <source>with the username and password below</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="397"/>
-        <source>Not listed? Battery cameras (the Argus series) can&apos;t be added on their own yet. Pair them with a Reolink Home Hub and add the hub instead.</source>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="418"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="425"/>
+        <source>Other networks to scan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="405"/>
-        <source>IP address or hostname</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="409"/>
-        <source>Username</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="414"/>
-        <source>Password</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="421"/>
-        <source>Use HTTPS</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="426"/>
-        <source>Port (default)</source>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="431"/>
+        <source>For cameras on a different subnet from this computer. Separate several with commas, then scan again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="432"/>
+        <source>Enter private subnets such as 192.168.20, separated by commas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="445"/>
+        <source>Not listed? Battery cameras (the Argus series) can&apos;t be added on their own yet. Pair them with a Reolink Home Hub and add the hub instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="453"/>
+        <source>IP address or hostname</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="457"/>
+        <source>Username</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="462"/>
+        <source>Password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="469"/>
+        <source>Use HTTPS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="474"/>
+        <source>Port (default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="480"/>
         <source>An NVR adds all its cameras automatically.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="442"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="490"/>
         <source>Display name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="446"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="494"/>
         <source>rtsp:// or file path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="450"/>
+        <location filename="../src/ui/qml/dialogs/AddDeviceDialog.qml" line="498"/>
         <source>For testing and generic RTSP sources.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3265,6 +3281,34 @@
     <message>
         <location filename="../src/ui/qml/components/CameraComboBox.qml" line="30"/>
         <source>Select a camera</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CameraPreview</name>
+    <message>
+        <location filename="../src/ui/qml/components/CameraPreview.qml" line="20"/>
+        <source>Offline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/CameraPreview.qml" line="21"/>
+        <source>Battery camera, not woken for a preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/CameraPreview.qml" line="22"/>
+        <source>Privacy Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/CameraPreview.qml" line="122"/>
+        <source>No preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/CameraPreview.qml" line="122"/>
+        <source>Connecting…</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9243,7 +9287,7 @@ Don&apos;t cut the power until it&apos;s done.</source>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="29"/>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="62"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="68"/>
         <source>Restart now</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9303,92 +9347,107 @@ Don&apos;t cut the power until it&apos;s done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="59"/>
+        <source>Streams per camera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="60"/>
-        <source>Restart to apply it to video that&apos;s already open</source>
+        <source>How many times one camera may play at once, in Live View and open saved layouts together. Any more copies rest and say where it is playing. Many NVRs and cameras serve only a few streams.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="62"/>
+        <source>No limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="66"/>
+        <source>Restart to apply it to video that&apos;s already open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="72"/>
         <source>Finding devices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="67"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="73"/>
         <source>Other networks to scan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="69"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="75"/>
         <source>For cameras on a different subnet from this computer. Separate several with commas.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="70"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="76"/>
         <source>Not saved. Enter private subnets such as 192.168.20, separated by commas.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="81"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="87"/>
         <source>Troubleshooting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="82"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="88"/>
         <source>What Reolink Client has been doing, for a bug report. Passwords are removed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="83"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="89"/>
         <source>Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="84"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="90"/>
         <source>The latest lines, updating as they come in.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="85"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="91"/>
         <source>Show log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="87"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="93"/>
         <source>Detailed logging</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="88"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="94"/>
         <source>Also logs every command sent to your devices. Turn on while reproducing a problem; it makes the log much longer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="91"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="97"/>
         <source>Log files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="92"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="98"/>
         <source>This run and the one before, in %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="94"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="100"/>
         <source>Open folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="98"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="104"/>
         <source>About</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="99"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="105"/>
         <source>Version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="99"/>
+        <location filename="../src/ui/qml/pages/settings/GeneralSection.qml" line="105"/>
         <source>Reolink Client %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11183,380 +11242,385 @@ A battery camera goes back to its old Wi-Fi by itself in about 3 minutes.</sourc
 <context>
     <name>LivePane</name>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1502"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1565"/>
         <source>Battery camera, asleep to save its battery</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1509"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1572"/>
         <source>Click to view</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1567"/>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1632"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1630"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1696"/>
         <source>Reconnecting…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1631"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1694"/>
         <source>No camera</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1272"/>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1633"/>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1636"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1335"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1697"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1700"/>
         <source>Connecting…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1272"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1335"/>
         <source>No video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1373"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1436"/>
         <source>PTZ controls this picture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1373"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1436"/>
         <source>Use PTZ here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1429"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1492"/>
         <source>This device has no video. Open its settings to manage it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1461"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1524"/>
         <source>Privacy Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1469"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1532"/>
         <source>Disable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1477"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1540"/>
         <source>Only the device&apos;s owner can turn this off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1538"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1601"/>
         <source>You&apos;ve watched %1 for %2 min. To save its battery, the picture stops in %3s.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1542"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1605"/>
         <source>Continue viewing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1585"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1648"/>
         <source>Login rejected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1588"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1651"/>
         <source>Camera not reachable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1590"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1653"/>
         <source>Video stopped arriving</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1593"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1656"/>
         <source>This stream can&apos;t be played</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1594"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1657"/>
         <source>Stream interrupted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1637"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1695"/>
+        <source>Showing in the saved layout “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1701"/>
         <source>Stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1643"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1707"/>
         <source>%1 · retrying automatically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1793"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1857"/>
         <source>The Bullet Camera was moved, so tracking may miss. Run auto-calibration once more.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1848"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="1912"/>
         <source>Pinpoint failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="1969"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2033"/>
         <source>Operation failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2081"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2145"/>
         <source>Pinpoint · click %1 to aim %2 there · click %2 to centre it · Esc to leave</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2084"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2148"/>
         <source>Pinpoint · click to aim %1 there · Esc to leave</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2085"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2149"/>
         <source>Pinpoint · click to centre %1 · Esc to leave</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2283"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2355"/>
         <source>3D · click to centre · drag a box to zoom · double-click to zoom in · Esc to leave</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2432"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2504"/>
         <source>Patrol must be on for this schedule to do anything.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2433"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2505"/>
         <source>Patrol Schedule</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2439"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2511"/>
         <source>Schedule</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2460"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2532"/>
         <source>Open the live picture first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2466"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2538"/>
         <source>Operation failed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2596"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2668"/>
         <source>PTZ — %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2705"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2777"/>
         <source>Switch to Fluent (SD)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2705"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2777"/>
         <source>Switch to Clear (HD)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2718"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2790"/>
         <source>Lens layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2723"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2795"/>
         <source>Picture in picture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2728"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2800"/>
         <source>Side by side</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2733"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2807"/>
         <source>Separate panes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2741"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2815"/>
         <source>Swap lenses</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2750"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2824"/>
         <source>Save snapshot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2756"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2830"/>
         <source>Stop recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2756"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2830"/>
         <source>Record video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2764"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2838"/>
         <source>Listen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2766"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2840"/>
         <source>No audio on this camera&apos;s stream — enable Audio in its Encoding settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2767"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2841"/>
         <source>Mute</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2772"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2846"/>
         <source>Reset zoom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2772"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2846"/>
         <source>Digital zoom (scroll to adjust)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2777"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2851"/>
         <source>PTZ controls</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2782"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2856"/>
         <source>Leave pinpoint</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2783"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2857"/>
         <source>Pinpoint: click %1 to aim %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2792"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2866"/>
         <source>Starting two-way talk…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2793"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2867"/>
         <source>Talking — click to stop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2794"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2868"/>
         <source>Two-way talk: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2795"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2869"/>
         <source>Two-way talk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2811"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2885"/>
         <source>Unmute microphone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2811"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2885"/>
         <source>Mute microphone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2821"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2895"/>
         <source>Change your voice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2825"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2899"/>
         <source>My own voice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2826"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2900"/>
         <source>Deep</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2828"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2902"/>
         <source>Squeaky</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2829"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2903"/>
         <source>Walkie-talkie</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2830"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2904"/>
         <source>Cave</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2827"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2901"/>
         <source>Robot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2835"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2909"/>
         <source>Sound siren</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2843"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2917"/>
         <source>Turn floodlight off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2843"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2917"/>
         <source>Turn floodlight on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2845"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2919"/>
         <source>Turn spotlight off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2845"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2919"/>
         <source>Turn spotlight on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2846"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2920"/>
         <source>Turn light off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2846"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2920"/>
         <source>Turn light on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2852"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2926"/>
         <source>Pop out to a window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2857"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2931"/>
         <source>Restore grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/LivePane.qml" line="2857"/>
+        <location filename="../src/ui/qml/components/LivePane.qml" line="2931"/>
         <source>Maximize</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11564,13 +11628,23 @@ A battery camera goes back to its old Wi-Fi by itself in about 3 minutes.</sourc
 <context>
     <name>LiveViewPage</name>
     <message>
-        <location filename="../src/ui/qml/pages/LiveViewPage.qml" line="534"/>
+        <location filename="../src/ui/qml/pages/LiveViewPage.qml" line="429"/>
+        <source>Layout “%1” saved. Show it from the Saved layouts page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/LiveViewPage.qml" line="553"/>
         <source>Single pane</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/pages/LiveViewPage.qml" line="535"/>
+        <location filename="../src/ui/qml/pages/LiveViewPage.qml" line="554"/>
         <source>%1-pane grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/LiveViewPage.qml" line="565"/>
+        <source>Save layout</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11648,288 +11722,288 @@ A battery camera goes back to its old Wi-Fi by itself in about 3 minutes.</sourc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="273"/>
+        <location filename="../src/ui/qml/Main.qml" line="274"/>
         <source>Downloading update… %1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="275"/>
+        <location filename="../src/ui/qml/Main.qml" line="276"/>
         <source>Update failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="276"/>
+        <location filename="../src/ui/qml/Main.qml" line="277"/>
         <source>Version %1 is available — you have %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="292"/>
+        <location filename="../src/ui/qml/Main.qml" line="293"/>
         <source>Retry</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="292"/>
+        <location filename="../src/ui/qml/Main.qml" line="293"/>
         <source>What&apos;s new</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="297"/>
+        <location filename="../src/ui/qml/Main.qml" line="298"/>
         <source>Update now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="297"/>
+        <location filename="../src/ui/qml/Main.qml" line="298"/>
         <source>Download</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="449"/>
+        <location filename="../src/ui/qml/Main.qml" line="451"/>
         <source>Panorama generated</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="451"/>
+        <location filename="../src/ui/qml/Main.qml" line="453"/>
         <source>Generation failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="455"/>
-        <location filename="../src/ui/qml/Main.qml" line="826"/>
+        <location filename="../src/ui/qml/Main.qml" line="457"/>
+        <location filename="../src/ui/qml/Main.qml" line="868"/>
         <source>Operation failed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="563"/>
+        <location filename="../src/ui/qml/Main.qml" line="566"/>
         <source>PTZ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="564"/>
+        <location filename="../src/ui/qml/Main.qml" line="567"/>
         <source>Zoom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="565"/>
+        <location filename="../src/ui/qml/Main.qml" line="568"/>
         <source>Audio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="566"/>
+        <location filename="../src/ui/qml/Main.qml" line="569"/>
         <source>Two-way talk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="567"/>
+        <location filename="../src/ui/qml/Main.qml" line="570"/>
         <source>Siren</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="569"/>
-        <location filename="../src/ui/qml/Main.qml" line="812"/>
+        <location filename="../src/ui/qml/Main.qml" line="572"/>
+        <location filename="../src/ui/qml/Main.qml" line="854"/>
         <source>Floodlight</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="570"/>
-        <location filename="../src/ui/qml/Main.qml" line="813"/>
+        <location filename="../src/ui/qml/Main.qml" line="573"/>
+        <location filename="../src/ui/qml/Main.qml" line="855"/>
         <source>Spotlight</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="570"/>
-        <location filename="../src/ui/qml/Main.qml" line="813"/>
+        <location filename="../src/ui/qml/Main.qml" line="573"/>
+        <location filename="../src/ui/qml/Main.qml" line="855"/>
         <source>Light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="571"/>
+        <location filename="../src/ui/qml/Main.qml" line="574"/>
         <source>Battery</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="573"/>
+        <location filename="../src/ui/qml/Main.qml" line="576"/>
         <source>Camera on %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="574"/>
-        <location filename="../src/ui/qml/Main.qml" line="595"/>
+        <location filename="../src/ui/qml/Main.qml" line="577"/>
+        <location filename="../src/ui/qml/Main.qml" line="598"/>
         <source>Camera</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="576"/>
+        <location filename="../src/ui/qml/Main.qml" line="579"/>
         <source>Status</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="576"/>
+        <location filename="../src/ui/qml/Main.qml" line="579"/>
         <source>Online</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="576"/>
+        <location filename="../src/ui/qml/Main.qml" line="579"/>
         <source>Offline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="577"/>
+        <location filename="../src/ui/qml/Main.qml" line="580"/>
         <source>Channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="578"/>
+        <location filename="../src/ui/qml/Main.qml" line="581"/>
         <source>Main stream</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="580"/>
+        <location filename="../src/ui/qml/Main.qml" line="583"/>
         <source>Sub stream</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="581"/>
+        <location filename="../src/ui/qml/Main.qml" line="584"/>
         <source>Features</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="582"/>
+        <location filename="../src/ui/qml/Main.qml" line="585"/>
         <source>UID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="588"/>
-        <location filename="../src/ui/qml/Main.qml" line="608"/>
+        <location filename="../src/ui/qml/Main.qml" line="591"/>
+        <location filename="../src/ui/qml/Main.qml" line="611"/>
         <source>Remove device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="595"/>
+        <location filename="../src/ui/qml/Main.qml" line="598"/>
         <source>Reolink NVR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="597"/>
+        <location filename="../src/ui/qml/Main.qml" line="600"/>
         <source>Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="598"/>
+        <location filename="../src/ui/qml/Main.qml" line="601"/>
         <source>Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="599"/>
+        <location filename="../src/ui/qml/Main.qml" line="602"/>
         <source> (HTTPS)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="600"/>
+        <location filename="../src/ui/qml/Main.qml" line="603"/>
         <source>Account</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="600"/>
+        <location filename="../src/ui/qml/Main.qml" line="603"/>
         <source> · admin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="601"/>
+        <location filename="../src/ui/qml/Main.qml" line="604"/>
         <source>Cameras</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="602"/>
+        <location filename="../src/ui/qml/Main.qml" line="605"/>
         <source> online</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="608"/>
+        <location filename="../src/ui/qml/Main.qml" line="611"/>
         <source>Remove NVR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="765"/>
+        <location filename="../src/ui/qml/Main.qml" line="807"/>
         <source>Exit full screen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="780"/>
+        <location filename="../src/ui/qml/Main.qml" line="822"/>
         <source>Some features are turned off on this NVR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="782"/>
+        <location filename="../src/ui/qml/Main.qml" line="824"/>
         <source>On the NVR&apos;s own screen, open Settings → Network → Advanced → Server Settings (called Port Settings on some firmware).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="783"/>
+        <location filename="../src/ui/qml/Main.qml" line="825"/>
         <source>Turn on HTTPS and RTSP, then save.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="784"/>
+        <location filename="../src/ui/qml/Main.qml" line="826"/>
         <source>Back here, right-click the NVR, choose Remove NVR, then add it again with the + button so it connects over HTTPS.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="789"/>
+        <location filename="../src/ui/qml/Main.qml" line="831"/>
         <source>Passwords can&apos;t be saved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="791"/>
+        <location filename="../src/ui/qml/Main.qml" line="833"/>
         <source>Make sure a keyring service is running and unlocked: GNOME Keyring on most desktops, or KDE Wallet on KDE Plasma (turn it on in System Settings → KDE Wallet).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="792"/>
+        <location filename="../src/ui/qml/Main.qml" line="834"/>
         <source>Restart Reolink Client, then right-click each device and choose Update credentials… to save its password again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="798"/>
+        <location filename="../src/ui/qml/Main.qml" line="840"/>
         <source>Reolink Client stores device passwords in your system keyring, and the keyring isn&apos;t working (%1). Devices work for now, but you&apos;ll have to enter their passwords again after a restart.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="802"/>
+        <location filename="../src/ui/qml/Main.qml" line="844"/>
         <source>%1 has its HTTPS and/or RTSP ports turned off, so PTZ controls and audio won&apos;t work for its cameras. Live view and playback still work.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="805"/>
+        <location filename="../src/ui/qml/Main.qml" line="847"/>
         <source>Snapshot saved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="806"/>
+        <location filename="../src/ui/qml/Main.qml" line="848"/>
         <source>Snapshot failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="809"/>
+        <location filename="../src/ui/qml/Main.qml" line="851"/>
         <source>Siren triggered</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="809"/>
+        <location filename="../src/ui/qml/Main.qml" line="851"/>
         <source>Siren failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="814"/>
+        <location filename="../src/ui/qml/Main.qml" line="856"/>
         <source>%1 toggled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="815"/>
+        <location filename="../src/ui/qml/Main.qml" line="857"/>
         <source>%1 failed: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/Main.qml" line="825"/>
+        <location filename="../src/ui/qml/Main.qml" line="867"/>
         <source>Operation failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12157,27 +12231,32 @@ A battery camera goes back to its old Wi-Fi by itself in about 3 minutes.</sourc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/NavBar.qml" line="86"/>
+        <location filename="../src/ui/qml/components/NavBar.qml" line="87"/>
         <source>Live View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/NavBar.qml" line="86"/>
+        <location filename="../src/ui/qml/components/NavBar.qml" line="87"/>
+        <source>Saved layouts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/components/NavBar.qml" line="88"/>
         <source>Playback</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/NavBar.qml" line="86"/>
+        <location filename="../src/ui/qml/components/NavBar.qml" line="88"/>
         <source>Events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/NavBar.qml" line="86"/>
+        <location filename="../src/ui/qml/components/NavBar.qml" line="89"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qml/components/NavBar.qml" line="172"/>
+        <location filename="../src/ui/qml/components/NavBar.qml" line="175"/>
         <source>Fullscreen (F11)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16950,29 +17029,29 @@ If something happens, it raises an alarm and follows. Once it loses sight of it,
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2123"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2125"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2189"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2191"/>
         <source>no reply</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2128"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2194"/>
         <source>device error %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2143"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2209"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="129"/>
         <source>device refused (status %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2144"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2210"/>
         <source>no answer over the native protocol</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2153"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2219"/>
         <source>device not ready</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17729,6 +17808,195 @@ If something happens, it raises an alarm and follows. Once it loses sight of it,
     </message>
 </context>
 <context>
+    <name>SavedLayoutDialog</name>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="13"/>
+        <source>Edit layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="13"/>
+        <source>New layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="25"/>
+        <source>(empty)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="38"/>
+        <source>Layout %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="76"/>
+        <source>Give the layout a name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="80"/>
+        <source>Choose at least one camera.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="93"/>
+        <source>The layout couldn&apos;t be saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="104"/>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="109"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="114"/>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="118"/>
+        <source>Display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="119"/>
+        <source>The one Reolink Client is on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="121"/>
+        <source>%1 (not connected)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="127"/>
+        <source>Grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="173"/>
+        <source>Camera in pane %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="199"/>
+        <source>Start full screen (off: in a window; F11 switches)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="214"/>
+        <source>Show when Reolink Client starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="230"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/dialogs/SavedLayoutDialog.qml" line="231"/>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SavedLayoutsPage</name>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="19"/>
+        <source>(removed camera)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="41"/>
+        <source>Saved layouts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="47"/>
+        <source>Stop all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="52"/>
+        <source>New layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="59"/>
+        <source>A saved layout shows the cameras you pick, full screen or in a window, on the display you choose or the one this window is on. A full-screen layout replaces the one already full screen on that display. Press Esc to close a full-screen layout, or F11 to switch it to a window and back. “Save layout” in Live View makes one from what is on screen there.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="68"/>
+        <source>No saved layouts yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="105"/>
+        <source>Full screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="105"/>
+        <source>In a window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="107"/>
+        <source>showing now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="108"/>
+        <source>waiting for its display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="110"/>
+        <source>not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="111"/>
+        <source>shown at start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="126"/>
+        <source>Stop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="126"/>
+        <source>Show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="132"/>
+        <source>Edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="136"/>
+        <source>Duplicate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="140"/>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="176"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="144"/>
+        <source>Delete the layout “%1”? The cameras stay.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qml/pages/SavedLayoutsPage.qml" line="164"/>
+        <source>Keep the displays on while a saved layout is showing. The computer won&apos;t lock itself meanwhile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>SceneAlarmTypeDialog</name>
     <message>
         <location filename="../src/ui/qml/dialogs/SceneAlarmTypeDialog.qml" line="34"/>
@@ -18481,7 +18749,7 @@ If something happens, it raises an alarm and follows. Once it loses sight of it,
     </message>
     <message>
         <location filename="../src/ui/qml/dialogs/ShortcutsDialog.qml" line="17"/>
-        <source>Live View, Playback, Events, Settings</source>
+        <source>Live View, Playback, Events, Settings, Saved layouts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -24015,117 +24283,117 @@ To change a hard drive, turn the device off first.</source>
 <context>
     <name>rl::DeviceManager</name>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4651"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4717"/>
         <source>Wide-Angle Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4653"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4719"/>
         <source>Telephoto Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4655"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4721"/>
         <source>Tracking Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4656"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4722"/>
         <source>Camera 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4656"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4722"/>
         <source>Camera 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="159"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1018"/>
+        <location filename="../src/device/DeviceManager.cpp" line="167"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1036"/>
         <source>ready</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="159"/>
-        <location filename="../src/device/DeviceManager.cpp" line="889"/>
-        <location filename="../src/device/DeviceManager.cpp" line="933"/>
-        <location filename="../src/device/DeviceManager.cpp" line="967"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1284"/>
+        <location filename="../src/device/DeviceManager.cpp" line="167"/>
+        <location filename="../src/device/DeviceManager.cpp" line="907"/>
+        <location filename="../src/device/DeviceManager.cpp" line="951"/>
+        <location filename="../src/device/DeviceManager.cpp" line="985"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1314"/>
         <source>connecting…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="444"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1720"/>
+        <location filename="../src/device/DeviceManager.cpp" line="452"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1786"/>
         <source>unreachable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="456"/>
-        <location filename="../src/device/DeviceManager.cpp" line="479"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1201"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1476"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1506"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1735"/>
+        <location filename="../src/device/DeviceManager.cpp" line="464"/>
+        <location filename="../src/device/DeviceManager.cpp" line="487"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1231"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1522"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1552"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1801"/>
         <source>online</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="479"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1201"/>
+        <location filename="../src/device/DeviceManager.cpp" line="487"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1231"/>
         <source>offline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="852"/>
+        <location filename="../src/device/DeviceManager.cpp" line="868"/>
         <source>the device did not answer like a Reolink camera or NVR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1398"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1412"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1432"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1446"/>
         <source>can&apos;t read the saved password — keyring unavailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1535"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1581"/>
         <source>Channel %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1568"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1634"/>
         <source>NVR reports no connected cameras</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2479"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2545"/>
         <source>not available without the device&apos;s HTTP API</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2480"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2704"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2711"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2784"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2800"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2814"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2941"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2943"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2972"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2979"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2981"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3023"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3025"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3336"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3338"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3667"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3908"/>
-        <location filename="../src/device/DeviceManager.cpp" line="3998"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4525"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4580"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4784"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4878"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5011"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2546"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2770"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2777"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2850"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2866"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2880"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3007"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3009"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3038"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3045"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3047"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3089"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3091"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3402"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3404"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3733"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3974"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4064"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4591"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4646"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4851"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4945"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5078"/>
         <location filename="../src/device/DeviceManagerMotionTrack.cpp" line="67"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="555"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="596"/>
@@ -24133,13 +24401,13 @@ To change a hard drive, turn the device off first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2651"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2717"/>
         <source>couldn&apos;t read the lens position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2717"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2803"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2783"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2869"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="167"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="256"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="348"/>
@@ -24148,250 +24416,251 @@ To change a hard drive, turn the device off first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3715"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3781"/>
         <source>couldn&apos;t open a Baichuan session</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2716"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2802"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2782"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2868"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="309"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="598"/>
         <source>device refused (status %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1385"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1421"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1419"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1467"/>
         <source>waiting for the keyring…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="1576"/>
-        <location filename="../src/device/DeviceManager.cpp" line="1765"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1458"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1642"/>
+        <location filename="../src/device/DeviceManager.cpp" line="1831"/>
         <source>no saved password found in the keyring — re-enter it with Update credentials</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2840"/>
+        <location filename="../src/device/DeviceManager.cpp" line="2906"/>
         <source>snapshot failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="2995"/>
-        <location filename="../src/device/DeviceManager.cpp" line="2997"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3061"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3063"/>
         <source>this camera has one lens</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3097"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3163"/>
         <source>couldn&apos;t connect to the Baichuan device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3156"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3222"/>
         <source>camera returned no recording search handle (status %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3162"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3228"/>
         <source>recording search failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3441"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3507"/>
         <source>search failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3802"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3868"/>
         <source>the device refused the event search (status %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3913"/>
+        <location filename="../src/device/DeviceManager.cpp" line="3979"/>
         <source>no recordings on this device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3946"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4012"/>
         <source>no clip available for this moment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3960"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4026"/>
         <source>clip download failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3963"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4029"/>
         <source>clip request failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="3991"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4057"/>
         <source>nothing to export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4038"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4104"/>
         <source>can&apos;t write to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4090"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4156"/>
         <source>Camera %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4099"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4165"/>
         <source>export cancelled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4558"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4624"/>
         <source>settings fetch failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4584"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4788"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4883"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5015"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5055"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5137"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5189"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5235"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5375"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5519"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5559"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5875"/>
-        <location filename="../src/device/DeviceManager.cpp" line="6000"/>
-        <location filename="../src/device/DeviceManager.cpp" line="6045"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4650"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4855"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4950"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5082"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5122"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5204"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5256"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5302"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5442"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5586"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5626"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5942"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6067"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6112"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="56"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="125"/>
-        <location filename="../src/device/DeviceManagerChannels.cpp" line="61"/>
         <location filename="../src/device/DeviceManagerFirmware.cpp" line="190"/>
         <location filename="../src/device/DeviceManagerTrack.cpp" line="147"/>
         <location filename="../src/device/DeviceManagerTrack.cpp" line="238"/>
+        <location filename="../src/device/DeviceManagerChannels.cpp" line="61"/>
         <source>requires an administrator account</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4591"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4829"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4930"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4657"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4896"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4997"/>
         <source>failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4792"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4859"/>
         <source>visible light not supported</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4818"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4885"/>
         <source>light state unavailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4838"/>
-        <location filename="../src/device/DeviceManager.cpp" line="4887"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4905"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4954"/>
         <source>light not supported</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4859"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5038"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4926"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5105"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="141"/>
         <source>the device refused the change (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4860"/>
-        <location filename="../src/device/DeviceManager.cpp" line="5037"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4927"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5104"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="88"/>
         <location filename="../src/device/DeviceManagerAudio.cpp" line="136"/>
+        <location filename="../src/device/DeviceManagerFirmware.cpp" line="81"/>
+        <location filename="../src/device/DeviceManagerFirmware.cpp" line="218"/>
+        <location filename="../src/device/DeviceManagerDiagnostics.cpp" line="118"/>
+        <location filename="../src/device/DeviceManagerDiagnostics.cpp" line="180"/>
+        <location filename="../src/device/DeviceManagerExpansion.cpp" line="119"/>
+        <location filename="../src/device/DeviceManagerChime.cpp" line="99"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="54"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="82"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="150"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="159"/>
-        <location filename="../src/device/DeviceManagerChime.cpp" line="99"/>
-        <location filename="../src/device/DeviceManagerDiagnostics.cpp" line="118"/>
-        <location filename="../src/device/DeviceManagerDiagnostics.cpp" line="180"/>
-        <location filename="../src/device/DeviceManagerExpansion.cpp" line="119"/>
-        <location filename="../src/device/DeviceManagerFirmware.cpp" line="81"/>
-        <location filename="../src/device/DeviceManagerFirmware.cpp" line="218"/>
         <source>couldn&apos;t connect to the device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4894"/>
+        <location filename="../src/device/DeviceManager.cpp" line="4961"/>
         <source>brightness must not be negative</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="4933"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5000"/>
         <source>brightness control not supported</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5062"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5129"/>
         <source>no audio to play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5131"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5198"/>
         <source>device not found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5175"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5242"/>
         <source>no session</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5175"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5242"/>
         <source>device rejected the change (status %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5284"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5351"/>
         <source>factory reset: set the device up again, then update its credentials</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5391"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5458"/>
         <source>couldn&apos;t reach the device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5524"/>
+        <location filename="../src/device/DeviceManager.cpp" line="5591"/>
         <source>invalid detection area</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5939"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6006"/>
         <source>the camera isn&apos;t answering; it may be restarting. Try again in a minute</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5943"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6010"/>
         <source>Unavailable while High Frame Rate is active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="5968"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6035"/>
         <source>the camera didn&apos;t keep the new setting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="6639"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6706"/>
         <source>Couldn&apos;t read the file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/device/DeviceManager.cpp" line="6643"/>
+        <location filename="../src/device/DeviceManager.cpp" line="6710"/>
         <source>The file is too large.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24427,6 +24696,9 @@ To change a hard drive, turn the device off first.</source>
     </message>
     <message>
         <location filename="../src/device/DeviceManagerFirmware.cpp" line="203"/>
+        <location filename="../src/device/DeviceManagerTrack.cpp" line="154"/>
+        <location filename="../src/device/DeviceManagerTrack.cpp" line="170"/>
+        <location filename="../src/device/DeviceManagerTrack.cpp" line="259"/>
         <location filename="../src/device/DeviceManagerPtzCalib.cpp" line="185"/>
         <location filename="../src/device/DeviceManagerPtzCalib.cpp" line="204"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="147"/>
@@ -24437,9 +24709,6 @@ To change a hard drive, turn the device off first.</source>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="411"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="423"/>
         <location filename="../src/device/DeviceManagerPtzPresets.cpp" line="441"/>
-        <location filename="../src/device/DeviceManagerTrack.cpp" line="154"/>
-        <location filename="../src/device/DeviceManagerTrack.cpp" line="170"/>
-        <location filename="../src/device/DeviceManagerTrack.cpp" line="259"/>
         <source>Operation failed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24499,9 +24768,9 @@ To change a hard drive, turn the device off first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/device/DeviceManagerDiagnostics.cpp" line="151"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="137"/>
         <location filename="../src/device/DeviceManagerChannels.cpp" line="181"/>
-        <location filename="../src/device/DeviceManagerDiagnostics.cpp" line="151"/>
         <location filename="../src/device/DeviceManagerPtzCalib.cpp" line="215"/>
         <location filename="../src/device/DeviceManagerPtzCalib.cpp" line="231"/>
         <location filename="../src/device/DeviceManagerPtzCalib.cpp" line="251"/>
@@ -24850,6 +25119,14 @@ To change a hard drive, turn the device off first.</source>
     <message>
         <location filename="../src/core/Notifier.cpp" line="51"/>
         <source>View recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>rl::SavedLayouts</name>
+    <message>
+        <location filename="../src/device/SavedLayouts.cpp" line="465"/>
+        <source>Showing cameras</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -3,6 +3,9 @@
 #include "Log.h"
 
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QVariant>
@@ -104,11 +107,23 @@ bool Database::migrate()
         QStringLiteral("ALTER TABLE hosts ADD COLUMN transport TEXT NOT NULL DEFAULT 'http'"),
     };
 
+    // Saved layouts use the layouts table, unused until now.
+    static const QStringList migrationsV4 = {
+        QStringLiteral("ALTER TABLE layouts ADD COLUMN full_screen INTEGER NOT NULL DEFAULT 1"),
+    };
+
+    static const QStringList migrationsV5 = {
+        QStringLiteral("ALTER TABLE layouts ADD COLUMN display_json TEXT NOT NULL DEFAULT '{}'"),
+        QStringLiteral("ALTER TABLE layouts ADD COLUMN autostart INTEGER NOT NULL DEFAULT 0"),
+    };
+
     // Ordered migrations; each bumps the stored version by one.
     const QVector<QPair<int, const QStringList *>> steps = {
         {1, &migrationsV1},
         {2, &migrationsV2},
         {3, &migrationsV3},
+        {4, &migrationsV4},
+        {5, &migrationsV5},
     };
 
     const int current = schemaVersion();
@@ -142,6 +157,91 @@ bool Database::migrate()
         qCInfo(lcCore) << "Database migrated to schema v" << version;
     }
     return true;
+}
+
+bool Database::writeLayout(const QString &sql, const LayoutRecord &rec, qint64 *newId)
+{
+    const auto json = [](const QJsonDocument &doc) {
+        return QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+    };
+    const LayoutDisplay &d = rec.display;
+    QJsonObject display;
+    if (!d.model.isEmpty() || !d.connector.isEmpty())
+        display = {{"manufacturer", d.manufacturer}, {"model", d.model}, {"serial", d.serial},
+                   {"connector", d.connector}, {"width", d.size.width()}, {"height", d.size.height()}};
+    QSqlQuery q(db());
+    q.prepare(sql);
+    q.bindValue(QStringLiteral(":name"), sqlText(rec.name));
+    q.bindValue(QStringLiteral(":preset"), rec.preset);
+    q.bindValue(QStringLiteral(":panes"),
+                json(QJsonDocument(QJsonArray::fromStringList(rec.cameras))));
+    q.bindValue(QStringLiteral(":display"), json(QJsonDocument(display)));
+    q.bindValue(QStringLiteral(":auto"), rec.autostart ? 1 : 0);
+    q.bindValue(QStringLiteral(":full"), rec.fullScreen ? 1 : 0);
+    if (!newId)
+        q.bindValue(QStringLiteral(":id"), rec.id);
+    if (!q.exec()) {
+        m_lastError = q.lastError().text();
+        qCWarning(lcCore) << "Saving layout failed:" << m_lastError;
+        return false;
+    }
+    if (newId)
+        *newId = q.lastInsertId().toLongLong();
+    return true;
+}
+
+qint64 Database::addLayout(const LayoutRecord &rec)
+{
+    qint64 id = -1;
+    writeLayout(QStringLiteral("INSERT INTO layouts (name, preset, panes_json, full_screen,"
+                              " display_json, autostart)"
+                              " VALUES (:name, :preset, :panes, :full, :display, :auto)"),
+               rec, &id);
+    return id;
+}
+
+bool Database::updateLayout(const LayoutRecord &rec)
+{
+    return writeLayout(QStringLiteral("UPDATE layouts SET name = :name, preset = :preset,"
+                                     " panes_json = :panes, full_screen = :full,"
+                                     " display_json = :display, autostart = :auto WHERE id = :id"),
+                      rec, nullptr);
+}
+
+bool Database::removeLayout(qint64 id)
+{
+    QSqlQuery q(db());
+    q.prepare(QStringLiteral("DELETE FROM layouts WHERE id = :id"));
+    q.bindValue(QStringLiteral(":id"), id);
+    if (!q.exec()) {
+        m_lastError = q.lastError().text();
+        return false;
+    }
+    return true;
+}
+
+QVector<LayoutRecord> Database::layouts() const
+{
+    QVector<LayoutRecord> out;
+    QSqlQuery q(db());
+    if (!q.exec(QStringLiteral("SELECT id, name, preset, panes_json, full_screen, display_json,"
+                               " autostart FROM layouts ORDER BY id")))
+        return out;
+    while (q.next()) {
+        LayoutRecord r;
+        r.id = q.value(0).toLongLong();
+        r.name = q.value(1).toString();
+        r.preset = q.value(2).toInt();
+        for (const QJsonValue v : QJsonDocument::fromJson(q.value(3).toByteArray()).array())
+            r.cameras.append(v.toString());
+        r.fullScreen = q.value(4).toBool();
+        const QJsonObject d = QJsonDocument::fromJson(q.value(5).toByteArray()).object();
+        r.display = {d["manufacturer"].toString(), d["model"].toString(), d["serial"].toString(),
+                     d["connector"].toString(), QSize(d["width"].toInt(-1), d["height"].toInt(-1))};
+        r.autostart = q.value(6).toBool();
+        out.append(r);
+    }
+    return out;
 }
 
 qint64 Database::addEvent(const EventRecord &rec)

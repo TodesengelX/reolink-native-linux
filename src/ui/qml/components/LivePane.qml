@@ -16,7 +16,7 @@ Rectangle {
     id: root
     color: Theme.paneBackground
     border.color: selected ? Theme.accent : Theme.border
-    border.width: 1
+    border.width: inSavedLayout ? 0 : 1
     clip: true
 
     property int paneIndex: -1     // grid slot
@@ -38,6 +38,33 @@ Rectangle {
     // virtual desktop). Out of sight, the streams stay connected but nothing
     // is drawn (StreamPlayer.hidden).
     property bool windowExposed: true
+    // In a saved layout's window: no neighbours to trade places with, no page to pick
+    // whose sound is heard.
+    property bool inSavedLayout: false
+    // The saved layout's camera ("hostId:channel"). Its row changes as other devices
+    // come and go, and is gone for a moment each time it reconnects; the
+    // stream carries on through that instead of starting over.
+    property string cameraKey: ""
+    function followRow() {
+        if (deviceRow < 0) {
+            rowGone.restart();
+            return;
+        }
+        rowGone.stop();
+        if (isBaichuanKey(streamKey))
+            streamKey = streamKey.replace(/:\d+/, ":" + deviceRow);
+        stream2Key = stream2Key.replace(/:\d+/, ":" + deviceRow);
+        updateSource();
+    }
+    Timer { id: rowGone; interval: 3000; onTriggered: root.updateSource() } // really removed
+    // Native HD tries in a row that ended without a picture (the device
+    // refuses when another app has its session).
+    property int nativeMisses: 0
+    // Name of the saved layout showing this camera now ("" = none). The grid's copy
+    // then rests instead of taking a second stream; enlarging it plays it.
+    property string shownInLayout: ""
+    readonly property bool resting: shownInLayout !== "" && (inSavedLayout || !forceMain)
+    onRestingChanged: updateSource()
     // This pane has shown this camera before: while it reconnects, its last
     // picture stays up, dimmed, instead of a blank "Connecting…".
     property bool hadPicture: false
@@ -546,8 +573,8 @@ Rectangle {
     // What this pane is currently streaming: an RTSP URL, or "bc:<row>" for
     // native Baichuan HD live. HD (main) live goes over Baichuan because the
     // NVR's RTSP output for 8K duo main streams is itself corrupt (verified
-    // against raw captures). The grid's sub streams stay RTSP (clean, and the
-    // NVR only allows ~1 Baichuan session).
+    // against raw captures). The grid's sub streams stay RTSP (clean, and
+    // kept in the background) unless it is switched off (subViaBc).
     property string streamKey: ""
     property bool bcFallback: false // Baichuan slot busy → RTSP main for this round
     // SD (sub) live normally goes over RTSP. Cameras with RTSP switched off (it
@@ -557,13 +584,19 @@ Rectangle {
     // until the pane is pointed at another one.
     property bool subViaBc: false
     property bool rtspDelivered: false // this camera's RTSP has streamed in this pane
+    // The device answered that its RTSP port is closed: nothing falls back to
+    // RTSP any more, for this camera in this pane.
+    property bool rtspRefused: false
     function isBaichuanKey(k) { return k.startsWith("bc:") || k.startsWith("bcsub:"); }
     // RTSP failing on a standalone camera that is otherwise reachable means RTSP
     // is switched off. An offline camera fails RTSP too, but Baichuan can't
-    // reach it either, so leave it on RTSP's backoff.
+    // reach it either, so leave it on RTSP's backoff. An NVR channel's RTSP also
+    // fails for reasons of its own (that camera, too many streams), so there
+    // only a closed port counts.
     function rtspOffWhileOnline() {
         var c = Devices.cameraInfo(deviceRow);
-        return !!c && c.kind !== "nvr" && c.online === true;
+        return !!c && c.kind !== "stream" && c.online === true
+               && (c.kind !== "nvr" || player.connectionRefused);
     }
 
     // These carry the DEVICE ROW, not the pane index: the page tracks which
@@ -615,8 +648,10 @@ Rectangle {
         player2.stop();
     }
     function updateSecond() {
+        if (cameraKey !== "" && deviceRow < 0 && rowGone.running)
+            return;
         var want = showsBoth && deviceRow >= 0 && inLayout && pageActive && !batterySleeping && !capNoVideo
-                   && !showsPrivacy;
+                   && !showsPrivacy && !resting;
         var key = want ? "bc:" + deviceRow + ":" + (otherMain ? "main" : "sub") + ":lens" + otherLens : "";
         refreshHostAuth();
         if (hostAuth !== 0)
@@ -646,7 +681,7 @@ Rectangle {
                     "online", deviceOnline, "nativeReady", Devices.nativeReady(deviceRow),
                     "inLayout", inLayout, "pageActive", pageActive,
                     "sizePending", sizePending, "sleeping", batterySleeping, "noVideo", capNoVideo,
-                    "privacy", showsPrivacy, "auth", hostAuth, "bcFallback", bcFallback,
+                    "privacy", showsPrivacy, "resting", resting, "auth", hostAuth, "bcFallback", bcFallback,
                     "player", player.state].join(" ");
         if (line === _loggedSource)
             return;
@@ -655,6 +690,8 @@ Rectangle {
     }
 
     function updatePrimary() {
+        if (cameraKey !== "" && deviceRow < 0 && rowGone.running)
+            return;
         // Hidden by a layout change — maximizing another pane, or switching to a
         // preset this slot falls outside of. Hold the stream briefly rather than
         // tearing it down: restoring, or flipping 6 -> 4 -> 6, then reuses the
@@ -675,7 +712,7 @@ Rectangle {
         // — otherwise hidden Live View panes keep streaming and exhaust the NVR's
         // limited session slots (starving Playback and other cameras).
         var want = deviceRow >= 0 && inLayout && (pageActive || keepInBackground) && !batterySleeping && !capNoVideo
-                   && !showsPrivacy;
+                   && !showsPrivacy && !resting;
         // Entering the 2-camera layout: wait for the laid-out size, then open
         // (or keep) the right stream once, instead of reopening it after.
         if (want && sizePending) {
@@ -688,7 +725,8 @@ Rectangle {
                 key = "bc:" + deviceRow + ":" + (primaryMain ? "main" : "sub") + ":lens1";
             else if (Devices.transportAt(deviceRow) === "baichuan" && !bcFallback)
                 key = "bc:" + deviceRow + ":" + (primaryMain ? "main" : "sub");
-            else if (primaryMain && !bcFallback && !(audioOn && nativeSoundless))
+            else if (primaryMain && !bcFallback && !(audioOn && nativeSoundless && !rtspRefused)
+                     && Devices.cameraInfo(deviceRow).kind !== "stream") // a plain URL is its own stream
                 key = "bc:" + deviceRow;
             else if (!primaryMain && subViaBc)
                 key = "bcsub:" + deviceRow;
@@ -750,7 +788,11 @@ Rectangle {
         if (wantPinWatch) setPinWatch(true); // the pinpoint marker follows the camera
         capPrivacy = deviceRow >= 0 && Devices.cameraInfo(deviceRow).capPrivacyMode === true;
         if (wantPrivacyWatch) setPrivacyWatch(true);
-        bcFallback = false; subViaBc = false; rtspDelivered = false; threeD = false;
+        if (cameraKey !== "") {
+            followRow();
+            return;
+        }
+        bcFallback = false; subViaBc = false; rtspDelivered = false; rtspRefused = false; threeD = false;
         batteryAwake = false; hadPicture = false; pipSwap = false; nativeSoundless = false;
         resetFewPane(); decideSizeFresh(); releaseStream(); updateSource();
     }
@@ -802,7 +844,7 @@ Rectangle {
             if (player.state === StreamPlayer.Error && root.autoMain && root.primaryMain
                 && !root.fewPaneMainDelivered && root.mainBusyError(player.errorString)) {
                 var rtspNext = root.streamKey.substring(0, 3) === "bc:" && !root.bcFallback
-                               && Devices.transportAt(root.deviceRow) !== "baichuan"
+                               && Devices.transportAt(root.deviceRow) !== "baichuan" && !root.rtspRefused
                                && Devices.cameraInfo(root.deviceRow).kind !== "nvr";
                 if (!rtspNext) {
                     root.fallBackFromMain();
@@ -812,8 +854,11 @@ Rectangle {
             // A rejected login is not a reason to try another transport: the
             // same password would be refused there too (and count towards
             // the device's lockout).
+            if (player.state === StreamPlayer.Error && player.connectionRefused
+                && root.streamKey.startsWith("rtsp://") && root.rtspOffWhileOnline())
+                root.rtspRefused = true;
             if (player.state === StreamPlayer.Error && Devices.transportAt(root.deviceRow) !== "baichuan"
-                && !root.bcFallback && !player.authRejected
+                && !root.bcFallback && !root.rtspRefused && !player.authRejected
                 && root.streamKey.substring(0, 3) === "bc:") {
                 root.bcFallback = true;
                 root.updateSource();
@@ -822,9 +867,12 @@ Rectangle {
                        && !root.rtspDelivered && root.rtspOffWhileOnline()) {
                 // Only when RTSP never worked for this camera (switched off),
                 // not on a glitch: live RTSP reports Error on every stall and
-                // reconnect, and the switch is sticky. Never for NVR channels,
-                // whose one Baichuan slot every SD pane would then fight over.
+                // reconnect, and the switch is sticky.
                 root.subViaBc = true;
+                root.updateSource();
+            } else if (player.state === StreamPlayer.Error && root.rtspRefused && root.primaryMain
+                       && root.streamKey.startsWith("rtsp://")) {
+                root.bcFallback = false; // no RTSP to fall back to: native again
                 root.updateSource();
             }
             if (player.state === StreamPlayer.Streaming && root.streamKey.startsWith("rtsp://"))
@@ -833,8 +881,12 @@ Rectangle {
             // player just stops. Reconnect after a beat unless we stopped it
             // ourselves (releaseStream/updateSource clear or change streamKey
             // before stopping, and a restart leaves Stopped right away).
-            if (player.state === StreamPlayer.Stopped && root.isBaichuanKey(root.streamKey))
+            if (player.state === StreamPlayer.Streaming)
+                root.nativeMisses = 0;
+            if (player.state === StreamPlayer.Stopped && root.isBaichuanKey(root.streamKey)) {
+                root.nativeMisses++;
                 bcReconnect.restart();
+            }
             else
                 bcReconnect.stop();
         }
@@ -853,6 +905,9 @@ Rectangle {
                 return;
             }
             root.streamKey = ""; // force updateSource() to open a fresh session
+            if (root.inSavedLayout && root.nativeMisses >= 2 && !root.rtspRefused
+                && Devices.transportAt(root.deviceRow) !== "baichuan")
+                root.bcFallback = true; // nobody is there to press SD/HD
             root.updateSource();
         }
     }
@@ -888,6 +943,13 @@ Rectangle {
 
     StreamPlayer {
         id: player
+        previewKey: {
+            if (root.deviceRow < 0 || root.fixedLens === 1)
+                return "";
+            root.streamKey; // the row's camera may be another one by then
+            var c = Devices.cameraInfo(root.deviceRow);
+            return c.hostId !== undefined ? c.hostId + ":" + c.channel : "";
+        }
         videoSink: root.bigIsSecond ? video2.videoSink : video.videoSink
         audioEnabled: root.audioOn && root.pageActive && !root.talkMix // silent behind another tab; talk plays it
         viewRotation: root.viewRotation // so Record video saves it upright
@@ -1130,6 +1192,7 @@ Rectangle {
             property real pressY: 0
             property bool dragging: false
             readonly property bool canDrag: root.hasSource && (pressedSecond ? zoom2.zoom : root.zoom) <= 1.0
+                                            && !root.inSavedLayout
 
             cursorShape: root.pinpoint ? Qt.CrossCursor : Qt.ArrowCursor
             onClicked: (m) => {
@@ -1624,11 +1687,12 @@ Rectangle {
                  && !root.showsPrivacy && !root.capNoVideo
         compact: root.compactStatus
         title: root.hasSource ? root.label : ""
-        busy: !root.showError && (player.state === StreamPlayer.Connecting || root.reconnecting
+        busy: !root.showError && !root.resting && (player.state === StreamPlayer.Connecting || root.reconnecting
                                   || (root.sizePending && root.hasSource))
-        isError: root.showError
+        isError: root.showError && !root.resting
         headline: {
             if (!root.hasSource) return qsTr("No camera");
+            if (root.resting) return qsTr("Showing in the saved layout “%1”").arg(root.shownInLayout);
             if (root.reconnecting) return qsTr("Reconnecting…");
             if (root.sizePending) return qsTr("Connecting…");
             if (root.showError) return root.friendlyError(root.lastError);
@@ -1644,7 +1708,7 @@ Rectangle {
         // A refused login: the player stops trying (each attempt counts
         // towards the device's lockout); StreamStatus says what to do.
         authKind: root.showAuth ? root.authKind : 0
-        retryVisible: root.showError
+        retryVisible: root.showError && !root.resting
         onRetryClicked: root.retryNow()
     }
 
@@ -2107,6 +2171,14 @@ Rectangle {
         ptzTaskText = on ? Devices.ptzTaskStatusText(deviceRow) : "";
     }
     onWantTaskWatchChanged: setTaskWatch(wantTaskWatch)
+    // Devices counts these watches by the camera a row holds at the time, so a
+    // saved layout, whose pane outlives its row, drops them before rows shift and
+    // takes them again after.
+    function dropWatches() { setPrivacyWatch(false); setTaskWatch(false); }
+    function retakeWatches() {
+        if (wantPrivacyWatch && privacyWatchRow < 0) setPrivacyWatch(true);
+        if (wantTaskWatch && taskWatchRow < 0) setTaskWatch(true);
+    }
     Connections {
         target: Devices
         enabled: root.taskWatchRow >= 0
@@ -2730,6 +2802,8 @@ Rectangle {
                         onTriggered: root.dualModeChosen(root.deviceRow, "side")
                     }
                     ThemedMenuItem {
+                        visible: !root.inSavedLayout
+                        height: visible ? implicitHeight : 0
                         text: qsTr("Separate panes"); checkable: true
                         checked: root.dualMode === "split"
                         onTriggered: root.dualModeChosen(root.deviceRow, "split")
@@ -2760,7 +2834,7 @@ Rectangle {
             // ability report doesn't say whether it has a mic, the stream does.
             ToolButton {
                 icon: root.audioOn ? "volume-on" : "volume-off"; active: root.audioOn
-                enabledTool: root.fixedLens !== 1
+                enabledTool: root.fixedLens !== 1 && !root.inSavedLayout
                 tip: !root.audioOn ? qsTr("Listen")
                      : (player.state === StreamPlayer.Streaming && !player.hasAudio)
                        ? qsTr("No audio on this camera's stream — enable Audio in its Encoding settings")
@@ -2848,7 +2922,7 @@ Rectangle {
             }
             // Pop out into a detached window (drag to another monitor).
             ToolButton {
-                icon: "pop-out"; enabledTool: root.fixedLens !== 1
+                icon: "pop-out"; enabledTool: root.fixedLens !== 1 && !root.inSavedLayout
                 tip: qsTr("Pop out to a window")
                 onActivated: if (root.hasSource) root.popOut(root.deviceRow, root.label)
             }

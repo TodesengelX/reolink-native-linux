@@ -111,6 +111,14 @@ void DeviceManager::onCameraStateReport(qint64 hostId, const QByteArray &xml)
     if (chanOnline.isEmpty())
         return;
     m_alarmPush[hostId].cameraState = true;
+    // The list carries the cameras' UIDs too, which the login may not have had.
+    for (const auto &slot : BaichuanControl::parseChannelInfoList(xml)) {
+        if (slot.uid.isEmpty())
+            continue;
+        for (Entry &e : m_entries)
+            if (e.rec.id == hostId && e.channel == slot.channel)
+                e.uid = slot.uid;
+    }
     // An unreachable host comes back through revalidation, not a report.
     if (m_hostFails.value(hostId) >= 3)
         return;

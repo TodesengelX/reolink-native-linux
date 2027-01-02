@@ -29,6 +29,9 @@
     <category>Video</category>
   </categories>
   <releases>
+    <release version="0.4.5" date="2027-01-01">
+      <description><p>Saved layouts: name a group of cameras and show it full screen or in a window, on the display you choose, also when the app starts. The device scan finds more devices, sooner, and asks for other networks when it finds nothing. Fixes: SD video that kept reconnecting on an NVR with RTSP turned off; playback of a Home Hub on port 9000; adding a camera that only answers over HTTPS; a clear message when the keyring holds no password for a device.</p></description>
+    </release>
     <release version="0.4.3" date="2026-12-30">
       <description><p>Find cameras on other networks: Settings can list more subnets for the device scan. Fixes: black video when the app draws without the graphics card, for example in the Flatpak with KDE set to software drawing; blank sound button and event icons on systems with a newer emoji font, such as Fedora; a device on port 9000 that stayed offline after it stopped answering for a while; the second lens of a dual-lens camera added on port 9000; Ctrl+W in dialogs; a crash when quitting during a device scan.</p></description>
     </release>

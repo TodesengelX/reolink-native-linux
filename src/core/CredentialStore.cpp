@@ -89,6 +89,50 @@ static void ensureDesktopKeyring()
     g_object_unref(bus);
 }
 
+// Whether the keyring has collections and all of them are unlocked. A wallet
+// that isn't open yet can answer "no such item" for what it does hold.
+static bool keyringOpen()
+{
+    GDBusConnection *bus = g_bus_get_sync(G_BUS_TYPE_SESSION, nullptr, nullptr);
+    if (!bus)
+        return false;
+    const auto property = [bus](const char *path, const char *iface, const char *name) -> GVariant * {
+        GVariant *r = g_dbus_connection_call_sync(bus, "org.freedesktop.secrets", path,
+                                                  "org.freedesktop.DBus.Properties", "Get",
+                                                  g_variant_new("(ss)", iface, name), G_VARIANT_TYPE("(v)"),
+                                                  G_DBUS_CALL_FLAGS_NO_AUTO_START, 2000, nullptr, nullptr);
+        if (!r)
+            return nullptr;
+        GVariant *v = nullptr;
+        g_variant_get(r, "(v)", &v);
+        g_variant_unref(r);
+        return v;
+    };
+    bool open = false;
+    if (GVariant *all = property("/org/freedesktop/secrets", "org.freedesktop.Secret.Service", "Collections")) {
+        if (g_variant_is_of_type(all, G_VARIANT_TYPE("ao"))) {
+            gsize n = 0;
+            const gchar **paths = g_variant_get_objv(all, &n);
+            for (gsize i = 0; i < n; ++i) {
+                // The daemon's own scratch space, always unlocked.
+                if (g_str_has_suffix(paths[i], "/session"))
+                    continue;
+                GVariant *locked = property(paths[i], "org.freedesktop.Secret.Collection", "Locked");
+                open = locked && g_variant_is_of_type(locked, G_VARIANT_TYPE_BOOLEAN)
+                    && !g_variant_get_boolean(locked);
+                if (locked)
+                    g_variant_unref(locked);
+                if (!open)
+                    break;
+            }
+            g_free(paths);
+        }
+        g_variant_unref(all);
+    }
+    g_object_unref(bus);
+    return open;
+}
+
 static const SecretSchema *schema()
 {
     static const SecretSchema s = {
@@ -126,11 +170,14 @@ bool CredentialStore::store(qint64 hostId, const QString &password, QString *err
     return ok;
 }
 
-QString CredentialStore::lookup(qint64 hostId, bool *ok, bool *unavailable, QString *errorOut)
+QString CredentialStore::lookup(qint64 hostId, bool *ok, bool *unavailable, QString *errorOut,
+                                bool *open)
 {
     if (unavailable)
         *unavailable = false;
     ensureDesktopKeyring();
+    if (open)
+        *open = keyringOpen(); // before the search: it may open in between
     GError *error = nullptr;
     gchar *secret = secret_password_lookup_sync(schema(), nullptr, &error,
                                                 "host_id", QString::number(hostId).toUtf8().constData(), nullptr);

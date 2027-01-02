@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 project(reolink-client
-    VERSION 0.4.3
+    VERSION 0.4.5
     DESCRIPTION "Native Linux client for Reolink cameras and NVRs"
     LANGUAGES CXX)
 
@@ -147,10 +147,12 @@ add_library(reolink_core STATIC
     src/device/PanoramaStore.h src/device/PanoramaStore.cpp
     src/device/PanoramaSession.h src/device/PanoramaSession.cpp
     src/device/TalkSession.h src/device/TalkSession.cpp
-    src/device/DeviceDiscovery.h src/device/DeviceDiscovery.cpp
+    src/device/DeviceDiscovery.h src/device/DeviceDiscoveryDetail.h src/device/DeviceDiscovery.cpp
+    src/device/SavedLayouts.h src/device/SavedLayouts.cpp
     src/device/EventManager.h src/device/EventManager.cpp src/device/EventCameraFilter.h
     src/device/EventManagerClusters.cpp
     src/media/StreamPlayer.h src/media/StreamPlayer.cpp
+    src/media/LivePreview.h src/media/LivePreview.cpp
     src/media/LatestFrameSlot.h
     src/media/StreamRetry.h
     src/media/AvFrameVideoBuffer.h src/media/AvFrameVideoBuffer.cpp
@@ -242,12 +244,15 @@ set(APP_QML_FILES
     src/ui/qml/components/DoorbellOverlay.qml
     src/ui/qml/components/PoppedWindow.qml
     src/ui/qml/components/StreamStatus.qml
+    src/ui/qml/components/SavedLayoutWindow.qml
+    src/ui/qml/components/CameraPreview.qml
     src/ui/qml/components/LogWindow.qml
     src/ui/qml/components/FisheyeView.qml
     src/ui/qml/pages/LiveViewPage.qml
     src/ui/qml/pages/LiveGrid.js
     src/ui/qml/pages/PlaybackPage.qml
     src/ui/qml/pages/EventsPage.qml
+    src/ui/qml/pages/SavedLayoutsPage.qml
     src/ui/qml/pages/DeviceSettingsPage.qml
     src/ui/qml/pages/settings/ActionRow.qml
     src/ui/qml/pages/settings/DetectionSection.qml
@@ -374,6 +379,7 @@ set(APP_QML_FILES
     src/ui/qml/dialogs/AiSummaryDialog.qml
     src/ui/qml/dialogs/ExportDialog.qml
     src/ui/qml/dialogs/MotionTrackDialog.qml
+    src/ui/qml/dialogs/SavedLayoutDialog.qml
     src/ui/qml/dialogs/DetectionZoneDialog.qml
     src/ui/qml/dialogs/TargetSizeDialog.qml
     src/ui/qml/dialogs/PtzFocusAreaDialog.qml
@@ -479,7 +485,7 @@ endforeach()
 # Tests
 # ---------------------------------------------------------------------------
 enable_testing()
-foreach(t IN ITEMS test_jobs test_protocol test_features test_panorama test_panorama_protocol test_panorama_session test_database test_singleinstance test_tls test_baichuan test_rtsp_teardown test_logging test_event_filter test_playback_search_gate test_frame_slot test_stream_auth test_alarm_push test_bc_session test_fast_playback)
+foreach(t IN ITEMS test_jobs test_protocol test_features test_panorama test_panorama_protocol test_panorama_session test_database test_singleinstance test_tls test_baichuan test_rtsp_teardown test_logging test_saved_layouts test_event_filter test_playback_search_gate test_frame_slot test_stream_auth test_alarm_push test_bc_session test_fast_playback)
     qt_add_executable(${t} tests/${t}.cpp)
     target_link_libraries(${t} PRIVATE reolink_core Qt6::Test)
     add_test(NAME ${t} COMMAND ${t})
